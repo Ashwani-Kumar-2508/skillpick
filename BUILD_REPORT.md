@@ -15,11 +15,11 @@ The operator reported 589 eligible skills for a 1,200 target. The [candidate inv
 
 [Security tiers](docs/SECURITY.md) separate caution, licensing and opt-in defensive research. High-risk offensive workflows remain restricted. Exact duplicates are collapsed by file paths and SHA-256. A short build prints category gaps and stops before eval export unless explicitly allowed for testing. The [sample](catalog/build/EXCLUSIONS_SAMPLE.md) contains 70 redacted line references from targeted searches in cached upstream files. Six rules have ten examples each, Unicode has three and secret markers have seven. These are provisional matches. The previous run left no per-file scanner or validation log. Actual exclusions are recorded on subsequent runs.
 
-All 13 defanged marker fixtures are detected. Seven trigger rejection. Six demonstrate ambiguous indicators alone and yield warnings under the requested caution policy. Vitest discovery is restricted to test/**/*.test.ts after an interrupted run collected third-party tests from cached repositories. One temporary validator file was moved out of the checkout. The next ingestion uses a fresh cache with long paths and no automatic CRLF conversion.
+All 13 defanged marker fixtures are detected. Seven trigger rejection. Six demonstrate ambiguous indicators alone and yield warnings under the requested caution policy. Vitest discovery is restricted to test/**/*.test.ts after an interrupted run collected third-party tests from cached repositories. One temporary validator file was moved out of the checkout. New checkouts use an external cache with long paths and no automatic CRLF conversion. Project tooling excludes all of catalog/.work. Git tracks docs/ANTIGRAVITY.md as the handoff source. The isolated Semgrep control verifies ignored synthetic files independently of Git. See [developer isolation and fixture decisions](docs/SECURITY.md).
 
 ## Tests
 
-115 individual Vitest cases passed, up from 20 before the audit. Parameterized examples are counted individually. TypeScript, ESLint and the bundle build passed. The line thresholds are enforced independently. The [matrix](docs/TEST_MATRIX.md) maps the cases and lists separately gated production checks.
+118 individual Vitest cases passed, up from 20 before the audit. Parameterized examples are counted individually. TypeScript, ESLint and the bundle build passed. The line thresholds are enforced independently. The [matrix](docs/TEST_MATRIX.md) maps the cases and lists separately gated production checks.
 
 | Vitest V8 line coverage | Percent |
 | --- | ---: |

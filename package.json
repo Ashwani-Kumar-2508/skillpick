@@ -23,6 +23,7 @@
     "coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
     "lint": "eslint packages test",
+    "scan:source": "semgrep scan --metrics=off --disable-version-check --config catalog/semgrep.yaml packages scripts test benchmarks",
     "pipeline": "tsx packages/pipeline/src/main.ts",
     "benchmark": "tsx benchmarks/run.ts",
     "runtime": "node scripts/runtime.mjs"

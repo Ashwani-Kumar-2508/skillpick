@@ -1,5 +1,19 @@
 packages:
-  - packages/*
+  - 'packages/cli'
+  - 'packages/core'
+  - 'packages/pipeline'
+  - 'packages/server'
+  - 'packages/telemetry-worker'
+  - '!catalog/.work/**'
+  - '!catalog/build/**'
+  - '!catalog/build.tmp/**'
+  - '!catalog/models/**'
+  - '!**/.skillpick-pipeline/**'
+  - '!**/repos/**'
+  - '!**/pinned-repos/**'
+  - '!**/clones/**'
+  - '!**/.cache/**'
+  - '!**/cache/**'
 onlyBuiltDependencies: [esbuild, onnxruntime-node]
 overrides:
   sharp: '-'

@@ -41,3 +41,9 @@ The operator reported 589 of 1,200 eligible. Implemented tiered routing and load
 Stopped an initial Vitest run that discovered upstream checkout tests. Moved an untracked validator scratch file to ignored catalog/.work/interrupted-validator.txt. Restricted discovery to project tests. Fresh production checkouts will use catalog/.work/pinned-repos for consistent Git line endings and long paths.
 
 Windows verification passed with 115 cases, core 97.79%, CLI 86.88%, server 91.52%, typecheck, lint, build, both scanner controls and a 30-skill dry run. Two batches pending, zero completed and zero invalid. Production eligibility and final category totals remain unverified. See docs/RUN_PIPELINE.md.
+
+## 2026-12-13 | Developer tool isolation
+
+Moved the old clone directory intact to D:\skillkit-legacy-repos outside this checkout. New clones default to ~/.skillpick-pipeline/repos. SKILLPICK_REPOS_DIR overrides the location with a dedicated external absolute path. Preflight checks the cache volume. Git hooks, filesystem monitors and inherited system and global settings are disabled for ingestion. Removed the generated handoff copy from the index while preserving the local file. docs/ANTIGRAVITY.md remains the tracked source.
+
+Restricted development tools and workspaces. Verified the Git index contains no catalog/.work paths. All 118 Vitest cases passed along with typecheck, lint, build, scanner controls and a synthetic Semgrep exclusion test outside Git. The source scan's single finding was the defanged evaluation marker. The six caution decisions are tested and documented in docs/SECURITY.md. No real pipeline or eval generation ran.

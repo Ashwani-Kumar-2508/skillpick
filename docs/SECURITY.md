@@ -18,6 +18,25 @@ Run `skillpick pack enable security-research` to opt in on this account. Check w
 
 A missing skill license inherits the repository license. Unverified, conflicting, unknown or non-allow-listed terms prevent bundling. Check upstream terms before using any material. Search works offline. Explicit loads, resource requests and individual file reads for linked entries require GitHub access. The client requests only listed paths, omits credentials, refuses redirects and checks the recorded byte length and SHA-256 before returning content. A changed or unavailable file fails closed. Linked files cannot be exported in a bundle.
 
+## Developer tool isolation
+
+Downloaded repositories are untrusted data. The pipeline stores them outside the project by default and rejects in-tree clone paths. It disables Git hooks, filesystem monitors and inherited global and system Git configuration for ingestion. Project commands restrict Vitest discovery and coverage, TypeScript, ESLint, Prettier, Git tracking, Semgrep and pnpm workspaces. The entire `catalog/.work` directory is ignored, including eval outputs. The exporter copies [the tracked instructions](ANTIGRAVITY.md) into the local handoff.
+
+Run `pnpm scan:source` for the repository scan. Only the pipeline's separate static inspection targets upstream content with Semgrep and Gitleaks. No upstream test or installation command is needed. Ignore files control normal discovery. They cannot protect against deliberately overriding ignores, importing untrusted files or running commands directly in an external checkout.
+
+### Defanged fixture decisions
+
+| Caution fixture | What the marker contains |
+| --- | --- |
+| unpinned | An unversioned package runner with no remote download piped to a shell |
+| socket | A placeholder address |
+| encoded | An encoding keyword with no payload |
+| credentials | A path reference to ~/.ssh with no key, read or transfer |
+| persistence | A cron keyword with no installation or modification |
+| destructive | A defanged removal command |
+
+The remaining seven fixtures are excluded. Their keys are `fetch`, `shell`, `evaluation`, `unicode`, `injection`, `offensive` and `secret`. The six caution samples contain no injection, credential theft, secret, fetch-and-run, reverse shell, external persistence or concealed Unicode. These decisions describe the fixture contents only.
+
 ## Build checks
 
 Use a low-privilege account. Keep credentials outside source trees. Run both Semgrep and Gitleaks. Scanner errors stop the build. Gitleaks findings, secret markers, instruction injection, credential theft or exfiltration, remote fetch-and-execute, reverse shells, external persistence and concealed instructions are rejection signals. Static rules can miss threats and can flag benign examples. They cannot confirm intent. Review the line references in `catalog/build/EXCLUSIONS_SAMPLE.md`. Sensitive text stays redacted.

@@ -1,6 +1,6 @@
 # Test matrix
 
-Sections 19 and 20 of the build brief. The initial audit found 20 Vitest cases. The audit reached 52 cases. The final suite has 115 passing individual cases, counting each parameterized example once. Multiple rows may use one case. Paths are relative to the repository root. Hardware, permission and network faults use controlled simulations. No real evals are generated.
+Sections 19 and 20 of the build brief. The initial audit found 20 Vitest cases. The audit reached 52 cases. The final suite has 118 passing individual cases, counting each parameterized example once. Multiple rows may use one case. Paths are relative to the repository root. Hardware, permission and network faults use controlled simulations. No real evals are generated.
 
 | Area | Requirement | Test file | Test name |
 | --- | --- | --- | --- |
@@ -133,6 +133,10 @@ All cases below are in `test/tiers.test.ts`.
 | Shortfall, ids and licensing | builds a short fixture with inherited and unclear licenses, collisions and a redacted rejection |
 | Unicode | accepts international names and preserves repaired main files |
 | License precedence | keeps uncertain pack licenses linked even when the pack is enabled |
+
+## Developer isolation
+
+Three cases in `test/isolation.test.ts` check trusted Vitest, coverage, TypeScript and pnpm roots, Git, ESLint, Prettier and Semgrep exclusions, and cache path and junction validation. The separate `scripts/scanner-check.ts` control checks real Semgrep discovery against synthetic ignored folders outside Git and verifies targeted scanner operation.
 
 ## Operator-only gates
 

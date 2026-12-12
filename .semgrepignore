@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+catalog/.work/
+catalog/build/
+catalog/build.tmp/
+catalog/models/
+**/.skillpick-pipeline/
+**/repos/
+**/pinned-repos/
+**/clones/
+**/.cache/
+**/cache/

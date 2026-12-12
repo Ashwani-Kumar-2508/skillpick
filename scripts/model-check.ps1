@@ -5,7 +5,7 @@ $models = @(
 )
 foreach ($model in $models) {
     $name, $rev, $digest = $model
-    $root = Join-Path $PSScriptRoot "../catalog/.work/model-check/Xenova/$name"
+    $root = Join-Path $HOME ".skillpick-pipeline/model-check/Xenova/$name"
     New-Item -ItemType Directory -Path (Join-Path $root "onnx") -Force | Out-Null
     foreach ($part in "config.json","tokenizer_config.json","tokenizer.json","onnx/model_quantized.onnx") {
         $path = Join-Path $root $part

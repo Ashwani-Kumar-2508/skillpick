@@ -2,7 +2,8 @@ import { exchange, status } from "./exchange";
 import { productionPreflight, disk, preflight } from "./preflight";
 import { execFileSync } from "node:child_process";
 import { join, resolve } from "node:path";
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync } from "node:fs";
+import { checkoutPath } from "./clone-cache";
 import { explain, type Pin } from "./sources";
 import { z } from "zod";
 import { api } from "./github";
@@ -14,7 +15,7 @@ import { build, type Source } from "./build";
 const base = resolve("catalog"),
   work = join(base, ".work"),
   args = process.argv.slice(2);
-async function ingest(pins: Pin[]) {
+async function ingest(pins: Pin[], cache: string) {
   const sources: Source[] = [];
   for (const pin of pins) {
     try {
@@ -32,20 +33,15 @@ async function ingest(pins: Pin[]) {
         } catch (e) {
           if (/GITHUB_TOKEN|rate limit/i.test(explain(e))) throw e;
         }
-      const root = join(
-        work,
-        "pinned-repos",
-        pin.repo,
-        pin.commit,
-        pin.repo.split("/")[1],
-      );
-      mkdirSync(root, { recursive: true });
+      const root = checkoutPath(cache, pin.repo, pin.commit);
       const git = (...cmd: string[]) =>
         execFileSync(
           "git",
           [
             "-c",
-            "core.hooksPath=" + join(work, "disabled-hooks"),
+            "core.hooksPath=/dev/null",
+            "-c",
+            "core.fsmonitor=false",
             "-c",
             "core.symlinks=true",
             "-c",
@@ -62,6 +58,10 @@ async function ingest(pins: Pin[]) {
             env: {
               ...process.env,
               GIT_TERMINAL_PROMPT: "0",
+              GIT_CONFIG_NOSYSTEM: "1",
+              GIT_CONFIG_GLOBAL: "/dev/null",
+              GIT_CONFIG_COUNT: "0",
+              GIT_CONFIG_PARAMETERS: undefined,
               GIT_LFS_SKIP_SMUDGE: "1",
               GITHUB_TOKEN: "",
             },
@@ -173,10 +173,10 @@ async function main() {
         ])
         .parse(args[args.indexOf("--from") + 1])
     : undefined;
-  const { pins, model } = await productionPreflight(base, keywordOnly);
+  const { pins, model, cache } = await productionPreflight(base, keywordOnly);
   try {
     if (args[0] === "preflight") return;
-    const result = await build(base, await ingest(pins), {
+    const result = await build(base, await ingest(pins, cache), {
       keywordOnly,
       count: 1200,
       allowShort,

@@ -1,3 +1,4 @@
+import { homedir } from "node:os";
 import { resolve } from "node:path";
 import assert from "node:assert/strict";
 import { models } from "../packages/core/src/models";
@@ -6,7 +7,7 @@ globalThis.fetch = async () => {
 };
 for (const mode of ["cpu", "wasm"] as const) {
   const m = await models(
-    resolve("catalog/.work/model-check"),
+    resolve(homedir(), ".skillpick-pipeline/model-check"),
     resolve("dist"),
     [mode],
   );

@@ -1,3 +1,4 @@
+import { cloneCache, existingParent } from "./clone-cache";
 import { spawnSync } from "node:child_process";
 import { statfsSync } from "node:fs";
 import { loadSources } from "./sources";
@@ -95,6 +96,9 @@ export async function productionPreflight(
   );
   preflight(probe, log);
   disk(base, log, available);
+  const cache = cloneCache();
+  log("[OK] External clone cache " + cache);
+  disk(existingParent(cache), log, available);
   let model;
   if (keywordOnly) log("[SKIP] Models disabled by explicit --keyword-only");
   else {
@@ -110,7 +114,7 @@ export async function productionPreflight(
   try {
     const pins = await sources(base);
     log("[OK] sources.yaml " + pins.length + " eligible repositories");
-    return { pins, model };
+    return { pins, model, cache };
   } catch (e) {
     await model?.close();
     throw Error("[FAIL] Sources " + (e as Error).message);

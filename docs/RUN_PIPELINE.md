@@ -45,13 +45,23 @@ if ($LASTEXITCODE) { throw 'Check Hugging Face access, proxy settings, disk spac
 
 Cached files with matching digests are reused offline. An invalid download does not replace the existing file. The previous .work/model-check directory is separate and is no longer a manual copy step. An unavailable model stops production. Only if you deliberately want a keyword-only catalog, append `--keyword-only` to **each** preflight, production and resume command, including `pnpm.cmd pipeline --from evals --keyword-only`. This flag does not bypass scanners, disk or source checks. Do not redistribute weights until licensing is confirmed.
 
+### External clone cache
+
+New clones go to `%USERPROFILE%\.skillpick-pipeline\repos` on Windows or `~/.skillpick-pipeline/repos` elsewhere. Preflight checks disk space on both the catalog and cache volumes and prints the resolved location. To choose another volume, set this before preflight in the same PowerShell session.
+
+```powershell
+$env:SKILLPICK_REPOS_DIR = 'D:\skillpick-pipeline\repos'
+```
+
+Use a dedicated absolute directory outside the checkout. Overlapping directories and links back into this repository are rejected. Keep earlier caches separate. Never run tests, package managers or formatters in a clone. Git uses isolated settings for public checkouts. If the network needs a proxy, use the environment settings for this session. See [security checks](SECURITY.md).
+
 ### Source pins
 
 Each entry in catalog/sources.yaml must identify a public repository, numeric owner ID and category. The commit field accepts a full SHA, short hash, tag or branch name. Quote numeric-looking tags. Preflight checks refs via GitHub and atomically writes resolved 40-character commit SHAs back to the same file. Review changes with `git diff -- catalog/sources.yaml`. Unavailable repositories, unsupported 64-character object IDs, forks and changed ownership are skipped with a warning. Missing, unclear or non-allow-listed licenses produce [link-only entries](SECURITY.md). See [candidate counts by category](CANDIDATES.md) for the pinned inventory. Eligibility is measured after validation and exact file deduplication. A malformed YAML document, invalid credentials, exhausted API quota or no eligible repositories stops the run. Never shorten a 64-character object ID to 40 characters.
 
 ## 3. Run pnpm pipeline
 
-This is the first real ingestion command. It reads GitHub metadata, checks pinned repositories and scans eligible skill directories. The initial pass can take hours. The first build under this policy uses a fresh catalog/.work/pinned-repos cache with Git long paths enabled and automatic CRLF conversion disabled for reproducible file hashes. Allow disk space for another checkout. Windows may require Developer Mode for repositories containing symlinks. Old records are ignored. It pauses when external results are needed.
+This is the first real ingestion command. It reads GitHub metadata, checks pinned repositories and scans eligible skill directories. The initial pass can take hours. The first build under this policy uses a fresh external clone cache with Git long paths enabled and automatic CRLF conversion disabled for reproducible file hashes. Allow disk space for another checkout. Windows may require Developer Mode for repositories containing symlinks. Old records are ignored. It pauses when external results are needed.
 
 ```powershell
 pnpm.cmd pipeline

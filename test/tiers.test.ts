@@ -1,3 +1,4 @@
+import { classifyTier } from "../packages/pipeline/src/inclusion";
 import { it, expect, vi, afterEach } from "vitest";
 import { join, resolve } from "node:path";
 import { existsSync, symlinkSync } from "node:fs";
@@ -154,6 +155,24 @@ for (const [key, value] of Object.entries(samples))
     ) {
       check();
       expect(findings.has(key)).toBe(true);
+      expect(
+        classifyTier(
+          {
+            root: ".",
+            repo: "fixture/markers",
+            category: "named",
+            license: "MIT",
+            stars: 0,
+            last: "today",
+            commit: "0".repeat(40),
+          },
+          ".",
+          "marker",
+          undefined,
+          [...findings],
+          true,
+        ).tier,
+      ).toBe("caution");
     } else expect(check).toThrow(Rejected);
   });
 it("separates outside persistence and credential theft from ambiguous mentions", () => {
@@ -267,7 +286,6 @@ it("accepts international names and preserves repaired main files", () => {
   }
 });
 it("keeps uncertain pack licenses linked even when the pack is enabled", async () => {
-  const { classifyTier } = await import("../packages/pipeline/src/inclusion");
   const f = fake();
   try {
     const src = {
