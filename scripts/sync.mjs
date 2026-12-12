@@ -28,6 +28,10 @@ for (const p of before) {
       continue;
     }
     const current = api("/commits/HEAD", "{sha:.sha}").sha;
+    if (!/^[0-9a-f]{40}$/.test(current)) {
+      changes.push("Excluded unsupported Git object format " + p.repo);
+      continue;
+    }
     if (current !== p.commit)
       changes.push(
         p.repo + " " + p.commit.slice(0, 8) + " to " + current.slice(0, 8),

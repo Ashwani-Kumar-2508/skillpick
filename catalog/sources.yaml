@@ -119,12 +119,6 @@
   category: defense
   commit: 87435c9b130524649ac81fbc06a886d074600ba5
 - archived: false
-  license: NOASSERTION
-  owner: 15161949
-  repo: Masriyan/Claude-Code-CyberSecurity-Skill
-  category: defense
-  commit: 47f4cbb03eb3fdd4142a4b9b67e77f90c6df985c02160c15b971297c978e44f1
-- archived: false
   license: MIT
   owner: 184072420
   repo: sickn33/agentic-awesome-skills

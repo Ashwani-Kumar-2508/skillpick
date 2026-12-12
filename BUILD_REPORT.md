@@ -6,12 +6,12 @@ The local follow-up checks passed on Windows. The operator still needs to run th
 
 - Package name is @piyush01singh/skillpick because npm view skillpick returned 0.3.19. Both skillpick and skp are declared. No collision was present on the build PC. npm cannot conditionally skip just one link. Check both commands before global installation.
 - Agent paths and source evidence are in [VERIFIED.md](docs/VERIFIED.md). The [gap register](docs/VERIFICATION_GAPS.md) identifies every previous tool substitution and remaining operator action.
-- **37 source pins, 80 tool entries.** Restored 19 requested tools. CodeRabbit, Mobbin and Brave Search remain excluded under the maintenance and free-use checks. Conductor means the Gemini extension and EGM means Elephant Goldfish Model. The Linear and Figma maintenance checks use public vendor proxies. Unslop still needs an unambiguous canonical URL.
+- **36 source pins, 80 tool entries.** Restored 19 requested tools. CodeRabbit, Mobbin and Brave Search remain excluded under the maintenance and free-use checks. Conductor means the Gemini extension and EGM means Elephant Goldfish Model. The Linear and Figma maintenance checks use public vendor proxies. Unslop still needs an unambiguous canonical URL.
 - Full catalog counts, categories, exclusions, stage timings, eval mix and acceptance metrics are unknown until the operator run. Supply and safety checks may leave fewer than 1,200 eligible skills. Do not publish the development artifacts.
 
 ## Tests
 
-71 individual Vitest cases passed, up from 20 before the audit. Parameterized examples are counted individually. TypeScript, ESLint and the bundle build passed. The line thresholds are enforced independently. The [matrix](docs/TEST_MATRIX.md) maps the cases and lists separately gated production checks.
+93 individual Vitest cases passed, up from 20 before the audit. Parameterized examples are counted individually. TypeScript, ESLint and the bundle build passed. The line thresholds are enforced independently. The [matrix](docs/TEST_MATRIX.md) maps the cases and lists separately gated production checks.
 
 | Vitest V8 line coverage | Percent |
 | --- | ---: |
@@ -24,7 +24,7 @@ The local follow-up checks passed on Windows. The operator still needs to run th
 
 ## Scanner and fixture verification
 
-Preflight fails before ingestion if either Semgrep CE or Gitleaks cannot run. Windows checks used Semgrep 1.188.0 and SHA-256 verified Gitleaks 8.30.1 in an ignored workspace directory. The real executables accepted the clean control and rejected their individual defanged samples. The Gitleaks binary is not globally installed. The [PowerShell runbook](docs/RUN_PIPELINE.md) checks the local digest before temporarily adding it to PATH.
+Preflight fails before ingestion if either Semgrep CE or Gitleaks cannot run. Windows checks used Semgrep 1.188.0 and SHA-256 verified Gitleaks 8.30.1 in an ignored workspace directory. The real executables accepted the clean control and rejected their individual defanged samples. Gitleaks and Semgrep were both available on PATH for the latest preflight and fixture run. See the [PowerShell runbook](docs/RUN_PIPELINE.md).
 
 The separate dry run used both scanners on 30 temporary skills, paused at the external handoff with two todo batches, zero done, zero invalid and all three source counts zero, and removed its temporary files. The integration test separately exercises scoring, validation, deduplication, exclusion, resume, and output with a reduced 22-record target and mock labels. No production data was loaded.
 

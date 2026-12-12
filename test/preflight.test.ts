@@ -6,14 +6,18 @@ it.each(["semgrep", "gitleaks"])("requires %s before ingestion", (name) => {
     new RegExp(name + ".*install", "i"),
   );
 });
-it("reports both missing scanners from preflight without ingestion", () => {
+it("stops at the first unavailable scanner before ingestion", () => {
   const p = spawnSync(
     process.execPath,
     ["--import", "tsx", "packages/pipeline/src/main.ts", "preflight"],
-    { env: { ...process.env, PATH: "" }, encoding: "utf8" },
+    {
+      env: { ...process.env, GITHUB_TOKEN: "fixture", PATH: "" },
+      encoding: "utf8",
+    },
   );
   expect(p.status).toBe(1);
-  expect(p.stderr).toMatch(/Semgrep.*Gitleaks.*PATH/);
+  expect(p.stderr).toMatch(/Semgrep.*PATH/);
+  expect(p.stderr).not.toContain("Gitleaks");
 });
 it("probes both scanner CLIs", () => {
   const calls: string[] = [];

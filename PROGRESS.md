@@ -22,3 +22,12 @@ Next task: Final full suite, isolated fixture dry run and PowerShell runbook.
 ## Follow-up 5. Complete fixture verification and Windows operator runbook
 71 individual tests passed. Coverage core 97.33%, server 92.47%, CLI 87.96%. Real Semgrep and Gitleaks checks passed. The isolated 30-skill dry run stopped at two pending batches with zero evaluations. See BUILD_REPORT.md for release gates.
 Next task: Operator follows docs/RUN_PIPELINE.md. Do not begin M8 until completion is confirmed.
+
+## Production preflight repair, 2026-12-13
+
+Fixed the failed run before ingestion. pnpm pipeline models downloaded and verified all eight pinned assets under catalog/models/Xenova. The second check reused the cache without downloads. Production now stops on missing or unusable models unless --keyword-only is explicit. Added fail-fast token, scanner, disk, model and source checks plus atomic GitHub ref resolution.
+
+Former entry 20, Masriyan/Claude-Code-CyberSecurity-Skill, was removed. GitHub and git ls-remote both returned a 64-character object ID, the 40-character prefix returned HTTP 422, and the license was NOASSERTION. Pin refresh and sync reject unsupported IDs. The standalone preflight passed with 33 eligible repositories out of 36. Three entries lacked an allowed license. A session-scoped GitHub CLI token was used for verification only.
+
+93 Vitest cases passed, plus lint, typecheck, build and fixture dry run. Core 97.33%, server 92.47%, CLI 87.96%. The temporary 30-skill run reached the handoff with two pending batches and no evaluations. Neither real ingestion nor generation ran.
+Next task: Operator sets GITHUB_TOKEN in their own session and follows docs/RUN_PIPELINE.md. The actual qualifying skill count and production benchmarks remain unknown.

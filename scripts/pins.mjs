@@ -32,10 +32,7 @@ const seeds = {
     "Leonxlnx/taste-skill",
   ],
   data: ["K-Dense-AI/scientific-agent-skills"],
-  defense: [
-    "mukul975/Anthropic-Cybersecurity-Skills",
-    "Masriyan/Claude-Code-CyberSecurity-Skill",
-  ],
+  defense: ["mukul975/Anthropic-Cybersecurity-Skills"],
   popular: [
     "sickn33/agentic-awesome-skills",
     "alirezarezvani/claude-skills",
@@ -65,11 +62,10 @@ for (const [category, names] of Object.entries(seeds))
       );
       if (meta.archived || meta.repo.toLowerCase() !== repo.toLowerCase())
         throw Error("redirect");
-      rows.push({
-        ...meta,
-        category,
-        commit: api(repo + "/commits/HEAD", "{sha:.sha}").sha,
-      });
+      const commit = api(repo + "/commits/HEAD", "{sha:.sha}").sha;
+      if (!/^[0-9a-f]{40}$/.test(commit))
+        throw Error("Unsupported Git object format");
+      rows.push({ ...meta, category, commit });
     } catch {
       console.log("unresolved", repo);
     }

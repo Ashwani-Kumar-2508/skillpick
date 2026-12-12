@@ -14,7 +14,7 @@ if (-not $env:GITHUB_TOKEN) { throw 'A GitHub token is required for this runbook
 
 ## 2. Preflight and isolated check
 
-Use Node 20 or newer, pnpm 10.28.0 and Git. Semgrep CE and Gitleaks must both be on PATH. On this PC a checksum-verified Gitleaks binary was tested under catalog\.work\scanner-check. The following adds that directory only for this session and only if the executable matches the hash recorded at verification. A fresh checkout does not include that file. If either scanner is unavailable, install [Semgrep CE](https://semgrep.dev/docs/getting-started/quickstart) with `pipx install semgrep` or extract the verified Windows x64 binary from [Gitleaks releases](https://github.com/gitleaks/gitleaks/releases) and add its directory to PATH.
+Use Node 20 or newer, pnpm 10.28.0 and Git. Semgrep CE and Gitleaks must both be on PATH. Install [Semgrep CE](https://semgrep.dev/docs/getting-started/quickstart) with `pipx install semgrep` or extract a verified [Gitleaks release](https://github.com/gitleaks/gitleaks/releases) and add its directory to PATH if needed.
 
 ```powershell
 node --version
@@ -24,29 +24,30 @@ pnpm.cmd install --frozen-lockfile
 if ($LASTEXITCODE) { throw 'Dependency installation failed.' }
 pnpm.cmd build
 if ($LASTEXITCODE) { throw 'Build failed.' }
-$scannerDir = Join-Path $PWD 'catalog\.work\scanner-check'
-$scanner = Join-Path $scannerDir 'gitleaks.exe'
-if (Test-Path -LiteralPath $scanner) {
-    if ((Get-FileHash -LiteralPath $scanner -Algorithm SHA256).Hash -ne '17157E2EE8B76FC8B1D8BEE607A250E34B8A8023C8BC81822D4B5EE4D78FCB7C') { throw 'Gitleaks binary has changed.' }
-    $env:PATH = "$scannerDir;$env:PATH"
-}
 pnpm.cmd pipeline preflight
-if ($LASTEXITCODE) { throw 'Resolve the scanner error before continuing.' }
+if ($LASTEXITCODE) { throw 'Fix the first failed check before continuing.' }
 pnpm.cmd pipeline --dry-run
 if ($LASTEXITCODE) { throw 'Fixture check failed.' }
 ```
 
-The dry run uses 30 temporary synthetic skills and both scanners. It stops at two pending batches without generating evaluations or changing real checkpoints.
+Preflight stops on the first blocking problem. It checks the token, both scanner executables, disk space on the catalog volume, both retrieval models, and source eligibility through GitHub. The disk check requires at least 1 GiB free as a starting floor. Allow additional space for repositories, vectors and output. Token authentication is verified when contacting GitHub. The separate dry run scans 30 temporary fixtures and stops with two pending batches. It does not need a GitHub token or model downloads.
 
-**Optional hybrid mode.** Without both local encoder directories, search falls back to keywords. To use the verified int8 retrieval encoders locally, run the following before step 3. This checks the two pinned encoder downloads with native ONNX and WASM. It does not download an LLM. Skip if you already have verified models installed. Do not publish the weights until licensing is resolved.
+### Model cache
+
+Normal preflight and all production stages automatically download missing or corrupt files for Xenova/bge-small-en-v1.5 and Xenova/ms-marco-MiniLM-L-6-v2 from pinned Hugging Face revisions. Each model needs four files including the quantized ONNX weights. The pipeline verifies all eight SHA-256 digests and runs local embedding and reranking checks. It prints both absolute paths under D:\skillkit\catalog\models\Xenova. No Qwen server is needed.
+
+To populate or repair just the model cache after building the project, run the following. This command needs 128 MiB of free space and no GitHub token.
 
 ```powershell
-& .\scripts\model-check.ps1
-if ($LASTEXITCODE) { throw 'Model validation failed.' }
-if (Test-Path .\catalog\models\Xenova) { throw 'Existing models detected. Preserve them and check their provenance.' }
-New-Item -ItemType Directory -Force .\catalog\models | Out-Null
-Copy-Item -LiteralPath .\catalog\.work\model-check\Xenova -Destination .\catalog\models\Xenova -Recurse
+pnpm.cmd pipeline models
+if ($LASTEXITCODE) { throw 'Check Hugging Face access, proxy settings, disk space and write permissions.' }
 ```
+
+Cached files with matching digests are reused offline. An invalid download does not replace the existing file. The previous .work/model-check directory is separate and is no longer a manual copy step. An unavailable model stops production. Only if you deliberately want a keyword-only catalog, append `--keyword-only` to **each** preflight, production and resume command, including `pnpm.cmd pipeline --from evals --keyword-only`. This flag does not bypass scanners, disk or source checks. Do not redistribute weights until licensing is confirmed.
+
+### Source pins
+
+Each entry in catalog/sources.yaml must identify a public repository, numeric owner ID, allowed license and category. The commit field accepts a full SHA, short hash, tag or branch name. Quote numeric-looking tags. Preflight checks refs via GitHub and atomically writes resolved 40-character commit SHAs back to the same file. Review changes with `git diff -- catalog/sources.yaml`. Unavailable repositories, unsupported 64-character object IDs, changed ownership and disallowed licenses are skipped with a warning. Correct the named entry and retry if needed. A malformed YAML document, invalid credentials, exhausted API quota or no eligible repositories stops the run. Never shorten a 64-character object ID to 40 characters.
 
 ## 3. Run pnpm pipeline
 

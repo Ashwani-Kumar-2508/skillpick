@@ -22,6 +22,9 @@ import {
 import { sha, index, Router, cosine } from "../../core/src/router";
 import type { Models } from "../../core/src/models";
 import { inspect } from "./security";
+import { explain } from "./sources";
+import { modelFiles } from "./model-cache";
+import { names } from "../../core/src/models";
 import { batches, local } from "./evals";
 export const quotas = {
   popular: 500,
@@ -106,6 +109,7 @@ export async function build(
   opts: {
     count: number;
     fixture?: boolean;
+    keywordOnly?: boolean;
     mode?: string;
     generate?: typeof local;
     model?: Models;
@@ -113,6 +117,10 @@ export async function build(
     stopAfter?: number;
   },
 ) {
+  if (!opts.fixture && !opts.model && !opts.keywordOnly)
+    throw Error(
+      "Production builds require verified models. Run pnpm pipeline models or explicitly use --keyword-only.",
+    );
   const work = join(base, ".work"),
     out = join(base, "build.tmp"),
     check = join(work, "records.jsonl");
@@ -282,6 +290,29 @@ export async function build(
           0.15 * s.quality.description,
       });
     } catch (e: any) {
+      if (
+        !opts.fixture &&
+        (e.name === "ZodError" ||
+          e.name === "YAMLParseError" ||
+          ["name", "frontmatter", "license", "nested-license"].includes(
+            e.message,
+          ))
+      )
+        console.error(
+          "Excluded " +
+            join(dir, "SKILL.md") +
+            " [" +
+            src.repo +
+            "] " +
+            ((
+              {
+                name: "skill name must match the directory and description must not be blank",
+                frontmatter: "missing YAML frontmatter",
+                license: "skill and repository licenses differ",
+                "nested-license": "conflicting nested license",
+              } as Record<string, string>
+            )[e.message] || explain(e)),
+        );
       exclude(
         e.name === "ZodError"
           ? "schema or license"
@@ -398,7 +429,29 @@ export async function build(
     throw Error(
       "Missing canonical core skills. Add pinned sources or family overrides.",
     );
-  const tools = tool.array().parse(parse(read(join(base, "tools.yaml"))));
+  const toolPath = join(base, "tools.yaml");
+  let rawTools: unknown;
+  try {
+    rawTools = parse(read(toolPath));
+  } catch (e) {
+    throw Error(toolPath + " [tool list] " + explain(e));
+  }
+  if (!Array.isArray(rawTools))
+    throw Error(toolPath + " [tool list] expected a YAML list");
+  const tools = rawTools.map((row, i) => {
+    const result = tool.safeParse(row);
+    if (!result.success)
+      throw Error(
+        toolPath +
+          " [" +
+          (row?.homepage || row?.name || "unknown tool") +
+          ", entry " +
+          i +
+          "] " +
+          explain(result.error),
+      );
+    return result.data;
+  });
   if (!opts.fixture && tools.length !== 80)
     throw Error("Expected 80 verified tools, found " + tools.length);
   rmSync(out, { recursive: true, force: true });
@@ -431,19 +484,17 @@ export async function build(
     }
     for (const f of s.files) {
       const bytes = readFileSync(guarded(dir, f.path));
-      if (sha(bytes) !== f.sha256) throw Error("Source changed");
+      if (sha(bytes) !== f.sha256)
+        throw Error(
+          f.path + " [" + s.source.repo + "] source changed after scanning",
+        );
       write("skills/" + s.id + "/" + f.path, bytes);
     }
   }
   if (opts.model && !opts.fixture) {
-    for (const name of ["bge-small-en-v1.5", "ms-marco-MiniLM-L-6-v2"])
-      for (const leaf of [
-        "config.json",
-        "tokenizer.json",
-        "tokenizer_config.json",
-        "onnx/model_quantized.onnx",
-      ]) {
-        const path = "models/Xenova/" + name + "/" + leaf;
+    for (const name of names)
+      for (const leaf of modelFiles) {
+        const path = "models/" + name + "/" + leaf;
         write(path, readFileSync(guarded(base, path)));
       }
   }
@@ -472,6 +523,7 @@ export async function build(
       [...new Set(keys)].map((k) => [k, keys.filter((x) => x === k).length]),
     );
   const report = {
+    engine: opts.model ? "hybrid" : "keyword-only",
     skills: skills.length,
     tools: tools.length,
     excluded,

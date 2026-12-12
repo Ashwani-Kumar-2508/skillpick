@@ -1,48 +1,23 @@
 import { exchange, status } from "./exchange";
-import { preflight } from "./preflight";
+import { productionPreflight, disk, preflight } from "./preflight";
 import { execFileSync } from "node:child_process";
 import { join, resolve } from "node:path";
 import { existsSync, mkdirSync } from "node:fs";
-import { parse } from "yaml";
+import { explain, type Pin } from "./sources";
 import { z } from "zod";
 import { api } from "./github";
-import { models } from "../../core/src/models";
-import { license } from "../../core/src/schema";
+import { prepareModels } from "./model-cache";
+
 import { read } from "../../core/src/store";
-import { repoSignal } from "./security";
+
 import { build, type Source } from "./build";
 const base = resolve("catalog"),
   work = join(base, ".work"),
   args = process.argv.slice(2);
-const pins = z.array(
-  z.object({
-    repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/),
-    owner: z.number(),
-    commit: z.string().regex(/^[a-f0-9]{40}$/),
-    category: z.string(),
-    license: z.string().nullable(),
-  }),
-);
-async function ingest() {
+async function ingest(pins: Pin[]) {
   const sources: Source[] = [];
-  for (const pin of pins.parse(parse(read(join(base, "sources.yaml"))))) {
-    if (!license.safeParse(pin.license).success) continue;
+  for (const pin of pins) {
     try {
-      const info = await api(pin.repo);
-      if (
-        repoSignal(
-          {
-            archived: info.archived,
-            owner: info.owner.id,
-            created: info.created_at,
-            stars: info.stargazers_count,
-          },
-          pin.owner,
-        ) ||
-        info.full_name !== pin.repo ||
-        info.license?.spdx_id !== pin.license
-      )
-        throw Error("Repo policy");
       const pinnedLicense = await api(pin.repo + "/license?ref=" + pin.commit);
       if (
         pinnedLicense.license?.spdx_id !== pin.license ||
@@ -106,12 +81,15 @@ async function ingest() {
         license: pin.license!,
         notice,
         root,
-        stars: info.stargazers_count,
+        stars: pin.stars,
         last: git("log", "-1", "--format=%cI"),
       });
     } catch (e: any) {
-      if (e.message.includes("rate limit")) throw e;
-      console.error("Excluded upstream " + pin.repo);
+      if (/GITHUB_TOKEN|rate limit/i.test(e.message))
+        throw Error("catalog/sources.yaml [" + pin.repo + "] " + explain(e));
+      console.error(
+        "Excluded catalog/sources.yaml [" + pin.repo + "] " + explain(e),
+      );
     }
   }
   return sources;
@@ -144,8 +122,24 @@ async function main() {
     );
     return;
   }
-  if (args.length && args[0] !== "preflight" && args[0] !== "--from")
-    throw Error("Expected preflight, status, evals or --from <stage>.");
+  if (args[0] === "models") {
+    if (args.length !== 1)
+      throw Error("Use pnpm pipeline models without other options.");
+    disk(base, console.error, undefined, 128);
+    const model = await prepareModels(base);
+    await model.close();
+    return;
+  }
+  const keywordOnly = args.includes("--keyword-only");
+  if (keywordOnly) args.splice(args.indexOf("--keyword-only"), 1);
+  if (
+    args.length &&
+    !(args[0] === "preflight" && args.length === 1) &&
+    !(args[0] === "--from" && args.length === 2)
+  )
+    throw Error(
+      "Expected models, preflight, status, evals, --dry-run, --keyword-only or --from <stage>.",
+    );
   const from = args.includes("--from")
     ? z
         .enum([
@@ -165,15 +159,11 @@ async function main() {
         ])
         .parse(args[args.indexOf("--from") + 1])
     : undefined;
-  preflight();
-  if (args[0] === "preflight") {
-    console.log("Semgrep CE and Gitleaks ready.");
-    return;
-  }
-  const model = await models(join(base, "models"), resolve("dist"));
-  if (!model) console.error("No usable local models. Keyword-only build.");
+  const { pins, model } = await productionPreflight(base, keywordOnly);
   try {
-    const result = await build(base, await ingest(), {
+    if (args[0] === "preflight") return;
+    const result = await build(base, await ingest(pins), {
+      keywordOnly,
       count: 1200,
       model,
       refresh:
@@ -199,6 +189,6 @@ async function main() {
   }
 }
 main().catch((e) => {
-  console.error(String(e.message).slice(0, 300));
+  console.error(explain(e));
   process.exitCode = 1;
 });

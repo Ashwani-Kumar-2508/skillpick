@@ -23,3 +23,7 @@ Cloudflare documents [D1 on Workers Free](https://developers.cloudflare.com/d1/p
 
 ## Follow-up evidence
 GitHub API metadata, license files and HEAD dates were checked for newly selected projects. See [the per-item register](VERIFICATION_GAPS.md) and [pin records](../catalog/sources.yaml). The [Gitleaks 8.30.1 release](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) Windows x64 ZIP matched d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e. Both real scanner controls passed. scripts/model-check.ps1 records the Hugging Face revisions and LFS SHA-256 values. scripts/model-check.ts forced each runtime separately and checked normalized 384-dimensional output and a finite rank score with fetch disabled.
+
+## Production preflight verification, 2026-12-13
+
+The source loader uses the [GitHub commits API](https://docs.github.com/en/rest/commits/commits#get-a-commit) with the SHA media type. GitHub HEAD and git ls-remote agreed on the 64-digit object ID for Masriyan/Claude-Code-CyberSecurity-Skill. GitHub rejected the truncated value with 422. Its license status was NOASSERTION, so the source was excluded. The model cache uses [revision-specific Hugging Face downloads](https://huggingface.co/docs/huggingface_hub/en/guides/download). All eight downloaded files matched the pinned SHA-256 digests, and offline inference succeeded on both model roles. The second models command used the verified cache.
