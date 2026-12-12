@@ -1,0 +1,57 @@
+import { agents, skill } from "../../packages/core/src/schema";
+import { sha } from "../../packages/core/src/router";
+export const body = "Fixture content.\n";
+export const fixtures = Array.from({ length: 30 }, (_, i) =>
+  skill.parse({
+    id: "test/repo/item-" + i,
+    name: "item-" + i,
+    description: "fixture keyword" + i,
+    family: "family" + i,
+    canonical: true,
+    category: "fixture",
+    alternatives: [],
+    source: {
+      repo: "test/repo",
+      path: ".",
+      commit: "0".repeat(40),
+      url: "https://example.org",
+    },
+    license: "MIT",
+    attribution: "test",
+    files: [
+      { path: "SKILL.md", sha256: sha(body), bytes: Buffer.byteLength(body) },
+    ],
+    body_tokens: 4,
+    requires: {
+      bash: false,
+      node: false,
+      network: false,
+      python: false,
+      mcp: [],
+      env_keys: [],
+    },
+    compat: Object.fromEntries(agents.map((a) => [a, "ok"])),
+    has_scripts: false,
+    agent_specific_refs: [],
+    quality: {
+      score: 1,
+      description: 1,
+      content: 1,
+      structure: 1,
+      eval_pass_rate: 1,
+    },
+    popularity: { installs: 0, stars: 0, last_commit: "today" },
+    risk: { level: "none", findings: [] },
+    triggers: [],
+    anti_triggers: [],
+    eval_source: "agent",
+    pairs_with: [],
+    next: [],
+    conflicts_with: [],
+    supersedes: [],
+    lang: "en",
+    chunk_ids: [String(i)],
+    version: "1",
+    last_verified: "today",
+  }),
+);

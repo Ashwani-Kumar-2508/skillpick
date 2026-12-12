@@ -18,13 +18,14 @@
     "NOTICE"
   ],
   "scripts": {
-    "build": "tsup packages/cli/src/cli.ts packages/server/src/server.ts --format esm --target node20 --clean",
+    "build": "tsup packages/cli/src/cli.ts packages/server/src/server.ts --format esm --target node20 --clean && pnpm runtime",
     "test": "vitest run --reporter=dot",
     "coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
     "lint": "eslint packages test",
     "pipeline": "tsx packages/pipeline/src/main.ts",
-    "benchmark": "tsx benchmarks/run.ts"
+    "benchmark": "tsx benchmarks/run.ts",
+    "runtime": "node scripts/runtime.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1",
@@ -37,10 +38,13 @@
     "yaml": "^2",
     "zod": "^3.25",
     "fflate": "^0.8",
-    "proper-lockfile": "^4"
+    "proper-lockfile": "^4",
+    "onnxruntime-web": "1.22.0-dev.20250409-89f8206ba4",
+    "onnxruntime-common": "1.21.0",
+    "gpt-tokenizer": "^3"
   },
   "optionalDependencies": {
-    "@huggingface/transformers": "^3.8.1"
+    "onnxruntime-node": "1.21.0"
   },
   "devDependencies": {
     "typescript": "^5",
@@ -55,6 +59,6 @@
     "prettier": "^3",
     "@types/node": "^22",
     "@types/proper-lockfile": "^4",
-    "gpt-tokenizer": "^3"
+    "@huggingface/transformers": "3.8.1"
   }
 }
