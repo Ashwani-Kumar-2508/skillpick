@@ -6,3 +6,7 @@ Known issues: Gitleaks missing on PATH. No production catalog or release. See BU
 ## Follow-up 1. Audit edge cases and enforce per-package coverage
 52 individual Vitest cases passed. See docs/TEST_MATRIX.md for mappings and production-only checks. Benchmark now uses the installed router and optional strict budgets.
 Next task: Check GitHub Actions across all nine jobs.
+
+## Follow-up 2. Keep all CI matrix results visible
+GitHub Actions run 49009496493 passed all nine Windows, macOS and Ubuntu jobs with Node 20, 22 and 24. Added a job timeout and disabled fail-fast to retain diagnostics for every platform. Matrix assertion passed.
+Next task: Close verification and tool coverage gaps, including scanner preflight.
