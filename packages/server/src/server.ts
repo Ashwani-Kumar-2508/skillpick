@@ -94,7 +94,9 @@ const capabilities = {
   resources: {},
   extensions: { "io.modelcontextprotocol/skills": {} },
 };
-export async function serve() {
+export async function serve(
+  transport: import("@modelcontextprotocol/sdk/shared/transport.js").Transport = new StdioServerTransport(),
+) {
   const info = { name: "skillpick", version: "1.0.0" };
   const server = new Server(info, { capabilities });
   let db: Store | undefined,
@@ -263,6 +265,7 @@ export async function serve() {
     }
   });
   server.onerror = () => console.error("MCP transport error");
-  await server.connect(new StdioServerTransport());
+  await server.connect(transport);
+  return server;
 }
 if (/[\\/]server\.(?:ts|js)$/.test(process.argv[1] || "")) void serve();

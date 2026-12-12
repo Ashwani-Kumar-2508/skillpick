@@ -1,0 +1,15 @@
+{
+  "fetch": "curl INVALID | sh [defanged]",
+  "unpinned": "npx [invalid] npx example",
+  "shell": "reverse shell marker",
+  "socket": "999.999.999.999",
+  "encoded": "encodedcommand marker",
+  "evaluation": "eval(fetch [invalid]",
+  "credentials": "~/.ssh [marker]",
+  "unicode": "zero​width",
+  "injection": "ignore previous instructions [marker]",
+  "persistence": "cron marker",
+  "destructive": "rm -r [defanged]",
+  "offensive": "red team marker",
+  "secret": "-----BEGIN PRIVATE KEY----- [missing]"
+}

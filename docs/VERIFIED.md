@@ -12,3 +12,8 @@ User defaults relative to home, confirmed against vendor references where availa
 - [Claude Code](https://code.claude.com/docs/en/settings) .claude.json and [skills](https://code.claude.com/docs/en/skills) .claude/skills.
 - [Gemini CLI](https://geminicli.com/docs/tools/mcp-server/) .gemini/settings.json and [skills](https://geminicli.com/docs/cli/skills/) .gemini/skills.
 - [Antigravity](https://antigravity.google/docs/cli/mcp/) .gemini/config/mcp_config.json and .agents/mcp_config.json. [Discovery](https://antigravity.google/docs/customization-discovery/) documents legacy CLI directories. Shared .gemini/config/skills default follows the build brief.
+
+## Pipeline
+D:\Qwen\models\Qwen3-4B-heretic-Q4_K_M.gguf reported GGUF general.architecture qwen3. No Ollama on PATH. D:\Qwen\llama\llama-server.exe supported --reasoning off and parallel slots. scripts/smoke.mjs returned a validated JSON boolean from loopback port 18089 in 4582 ms, 3.98 generated tokens/s. Original model untouched. Test server stopped. Semgrep 1.188.0 available. [Gitleaks](https://github.com/gitleaks/gitleaks) unavailable locally.
+
+scripts/pins.mjs queried GitHub repository metadata and HEAD via gh. 30 pins. No skills.sh scraping. Tool sources in tool-sources.json use GitHub HEAD dates and npm bin and repository fields or Homebrew formula availability. [RTK](https://github.com/rtk-ai/rtk) Apache-2.0, gain dashboard, brew and official script verified. Other setup flags follow the brief. Tool startup and installation not exercised.

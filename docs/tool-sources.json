@@ -1,0 +1,397 @@
+{
+  "gh": {
+    "repo": "cli/cli",
+    "last": "2026-12-10T17:45:27Z",
+    "install": "brew install gh"
+  },
+  "playwright-mcp": {
+    "repo": "microsoft/playwright-mcp",
+    "last": "2026-12-11T23:07:41Z",
+    "install": "npm install -g @playwright/mcp"
+  },
+  "agent-browser": {
+    "repo": "vercel-labs/agent-browser",
+    "last": "2026-12-12T06:11:09Z",
+    "install": "npm install -g agent-browser"
+  },
+  "exa-mcp-server": {
+    "repo": "exa-labs/exa-mcp-server",
+    "last": "2026-12-02T01:43:31Z",
+    "install": "npm install -g exa-mcp-server"
+  },
+  "mongodb-mcp-server": {
+    "repo": "mongodb-js/mongodb-mcp-server",
+    "last": "2026-12-11T17:54:18Z",
+    "install": "npm install -g mongodb-mcp-server"
+  },
+  "neonctl": {
+    "repo": "neondatabase/neonctl",
+    "last": "2026-06-23T17:33:51Z",
+    "install": "brew install neonctl"
+  },
+  "firebase": {
+    "repo": "firebase/firebase-tools",
+    "last": "2026-12-12T03:45:41Z",
+    "install": "npm install -g firebase-tools"
+  },
+  "vercel": {
+    "repo": "vercel/vercel",
+    "last": "2026-11-12T22:18:18Z",
+    "install": "npm install -g vercel"
+  },
+  "wrangler": {
+    "repo": "cloudflare/workers-sdk",
+    "last": "2026-12-11T17:29:30Z",
+    "install": "npm install -g wrangler"
+  },
+  "netlify": {
+    "repo": "netlify/cli",
+    "last": "2026-12-11T16:31:08Z",
+    "install": "npm install -g netlify-cli"
+  },
+  "docker": {
+    "repo": "docker/cli",
+    "last": "2026-12-10T17:19:49Z",
+    "install": "brew install docker"
+  },
+  "kubectl": {
+    "repo": "kubernetes/kubernetes",
+    "last": "2026-12-09T18:58:13Z",
+    "install": "brew install kubernetes-cli"
+  },
+  "shadcn": {
+    "repo": "shadcn-ui/ui",
+    "last": "2026-12-07T21:07:39Z",
+    "install": "npm install -g shadcn"
+  },
+  "semgrep": {
+    "repo": "semgrep/semgrep",
+    "last": "2026-12-10T21:54:44Z",
+    "install": "brew install semgrep"
+  },
+  "context7-mcp": {
+    "repo": "upstash/context7",
+    "last": "2026-12-11T09:32:43Z",
+    "install": "npm install -g @upstash/context7-mcp"
+  },
+  "notion-mcp-server": {
+    "repo": "makenotion/notion-mcp-server",
+    "last": "2026-12-10T15:27:02Z",
+    "install": "npm install -g @notionhq/notion-mcp-server"
+  },
+  "railway": {
+    "repo": "railwayapp/cli",
+    "last": "2026-12-12T04:51:28Z",
+    "install": "npm install -g @railway/cli"
+  },
+  "cypress": {
+    "repo": "cypress-io/cypress",
+    "last": "2026-12-12T10:15:59Z",
+    "install": "npm install -g cypress"
+  },
+  "expo": {
+    "repo": "expo/expo",
+    "last": "2026-12-12T12:50:34Z",
+    "install": "npm install -g expo"
+  },
+  "sanity": {
+    "repo": "sanity-io/sanity",
+    "last": "2026-12-11T16:08:52Z",
+    "install": "npm install -g sanity"
+  },
+  "contentful": {
+    "repo": "contentful/contentful-cli",
+    "last": "2026-12-12T16:50:39Z",
+    "install": "npm install -g contentful-cli"
+  },
+  "gitleaks": {
+    "repo": "gitleaks/gitleaks",
+    "last": "2026-10-23T20:44:59Z",
+    "install": "brew install gitleaks"
+  },
+  "helm": {
+    "repo": "helm/helm",
+    "last": "2026-12-12T13:16:52Z",
+    "install": "brew install helm"
+  },
+  "ansible": {
+    "repo": "ansible/ansible",
+    "last": "2026-12-11T15:07:18Z",
+    "install": "brew install ansible"
+  },
+  "tofu": {
+    "repo": "opentofu/opentofu",
+    "last": "2026-12-10T18:04:02Z",
+    "install": "brew install opentofu"
+  },
+  "pulumi": {
+    "repo": "pulumi/pulumi",
+    "last": "2026-12-11T22:41:33Z",
+    "install": "npm install -g pulumi"
+  },
+  "minikube": {
+    "repo": "kubernetes/minikube",
+    "last": "2026-12-12T17:32:25Z",
+    "install": "brew install minikube"
+  },
+  "kind": {
+    "repo": "kubernetes-sigs/kind",
+    "last": "2026-12-10T16:03:29Z",
+    "install": "brew install kind"
+  },
+  "kustomize": {
+    "repo": "kubernetes-sigs/kustomize",
+    "last": "2026-11-25T20:28:55Z",
+    "install": "npm install -g kustomize"
+  },
+  "argocd": {
+    "repo": "argoproj/argo-cd",
+    "last": "2026-12-11T15:02:59Z",
+    "install": "brew install argocd"
+  },
+  "yq": {
+    "repo": "mikefarah/yq",
+    "last": "2026-11-25T22:12:02Z",
+    "install": "brew install yq"
+  },
+  "rg": {
+    "repo": "BurntSushi/ripgrep",
+    "last": "2026-11-24T14:57:01Z",
+    "install": "brew install ripgrep"
+  },
+  "fd": {
+    "repo": "sharkdp/fd",
+    "last": "2026-12-09T09:21:02Z",
+    "install": "brew install fd"
+  },
+  "bat": {
+    "repo": "sharkdp/bat",
+    "last": "2026-12-09T21:04:01Z",
+    "install": "brew install bat"
+  },
+  "fzf": {
+    "repo": "junegunn/fzf",
+    "last": "2026-12-12T04:54:35Z",
+    "install": "brew install fzf"
+  },
+  "shellcheck": {
+    "repo": "koalaman/shellcheck",
+    "last": "2026-12-09T15:10:53Z",
+    "install": "brew install shellcheck"
+  },
+  "prettier": {
+    "repo": "prettier/prettier",
+    "last": "2026-12-10T15:29:47Z",
+    "install": "npm install -g prettier"
+  },
+  "eslint": {
+    "repo": "eslint/eslint",
+    "last": "2026-12-12T10:00:07Z",
+    "install": "npm install -g eslint"
+  },
+  "biome": {
+    "repo": "biomejs/biome",
+    "last": "2026-12-12T14:06:09Z",
+    "install": "npm install -g @biomejs/biome"
+  },
+  "ruff": {
+    "repo": "astral-sh/ruff",
+    "last": "2026-12-12T03:39:37Z",
+    "install": "brew install ruff"
+  },
+  "uv": {
+    "repo": "astral-sh/uv",
+    "last": "2026-12-12T08:59:44Z",
+    "install": "brew install uv"
+  },
+  "poetry": {
+    "repo": "python-poetry/poetry",
+    "last": "2026-12-08T15:59:45Z",
+    "install": "brew install poetry"
+  },
+  "pnpm": {
+    "repo": "pnpm/pnpm",
+    "last": "2026-12-12T17:09:09Z",
+    "install": "npm install -g pnpm"
+  },
+  "deno": {
+    "repo": "denoland/deno",
+    "last": "2026-12-11T09:01:47Z",
+    "install": "npm install -g deno"
+  },
+  "vitest": {
+    "repo": "vitest-dev/vitest",
+    "last": "2026-12-12T09:29:16Z",
+    "install": "npm install -g vitest"
+  },
+  "jest": {
+    "repo": "jestjs/jest",
+    "last": "2026-12-10T08:32:04Z",
+    "install": "npm install -g jest"
+  },
+  "tsc": {
+    "repo": "microsoft/TypeScript",
+    "last": "2026-12-11T21:20:02Z",
+    "install": "npm install -g typescript"
+  },
+  "vite": {
+    "repo": "vitejs/vite",
+    "last": "2026-12-11T10:10:08Z",
+    "install": "npm install -g vite"
+  },
+  "drizzle-kit": {
+    "repo": "drizzle-team/drizzle-orm",
+    "last": "2026-11-13T14:07:33Z",
+    "install": "npm install -g drizzle-kit"
+  },
+  "duckdb": {
+    "repo": "duckdb/duckdb",
+    "last": "2026-12-11T21:17:16Z",
+    "install": "brew install duckdb"
+  },
+  "hugo": {
+    "repo": "gohugoio/hugo",
+    "last": "2026-12-12T16:41:06Z",
+    "install": "brew install hugo"
+  },
+  "pandoc": {
+    "repo": "jgm/pandoc",
+    "last": "2026-12-12T17:15:28Z",
+    "install": "brew install pandoc"
+  },
+  "caddy": {
+    "repo": "caddyserver/caddy",
+    "last": "2026-12-02T16:22:20Z",
+    "install": "brew install caddy"
+  },
+  "nginx": {
+    "repo": "nginx/nginx",
+    "last": "2026-12-10T18:18:08Z",
+    "install": "brew install nginx"
+  },
+  "flyctl": {
+    "repo": "superfly/flyctl",
+    "last": "2026-12-12T04:33:51Z",
+    "install": "brew install flyctl"
+  },
+  "heroku": {
+    "repo": "heroku/cli",
+    "last": "2026-12-11T22:15:41Z",
+    "install": "npm install -g heroku"
+  },
+  "mailpit": {
+    "repo": "axllent/mailpit",
+    "last": "2026-12-11T09:43:17Z",
+    "install": "brew install mailpit"
+  },
+  "gitea": {
+    "repo": "go-gitea/gitea",
+    "last": "2026-12-12T00:37:56Z",
+    "install": "brew install gitea"
+  },
+  "grafana": {
+    "repo": "grafana/grafana",
+    "last": "2026-12-12T00:30:30Z",
+    "install": "brew install grafana"
+  },
+  "prometheus": {
+    "repo": "prometheus/prometheus",
+    "last": "2026-12-11T15:03:50Z",
+    "install": "brew install prometheus"
+  },
+  "loki": {
+    "repo": "grafana/loki",
+    "last": "2026-12-11T22:42:42Z",
+    "install": "brew install loki"
+  },
+  "zig": {
+    "repo": "ziglang/zig",
+    "last": "2026-12-09T17:41:02Z",
+    "install": "brew install zig"
+  },
+  "go": {
+    "repo": "golang/go",
+    "last": "2026-12-12T00:23:03Z",
+    "install": "brew install go"
+  },
+  "rustup": {
+    "repo": "rust-lang/rustup",
+    "last": "2026-12-12T08:47:16Z",
+    "install": "brew install rustup"
+  },
+  "php": {
+    "repo": "php/php-src",
+    "last": "2026-12-12T17:22:28Z",
+    "install": "brew install php"
+  },
+  "composer": {
+    "repo": "composer/composer",
+    "last": "2026-12-11T20:52:50Z",
+    "install": "brew install composer"
+  },
+  "gradle": {
+    "repo": "gradle/gradle",
+    "last": "2026-12-11T18:59:56Z",
+    "install": "brew install gradle"
+  },
+  "mvn": {
+    "repo": "apache/maven",
+    "last": "2026-12-11T09:49:00Z",
+    "install": "brew install maven"
+  },
+  "tmux": {
+    "repo": "tmux/tmux",
+    "last": "2026-12-12T04:13:39Z",
+    "install": "brew install tmux"
+  },
+  "vim": {
+    "repo": "vim/vim",
+    "last": "2026-12-10T20:58:12Z",
+    "install": "brew install vim"
+  },
+  "zoxide": {
+    "repo": "ajeetdsouza/zoxide",
+    "last": "2026-12-03T10:14:44Z",
+    "install": "brew install zoxide"
+  },
+  "starship": {
+    "repo": "starship/starship",
+    "last": "2026-12-09T20:04:49Z",
+    "install": "brew install starship"
+  },
+  "difft": {
+    "repo": "Wilfred/difftastic",
+    "last": "2026-12-03T11:31:51Z",
+    "install": "brew install difftastic"
+  },
+  "delta": {
+    "repo": "dandavison/delta",
+    "last": "2026-12-10T03:43:00Z",
+    "install": "brew install git-delta"
+  },
+  "lazygit": {
+    "repo": "jesseduffield/lazygit",
+    "last": "2026-12-12T15:21:01Z",
+    "install": "brew install lazygit"
+  },
+  "watchexec": {
+    "repo": "watchexec/watchexec",
+    "last": "2026-12-12T07:33:45Z",
+    "install": "brew install watchexec"
+  },
+  "hyperfine": {
+    "repo": "sharkdp/hyperfine",
+    "last": "2026-10-12T08:33:47Z",
+    "install": "brew install hyperfine"
+  },
+  "just": {
+    "repo": "casey/just",
+    "last": "2026-12-10T23:28:40Z",
+    "install": "brew install just"
+  },
+  "task": {
+    "repo": "go-task/task",
+    "last": "2026-12-10T18:31:20Z",
+    "install": "brew install go-task"
+  }
+}

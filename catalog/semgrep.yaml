@@ -1,0 +1,11 @@
+rules:
+  - id: dynamic-execution
+    languages: [generic]
+    message: Dynamic code execution
+    severity: ERROR
+    pattern-regex: '\b(eval|exec|Function|Invoke-Expression|os\.system|child_process\.exec)\s*\('
+  - id: unsafe-subprocess
+    languages: [generic]
+    message: Shell invocation
+    severity: ERROR
+    pattern-regex: '(?i)shell\s*[:=]\s*true'

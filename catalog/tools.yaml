@@ -1,0 +1,2812 @@
+- id: rtk
+  name: RTK
+  subtype: cli
+  summary: Reduce token use in shell output.
+  homepage: https://github.com/rtk-ai/rtk
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: true
+    network: false
+    python: false
+    node: false
+    mcp: []
+    env_keys: []
+  platforms:
+    - claude-code
+    - gemini-cli
+    - codex
+    - opencode
+  os:
+    - mac
+    - linux
+    - win
+  detect:
+    command: rtk gain
+    expect: savings
+  install:
+    mac: brew install rtk
+    linux: curl -fsSL
+      https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh
+      | sh
+    win: Use the Windows binary from https://github.com/rtk-ai/rtk/releases
+  setup_per_agent:
+    claude-code: rtk init -g
+    gemini-cli: rtk init -g --gemini
+    codex: rtk init -g --codex
+    opencode: rtk init -g --opencode
+  verify:
+    command: rtk gain
+    expect: savings
+  uninstall: Remove the hooks and uninstall the binary using the original package manager.
+  warnings:
+    - Only Bash tool calls are compressed by the Bash hook.
+    - Restart required.
+    - OpenCode subagent calls are not intercepted.
+    - Verify the savings dashboard to avoid the unrelated Rust Type Kit.
+  suggest_when:
+    asked_topics:
+      - tokens
+      - token savings
+      - compression
+    stack_signals: []
+    paired_skill_families: []
+- id: gh
+  name: GitHub
+  subtype: cli
+  summary: GitHub’s official command line tool
+  homepage: https://github.com/cli/cli
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a1
+    command: gh --version
+    expect: version
+  install:
+    mac: brew install gh
+  setup_per_agent: {}
+  verify: *a1
+  uninstall: brew uninstall gh
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - github
+    stack_signals: []
+    paired_skill_families: []
+- id: playwright-mcp
+  name: Playwright
+  subtype: mcp-server
+  summary: Playwright MCP server
+  homepage: https://github.com/microsoft/playwright-mcp
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a2
+    command: playwright-mcp --version
+    expect: version
+  install:
+    win: npm install -g @playwright/mcp
+    linux: npm install -g @playwright/mcp
+    mac: npm install -g @playwright/mcp
+  setup_per_agent: {}
+  verify: *a2
+  uninstall: npm uninstall -g @playwright/mcp
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - playwright
+    stack_signals: []
+    paired_skill_families: []
+- id: agent-browser
+  name: agent-browser
+  subtype: cli
+  summary: Browser automation CLI for AI agents
+  homepage: https://github.com/vercel-labs/agent-browser
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a3
+    command: agent-browser --version
+    expect: version
+  install:
+    win: npm install -g agent-browser
+    linux: npm install -g agent-browser
+    mac: npm install -g agent-browser
+  setup_per_agent: {}
+  verify: *a3
+  uninstall: npm uninstall -g agent-browser
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - agent-browser
+    stack_signals: []
+    paired_skill_families: []
+- id: exa-mcp-server
+  name: Exa
+  subtype: mcp-server
+  summary: Exa MCP for web search and web crawling!
+  homepage: https://github.com/exa-labs/exa-mcp-server
+  license: MIT
+  free_to_use: true
+  needs_account: true
+  needs_api_key: true
+  requires:
+    bash: false
+    network: true
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a4
+    command: exa-mcp-server --version
+    expect: version
+  install:
+    win: npm install -g exa-mcp-server
+    linux: npm install -g exa-mcp-server
+    mac: npm install -g exa-mcp-server
+  setup_per_agent: {}
+  verify: *a4
+  uninstall: npm uninstall -g exa-mcp-server
+  warnings:
+    - Check free tier limits and authentication requirements.
+  suggest_when:
+    asked_topics:
+      - exa
+    stack_signals: []
+    paired_skill_families: []
+- id: mongodb-mcp-server
+  name: MongoDB
+  subtype: mcp-server
+  summary: A Model Context Protocol server to connect to MongoDB databases and
+    MongoDB Atlas Clusters.
+  homepage: https://github.com/mongodb-js/mongodb-mcp-server
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a5
+    command: mongodb-mcp-server --version
+    expect: version
+  install:
+    win: npm install -g mongodb-mcp-server
+    linux: npm install -g mongodb-mcp-server
+    mac: npm install -g mongodb-mcp-server
+  setup_per_agent: {}
+  verify: *a5
+  uninstall: npm uninstall -g mongodb-mcp-server
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - mongodb
+    stack_signals: []
+    paired_skill_families: []
+- id: neonctl
+  name: Neon
+  subtype: cli
+  summary: Neon CLI tool. The Neon CLI is a command-line interface that lets you
+    manage Neon Serverless Postgres directly from the terminal.
+  homepage: https://github.com/neondatabase/neonctl
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: true
+  needs_api_key: false
+  requires:
+    bash: false
+    network: true
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a6
+    command: neonctl --version
+    expect: version
+  install:
+    mac: brew install neonctl
+  setup_per_agent: {}
+  verify: *a6
+  uninstall: brew uninstall neonctl
+  warnings:
+    - Check free tier limits and authentication requirements.
+  suggest_when:
+    asked_topics:
+      - neon
+    stack_signals: []
+    paired_skill_families: []
+- id: firebase
+  name: Firebase
+  subtype: cli
+  summary: The Firebase Command Line Tools
+  homepage: https://github.com/firebase/firebase-tools
+  license: MIT
+  free_to_use: true
+  needs_account: true
+  needs_api_key: false
+  requires:
+    bash: false
+    network: true
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a7
+    command: firebase --version
+    expect: version
+  install:
+    win: npm install -g firebase-tools
+    linux: npm install -g firebase-tools
+    mac: npm install -g firebase-tools
+  setup_per_agent: {}
+  verify: *a7
+  uninstall: npm uninstall -g firebase-tools
+  warnings:
+    - Check free tier limits and authentication requirements.
+  suggest_when:
+    asked_topics:
+      - firebase
+    stack_signals: []
+    paired_skill_families: []
+- id: vercel
+  name: Vercel
+  subtype: cli
+  summary: Develop. Preview. Ship.
+  homepage: https://github.com/vercel/vercel
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: true
+  needs_api_key: false
+  requires:
+    bash: false
+    network: true
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a8
+    command: vercel --version
+    expect: version
+  install:
+    win: npm install -g vercel
+    linux: npm install -g vercel
+    mac: npm install -g vercel
+  setup_per_agent: {}
+  verify: *a8
+  uninstall: npm uninstall -g vercel
+  warnings:
+    - Check free tier limits and authentication requirements.
+  suggest_when:
+    asked_topics:
+      - vercel
+    stack_signals: []
+    paired_skill_families: []
+- id: wrangler
+  name: Cloudflare
+  subtype: cli
+  summary: ⛅️ Home to Wrangler, the CLI for Cloudflare Workers®
+  homepage: https://github.com/cloudflare/workers-sdk
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: true
+  needs_api_key: false
+  requires:
+    bash: false
+    network: true
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a9
+    command: wrangler --version
+    expect: version
+  install:
+    win: npm install -g wrangler
+    linux: npm install -g wrangler
+    mac: npm install -g wrangler
+  setup_per_agent: {}
+  verify: *a9
+  uninstall: npm uninstall -g wrangler
+  warnings:
+    - Check free tier limits and authentication requirements.
+  suggest_when:
+    asked_topics:
+      - cloudflare
+    stack_signals: []
+    paired_skill_families: []
+- id: netlify
+  name: Netlify
+  subtype: cli
+  summary: Netlify Command Line Interface
+  homepage: https://github.com/netlify/cli
+  license: MIT
+  free_to_use: true
+  needs_account: true
+  needs_api_key: false
+  requires:
+    bash: false
+    network: true
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a10
+    command: netlify --version
+    expect: version
+  install:
+    win: npm install -g netlify-cli
+    linux: npm install -g netlify-cli
+    mac: npm install -g netlify-cli
+  setup_per_agent: {}
+  verify: *a10
+  uninstall: npm uninstall -g netlify-cli
+  warnings:
+    - Check free tier limits and authentication requirements.
+  suggest_when:
+    asked_topics:
+      - netlify
+    stack_signals: []
+    paired_skill_families: []
+- id: docker
+  name: Docker
+  subtype: cli
+  summary: The Docker CLI
+  homepage: https://github.com/docker/cli
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a11
+    command: docker --version
+    expect: version
+  install:
+    mac: brew install docker
+  setup_per_agent: {}
+  verify: *a11
+  uninstall: brew uninstall docker
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - docker
+    stack_signals: []
+    paired_skill_families: []
+- id: kubectl
+  name: Kubernetes
+  subtype: cli
+  summary: Production-Grade Container Scheduling and Management
+  homepage: https://github.com/kubernetes/kubernetes
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a12
+    command: kubectl --version
+    expect: version
+  install:
+    mac: brew install kubernetes-cli
+  setup_per_agent: {}
+  verify: *a12
+  uninstall: brew uninstall kubernetes-cli
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - kubernetes
+    stack_signals: []
+    paired_skill_families: []
+- id: shadcn
+  name: shadcn
+  subtype: cli
+  summary: Composable, accessible components with thoughtful defaults. Build your
+    own component library with code you can customize, extend, and make your
+    own.
+  homepage: https://github.com/shadcn-ui/ui
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a13
+    command: shadcn --version
+    expect: version
+  install:
+    win: npm install -g shadcn
+    linux: npm install -g shadcn
+    mac: npm install -g shadcn
+  setup_per_agent: {}
+  verify: *a13
+  uninstall: npm uninstall -g shadcn
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - shadcn
+    stack_signals: []
+    paired_skill_families: []
+- id: semgrep
+  name: Semgrep
+  subtype: cli
+  summary: Lightweight static analysis for many languages. Find bug variants with
+    patterns that look like source code.
+  homepage: https://github.com/semgrep/semgrep
+  license: LGPL-2.1
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a14
+    command: semgrep --version
+    expect: version
+  install:
+    mac: brew install semgrep
+  setup_per_agent: {}
+  verify: *a14
+  uninstall: brew uninstall semgrep
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - semgrep
+    stack_signals: []
+    paired_skill_families: []
+- id: context7-mcp
+  name: Context7
+  subtype: mcp-server
+  summary: Context7 Platform -- Up-to-date docs for AI agents
+  homepage: https://github.com/upstash/context7
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a15
+    command: context7-mcp --version
+    expect: version
+  install:
+    win: npm install -g @upstash/context7-mcp
+    linux: npm install -g @upstash/context7-mcp
+    mac: npm install -g @upstash/context7-mcp
+  setup_per_agent: {}
+  verify: *a15
+  uninstall: npm uninstall -g @upstash/context7-mcp
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - context7
+    stack_signals: []
+    paired_skill_families: []
+- id: notion-mcp-server
+  name: Notion
+  subtype: mcp-server
+  summary: Official Notion MCP Server
+  homepage: https://github.com/makenotion/notion-mcp-server
+  license: MIT
+  free_to_use: true
+  needs_account: true
+  needs_api_key: true
+  requires:
+    bash: false
+    network: true
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a16
+    command: notion-mcp-server --version
+    expect: version
+  install:
+    win: npm install -g @notionhq/notion-mcp-server
+    linux: npm install -g @notionhq/notion-mcp-server
+    mac: npm install -g @notionhq/notion-mcp-server
+  setup_per_agent: {}
+  verify: *a16
+  uninstall: npm uninstall -g @notionhq/notion-mcp-server
+  warnings:
+    - Check free tier limits and authentication requirements.
+  suggest_when:
+    asked_topics:
+      - notion
+    stack_signals: []
+    paired_skill_families: []
+- id: railway
+  name: Railway
+  subtype: cli
+  summary: Railway CLI
+  homepage: https://github.com/railwayapp/cli
+  license: MIT
+  free_to_use: true
+  needs_account: true
+  needs_api_key: false
+  requires:
+    bash: false
+    network: true
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a17
+    command: railway --version
+    expect: version
+  install:
+    win: npm install -g @railway/cli
+    linux: npm install -g @railway/cli
+    mac: npm install -g @railway/cli
+  setup_per_agent: {}
+  verify: *a17
+  uninstall: npm uninstall -g @railway/cli
+  warnings:
+    - Check free tier limits and authentication requirements.
+  suggest_when:
+    asked_topics:
+      - railway
+    stack_signals: []
+    paired_skill_families: []
+- id: cypress
+  name: Cypress
+  subtype: cli
+  summary: Fast, easy and reliable testing for anything that runs in a browser.
+  homepage: https://github.com/cypress-io/cypress
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a18
+    command: cypress --version
+    expect: version
+  install:
+    win: npm install -g cypress
+    linux: npm install -g cypress
+    mac: npm install -g cypress
+  setup_per_agent: {}
+  verify: *a18
+  uninstall: npm uninstall -g cypress
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - cypress
+    stack_signals: []
+    paired_skill_families: []
+- id: expo
+  name: Expo
+  subtype: cli
+  summary: An open-source framework for making universal native apps with React.
+    Expo runs on Android, iOS, and the web.
+  homepage: https://github.com/expo/expo
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a19
+    command: expo --version
+    expect: version
+  install:
+    win: npm install -g expo
+    linux: npm install -g expo
+    mac: npm install -g expo
+  setup_per_agent: {}
+  verify: *a19
+  uninstall: npm uninstall -g expo
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - expo
+    stack_signals: []
+    paired_skill_families: []
+- id: sanity
+  name: Sanity
+  subtype: cli
+  summary: Sanity Studio – Rapidly configure content workspaces powered by
+    structured content
+  homepage: https://github.com/sanity-io/sanity
+  license: MIT
+  free_to_use: true
+  needs_account: true
+  needs_api_key: false
+  requires:
+    bash: false
+    network: true
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a20
+    command: sanity --version
+    expect: version
+  install:
+    win: npm install -g sanity
+    linux: npm install -g sanity
+    mac: npm install -g sanity
+  setup_per_agent: {}
+  verify: *a20
+  uninstall: npm uninstall -g sanity
+  warnings:
+    - Check free tier limits and authentication requirements.
+  suggest_when:
+    asked_topics:
+      - sanity
+    stack_signals: []
+    paired_skill_families: []
+- id: contentful
+  name: Contentful
+  subtype: cli
+  summary: The official Contentful command line interface. Use Contentful features
+    straight from the command line!
+  homepage: https://github.com/contentful/contentful-cli
+  license: MIT
+  free_to_use: true
+  needs_account: true
+  needs_api_key: false
+  requires:
+    bash: false
+    network: true
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a21
+    command: contentful --version
+    expect: version
+  install:
+    win: npm install -g contentful-cli
+    linux: npm install -g contentful-cli
+    mac: npm install -g contentful-cli
+  setup_per_agent: {}
+  verify: *a21
+  uninstall: npm uninstall -g contentful-cli
+  warnings:
+    - Check free tier limits and authentication requirements.
+  suggest_when:
+    asked_topics:
+      - contentful
+    stack_signals: []
+    paired_skill_families: []
+- id: gitleaks
+  name: Gitleaks
+  subtype: cli
+  summary: Find secrets with Gitleaks 🔑
+  homepage: https://github.com/gitleaks/gitleaks
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a22
+    command: gitleaks --version
+    expect: version
+  install:
+    mac: brew install gitleaks
+  setup_per_agent: {}
+  verify: *a22
+  uninstall: brew uninstall gitleaks
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - gitleaks
+    stack_signals: []
+    paired_skill_families: []
+- id: helm
+  name: Helm
+  subtype: cli
+  summary: The Kubernetes Package Manager
+  homepage: https://github.com/helm/helm
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a23
+    command: helm --version
+    expect: version
+  install:
+    mac: brew install helm
+  setup_per_agent: {}
+  verify: *a23
+  uninstall: brew uninstall helm
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - helm
+    stack_signals: []
+    paired_skill_families: []
+- id: ansible
+  name: Ansible
+  subtype: cli
+  summary: Ansible is a radically simple IT automation platform that makes your
+    applications and systems easier to deploy and maintain. Automate everything
+    from code deployment to network configuration to cloud management, in a
+    language that approaches plain English, using SSH, with no agents to install
+    on remote systems. https://docs.ansible.com.
+  homepage: https://github.com/ansible/ansible
+  license: GPL-3.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a24
+    command: ansible --version
+    expect: version
+  install:
+    mac: brew install ansible
+  setup_per_agent: {}
+  verify: *a24
+  uninstall: brew uninstall ansible
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - ansible
+    stack_signals: []
+    paired_skill_families: []
+- id: tofu
+  name: OpenTofu
+  subtype: cli
+  summary: OpenTofu lets you declaratively manage your cloud infrastructure.
+  homepage: https://github.com/opentofu/opentofu
+  license: MPL-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a25
+    command: tofu --version
+    expect: version
+  install:
+    mac: brew install opentofu
+  setup_per_agent: {}
+  verify: *a25
+  uninstall: brew uninstall opentofu
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - opentofu
+    stack_signals: []
+    paired_skill_families: []
+- id: pulumi
+  name: Pulumi
+  subtype: cli
+  summary: Pulumi - Infrastructure as Code in any programming language 🚀
+  homepage: https://github.com/pulumi/pulumi
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a26
+    command: pulumi --version
+    expect: version
+  install:
+    win: npm install -g pulumi
+    linux: npm install -g pulumi
+    mac: npm install -g pulumi
+  setup_per_agent: {}
+  verify: *a26
+  uninstall: npm uninstall -g pulumi
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - pulumi
+    stack_signals: []
+    paired_skill_families: []
+- id: minikube
+  name: Minikube
+  subtype: cli
+  summary: Run Kubernetes locally
+  homepage: https://github.com/kubernetes/minikube
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a27
+    command: minikube --version
+    expect: version
+  install:
+    mac: brew install minikube
+  setup_per_agent: {}
+  verify: *a27
+  uninstall: brew uninstall minikube
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - minikube
+    stack_signals: []
+    paired_skill_families: []
+- id: kind
+  name: Kind
+  subtype: cli
+  summary: Kubernetes IN Docker - local clusters for testing Kubernetes
+  homepage: https://github.com/kubernetes-sigs/kind
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a28
+    command: kind --version
+    expect: version
+  install:
+    mac: brew install kind
+  setup_per_agent: {}
+  verify: *a28
+  uninstall: brew uninstall kind
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - kind
+    stack_signals: []
+    paired_skill_families: []
+- id: kustomize
+  name: Kustomize
+  subtype: cli
+  summary: Customization of kubernetes YAML configurations
+  homepage: https://github.com/kubernetes-sigs/kustomize
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a29
+    command: kustomize --version
+    expect: version
+  install:
+    win: npm install -g kustomize
+    linux: npm install -g kustomize
+    mac: npm install -g kustomize
+  setup_per_agent: {}
+  verify: *a29
+  uninstall: npm uninstall -g kustomize
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - kustomize
+    stack_signals: []
+    paired_skill_families: []
+- id: argocd
+  name: Argo CD
+  subtype: cli
+  summary: Declarative Continuous Deployment for Kubernetes
+  homepage: https://github.com/argoproj/argo-cd
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a30
+    command: argocd --version
+    expect: version
+  install:
+    mac: brew install argocd
+  setup_per_agent: {}
+  verify: *a30
+  uninstall: brew uninstall argocd
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - argo cd
+    stack_signals: []
+    paired_skill_families: []
+- id: yq
+  name: yq
+  subtype: cli
+  summary: yq is a portable command-line YAML, JSON, XML, CSV, TOML, HCL  and
+    properties processor
+  homepage: https://github.com/mikefarah/yq
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a31
+    command: yq --version
+    expect: version
+  install:
+    mac: brew install yq
+  setup_per_agent: {}
+  verify: *a31
+  uninstall: brew uninstall yq
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - yq
+    stack_signals: []
+    paired_skill_families: []
+- id: rg
+  name: ripgrep
+  subtype: cli
+  summary: ripgrep recursively searches directories for a regex pattern while
+    respecting your gitignore
+  homepage: https://github.com/BurntSushi/ripgrep
+  license: Unlicense
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a32
+    command: rg --version
+    expect: version
+  install:
+    mac: brew install ripgrep
+  setup_per_agent: {}
+  verify: *a32
+  uninstall: brew uninstall ripgrep
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - ripgrep
+    stack_signals: []
+    paired_skill_families: []
+- id: fd
+  name: fd
+  subtype: cli
+  summary: A simple, fast and user-friendly alternative to 'find'
+  homepage: https://github.com/sharkdp/fd
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a33
+    command: fd --version
+    expect: version
+  install:
+    mac: brew install fd
+  setup_per_agent: {}
+  verify: *a33
+  uninstall: brew uninstall fd
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - fd
+    stack_signals: []
+    paired_skill_families: []
+- id: bat
+  name: bat
+  subtype: cli
+  summary: A cat(1) clone with wings.
+  homepage: https://github.com/sharkdp/bat
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a34
+    command: bat --version
+    expect: version
+  install:
+    mac: brew install bat
+  setup_per_agent: {}
+  verify: *a34
+  uninstall: brew uninstall bat
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - bat
+    stack_signals: []
+    paired_skill_families: []
+- id: fzf
+  name: fzf
+  subtype: cli
+  summary: ":cherry_blossom: A command-line fuzzy finder"
+  homepage: https://github.com/junegunn/fzf
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a35
+    command: fzf --version
+    expect: version
+  install:
+    mac: brew install fzf
+  setup_per_agent: {}
+  verify: *a35
+  uninstall: brew uninstall fzf
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - fzf
+    stack_signals: []
+    paired_skill_families: []
+- id: shellcheck
+  name: ShellCheck
+  subtype: cli
+  summary: ShellCheck, a static analysis tool for shell scripts
+  homepage: https://github.com/koalaman/shellcheck
+  license: GPL-3.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a36
+    command: shellcheck --version
+    expect: version
+  install:
+    mac: brew install shellcheck
+  setup_per_agent: {}
+  verify: *a36
+  uninstall: brew uninstall shellcheck
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - shellcheck
+    stack_signals: []
+    paired_skill_families: []
+- id: prettier
+  name: Prettier
+  subtype: cli
+  summary: Prettier is an opinionated code formatter.
+  homepage: https://github.com/prettier/prettier
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a37
+    command: prettier --version
+    expect: version
+  install:
+    win: npm install -g prettier
+    linux: npm install -g prettier
+    mac: npm install -g prettier
+  setup_per_agent: {}
+  verify: *a37
+  uninstall: npm uninstall -g prettier
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - prettier
+    stack_signals: []
+    paired_skill_families: []
+- id: eslint
+  name: ESLint
+  subtype: cli
+  summary: Find and fix problems in your JavaScript code.
+  homepage: https://github.com/eslint/eslint
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a38
+    command: eslint --version
+    expect: version
+  install:
+    win: npm install -g eslint
+    linux: npm install -g eslint
+    mac: npm install -g eslint
+  setup_per_agent: {}
+  verify: *a38
+  uninstall: npm uninstall -g eslint
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - eslint
+    stack_signals: []
+    paired_skill_families: []
+- id: biome
+  name: Biome
+  subtype: cli
+  summary: A toolchain for web projects, aimed to provide functionalities to
+    maintain them. Biome offers formatter and linter, usable via CLI and LSP.
+  homepage: https://github.com/biomejs/biome
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a39
+    command: biome --version
+    expect: version
+  install:
+    win: npm install -g @biomejs/biome
+    linux: npm install -g @biomejs/biome
+    mac: npm install -g @biomejs/biome
+  setup_per_agent: {}
+  verify: *a39
+  uninstall: npm uninstall -g @biomejs/biome
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - biome
+    stack_signals: []
+    paired_skill_families: []
+- id: ruff
+  name: Ruff
+  subtype: cli
+  summary: An extremely fast Python linter and code formatter, written in Rust.
+  homepage: https://github.com/astral-sh/ruff
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a40
+    command: ruff --version
+    expect: version
+  install:
+    mac: brew install ruff
+  setup_per_agent: {}
+  verify: *a40
+  uninstall: brew uninstall ruff
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - ruff
+    stack_signals: []
+    paired_skill_families: []
+- id: uv
+  name: uv
+  subtype: cli
+  summary: An extremely fast Python package and project manager, written in Rust.
+  homepage: https://github.com/astral-sh/uv
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a41
+    command: uv --version
+    expect: version
+  install:
+    mac: brew install uv
+  setup_per_agent: {}
+  verify: *a41
+  uninstall: brew uninstall uv
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - uv
+    stack_signals: []
+    paired_skill_families: []
+- id: poetry
+  name: Poetry
+  subtype: cli
+  summary: Python packaging and dependency management made easy
+  homepage: https://github.com/python-poetry/poetry
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a42
+    command: poetry --version
+    expect: version
+  install:
+    mac: brew install poetry
+  setup_per_agent: {}
+  verify: *a42
+  uninstall: brew uninstall poetry
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - poetry
+    stack_signals: []
+    paired_skill_families: []
+- id: pnpm
+  name: pnpm
+  subtype: cli
+  summary: Fast, disk space efficient package manager
+  homepage: https://github.com/pnpm/pnpm
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a43
+    command: pnpm --version
+    expect: version
+  install:
+    win: npm install -g pnpm
+    linux: npm install -g pnpm
+    mac: npm install -g pnpm
+  setup_per_agent: {}
+  verify: *a43
+  uninstall: npm uninstall -g pnpm
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - pnpm
+    stack_signals: []
+    paired_skill_families: []
+- id: deno
+  name: Deno
+  subtype: cli
+  summary: A modern runtime for JavaScript and TypeScript.
+  homepage: https://github.com/denoland/deno
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a44
+    command: deno --version
+    expect: version
+  install:
+    win: npm install -g deno
+    linux: npm install -g deno
+    mac: npm install -g deno
+  setup_per_agent: {}
+  verify: *a44
+  uninstall: npm uninstall -g deno
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - deno
+    stack_signals: []
+    paired_skill_families: []
+- id: vitest
+  name: Vitest
+  subtype: cli
+  summary: Next generation testing framework powered by Vite.
+  homepage: https://github.com/vitest-dev/vitest
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a45
+    command: vitest --version
+    expect: version
+  install:
+    win: npm install -g vitest
+    linux: npm install -g vitest
+    mac: npm install -g vitest
+  setup_per_agent: {}
+  verify: *a45
+  uninstall: npm uninstall -g vitest
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - vitest
+    stack_signals: []
+    paired_skill_families: []
+- id: jest
+  name: Jest
+  subtype: cli
+  summary: Delightful JavaScript Testing.
+  homepage: https://github.com/jestjs/jest
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a46
+    command: jest --version
+    expect: version
+  install:
+    win: npm install -g jest
+    linux: npm install -g jest
+    mac: npm install -g jest
+  setup_per_agent: {}
+  verify: *a46
+  uninstall: npm uninstall -g jest
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - jest
+    stack_signals: []
+    paired_skill_families: []
+- id: tsc
+  name: TypeScript
+  subtype: cli
+  summary: TypeScript is a superset of JavaScript that compiles to clean
+    JavaScript output.
+  homepage: https://github.com/microsoft/TypeScript
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a47
+    command: tsc --version
+    expect: version
+  install:
+    win: npm install -g typescript
+    linux: npm install -g typescript
+    mac: npm install -g typescript
+  setup_per_agent: {}
+  verify: *a47
+  uninstall: npm uninstall -g typescript
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - typescript
+    stack_signals: []
+    paired_skill_families: []
+- id: vite
+  name: Vite
+  subtype: cli
+  summary: Next generation frontend tooling. It's fast!
+  homepage: https://github.com/vitejs/vite
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a48
+    command: vite --version
+    expect: version
+  install:
+    win: npm install -g vite
+    linux: npm install -g vite
+    mac: npm install -g vite
+  setup_per_agent: {}
+  verify: *a48
+  uninstall: npm uninstall -g vite
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - vite
+    stack_signals: []
+    paired_skill_families: []
+- id: drizzle-kit
+  name: Drizzle
+  subtype: cli
+  summary: ORM
+  homepage: https://github.com/drizzle-team/drizzle-orm
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a49
+    command: drizzle-kit --version
+    expect: version
+  install:
+    win: npm install -g drizzle-kit
+    linux: npm install -g drizzle-kit
+    mac: npm install -g drizzle-kit
+  setup_per_agent: {}
+  verify: *a49
+  uninstall: npm uninstall -g drizzle-kit
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - drizzle
+    stack_signals: []
+    paired_skill_families: []
+- id: duckdb
+  name: DuckDB
+  subtype: cli
+  summary: DuckDB is a high-performance analytical database system
+  homepage: https://github.com/duckdb/duckdb
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a50
+    command: duckdb --version
+    expect: version
+  install:
+    mac: brew install duckdb
+  setup_per_agent: {}
+  verify: *a50
+  uninstall: brew uninstall duckdb
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - duckdb
+    stack_signals: []
+    paired_skill_families: []
+- id: hugo
+  name: Hugo
+  subtype: cli
+  summary: The world’s fastest framework for building websites.
+  homepage: https://github.com/gohugoio/hugo
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a51
+    command: hugo --version
+    expect: version
+  install:
+    mac: brew install hugo
+  setup_per_agent: {}
+  verify: *a51
+  uninstall: brew uninstall hugo
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - hugo
+    stack_signals: []
+    paired_skill_families: []
+- id: pandoc
+  name: Pandoc
+  subtype: cli
+  summary: Universal markup converter
+  homepage: https://github.com/jgm/pandoc
+  license: GPL-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a52
+    command: pandoc --version
+    expect: version
+  install:
+    mac: brew install pandoc
+  setup_per_agent: {}
+  verify: *a52
+  uninstall: brew uninstall pandoc
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - pandoc
+    stack_signals: []
+    paired_skill_families: []
+- id: caddy
+  name: Caddy
+  subtype: cli
+  summary: Fast and extensible multi-platform HTTP/1-2-3 web server with automatic HTTPS
+  homepage: https://github.com/caddyserver/caddy
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a53
+    command: caddy --version
+    expect: version
+  install:
+    mac: brew install caddy
+  setup_per_agent: {}
+  verify: *a53
+  uninstall: brew uninstall caddy
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - caddy
+    stack_signals: []
+    paired_skill_families: []
+- id: nginx
+  name: Nginx
+  subtype: cli
+  summary: The official NGINX Open Source repository.
+  homepage: https://github.com/nginx/nginx
+  license: BSD-2-Clause
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a54
+    command: nginx --version
+    expect: version
+  install:
+    mac: brew install nginx
+  setup_per_agent: {}
+  verify: *a54
+  uninstall: brew uninstall nginx
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - nginx
+    stack_signals: []
+    paired_skill_families: []
+- id: flyctl
+  name: Fly.io
+  subtype: cli
+  summary: Fly CLI - Ship any app or agent to Fly.io in minutes.
+  homepage: https://github.com/superfly/flyctl
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: true
+  needs_api_key: false
+  requires:
+    bash: false
+    network: true
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a55
+    command: flyctl --version
+    expect: version
+  install:
+    mac: brew install flyctl
+  setup_per_agent: {}
+  verify: *a55
+  uninstall: brew uninstall flyctl
+  warnings:
+    - Check free tier limits and authentication requirements.
+  suggest_when:
+    asked_topics:
+      - fly.io
+    stack_signals: []
+    paired_skill_families: []
+- id: heroku
+  name: Heroku
+  subtype: cli
+  summary: Heroku CLI
+  homepage: https://github.com/heroku/cli
+  license: ISC
+  free_to_use: true
+  needs_account: true
+  needs_api_key: false
+  requires:
+    bash: false
+    network: true
+    node: true
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - win
+    - mac
+    - linux
+  platforms: []
+  detect: &a56
+    command: heroku --version
+    expect: version
+  install:
+    win: npm install -g heroku
+    linux: npm install -g heroku
+    mac: npm install -g heroku
+  setup_per_agent: {}
+  verify: *a56
+  uninstall: npm uninstall -g heroku
+  warnings:
+    - Check free tier limits and authentication requirements.
+  suggest_when:
+    asked_topics:
+      - heroku
+    stack_signals: []
+    paired_skill_families: []
+- id: mailpit
+  name: Mailpit
+  subtype: cli
+  summary: An email and SMTP testing tool with API for developers
+  homepage: https://github.com/axllent/mailpit
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a57
+    command: mailpit --version
+    expect: version
+  install:
+    mac: brew install mailpit
+  setup_per_agent: {}
+  verify: *a57
+  uninstall: brew uninstall mailpit
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - mailpit
+    stack_signals: []
+    paired_skill_families: []
+- id: gitea
+  name: Gitea
+  subtype: cli
+  summary: Git with a cup of tea! Painless self-hosted all-in-one software
+    development service, including Git hosting, code review, team collaboration,
+    package registry and CI/CD
+  homepage: https://github.com/go-gitea/gitea
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a58
+    command: gitea --version
+    expect: version
+  install:
+    mac: brew install gitea
+  setup_per_agent: {}
+  verify: *a58
+  uninstall: brew uninstall gitea
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - gitea
+    stack_signals: []
+    paired_skill_families: []
+- id: grafana
+  name: Grafana
+  subtype: cli
+  summary: "The open and composable observability and data visualization platform.
+    Visualize metrics, logs, and traces from multiple sources like Prometheus,
+    Loki, Elasticsearch, InfluxDB, Postgres and many more. "
+  homepage: https://github.com/grafana/grafana
+  license: AGPL-3.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a59
+    command: grafana --version
+    expect: version
+  install:
+    mac: brew install grafana
+  setup_per_agent: {}
+  verify: *a59
+  uninstall: brew uninstall grafana
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - grafana
+    stack_signals: []
+    paired_skill_families: []
+- id: prometheus
+  name: Prometheus
+  subtype: cli
+  summary: The Prometheus monitoring system and time series database.
+  homepage: https://github.com/prometheus/prometheus
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a60
+    command: prometheus --version
+    expect: version
+  install:
+    mac: brew install prometheus
+  setup_per_agent: {}
+  verify: *a60
+  uninstall: brew uninstall prometheus
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - prometheus
+    stack_signals: []
+    paired_skill_families: []
+- id: loki
+  name: Loki
+  subtype: cli
+  summary: Like Prometheus, but for logs.
+  homepage: https://github.com/grafana/loki
+  license: AGPL-3.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a61
+    command: loki --version
+    expect: version
+  install:
+    mac: brew install loki
+  setup_per_agent: {}
+  verify: *a61
+  uninstall: brew uninstall loki
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - loki
+    stack_signals: []
+    paired_skill_families: []
+- id: zig
+  name: Zig
+  subtype: cli
+  summary: Moved to Codeberg
+  homepage: https://github.com/ziglang/zig
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a62
+    command: zig --version
+    expect: version
+  install:
+    mac: brew install zig
+  setup_per_agent: {}
+  verify: *a62
+  uninstall: brew uninstall zig
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - zig
+    stack_signals: []
+    paired_skill_families: []
+- id: go
+  name: Go
+  subtype: cli
+  summary: The Go programming language
+  homepage: https://github.com/golang/go
+  license: BSD-3-Clause
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a63
+    command: go --version
+    expect: version
+  install:
+    mac: brew install go
+  setup_per_agent: {}
+  verify: *a63
+  uninstall: brew uninstall go
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - go
+    stack_signals: []
+    paired_skill_families: []
+- id: rustup
+  name: Rustup
+  subtype: cli
+  summary: The Rust toolchain installer
+  homepage: https://github.com/rust-lang/rustup
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a64
+    command: rustup --version
+    expect: version
+  install:
+    mac: brew install rustup
+  setup_per_agent: {}
+  verify: *a64
+  uninstall: brew uninstall rustup
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - rustup
+    stack_signals: []
+    paired_skill_families: []
+- id: php
+  name: PHP
+  subtype: cli
+  summary: The PHP Interpreter
+  homepage: https://github.com/php/php-src
+  license: BSD-3-Clause
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a65
+    command: php --version
+    expect: version
+  install:
+    mac: brew install php
+  setup_per_agent: {}
+  verify: *a65
+  uninstall: brew uninstall php
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - php
+    stack_signals: []
+    paired_skill_families: []
+- id: composer
+  name: Composer
+  subtype: cli
+  summary: Dependency Manager for PHP
+  homepage: https://github.com/composer/composer
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a66
+    command: composer --version
+    expect: version
+  install:
+    mac: brew install composer
+  setup_per_agent: {}
+  verify: *a66
+  uninstall: brew uninstall composer
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - composer
+    stack_signals: []
+    paired_skill_families: []
+- id: gradle
+  name: Gradle
+  subtype: cli
+  summary: Adaptable, fast automation for all
+  homepage: https://github.com/gradle/gradle
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a67
+    command: gradle --version
+    expect: version
+  install:
+    mac: brew install gradle
+  setup_per_agent: {}
+  verify: *a67
+  uninstall: brew uninstall gradle
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - gradle
+    stack_signals: []
+    paired_skill_families: []
+- id: mvn
+  name: Maven
+  subtype: cli
+  summary: Apache Maven core
+  homepage: https://github.com/apache/maven
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a68
+    command: mvn --version
+    expect: version
+  install:
+    mac: brew install maven
+  setup_per_agent: {}
+  verify: *a68
+  uninstall: brew uninstall maven
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - maven
+    stack_signals: []
+    paired_skill_families: []
+- id: tmux
+  name: tmux
+  subtype: cli
+  summary: tmux source code
+  homepage: https://github.com/tmux/tmux
+  license: ISC
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a69
+    command: tmux --version
+    expect: version
+  install:
+    mac: brew install tmux
+  setup_per_agent: {}
+  verify: *a69
+  uninstall: brew uninstall tmux
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - tmux
+    stack_signals: []
+    paired_skill_families: []
+- id: vim
+  name: Vim
+  subtype: cli
+  summary: The official Vim repository
+  homepage: https://github.com/vim/vim
+  license: Vim
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a70
+    command: vim --version
+    expect: version
+  install:
+    mac: brew install vim
+  setup_per_agent: {}
+  verify: *a70
+  uninstall: brew uninstall vim
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - vim
+    stack_signals: []
+    paired_skill_families: []
+- id: zoxide
+  name: Zoxide
+  subtype: cli
+  summary: A smarter cd command. Supports all major shells.
+  homepage: https://github.com/ajeetdsouza/zoxide
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a71
+    command: zoxide --version
+    expect: version
+  install:
+    mac: brew install zoxide
+  setup_per_agent: {}
+  verify: *a71
+  uninstall: brew uninstall zoxide
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - zoxide
+    stack_signals: []
+    paired_skill_families: []
+- id: starship
+  name: Starship
+  subtype: cli
+  summary: ☄🌌️  The minimal, blazing-fast, and infinitely customizable prompt for
+    any shell!
+  homepage: https://github.com/starship/starship
+  license: ISC
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a72
+    command: starship --version
+    expect: version
+  install:
+    mac: brew install starship
+  setup_per_agent: {}
+  verify: *a72
+  uninstall: brew uninstall starship
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - starship
+    stack_signals: []
+    paired_skill_families: []
+- id: difft
+  name: Difftastic
+  subtype: cli
+  summary: a structural diff that understands syntax 🟥🟩
+  homepage: https://github.com/Wilfred/difftastic
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a73
+    command: difft --version
+    expect: version
+  install:
+    mac: brew install difftastic
+  setup_per_agent: {}
+  verify: *a73
+  uninstall: brew uninstall difftastic
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - difftastic
+    stack_signals: []
+    paired_skill_families: []
+- id: delta
+  name: Delta
+  subtype: cli
+  summary: A syntax-highlighting interface for git, diff, blame, and grep/ripgrep
+  homepage: https://github.com/dandavison/delta
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a74
+    command: delta --version
+    expect: version
+  install:
+    mac: brew install git-delta
+  setup_per_agent: {}
+  verify: *a74
+  uninstall: brew uninstall git-delta
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - delta
+    stack_signals: []
+    paired_skill_families: []
+- id: lazygit
+  name: LazyGit
+  subtype: cli
+  summary: simple terminal UI for git commands
+  homepage: https://github.com/jesseduffield/lazygit
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a75
+    command: lazygit --version
+    expect: version
+  install:
+    mac: brew install lazygit
+  setup_per_agent: {}
+  verify: *a75
+  uninstall: brew uninstall lazygit
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - lazygit
+    stack_signals: []
+    paired_skill_families: []
+- id: watchexec
+  name: Watchexec
+  subtype: cli
+  summary: Executes commands in response to file modifications
+  homepage: https://github.com/watchexec/watchexec
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a76
+    command: watchexec --version
+    expect: version
+  install:
+    mac: brew install watchexec
+  setup_per_agent: {}
+  verify: *a76
+  uninstall: brew uninstall watchexec
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - watchexec
+    stack_signals: []
+    paired_skill_families: []
+- id: hyperfine
+  name: Hyperfine
+  subtype: cli
+  summary: A command-line benchmarking tool
+  homepage: https://github.com/sharkdp/hyperfine
+  license: Apache-2.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a77
+    command: hyperfine --version
+    expect: version
+  install:
+    mac: brew install hyperfine
+  setup_per_agent: {}
+  verify: *a77
+  uninstall: brew uninstall hyperfine
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - hyperfine
+    stack_signals: []
+    paired_skill_families: []
+- id: just
+  name: Just
+  subtype: cli
+  summary: 🤖 Just a command runner
+  homepage: https://github.com/casey/just
+  license: CC0-1.0
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a78
+    command: just --version
+    expect: version
+  install:
+    mac: brew install just
+  setup_per_agent: {}
+  verify: *a78
+  uninstall: brew uninstall just
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - just
+    stack_signals: []
+    paired_skill_families: []
+- id: task
+  name: Task
+  subtype: cli
+  summary: A fast, cross-platform build tool inspired by Make, designed for modern
+    workflows.
+  homepage: https://github.com/go-task/task
+  license: MIT
+  free_to_use: true
+  needs_account: false
+  needs_api_key: false
+  requires:
+    bash: false
+    network: false
+    node: false
+    python: false
+    mcp: []
+    env_keys: []
+  os:
+    - mac
+  platforms: []
+  detect: &a79
+    command: task --version
+    expect: version
+  install:
+    mac: brew install go-task
+  setup_per_agent: {}
+  verify: *a79
+  uninstall: brew uninstall go-task
+  warnings: []
+  suggest_when:
+    asked_topics:
+      - task
+    stack_signals: []
+    paired_skill_families: []

@@ -11,3 +11,5 @@ catalog/build/
 *.tgz
 .wrangler/
 *.tmp
+catalog/models/
+catalog/build.tmp/

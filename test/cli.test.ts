@@ -92,6 +92,33 @@ it("preserves manual edits", () => {
     f.cleanup();
   }
 });
+it("rejects a colliding personal config and recovers an interrupted write", () => {
+  const f = fake();
+  try {
+    const a = adapter("cursor", f.dir),
+      p = a.mcpConfig();
+    atomic(p, '{"mcpServers":{"skillpick":{"command":"user"}}}');
+    const op = () =>
+      install(
+        ["cursor"],
+        new Store(f.root),
+        false,
+        false,
+        f.dir,
+        f.home,
+        resolve("dist/server.js"),
+        resolve("router-skill/SKILL.md"),
+      );
+    expect(op).toThrow("already exists");
+    atomic(join(f.home, "transaction.json"), JSON.stringify([[p, "{}"]]));
+    op();
+    expect(read(p)).toContain("server.js");
+    expect(a.detect()).toBe(true);
+    expect(adapter("antigravity", f.dir).mcpConfig(f.dir)).toContain(".agents");
+  } finally {
+    f.cleanup();
+  }
+});
 it("atomic activation, invalid signature, corruption and rollback", () => {
   const f = fake();
   try {
