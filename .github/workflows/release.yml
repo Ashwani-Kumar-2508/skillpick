@@ -1,0 +1,39 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck && pnpm lint && pnpm test && pnpm coverage
+      - name: Retrieve the operator-built catalog from the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$GITHUB_REF_NAME" --pattern catalog-input.zip
+          unzip -q catalog-input.zip -d catalog/build
+          pnpm exec tsx scripts/release.ts prepare
+          pnpm benchmark
+      - uses: sigstore/cosign-installer@v3
+      - run: |
+          cosign sign-blob --yes --bundle catalog/build/manifest.sig catalog/build/manifest.json
+          pnpm exec tsx scripts/release.ts bundle
+      - run: npm publish --access public --provenance
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "$GITHUB_REF_NAME" offline.zip index.zip catalog/build/{manifest.json,manifest.sig,REPORT.md}
+          gh release delete-asset "$GITHUB_REF_NAME" catalog-input.zip -y
+          gh release edit "$GITHUB_REF_NAME" --draft=false

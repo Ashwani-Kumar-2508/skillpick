@@ -13,3 +13,6 @@ catalog/build/
 *.tmp
 catalog/models/
 catalog/build.tmp/
+offline.zip
+index.zip
+catalog-input.zip

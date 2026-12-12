@@ -61,10 +61,10 @@ export function value(
   server = join(dist, "server.js"),
 ) {
   return id === "opencode"
-    ? { type: "local", command: [node, server], enabled: true }
+    ? { type: "local", command: [node, server, id], enabled: true }
     : id === "copilot"
-      ? { type: "local", command: node, args: [server], tools: ["*"] }
-      : { command: node, args: [server] };
+      ? { type: "local", command: node, args: [server, id], tools: ["*"] }
+      : { command: node, args: [server, id] };
 }
 const key = (id: Agent) =>
   id === "codex" ? "mcp_servers" : id === "opencode" ? "mcp" : "mcpServers";
@@ -198,6 +198,13 @@ export function install(
         desired.set(a.mcpConfig(), "");
       }
       for (const p of new Set([...old.map((f) => f.path), ...desired.keys()])) {
+        let ancestor = dirname(p);
+        while (ancestor !== base && ancestor !== dirname(ancestor)) {
+          if (existsSync(ancestor) && lstatSync(ancestor).isSymbolicLink())
+            throw Error("Linked agent directory");
+          ancestor = dirname(ancestor);
+        }
+        if (ancestor !== base) throw Error("Unexpected agent path");
         if (existsSync(p)) {
           if (lstatSync(p).isSymbolicLink())
             throw Error("Refusing linked destination");

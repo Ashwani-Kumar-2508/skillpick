@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { unzipSync } from "fflate";
 import { z } from "zod";
 import { file } from "../../core/src/schema";
-import { home, atomic, Store, read } from "../../core/src/store";
+import { home, atomic, Store, read, dist } from "../../core/src/store";
 import { sha } from "../../core/src/router";
 import { transaction } from "./adapters";
 export const release =
@@ -45,9 +45,21 @@ export function activate(bytes: Uint8Array, state = home, check = verify) {
         .object({
           version: z.literal("1.0.0"),
           schema: z.literal(1),
+          commit: z
+            .string()
+            .regex(/^[a-f0-9]{40}$/)
+            .optional(),
           files: z.array(file),
         })
         .parse(JSON.parse(read(join(temp, "manifest.json"))));
+      const revision = join(dist, "revision");
+      if (
+        check === verify &&
+        (!existsSync(revision) || read(revision).trim() !== manifest.commit)
+      )
+        throw Error(
+          "Release revision mismatch. Install the corresponding npm package.",
+        );
       for (const f of manifest.files) {
         const b = Buffer.from(files[f.path]);
         if (b.length !== f.bytes || sha(b) !== f.sha256)
@@ -62,6 +74,7 @@ export function activate(bytes: Uint8Array, state = home, check = verify) {
         mkdirSync(dirname(target), { recursive: true });
         renameSync(temp, target);
       }
+      new Store(target);
       if (existsSync(p) && read(p) !== id)
         atomic(join(state, "previous"), read(p));
       atomic(p, id);

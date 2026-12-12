@@ -7,7 +7,7 @@ import {
   renameSync,
   rmSync,
 } from "node:fs";
-import { join, basename, relative } from "node:path";
+import { join, basename, relative, dirname } from "node:path";
 import { encode, decode } from "gpt-tokenizer";
 import { parse } from "yaml";
 import { atomic, read, guarded } from "../../core/src/store";
@@ -36,6 +36,7 @@ export const quotas = {
   mobile: 27,
 };
 export interface Source {
+  notice?: string;
   repo: string;
   category: string;
   commit: string;
@@ -151,6 +152,21 @@ export async function build(
     try {
       if (overrides[id]?.exclude) throw Error("override");
       const lic = license.parse(src.license);
+      if (!opts.fixture) {
+        if (!src.notice) throw Error("license");
+        for (
+          let current = dir;
+          current !== src.root;
+          current = dirname(current)
+        ) {
+          for (const file of readdirSync(current).filter((x) =>
+            /^licen[sc]e(?:$|\.)/i.test(x),
+          )) {
+            if (read(guarded(current, file)).trim() !== src.notice.trim())
+              throw Error("nested-license");
+          }
+        }
+      }
       const cached = cache.get(src.commit + path);
       let s: SkillRecord, body: string;
       if (
@@ -426,7 +442,12 @@ export async function build(
     "NOTICE",
     skills
       .map((s) => [s.id, s.license, s.attribution, s.source.url].join(" "))
-      .join("\n"),
+      .join("\n") +
+      "\n\n" +
+      sources
+        .filter((src) => skills.some((s) => s.source.repo === src.repo))
+        .map((src) => src.repo + "\n" + (src.notice || ""))
+        .join("\n\n"),
   );
   time("index");
   const counts = (keys: string[]) =>

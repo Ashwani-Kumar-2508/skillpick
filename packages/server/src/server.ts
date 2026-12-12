@@ -21,7 +21,18 @@ import {
 import { stack } from "../../core/src/router";
 const str = { type: "string" };
 const defs = [
-  ["find_skills", { task: str, context: { type: "object" } }, ["task"]],
+  [
+    "find_skills",
+    {
+      task: str,
+      context: {
+        type: "object",
+        properties: { agent: str, bash: { type: "boolean" }, force: str },
+        additionalProperties: false,
+      },
+    },
+    ["task"],
+  ],
   ["load_skill", { id: str, light: { type: "boolean" } }, ["id"]],
   ["read_skill_file", { id: str, path: str }, ["id", "path"]],
   ["suggest_tools", { topic: str }, ["topic"]],
@@ -98,8 +109,15 @@ const capabilities = {
 export async function serve(
   transport: import("@modelcontextprotocol/sdk/shared/transport.js").Transport = new StdioServerTransport(),
 ) {
+  const host = agent.safeParse(process.argv[2]).data;
+  const bash =
+    process.platform !== "win32" ||
+    !!process.env.PATH?.split(delimiter).some((d) =>
+      existsSync(join(d, "bash.exe")),
+    );
   const info = { name: "skillpick", version: "1.0.0" };
   const server = new Server(info, { capabilities });
+  let active = 0;
   let db: Store | undefined,
     pending: ReturnType<Store["router"]> | undefined,
     timer: NodeJS.Timeout;
@@ -190,31 +208,41 @@ export async function serve(
           })
           .strict()
           .parse(args);
+        active++;
         clearTimeout(timer);
         try {
-          const { router } = await (pending ??= store().router());
+          const { router } = await (pending ??= store()
+            .router()
+            .catch((e) => {
+              pending = undefined;
+              throw e;
+            }));
           const start = Date.now();
           const reply = await router.find(task, {
             ...project(),
+            agent: host,
+            bash,
             ...context,
             stack: stack(process.cwd()),
           });
           if (reply.results.length)
             void record({
               action: "find",
-              agent: context?.agent ?? "unknown",
+              agent: context?.agent ?? host ?? "unknown",
               skill_id: reply.results[0].id,
               engine: reply.engine,
               latency_ms: Date.now() - start,
             });
           return reply;
         } finally {
-          timer = setTimeout(async () => {
-            const old = pending;
-            pending = undefined;
-            await (await old?.catch(() => undefined))?.model?.close();
-          }, 600000);
-          timer.unref();
+          if (--active === 0) {
+            timer = setTimeout(async () => {
+              const old = pending;
+              pending = undefined;
+              await (await old?.catch(() => undefined))?.model?.close();
+            }, 600000);
+            timer.unref();
+          }
         }
       }
       case "load_skill": {

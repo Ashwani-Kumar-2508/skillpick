@@ -157,6 +157,12 @@ export async function run(argv: string[]) {
         transaction(process.cwd(), () => {
           const data = project();
           if (cmd === "list") {
+            if (existsSync(pointer)) {
+              const known = new Set(new Store().data.skills.map((s) => s.id));
+              for (const id of [...data.pinned, ...data.blocked])
+                if (!known.has(id))
+                  console.error("Unknown skill retained: " + id);
+            }
             print(data);
             return;
           }

@@ -134,10 +134,17 @@ it("atomic activation, invalid signature, corruption and rollback", () => {
             schema: 1,
             files: [
               { path: "catalog.json", bytes: data.length, sha256: sha(data) },
+              ...["bm25.json", "vectors.f32"].map((path) => ({
+                path,
+                bytes: 0,
+                sha256: sha(""),
+              })),
             ],
           }),
         ),
         "manifest.sig": Buffer.of(1),
+        "bm25.json": Buffer.alloc(0),
+        "vectors.f32": Buffer.alloc(0),
         "catalog.json": bad ? Buffer.of(1) : data,
       });
     }

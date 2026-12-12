@@ -18,3 +18,5 @@ D:\Qwen\models\Qwen3-4B-heretic-Q4_K_M.gguf reported GGUF general.architecture q
 
 scripts/pins.mjs queried GitHub repository metadata and HEAD via gh. 30 pins. No skills.sh scraping. Tool sources in tool-sources.json use GitHub HEAD dates and npm bin and repository fields or Homebrew formula availability. [RTK](https://github.com/rtk-ai/rtk) Apache-2.0, gain dashboard, brew and official script verified. Other setup flags follow the brief. Tool startup and installation not exercised.
 Cloudflare documents [D1 on Workers Free](https://developers.cloudflare.com/d1/platform/pricing/) and [prepared statements](https://developers.cloudflare.com/d1/worker-api/prepared-statements/). No deployment made.
+
+[Sigstore blob signing](https://docs.sigstore.dev/cosign/signing/signing_with_blobs/) supports detached bundles. [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) documents OIDC and provenance requirements. These were documentation checks only. The installed Transformers.js package declares Apache-2.0. Bundled JavaScript dependency license texts are copied into dist/THIRD-PARTY-NOTICES.

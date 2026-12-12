@@ -61,6 +61,16 @@ async function ingest() {
         info.license?.spdx_id !== pin.license
       )
         throw Error("Repo policy");
+      const pinnedLicense = await api(pin.repo + "/license?ref=" + pin.commit);
+      if (
+        pinnedLicense.license?.spdx_id !== pin.license ||
+        pinnedLicense.encoding !== "base64"
+      )
+        throw Error("Unverified pinned license");
+      const notice = Buffer.from(pinnedLicense.content, "base64").toString(
+        "utf8",
+      );
+      if (!notice.trim()) throw Error("Missing attribution");
       const root = join(work, "repos", pin.repo, pin.commit);
       mkdirSync(root, { recursive: true });
       const git = (...cmd: string[]) =>
@@ -106,6 +116,7 @@ async function ingest() {
       sources.push({
         ...pin,
         license: pin.license!,
+        notice,
         root,
         stars: info.stargazers_count,
         last: git("log", "-1", "--format=%cI"),
@@ -164,7 +175,10 @@ async function main() {
   if (args[0] === "evals" && !mode)
     throw Error("Specify --local or --template");
   for (const cmd of ["gitleaks", "semgrep"])
-    execFileSync(cmd, ["--version"], { stdio: "ignore", windowsHide: true });
+    execFileSync(cmd, [cmd === "gitleaks" ? "version" : "--version"], {
+      stdio: "ignore",
+      windowsHide: true,
+    });
   const model = await models(join(base, "models"), resolve("dist"));
   if (!model) console.error("No usable local models. Keyword-only build.");
   try {

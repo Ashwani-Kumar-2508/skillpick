@@ -1,4 +1,4 @@
 # Progress
-M1 through M6 implemented to the extent recorded in BUILD_REPORT.md. Local checks passed before commit.
-Current and next task: M7 release checks and documentation
-Known issues: See BUILD_REPORT.md for limitations.
+M1 through M7 implemented to the extent recorded in BUILD_REPORT.md. Local checks passed before commit.
+Current and next task: Operator runs docs/RUN_PIPELINE.md. Stop before M8 until the user confirms the catalog is built.
+Known issues: Gitleaks missing on PATH. No production catalog or release. See BUILD_REPORT.md for outstanding verification, tool substitutions and CI scope.

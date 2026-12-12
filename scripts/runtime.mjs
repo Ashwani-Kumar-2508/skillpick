@@ -5,6 +5,10 @@ const src = readFileSync(
   "utf8",
 );
 mkdirSync("dist", { recursive: true });
+writeFileSync(
+  "dist/TRANSFORMERS-LICENSE",
+  readFileSync("node_modules/@huggingface/transformers/LICENSE"),
+);
 for (const mode of ["cpu", "wasm"]) {
   let code = src.replace(
     /^import \* as (\w+) from "sharp";/m,
@@ -20,3 +24,24 @@ const $1={...ort,InferenceSession:{create:(model,opts)=>ort.InferenceSession.cre
     );
   writeFileSync("dist/" + mode + ".mjs", code);
 }
+
+import { readdirSync } from "node:fs";
+const bundled = new Set();
+for (const file of readdirSync("dist").filter((x) => x.endsWith(".js"))) {
+  const source = readFileSync("dist/" + file, "utf8");
+  for (const match of source.matchAll(
+    /^\/\/ (node_modules\/(?:\.pnpm\/[^/]+\/node_modules\/)?(?:@[^/]+\/)?[^/\s]+)\//gm,
+  ))
+    bundled.add(match[1]);
+}
+const notices = [];
+for (const dir of bundled) {
+  const pkg = JSON.parse(readFileSync(dir + "/package.json", "utf8"));
+  const license = readdirSync(dir).find((f) => /^licen[sc]e(\.\w+)?$/i.test(f));
+  const title = pkg.name + " " + pkg.version + " " + pkg.license;
+  if (!license) console.error("No bundled license text for " + title);
+  notices.push(
+    title + "\n" + (license ? readFileSync(dir + "/" + license, "utf8") : ""),
+  );
+}
+writeFileSync("dist/THIRD-PARTY-NOTICES", notices.join("\n\n"));

@@ -74,7 +74,27 @@ export const sanitize = (s: string) =>
 export class Store {
   data;
   constructor(readonly root = current()) {
-    const obj = JSON.parse(read(guarded(root, "catalog.json")));
+    const bytes = read(guarded(root, "catalog.json"));
+    if (/^[a-f0-9]{64}$/.test(root.split(/[\\/]/).pop()!)) {
+      const signed = read(guarded(root, "manifest.json"));
+      if (sha(signed) !== root.split(/[\\/]/).pop())
+        throw Error("Manifest changed");
+      const entries = JSON.parse(signed).files as SkillRecord["files"];
+      for (const path of ["catalog.json", "bm25.json", "vectors.f32"]) {
+        const expected = entries.find((x) => x.path === path);
+        if (
+          !expected ||
+          expected.sha256 !==
+            sha(
+              path === "catalog.json"
+                ? bytes
+                : fs.readFileSync(guarded(root, path)),
+            )
+        )
+          throw Error("Corrupt index. Reinstall the catalog.");
+      }
+    }
+    const obj = JSON.parse(bytes);
     if (obj.schema !== 1) throw Error("Unsupported index. Update skillpick.");
     this.data = catalog.parse(obj);
   }

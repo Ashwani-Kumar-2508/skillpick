@@ -219,7 +219,7 @@ Oxc|oxc-project/oxc|oxlint|oxlint
       id,
       name,
       subtype: mcp ? "mcp-server" : "cli",
-      summary: m.summary.replaceAll("—", ","),
+      summary: m.summary.replaceAll("\u2014", ","),
       homepage: "https://github.com/" + repo,
       license: m.license,
       free_to_use: true,

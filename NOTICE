@@ -1,0 +1,4 @@
+skillpick is distributed under MIT. Independently licensed skills and model weights are not part of the npm source package. Catalog distributions have their own NOTICE.
+
+The generated text runtimes adapt Hugging Face Transformers.js 3.8.1 under Apache-2.0. The build removes the image backend and provides an ONNX WebAssembly variant. The upstream license is included in dist/TRANSFORMERS-LICENSE.
+Tool names and project summaries identify their respective upstream projects. Sources are recorded in docs/tool-sources.json.
