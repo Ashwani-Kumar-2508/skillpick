@@ -14,3 +14,7 @@ Next task: Close verification and tool coverage gaps, including scanner prefligh
 ## Follow-up 3. Verify tools, sources, offline encoders and mandatory scanner preflight
 57 tests passed. Semgrep 1.188.0 and Gitleaks 8.30.1 passed temporary scanner controls. CPU and WASM retrieval smoke tests passed. See docs/VERIFICATION_GAPS.md for remaining dependencies. Gitleaks is in catalog/.work/scanner-check only.
 Next task: Antigravity-first evaluation workflow and bounded optional Qwen runs.
+
+## Follow-up 4. Default to Antigravity and limit optional Qwen batches
+70 Vitest cases passed. Export-only snapshot exchange, source counts, invalid requeue, confirmation and local caps tested using opaque fixtures. No real evaluations generated.
+Next task: Final full suite, isolated fixture dry run and PowerShell runbook.

@@ -1,7 +1,8 @@
+import { exchange, status } from "./exchange";
 import { preflight } from "./preflight";
 import { execFileSync } from "node:child_process";
 import { join, resolve } from "node:path";
-import { existsSync, mkdirSync, readdirSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 import { parse } from "yaml";
 import { z } from "zod";
 import { api } from "./github";
@@ -116,22 +117,28 @@ async function ingest() {
   return sources;
 }
 async function main() {
-  if (args[0] === "status") {
-    const count = (d: string) =>
-      existsSync(d)
-        ? readdirSync(d).filter((n) => n.endsWith(".json")).length
-        : 0;
+  const dir = join(work, "evals");
+  if (args[0] === "status" || args[0] === "evals") {
+    const progress =
+      args[0] === "evals" ? await exchange(dir, args.slice(1)) : status(dir);
     const check = join(work, "records.jsonl");
-    console.log({
-      checked: existsSync(check)
-        ? read(check).split("\n").filter(Boolean).length
-        : 0,
-      todo: count(join(work, "evals/todo")),
-      done: count(join(work, "evals/done")),
-      built: existsSync(join(base, "build/manifest.json")),
-    });
+    console.log(
+      JSON.stringify(
+        {
+          checked: existsSync(check)
+            ? read(check).split("\n").filter(Boolean).length
+            : 0,
+          ...progress,
+          built: existsSync(join(base, "build/manifest.json")),
+        },
+        null,
+        2,
+      ),
+    );
     return;
   }
+  if (args.length && args[0] !== "preflight" && args[0] !== "--from")
+    throw Error("Expected preflight, status, evals or --from <stage>.");
   const from = args.includes("--from")
     ? z
         .enum([
@@ -151,16 +158,6 @@ async function main() {
         ])
         .parse(args[args.indexOf("--from") + 1])
     : undefined;
-  const mode =
-    args[0] === "evals"
-      ? args.includes("--local")
-        ? "local"
-        : args.includes("--template")
-          ? "template"
-          : undefined
-      : undefined;
-  if (args[0] === "evals" && !mode)
-    throw Error("Specify --local or --template");
   preflight();
   if (args[0] === "preflight") {
     console.log("Semgrep CE and Gitleaks ready.");
@@ -171,7 +168,7 @@ async function main() {
   try {
     const result = await build(base, await ingest(), {
       count: 1200,
-      mode,
+
       model,
       refresh:
         !!from &&
@@ -188,7 +185,7 @@ async function main() {
     if ("pending" in result)
       console.log(
         result.pending +
-          " pending. Follow catalog/.work/evals/INSTRUCTIONS.md and rerun pnpm pipeline.",
+          " pending. Use Antigravity with catalog/.work/evals/INSTRUCTIONS.md, then pnpm pipeline --from evals.",
       );
     else console.log("See catalog/build/REPORT.md");
   } finally {

@@ -30,9 +30,9 @@ pnpm.cmd pipeline status
 
 The first pass can take hours. Repeating it reuses pinned checkouts and accepted validation checkpoints. If a pin, filter or override changes, run `pnpm.cmd pipeline --from validate`. Missing, unlicensed and unsafe inputs are excluded. If fewer than 1,200 qualify, add independently verified sources with owner ID, category, SPDX license and commit in catalog/sources.yaml. Never lower the safety checks. Do not run two pipeline processes at once.
 
-## External results
+## Antigravity external results (default)
 
-When the command pauses, read catalog\.work\evals\INSTRUCTIONS.md. Give the remaining todo files to your chosen evaluator. Only send public skill excerpts that you have permission to share. Put matching JSON filenames in done, with the same batch and IDs. Never put credentials or personal data into results. Valid files are retained. Failed ones move to invalid and reappear in todo. Run the pipeline again to validate. The done directory can be committed, so check every file before staging it.
+When the command pauses, read catalog\.work\evals\INSTRUCTIONS.md. Open the INSTRUCTIONS.md file in Antigravity. Assign it only the remaining todo batches. Run pnpm.cmd pipeline evals to validate and import completed files without generating more. Only send public skill excerpts that you have permission to share. Put matching JSON filenames in done, with the same batch and IDs. Never put credentials or personal data into results. Valid files are retained. Failed ones move to invalid and reappear in todo. Run the pipeline again to validate. The done directory can be committed, so check every file before staging it.
 
 ```powershell
 Get-Content catalog\.work\evals\INSTRUCTIONS.md
@@ -41,7 +41,7 @@ pnpm.cmd pipeline
 pnpm.cmd pipeline status
 ```
 
-## Optional local fallback
+## Optional small Qwen fallback
 
 Start this in another PowerShell window and leave it open until generation finishes. Stop it with Ctrl+C.
 
@@ -49,16 +49,16 @@ Start this in another PowerShell window and leave it open until generation finis
 & D:\Qwen\llama\llama-server.exe -m D:\Qwen\models\Qwen3-4B-heretic-Q4_K_M.gguf --host 127.0.0.1 --port 18089 -a skillpick-qwen --reasoning off -np 2 -c 16384
 ```
 
-In the repository window run the following commands. Local mode uses two workers and two retries per failure. Set SKILLPICK_CONCURRENCY to 1 for one worker. Failed rows fall back to templates. Invalid batches still need external correction.
+In the repository window run the following commands. Local mode is optional. At the measured 3.98 tokens/s it can take about 54 minutes for just one full batch. The default cap is five pending batches. Confirm the printed estimate or pass --yes. Local mode uses two workers and two retries per failure. Set SKILLPICK_CONCURRENCY to 1 for one worker. Failed rows fall back to templates. Invalid batches still need external correction.
 
 ```powershell
 $env:SKILLPICK_LLM_URL = 'http://127.0.0.1:18089/v1'
 $env:SKILLPICK_LLM_MODEL = 'skillpick-qwen'
-pnpm.cmd pipeline evals --local
+pnpm.cmd pipeline evals --local --max-batches 1
 pnpm.cmd pipeline status
 ```
 
-For template fallback without a model use `pnpm.cmd pipeline evals --template`. These commands also try to finish the build when all batches pass.
+For template fallback without a model use `pnpm.cmd pipeline evals --template`. These commands only process exported batches. Finish with pnpm.cmd pipeline --from evals.
 
 ## Finish
 

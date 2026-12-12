@@ -16,3 +16,4 @@ catalog/build.tmp/
 offline.zip
 index.zip
 catalog-input.zip
+!catalog/.work/evals/INSTRUCTIONS.md
