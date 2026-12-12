@@ -1,6 +1,6 @@
 # Test matrix
 
-Sections 19 and 20 of the build brief. The initial audit found 20 Vitest cases. After the audit 52 individual cases pass, counting each parameterized example once. Multiple rows may use one case. Paths are relative to the repository root. Hardware, permission and network faults use controlled simulations. No real evals are generated.
+Sections 19 and 20 of the build brief. The initial audit found 20 Vitest cases. The audit reached 52 cases. The final suite has 71 passing individual cases, counting each parameterized example once. Multiple rows may use one case. Paths are relative to the repository root. Hardware, permission and network faults use controlled simulations. No real evals are generated.
 
 | Area | Requirement | Test file | Test name |
 | --- | --- | --- | --- |
@@ -98,6 +98,15 @@ Sections 19 and 20 of the build brief. The initial audit found 20 Vitest cases. 
 | 20.11 | Terminated update | test/audit.test.ts | survives abrupt termination during update staging |
 | 20.12 | Combined router and schema budget | test/server.test.ts | budget and guards |
 | 20.12 | Response budget | test/server.test.ts | stdio protocol |
+| Pipeline | Mandatory scanners | test/preflight.test.ts | requires %s before ingestion |
+| Pipeline | No model on default import | test/exchange.test.ts | external is default and imports without a model call |
+| Pipeline | Confirmation and time estimate | test/exchange.test.ts | estimates actual partial batch and cancels before inference |
+| Pipeline | Default local cap | test/exchange.test.ts | limits local generation to five pending batches across both workers |
+| Pipeline | Explicit cap and --yes | test/exchange.test.ts | uses a custom cap and skips confirmation only with yes |
+| Pipeline | Source counts | test/exchange.test.ts | counts mixed per-skill sources and preserves accepted imports |
+| Pipeline | Invalid status and correction | test/exchange.test.ts | tracks invalid files and clears requeued state on correction |
+| Pipeline | Isolated dry run | test/dry-run.test.ts | isolates 30 fixture inputs and stops at handoff without any network or generation |
+| 20.3 | Real Semgrep and Gitleaks controls | scripts/scanner-check.ts | clean control, Semgrep ERROR and Gitleaks match |
 | 20.6 | 150 golden and 50 negative records | scripts/acceptance.mjs | golden examples, negative examples |
 | 20.9 | 500 ms startup and idle RSS | scripts/acceptance.mjs | server startup and idle RSS |
 | 20.9 | 150 MB including dependencies | scripts/acceptance.mjs | installed footprint |

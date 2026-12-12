@@ -1,71 +1,133 @@
-# Build the catalog on Windows
+# Build skillpick on Windows PowerShell
 
-Only run this from a trusted checkout. Use a separate non-administrator account or disposable VM with enough free space for pinned repositories. Keep credentials out of files. The process fetches public GitHub data and reads untrusted repository files. It does not run their scripts.
+Run these commands yourself from a trusted checkout. **Antigravity is the default evaluator.** No LLM runs during the initial export. Qwen and templates are optional ways to fill remaining batches. Use one pipeline process at a time. Allow space for shallow clones and the catalog mirror. Do not run upstream scripts.
 
-## Prerequisites
+## 1. Set GITHUB_TOKEN
 
-Use Node 20 or newer, pnpm 10.28.0, Git, Semgrep CE and Gitleaks. Gitleaks was missing on the build PC. Get the Windows binary from [Gitleaks releases](https://github.com/gitleaks/gitleaks/releases), verify its checksum, extract it and add its directory to PATH. The scanner checks must both pass. Use a read-only GitHub token in the process environment for API rate limits if needed.
+Use a read-only token with public repository metadata and contents access. The secure prompt keeps the token out of the command history. Use the same PowerShell session for the build. Never put the token in source files or give it to Antigravity.
 
 ```powershell
 Set-Location D:\skillkit
+$env:GITHUB_TOKEN = [System.Net.NetworkCredential]::new('', (Read-Host 'GitHub read-only token' -AsSecureString)).Password
+if (-not $env:GITHUB_TOKEN) { throw 'A GitHub token is required for this runbook.' }
+```
+
+## 2. Preflight and isolated check
+
+Use Node 20 or newer, pnpm 10.28.0 and Git. Semgrep CE and Gitleaks must both be on PATH. On this PC a checksum-verified Gitleaks binary was tested under catalog\.work\scanner-check. The following adds that directory only for this session and only if the executable matches the hash recorded at verification. A fresh checkout does not include that file. If either scanner is unavailable, install [Semgrep CE](https://semgrep.dev/docs/getting-started/quickstart) with `pipx install semgrep` or extract the verified Windows x64 binary from [Gitleaks releases](https://github.com/gitleaks/gitleaks/releases) and add its directory to PATH.
+
+```powershell
 node --version
 git --version
-semgrep --version
-gitleaks version
+pnpm.cmd --version
 pnpm.cmd install --frozen-lockfile
-pnpm.cmd test
+if ($LASTEXITCODE) { throw 'Dependency installation failed.' }
+pnpm.cmd build
+if ($LASTEXITCODE) { throw 'Build failed.' }
+$scannerDir = Join-Path $PWD 'catalog\.work\scanner-check'
+$scanner = Join-Path $scannerDir 'gitleaks.exe'
+if (Test-Path -LiteralPath $scanner) {
+    if ((Get-FileHash -LiteralPath $scanner -Algorithm SHA256).Hash -ne '17157E2EE8B76FC8B1D8BEE607A250E34B8A8023C8BC81822D4B5EE4D78FCB7C') { throw 'Gitleaks binary has changed.' }
+    $env:PATH = "$scannerDir;$env:PATH"
+}
+pnpm.cmd pipeline preflight
+if ($LASTEXITCODE) { throw 'Resolve the scanner error before continuing.' }
+pnpm.cmd pipeline --dry-run
+if ($LASTEXITCODE) { throw 'Fixture check failed.' }
 ```
 
-## Optional hybrid search
+The dry run uses 30 temporary synthetic skills and both scanners. It stops at two pending batches without generating evaluations or changing real checkpoints.
 
-Before the first run, place verified int8 model files under catalog\models\Xenova\bge-small-en-v1.5 and catalog\models\Xenova\ms-marco-MiniLM-L-6-v2. Each requires config.json, tokenizer.json, tokenizer_config.json and onnx\model_quantized.onnx. See VERIFIED.md for sources and license caveats. Without both, the pipeline reports keyword-only mode. No automatic model downloads.
-
-## Start or resume
+**Optional hybrid mode.** Without both local encoder directories, search falls back to keywords. To use the verified int8 retrieval encoders locally, run the following before step 3. This checks the two pinned encoder downloads with native ONNX and WASM. It does not download an LLM. Skip if you already have verified models installed. Do not publish the weights until licensing is resolved.
 
 ```powershell
-Set-Location D:\skillkit
+& .\scripts\model-check.ps1
+if ($LASTEXITCODE) { throw 'Model validation failed.' }
+if (Test-Path .\catalog\models\Xenova) { throw 'Existing models detected. Preserve them and check their provenance.' }
+New-Item -ItemType Directory -Force .\catalog\models | Out-Null
+Copy-Item -LiteralPath .\catalog\.work\model-check\Xenova -Destination .\catalog\models\Xenova -Recurse
+```
+
+## 3. Run pnpm pipeline
+
+This is the first real ingestion command. It reads GitHub metadata, checks pinned repositories and scans eligible skill directories. The initial pass can take hours. It pauses when external results are needed.
+
+```powershell
 pnpm.cmd pipeline
+if ($LASTEXITCODE) { throw 'Check the reported pipeline error.' }
 pnpm.cmd pipeline status
 ```
 
-The first pass can take hours. Repeating it reuses pinned checkouts and accepted validation checkpoints. If a pin, filter or override changes, run `pnpm.cmd pipeline --from validate`. Missing, unlicensed and unsafe inputs are excluded. If fewer than 1,200 qualify, add independently verified sources with owner ID, category, SPDX license and commit in catalog/sources.yaml. Never lower the safety checks. Do not run two pipeline processes at once.
+Re-run the same command after an interruption. If fewer than 1,200 eligible skills remain, add verified license-allowed sources and use `pnpm.cmd pipeline --from validate`. Never disable the scanners to fill a quota. The export preserves batch order across resumes. If the shortlist must change, back up the previous eval directory outside the repository before restarting with `--from shortlist`.
 
-## Antigravity external results (default)
+## 4. Use Antigravity first
 
-When the command pauses, read catalog\.work\evals\INSTRUCTIONS.md. Open the INSTRUCTIONS.md file in Antigravity. Assign it only the remaining todo batches. Run pnpm.cmd pipeline evals to validate and import completed files without generating more. Only send public skill excerpts that you have permission to share. Put matching JSON filenames in done, with the same batch and IDs. Never put credentials or personal data into results. Valid files are retained. Failed ones move to invalid and reappear in todo. Run the pipeline again to validate. The done directory can be committed, so check every file before staging it.
+Open Antigravity separately, without sharing the token-bearing terminal or granting access to unrelated files. Only share approved public excerpts. Assign the instructions file and remaining todo files, or a specific batch range. Do not ask the agent to run the pipeline. The [standalone instructions](ANTIGRAVITY.md) describe the exact JSON contract and handling of untrusted text.
 
 ```powershell
-Get-Content catalog\.work\evals\INSTRUCTIONS.md
-Get-ChildItem catalog\.work\evals\todo -Filter *.json | Measure-Object
-pnpm.cmd pipeline
+$evalDir = Join-Path $PWD 'catalog\.work\evals'
+Get-Content -LiteralPath (Join-Path $evalDir 'INSTRUCTIONS.md')
+Get-ChildItem (Join-Path $evalDir 'todo') -Filter 'batch-*.json' | Measure-Object
+```
+
+In Antigravity, give this instruction.
+
+> Follow catalog/.work/evals/INSTRUCTIONS.md. Process the assigned todo batches only. Write complete matching JSON files to done. Leave all other files untouched. Report the filenames completed and any blockers.
+
+Wait for file writes to finish. Then import and validate with no local generation.
+
+```powershell
+pnpm.cmd pipeline evals
+if ($LASTEXITCODE) { throw 'Check the import error.' }
 pnpm.cmd pipeline status
 ```
 
-## Optional small Qwen fallback
+Counts for todo, done and invalid refer to batches. Invalid results are quarantined in invalid and requeued, so invalid can overlap todo. An accepted correction clears the active invalid marker. The sources object counts **skills** by agent, local and template. Keep real results and credentials out of unreviewed commits. If todo is zero and invalid is zero, skip directly to step 7.
 
-Start this in another PowerShell window and leave it open until generation finishes. Stop it with Ctrl+C.
+## 5. Optional small Qwen run
+
+At 3.98 generated tokens per second, one 20-skill batch is roughly 54 minutes at 640 output tokens per skill. Retries, longer responses and prompt processing can increase that estimate. Five full batches can take about 4.5 hours. Prefer one batch or skip this step.
+
+Start the local server in a separate PowerShell window without GITHUB_TOKEN. Leave it running only while needed.
 
 ```powershell
 & D:\Qwen\llama\llama-server.exe -m D:\Qwen\models\Qwen3-4B-heretic-Q4_K_M.gguf --host 127.0.0.1 --port 18089 -a skillpick-qwen --reasoning off -np 2 -c 16384
 ```
 
-In the repository window run the following commands. Local mode is optional. At the measured 3.98 tokens/s it can take about 54 minutes for just one full batch. The default cap is five pending batches. Confirm the printed estimate or pass --yes. Local mode uses two workers and two retries per failure. Set SKILLPICK_CONCURRENCY to 1 for one worker. Failed rows fall back to templates. Invalid batches still need external correction.
+In the original repository window run the following. Review the time estimate and type y to proceed. Enter or n cancels. The default is five **pending** batches. Use a positive integer with --max-batches. Only add --yes if you intend to skip confirmation.
 
 ```powershell
 $env:SKILLPICK_LLM_URL = 'http://127.0.0.1:18089/v1'
 $env:SKILLPICK_LLM_MODEL = 'skillpick-qwen'
+$env:SKILLPICK_CONCURRENCY = '1'
 pnpm.cmd pipeline evals --local --max-batches 1
 pnpm.cmd pipeline status
 ```
 
-For template fallback without a model use `pnpm.cmd pipeline evals --template`. These commands only process exported batches. Finish with pnpm.cmd pipeline --from evals.
+At most two workers are used. A failed local row is retried twice before template fallback. A failed validation leaves the batch pending. Stop llama-server with Ctrl+C in its window when finished.
 
-## Finish
+## 6. Template fallback for remaining batches
+
+Skip this step if you want Antigravity to finish the remaining batches. This mode does not start Qwen or change accepted results.
 
 ```powershell
-pnpm.cmd pipeline
+pnpm.cmd pipeline evals --template
+if ($LASTEXITCODE) { throw 'Check the fallback error.' }
 pnpm.cmd pipeline status
-Get-Content catalog\build\REPORT.md -TotalCount 15
 ```
 
-Check the report for exactly 1,200 skills and 80 tools, no outstanding evals, and all eight core skills. A local manifest is unsigned. Do not use it for a production install. If successful, send the finish prompt saying the catalog is built and requesting M8. If a stage fails, share the stage and redacted error instead. No release is published by these commands.
+Return any invalid batches to Antigravity. Continue only once no pending or invalid batches remain.
+
+## 7. Finish from evals
+
+The final pass rechecks upstream eligibility, imports completed results, scores the shortlist and builds the mirror. No new evals are generated by this command.
+
+```powershell
+pnpm.cmd pipeline --from evals
+if ($LASTEXITCODE) { throw 'Review the reported stage before continuing.' }
+pnpm.cmd pipeline status
+Get-Content .\catalog\build\REPORT.md -TotalCount 16
+Remove-Item Env:GITHUB_TOKEN
+```
+
+Require a fresh report with 1,200 skills and 80 tools, all eight core skills, zero todo and zero invalid. Local output is unsigned. Do not publish or install an unsigned bundle. After success, tell the coding agent the catalog is built and request M8. If blocked, share only the stage and a redacted error. Remove the token from the session when stopping early as well.

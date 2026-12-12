@@ -117,6 +117,13 @@ async function ingest() {
   return sources;
 }
 async function main() {
+  if (args.includes("--dry-run")) {
+    if (args.length !== 1) throw Error("Use pnpm pipeline --dry-run alone.");
+    preflight();
+    const { dryRun } = await import("./fixture");
+    console.log(JSON.stringify(await dryRun()));
+    return;
+  }
   const dir = join(work, "evals");
   if (args[0] === "status" || args[0] === "evals") {
     const progress =
@@ -168,7 +175,6 @@ async function main() {
   try {
     const result = await build(base, await ingest(), {
       count: 1200,
-
       model,
       refresh:
         !!from &&

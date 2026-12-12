@@ -323,7 +323,24 @@ export async function build(
     unique.push(r);
   }
   time("dedupe");
-  const shortlist = select(unique, Math.ceil(opts.count * 1.25));
+  // Preserve batch boundaries across operator pauses even if upstream stars change.
+  const previousPath = join(work, "evals", "inputs.json");
+  const previous: { id: string }[] =
+    !opts.refresh && existsSync(previousPath)
+      ? JSON.parse(read(previousPath))
+      : [];
+  const eligible = new Map(unique.map((r) => [r.s.id, r]));
+  const shortlist = previous.length
+    ? previous.map(({ id }) => {
+        const row = eligible.get(id);
+        if (!row)
+          throw Error(
+            "Exported skill is no longer eligible. Review sources and restart with --from shortlist.",
+          );
+        eligible.delete(id);
+        return row;
+      })
+    : select(unique, Math.ceil(opts.count * 1.25));
   if (shortlist.length < opts.count)
     throw Error(
       "Insufficient eligible skills: " +

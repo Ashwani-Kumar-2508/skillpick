@@ -18,3 +18,7 @@ Next task: Antigravity-first evaluation workflow and bounded optional Qwen runs.
 ## Follow-up 4. Default to Antigravity and limit optional Qwen batches
 70 Vitest cases passed. Export-only snapshot exchange, source counts, invalid requeue, confirmation and local caps tested using opaque fixtures. No real evaluations generated.
 Next task: Final full suite, isolated fixture dry run and PowerShell runbook.
+
+## Follow-up 5. Complete fixture verification and Windows operator runbook
+71 individual tests passed. Coverage core 97.33%, server 92.47%, CLI 87.96%. Real Semgrep and Gitleaks checks passed. The isolated 30-skill dry run stopped at two pending batches with zero evaluations. See BUILD_REPORT.md for release gates.
+Next task: Operator follows docs/RUN_PIPELINE.md. Do not begin M8 until completion is confirmed.
