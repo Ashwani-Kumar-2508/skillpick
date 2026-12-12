@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.env*
+*.log
+catalog/.work/*
+!catalog/.work/evals/
+catalog/.work/evals/*
+!catalog/.work/evals/done/
+catalog/build/
+*.tgz
+.wrangler/
+*.tmp

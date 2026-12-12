@@ -1,0 +1,5 @@
+{
+  "name": "@skillpick/telemetry-worker",
+  "private": true,
+  "type": "module"
+}

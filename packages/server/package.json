@@ -1,0 +1,5 @@
+{
+  "name": "@skillpick/server",
+  "private": true,
+  "type": "module"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "@piyush01singh/skillpick",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": "github:Piyush01singh/skillpick",
+  "bin": {
+    "skillpick": "dist/cli.js",
+    "skp": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "router-skill",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsup packages/cli/src/cli.ts packages/server/src/server.ts --format esm --target node20 --clean",
+    "test": "vitest run --reporter=dot",
+    "coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint packages test",
+    "pipeline": "tsx packages/pipeline/src/main.ts",
+    "benchmark": "tsx benchmarks/run.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1",
+    "@clack/prompts": "^0.11",
+    "picocolors": "^1",
+    "commander": "^13",
+    "minisearch": "^7",
+    "jsonc-parser": "^3",
+    "smol-toml": "^1",
+    "yaml": "^2",
+    "zod": "^3.25",
+    "fflate": "^0.8",
+    "proper-lockfile": "^4"
+  },
+  "optionalDependencies": {
+    "@huggingface/transformers": "^3.8.1"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "tsup": "^8",
+    "tsx": "^4",
+    "vitest": "^3.2",
+    "@vitest/coverage-v8": "^3.2",
+    "fast-check": "^4",
+    "execa": "^9",
+    "eslint": "^9",
+    "typescript-eslint": "^8",
+    "prettier": "^3",
+    "@types/node": "^22",
+    "@types/proper-lockfile": "^4",
+    "gpt-tokenizer": "^3"
+  }
+}
