@@ -3,7 +3,7 @@ import { join, resolve } from "node:path";
 import { existsSync, mkdirSync, readdirSync } from "node:fs";
 import { parse } from "yaml";
 import { z } from "zod";
-import { setTimeout as wait } from "node:timers/promises";
+import { api } from "./github";
 import { models } from "../../core/src/models";
 import { license } from "../../core/src/schema";
 import { read } from "../../core/src/store";
@@ -21,26 +21,6 @@ const pins = z.array(
     license: z.string().nullable(),
   }),
 );
-async function api(path: string) {
-  for (let i = 0; i < 4; i++) {
-    const r = await fetch("https://api.github.com/repos/" + path, {
-      redirect: "manual",
-      headers: process.env.GITHUB_TOKEN
-        ? { Authorization: "Bearer " + process.env.GITHUB_TOKEN }
-        : {},
-    });
-    if (r.ok) return r.json();
-    if (r.status !== 429 && r.status !== 403)
-      throw Error("Unavailable upstream " + r.status);
-    await wait(
-      Math.min(
-        60000,
-        1000 * 2 ** i * Number(r.headers.get("retry-after") || 1),
-      ),
-    );
-  }
-  throw Error("GitHub rate limit. Retry later with GITHUB_TOKEN.");
-}
 async function ingest() {
   const sources: Source[] = [];
   for (const pin of pins.parse(parse(read(join(base, "sources.yaml"))))) {

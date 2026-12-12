@@ -48,6 +48,7 @@ it("stdio protocol", async () => {
     expect(init.capabilities.resources).toBeDefined();
     expect((await rpc("server/discover")).capabilities.extensions).toBeTruthy();
     expect((await rpc("tools/list")).tools).toHaveLength(5);
+    p.stdin.write("{malformed\n");
     const list = await rpc("skills/list");
     expect(
       (await rpc("skills/list", { cursor: list.nextCursor })).skills,
@@ -57,6 +58,9 @@ it("stdio protocol", async () => {
     expect((await rpc("resources/read", { uri })).contents[0].text).toContain(
       "Fixture",
     );
+    const secret = "test-secret-do-not-log";
+    const privateResult = await call("find_skills", { task: secret });
+    expect(JSON.stringify(privateResult)).not.toContain(secret);
     const result = (await call("find_skills", { task: "fixture" })).content[0]
       .text;
     expect(encode(result).length).toBeLessThanOrEqual(300);

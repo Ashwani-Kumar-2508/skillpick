@@ -144,6 +144,7 @@ export async function batches(
   skills: Input[],
   mode?: string,
   generate = local,
+  fallback = templates,
 ) {
   for (const d of ["todo", "done", "source"])
     mkdirSync(join(dir, d), { recursive: true });
@@ -251,7 +252,7 @@ export async function batches(
           }
           origin[s.id] = "template";
           results.push(
-            templates(
+            fallback(
               s,
               skills.filter((x) => x.family !== s.family),
             ),

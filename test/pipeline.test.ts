@@ -1,3 +1,4 @@
+import { mock } from "./fixtures/mock";
 import { it, expect } from "vitest";
 import { join } from "node:path";
 import { readFileSync, mkdtempSync, rmSync, existsSync } from "node:fs";
@@ -27,32 +28,6 @@ it("rejects every security sample", () => {
     expect(repoSignal({ ...meta, ...flag }, 1)).toBeTruthy();
   expect(scan("plain text", "clean")).toBeUndefined();
 });
-// Opaque word-count sentinels only. No natural language evaluations.
-function mock({ batch, skills }: any) {
-  return {
-    batch,
-    results: skills.map((s: any) => {
-      const tokens = (label: string) =>
-        Array.from({ length: 10 }, (_, i) =>
-          [
-            "x",
-            "y",
-            "z",
-            "a",
-            "b",
-            s.id.replaceAll("/", "").replace("unit", ""),
-            label,
-            i,
-          ].join(" "),
-        );
-      return {
-        id: s.id,
-        should_trigger: tokens("p"),
-        should_not_trigger: tokens("n"),
-      };
-    }),
-  };
-}
 it("resumes, rejects invalid batches and combines imports with mock outputs", async () => {
   const base = mkdtempSync(join(tmpdir(), "fixture-"));
   try {
@@ -85,6 +60,7 @@ it("resumes, rejects invalid batches and combines imports with mock outputs", as
     if (!("pending" in pending)) throw Error("missing pause");
     expect(pending.pending).toBe(28);
     expect(pending.excluded.duplicate).toBe(1);
+    expect(pending.excluded["schema or license"]).toBe(30);
     const dir = join(base, ".work/evals"),
       name = "batch-001.json",
       todo = join(dir, "todo", name),

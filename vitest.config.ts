@@ -4,7 +4,15 @@ export default defineConfig({
     testTimeout: 30000,
     coverage: {
       include: ["packages/{core,cli,server}/src/**/*.ts"],
-      thresholds: { lines: 85 },
+      thresholds: {
+        lines: 85,
+        ...Object.fromEntries(
+          ["core", "cli", "server"].map((k) => [
+            "packages/" + k + "/src/**/*.ts",
+            { lines: 85 },
+          ]),
+        ),
+      },
     },
   },
 });
