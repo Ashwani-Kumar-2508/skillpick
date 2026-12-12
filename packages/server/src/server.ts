@@ -1,0 +1,269 @@
+import { Server } from "@modelcontextprotocol/sdk/server/index.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import {
+  CallToolRequestSchema,
+  ListToolsRequestSchema,
+  ReadResourceRequestSchema,
+  ListResourcesRequestSchema,
+} from "@modelcontextprotocol/sdk/types.js";
+import { z } from "zod";
+import { parse } from "yaml";
+import { join, delimiter } from "node:path";
+import { appendFileSync, existsSync, mkdirSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import { Store, home, project, sanitize } from "../../core/src/store";
+import {
+  agent,
+  type SkillRecord,
+  type ToolRecord,
+} from "../../core/src/schema";
+import { stack } from "../../core/src/router";
+const str = { type: "string" };
+const defs = [
+  ["find_skills", { task: str, context: { type: "object" } }, ["task"]],
+  ["load_skill", { id: str, light: { type: "boolean" } }, ["id"]],
+  ["read_skill_file", { id: str, path: str }, ["id", "path"]],
+  ["suggest_tools", { topic: str }, ["topic"]],
+  [
+    "skill_feedback",
+    {
+      id: str,
+      outcome: {
+        type: "string",
+        enum: ["helped", "not_helpful", "wrong_skill"],
+      },
+    },
+    ["id", "outcome"],
+  ],
+] as const;
+export const tools = defs.map(([name, properties, required]) => ({
+  name,
+  inputSchema: {
+    type: "object" as const,
+    properties,
+    required: [...required],
+    additionalProperties: false,
+  },
+}));
+export function cards(list: ToolRecord[], topic: string) {
+  const os =
+    process.platform === "win32"
+      ? "win"
+      : process.platform === "darwin"
+        ? "mac"
+        : "linux";
+  return list
+    .filter(
+      (t) =>
+        [t.name, t.id, ...t.suggest_when.asked_topics].some((w) =>
+          topic.toLowerCase().includes(w.toLowerCase()),
+        ) || !topic,
+    )
+    .slice(0, 5)
+    .map((t) => {
+      const exe = t.detect.command.split(" ")[0];
+      const found =
+        /^[\w-]+$/.test(exe) &&
+        process.env.PATH?.split(delimiter).some((dir) =>
+          (os === "win" ? [".cmd", ".exe", ".bat"] : [""]).some((ext) =>
+            existsSync(join(dir, exe + ext)),
+          ),
+        );
+      return {
+        name: t.name,
+        needs_account: t.needs_account,
+        needs_api_key: t.needs_api_key,
+        free: t.free_to_use,
+        why: t.summary,
+        install: t.install[os] || "Unsupported OS",
+        setup: t.setup_per_agent,
+        warnings: t.warnings,
+        already_installed:
+          t.id === "rtk" && found ? "Check identity with rtk gain" : !!found,
+      };
+    });
+}
+const uri = (s: SkillRecord, path = "SKILL.md") =>
+  "skill://local/" +
+  s.id +
+  "/" +
+  path.split("/").map(encodeURIComponent).join("/");
+const cache = { resultType: "complete", ttlMs: 300000, cacheScope: "public" };
+const capabilities = {
+  tools: {},
+  resources: {},
+  extensions: { "io.modelcontextprotocol/skills": {} },
+};
+export async function serve() {
+  const info = { name: "skillpick", version: "1.0.0" };
+  const server = new Server(info, { capabilities });
+  let db: Store | undefined,
+    pending: ReturnType<Store["router"]> | undefined,
+    timer: NodeJS.Timeout;
+  const store = () => (db ??= new Store());
+  function entry(s: SkillRecord) {
+    const raw = store().file(s, "SKILL.md").toString();
+    const yaml = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    return {
+      uri: uri(s),
+      frontmatter: yaml
+        ? parse(yaml[1])
+        : { name: s.name, description: s.description },
+      resources: s.files.map((f) => ({
+        uri: uri(s, f.path),
+        digest: "sha256:" + f.sha256,
+        size: f.bytes,
+      })),
+    };
+  }
+  const custom = (method: string, fn: (p: any) => any) =>
+    server.setRequestHandler(
+      z.object({
+        method: z.literal(method),
+        params: z.record(z.unknown()).optional(),
+      }),
+      (r) => fn(r.params || {}),
+    );
+  custom("server/discover", () => ({
+    serverInfo: info,
+    capabilities,
+    protocolVersions: ["2026-07-28"],
+  }));
+  custom("skills/list", (p) => {
+    const i = z.coerce
+        .number()
+        .int()
+        .nonnegative()
+        .parse(p.cursor ?? 0),
+      all = store().data.skills;
+    return {
+      ...cache,
+      skills: all.slice(i, i + 20).map(entry),
+      ...(i + 20 < all.length ? { nextCursor: String(i + 20) } : {}),
+    };
+  });
+  custom("skills/get", (p) => {
+    const s = store().data.skills.find((x) => uri(x) === p.uri);
+    if (!s) throw Error("Unknown URI");
+    return { ...cache, skill: entry(s) };
+  });
+  server.setRequestHandler(ListResourcesRequestSchema, () => ({
+    resources: [],
+  }));
+  server.setRequestHandler(ReadResourceRequestSchema, (r) => {
+    for (const s of store().data.skills)
+      for (const f of s.files)
+        if (uri(s, f.path) === r.params.uri) {
+          const bytes = store().file(s, f.path);
+          return {
+            contents: [
+              {
+                uri: r.params.uri,
+                ...(f.path.endsWith(".md")
+                  ? { text: bytes.toString(), mimeType: "text/markdown" }
+                  : { blob: bytes.toString("base64") }),
+              },
+            ],
+          };
+        }
+    throw Error("Unknown resource");
+  });
+  server.setRequestHandler(ListToolsRequestSchema, () => ({ tools }));
+  const string = z.string().min(1);
+  async function call(name: string, args: unknown) {
+    switch (name) {
+      case "find_skills": {
+        const { task, context } = z
+          .object({
+            task: string,
+            context: z
+              .object({
+                agent: agent.optional(),
+                bash: z.boolean().optional(),
+                force: string.optional(),
+              })
+              .strict()
+              .optional(),
+          })
+          .strict()
+          .parse(args);
+        clearTimeout(timer);
+        try {
+          const { router } = await (pending ??= store().router());
+          return await router.find(task, {
+            ...project(),
+            ...context,
+            stack: stack(process.cwd()),
+          });
+        } finally {
+          timer = setTimeout(async () => {
+            const old = pending;
+            pending = undefined;
+            await (await old?.catch(() => undefined))?.model?.close();
+          }, 600000);
+          timer.unref();
+        }
+      }
+      case "load_skill": {
+        const p = z
+          .object({ id: string, light: z.boolean().optional() })
+          .strict()
+          .parse(args);
+        return store().load(p.id, p.light);
+      }
+      case "read_skill_file": {
+        const p = z.object({ id: string, path: string }).strict().parse(args);
+        return sanitize(store().file(store().skill(p.id), p.path).toString());
+      }
+      case "suggest_tools":
+        return cards(
+          store().data.tools,
+          z.object({ topic: string }).strict().parse(args).topic,
+        );
+      case "skill_feedback": {
+        const p = z
+          .object({
+            id: string,
+            outcome: z.enum(["helped", "not_helpful", "wrong_skill"]),
+          })
+          .strict()
+          .parse(args);
+        store().skill(p.id);
+        mkdirSync(join(home, "logs"), { recursive: true });
+        appendFileSync(
+          join(home, "logs/feedback.jsonl"),
+          JSON.stringify(p) + "\n",
+        );
+        return { saved: true };
+      }
+      default:
+        throw Error("Unknown tool");
+    }
+  }
+  server.setRequestHandler(CallToolRequestSchema, async (r) => {
+    try {
+      return {
+        content: [
+          {
+            type: "text",
+            text: JSON.stringify(await call(r.params.name, r.params.arguments)),
+          },
+        ],
+      };
+    } catch {
+      return {
+        isError: true,
+        content: [
+          {
+            type: "text",
+            text: "Request failed. Check arguments and run skillpick doctor.",
+          },
+        ],
+      };
+    }
+  });
+  server.onerror = () => console.error("MCP transport error");
+  await server.connect(new StdioServerTransport());
+}
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url)
+  void serve();
