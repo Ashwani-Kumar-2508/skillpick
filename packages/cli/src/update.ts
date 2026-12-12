@@ -1,0 +1,88 @@
+import { join } from "node:path";
+import { mkdtempSync, existsSync, rmSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { unzipSync } from "fflate";
+import { z } from "zod";
+import { file } from "../../core/src/schema";
+import { home, atomic, Store, read } from "../../core/src/store";
+import { sha } from "../../core/src/router";
+import { transaction } from "./adapters";
+export const release =
+  "https://github.com/Piyush01singh/skillpick/releases/latest/download/";
+export function verify(dir: string) {
+  execFileSync(
+    "cosign",
+    [
+      "verify-blob",
+      "--offline",
+      "--bundle",
+      join(dir, "manifest.sig"),
+      "--certificate-identity",
+      "https://github.com/Piyush01singh/skillpick/.github/workflows/release.yml@refs/tags/v1.0.0",
+      "--certificate-oidc-issuer",
+      "https://token.actions.githubusercontent.com",
+      join(dir, "manifest.json"),
+    ],
+    { stdio: "ignore", windowsHide: true },
+  );
+}
+export function activate(bytes: Uint8Array, state = home, check = verify) {
+  return transaction(state, () => {
+    const temp = mkdtempSync(join(state, "versions-"));
+    try {
+      let size = 0;
+      const files = unzipSync(bytes, {
+        filter: (f) => {
+          size += f.originalSize;
+          if (size > 1024 ** 3) throw Error("Bundle too large");
+          return true;
+        },
+      });
+      for (const name of ["manifest.json", "manifest.sig"])
+        atomic(join(temp, name), Buffer.from(files[name]));
+      check(temp);
+      const manifest = z
+        .object({
+          version: z.literal("1.0.0"),
+          schema: z.literal(1),
+          files: z.array(file),
+        })
+        .parse(JSON.parse(read(join(temp, "manifest.json"))));
+      for (const f of manifest.files) {
+        const b = Buffer.from(files[f.path]);
+        if (b.length !== f.bytes || sha(b) !== f.sha256)
+          throw Error("Corrupt bundle");
+        atomic(join(temp, f.path), b);
+      }
+      new Store(temp);
+      const id = sha(read(join(temp, "manifest.json"))),
+        p = join(state, "current");
+      const target = join(state, "versions", id);
+      if (!existsSync(target)) {
+        mkdirSync(dirname(target), { recursive: true });
+        renameSync(temp, target);
+      }
+      if (existsSync(p) && read(p) !== id)
+        atomic(join(state, "previous"), read(p));
+      atomic(p, id);
+      return id;
+    } finally {
+      rmSync(temp, { recursive: true, force: true });
+    }
+  });
+}
+import { mkdirSync, renameSync } from "node:fs";
+import { dirname } from "node:path";
+export function rollback(state = home) {
+  return transaction(state, () => {
+    const p = join(state, "current"),
+      old = join(state, "previous"),
+      id = read(old);
+    if (!/^[0-9a-f]{64}$/.test(id)) throw Error("No valid previous version");
+    new Store(join(state, "versions", id));
+    const was = read(p);
+    atomic(p, id);
+    atomic(old, was);
+    return id;
+  });
+}

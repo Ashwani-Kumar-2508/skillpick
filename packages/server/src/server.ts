@@ -10,7 +10,7 @@ import { z } from "zod";
 import { parse } from "yaml";
 import { join, delimiter } from "node:path";
 import { appendFileSync, existsSync, mkdirSync } from "node:fs";
-import { pathToFileURL } from "node:url";
+
 import { Store, home, project, sanitize } from "../../core/src/store";
 import {
   agent,
@@ -265,5 +265,4 @@ export async function serve() {
   server.onerror = () => console.error("MCP transport error");
   await server.connect(new StdioServerTransport());
 }
-if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url)
-  void serve();
+if (/[\\/]server\.(?:ts|js)$/.test(process.argv[1] || "")) void serve();
