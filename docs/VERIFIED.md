@@ -20,3 +20,6 @@ scripts/pins.mjs queried GitHub repository metadata and HEAD via gh. 30 pins. No
 Cloudflare documents [D1 on Workers Free](https://developers.cloudflare.com/d1/platform/pricing/) and [prepared statements](https://developers.cloudflare.com/d1/worker-api/prepared-statements/). No deployment made.
 
 [Sigstore blob signing](https://docs.sigstore.dev/cosign/signing/signing_with_blobs/) supports detached bundles. [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) documents OIDC and provenance requirements. These were documentation checks only. The installed Transformers.js package declares Apache-2.0. Bundled JavaScript dependency license texts are copied into dist/THIRD-PARTY-NOTICES.
+
+## Follow-up evidence
+GitHub API metadata, license files and HEAD dates were checked for newly selected projects. See [the per-item register](VERIFICATION_GAPS.md) and [pin records](../catalog/sources.yaml). The [Gitleaks 8.30.1 release](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) Windows x64 ZIP matched d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e. Both real scanner controls passed. scripts/model-check.ps1 records the Hugging Face revisions and LFS SHA-256 values. scripts/model-check.ts forced each runtime separately and checked normalized 384-dimensional output and a finite rank score with fetch disabled.

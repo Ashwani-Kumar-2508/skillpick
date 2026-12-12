@@ -178,3 +178,45 @@
   repo: callstackincubator/agent-skills
   category: mobile
   commit: 59e9d17446a248b21d86f078fcd0bd2d36db1ca4
+- archived: false
+  license: MIT
+  owner: 139895814
+  repo: shadcn-ui/ui
+  category: vendor
+  commit: c666d3cf934de461faf5ebfb24717cf06ab3bbd5
+- archived: false
+  license: MIT
+  owner: 238572432
+  repo: K-Dense-AI/scientific-agent-skills
+  category: data
+  commit: 06ce43d059369d7e1d7c3dad9f9df57c120f9368
+- archived: false
+  license: MIT
+  owner: 137048761
+  repo: DietrichGebert/ponytail
+  category: named
+  commit: 4b36f09c2754e7663f93afe1ee8b79b684e59356
+- archived: false
+  license: MIT
+  owner: 50469282
+  repo: cathrynlavery/diagram-design
+  category: named
+  commit: bba7a08388a2a9f41c1922435d8e54347dd13c4f
+- archived: false
+  license: MIT
+  owner: 32200675
+  repo: ayghri/i-have-adhd
+  category: named
+  commit: 658a9d0ff51e087300d864d8fa3569426337f997
+- archived: false
+  license: Apache-2.0
+  owner: 53142663
+  repo: tt-a1i/archify
+  category: named
+  commit: e49d268e89f10970039b2e14975a2da39720fa73
+- archived: false
+  license: MIT
+  owner: 314135
+  repo: cloudflare/security-audit-skill
+  category: named
+  commit: b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6

@@ -222,10 +222,15 @@ export function install(
             (!config || decode(id, current) !== undefined)
           )
             throw Error("Destination already exists: " + p);
-          if (prior && !config && current !== prior.after)
+          if (prior && !config && current !== null && current !== prior.after)
             throw Error("Edited skill: " + p);
           after = config
-            ? merge(id, current || "", entry, prior?.entry)
+            ? merge(
+                id,
+                current || "",
+                entry,
+                current === null ? undefined : prior?.entry,
+              )
             : desired.get(p)!;
           files.push({
             path: p,

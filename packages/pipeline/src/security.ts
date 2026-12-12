@@ -57,6 +57,7 @@ export function inspect(dir: string, external = true) {
   let total = 0;
   function walk(rel: string) {
     for (const name of readdirSync(join(dir, rel))) {
+      if (!rel && name === ".git") continue;
       const path = rel ? rel + "/" + name : name,
         p = join(dir, path),
         stat = lstatSync(p);
@@ -87,45 +88,47 @@ export function inspect(dir: string, external = true) {
   const meta = front.parse(parse(match[1], { maxAliasCount: 0 }));
   if (meta.name !== basename(dir) || !meta.description.trim())
     throw Error("name");
-  if (external) {
-    const opts = {
-      stdio: "ignore" as const,
-      timeout: 120000,
-      windowsHide: true,
-      env: {
-        PATH: process.env.PATH,
-        SystemRoot: process.env.SystemRoot,
-        HOME: process.env.HOME,
-        USERPROFILE: process.env.USERPROFILE,
-        TEMP: process.env.TEMP,
-        SEMGREP_SEND_METRICS: "off",
-      },
-    };
-    try {
-      execFileSync("gitleaks", ["dir", "--no-banner", "--redact", dir], opts);
-    } catch {
-      throw Error("gitleaks");
-    }
-    try {
-      execFileSync(
-        "semgrep",
-        [
-          "scan",
-          "--metrics=off",
-          "--disable-version-check",
-          "--no-git-ignore",
-          "--error",
-          "--severity",
-          "ERROR",
-          "--config",
-          "catalog/semgrep.yaml",
-          dir,
-        ],
-        opts,
-      );
-    } catch {
-      throw Error("semgrep");
-    }
-  }
+  if (external) scanExternal(dir);
   return { meta, body: raw.slice(match[0].length), files };
+}
+
+export function scanExternal(dir: string) {
+  const opts = {
+    stdio: "ignore" as const,
+    timeout: 120000,
+    windowsHide: true,
+    env: {
+      PATH: process.env.PATH,
+      SystemRoot: process.env.SystemRoot,
+      HOME: process.env.HOME,
+      USERPROFILE: process.env.USERPROFILE,
+      TEMP: process.env.TEMP,
+      SEMGREP_SEND_METRICS: "off",
+    },
+  };
+  try {
+    execFileSync("gitleaks", ["dir", "--no-banner", "--redact", dir], opts);
+  } catch {
+    throw Error("gitleaks");
+  }
+  try {
+    execFileSync(
+      "semgrep",
+      [
+        "scan",
+        "--metrics=off",
+        "--disable-version-check",
+        "--no-git-ignore",
+        "--error",
+        "--severity",
+        "ERROR",
+        "--config",
+        "catalog/semgrep.yaml",
+        dir,
+      ],
+      opts,
+    );
+  } catch {
+    throw Error("semgrep");
+  }
 }

@@ -10,7 +10,7 @@ const seeds = {
     "supabase/agent-skills",
     "microsoft/azure-skills",
     "remotion-dev/skills",
-    "shadcn/ui",
+    "shadcn-ui/ui",
     "stripe/ai",
     "cloudflare/skills",
     "google-labs-code/stitch-skills",
@@ -19,6 +19,11 @@ const seeds = {
     "google-gemini/gemini-skills",
   ],
   named: [
+    "DietrichGebert/ponytail",
+    "cathrynlavery/diagram-design",
+    "ayghri/i-have-adhd",
+    "tt-a1i/archify",
+    "cloudflare/security-audit-skill",
     "obra/superpowers",
     "mattpocock/skills",
     "nextlevelbuilder/ui-ux-pro-max-skill",
@@ -26,7 +31,7 @@ const seeds = {
     "pbakaus/impeccable",
     "Leonxlnx/taste-skill",
   ],
-  data: ["K-Dense-AI/claude-scientific-skills"],
+  data: ["K-Dense-AI/scientific-agent-skills"],
   defense: [
     "mukul975/Anthropic-Cybersecurity-Skills",
     "Masriyan/Claude-Code-CyberSecurity-Skill",
@@ -34,7 +39,7 @@ const seeds = {
   popular: [
     "sickn33/agentic-awesome-skills",
     "alirezarezvani/claude-skills",
-    "sickn33/antigravity-awesome-skills",
+
     "wshobson/agents",
   ],
   framework: ["vuejs-ai/skills", "antfu/skills", "laravel/boost"],

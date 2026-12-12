@@ -260,3 +260,4 @@ Oxc|oxc-project/oxc|oxlint|oxlint
 writeFileSync("catalog/tools.yaml", stringify(tools));
 writeFileSync("docs/tool-sources.json", JSON.stringify(sources, null, 2));
 console.log(tools.length);
+await import("./priority.mjs");

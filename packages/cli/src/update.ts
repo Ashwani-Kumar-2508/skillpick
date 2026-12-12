@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { mkdtempSync, existsSync, rmSync } from "node:fs";
+import { mkdtempSync, existsSync, rmSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { unzipSync } from "fflate";
 import { z } from "zod";
@@ -78,6 +78,25 @@ export function activate(bytes: Uint8Array, state = home, check = verify) {
       if (existsSync(p) && read(p) !== id)
         atomic(join(state, "previous"), read(p));
       atomic(p, id);
+      const prev = join(state, "previous");
+      const retained = new Set([id, existsSync(prev) ? read(prev) : ""]);
+      for (const item of readdirSync(join(state, "versions"), {
+        withFileTypes: true,
+      })) {
+        if (
+          !item.isDirectory() ||
+          !/^[a-f0-9]{64}$/.test(item.name) ||
+          retained.has(item.name)
+        )
+          continue;
+        const old = join(state, "versions", item.name);
+        try {
+          if (sha(read(join(old, "manifest.json"))) === item.name)
+            rmSync(old, { recursive: true });
+        } catch {
+          console.error("Could not prune obsolete catalog");
+        }
+      }
       return id;
     } finally {
       rmSync(temp, { recursive: true, force: true });

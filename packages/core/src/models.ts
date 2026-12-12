@@ -13,12 +13,13 @@ export const names = [
 export async function models(
   dir: string,
   dist: string,
+  modes: ("cpu" | "wasm")[] = ["cpu", "wasm"],
 ): Promise<Models | undefined> {
   if (
     !names.every((n) => existsSync(join(dir, n, "onnx/model_quantized.onnx")))
   )
     return;
-  for (const mode of ["cpu", "wasm"]) {
+  for (const mode of modes) {
     let embed: any, rank: any;
     try {
       const t = await import(pathToFileURL(join(dist, mode + ".mjs")).href);

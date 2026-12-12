@@ -68,7 +68,11 @@ export function cards(list: ToolRecord[], topic: string) {
     .filter(
       (t) =>
         [t.name, t.id, ...t.suggest_when.asked_topics].some((w) =>
-          topic.toLowerCase().includes(w.toLowerCase()),
+          (
+            " " +
+            topic.toLowerCase().replace(/[^a-z0-9]+/g, " ") +
+            " "
+          ).includes(" " + w.toLowerCase().replace(/[^a-z0-9]+/g, " ") + " "),
         ) || !topic,
     )
     .slice(0, 5)
@@ -90,8 +94,14 @@ export function cards(list: ToolRecord[], topic: string) {
         install: t.install[os] || "Unsupported OS",
         setup: t.setup_per_agent,
         warnings: t.warnings,
+        verify: t.verify,
+        homepage: t.homepage,
         already_installed:
-          t.id === "rtk" && found ? "Check identity with rtk gain" : !!found,
+          exe === "manual"
+            ? "Verify in the host"
+            : t.id === "rtk" && found
+              ? "Check identity with rtk gain"
+              : !!found,
       };
     });
 }
@@ -233,6 +243,16 @@ export async function serve(
               engine: reply.engine,
               latency_ms: Date.now() - start,
             });
+          if (Buffer.byteLength(JSON.stringify(reply)) > 300) {
+            const { encode } = await import("gpt-tokenizer");
+            const compact = { ...reply, results: [...reply.results] };
+            while (
+              compact.results.length &&
+              encode(JSON.stringify(compact)).length > 300
+            )
+              compact.results.pop();
+            return compact;
+          }
           return reply;
         } finally {
           if (--active === 0) {

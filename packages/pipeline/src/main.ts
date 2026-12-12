@@ -1,3 +1,4 @@
+import { preflight } from "./preflight";
 import { execFileSync } from "node:child_process";
 import { join, resolve } from "node:path";
 import { existsSync, mkdirSync, readdirSync } from "node:fs";
@@ -51,7 +52,13 @@ async function ingest() {
         "utf8",
       );
       if (!notice.trim()) throw Error("Missing attribution");
-      const root = join(work, "repos", pin.repo, pin.commit);
+      const root = join(
+        work,
+        "repos",
+        pin.repo,
+        pin.commit,
+        pin.repo.split("/")[1],
+      );
       mkdirSync(root, { recursive: true });
       const git = (...cmd: string[]) =>
         execFileSync(
@@ -154,11 +161,11 @@ async function main() {
       : undefined;
   if (args[0] === "evals" && !mode)
     throw Error("Specify --local or --template");
-  for (const cmd of ["gitleaks", "semgrep"])
-    execFileSync(cmd, [cmd === "gitleaks" ? "version" : "--version"], {
-      stdio: "ignore",
-      windowsHide: true,
-    });
+  preflight();
+  if (args[0] === "preflight") {
+    console.log("Semgrep CE and Gitleaks ready.");
+    return;
+  }
   const model = await models(join(base, "models"), resolve("dist"));
   if (!model) console.error("No usable local models. Keyword-only build.");
   try {

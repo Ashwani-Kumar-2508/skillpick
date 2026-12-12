@@ -1,0 +1,190 @@
+- repo: anthropics/claude-plugins-official
+  last: 2026-12-11T16:27:58Z
+  name: Ralph Loop
+  id: ralph-loop
+  license: Apache-2.0
+  summary: Run coding iterations with explicit stop conditions.
+  install: claude plugin install ralph-loop@claude-plugins-official
+  verify: claude plugin list
+  host: claude-code
+  warning: Never enable unattended loops or paid inference.
+- repo: gemini-cli-extensions/conductor
+  last: 2026-09-01T22:58:24Z
+  name: Conductor
+  id: conductor
+  license: Apache-2.0
+  summary: Organize project context and track work in Gemini CLI.
+  install: gemini extensions install https://github.com/gemini-cli-extensions/conductor
+  verify: gemini extensions list
+  host: gemini-cli
+  warning: Check extension permissions.
+- repo: google/elephant-goldfish-model
+  last: 2026-12-11T22:31:10Z
+  name: EGM
+  id: egm
+  license: Apache-2.0
+  summary: Review documents with fresh context using Elephant Goldfish Model.
+  install: agy plugin install https://github.com/google/elephant-goldfish-model
+  verify: agy plugin list
+  host: antigravity
+  warning: Review bundled permissions before enabling.
+- repo: git/git
+  last: 2026-12-10T01:45:11Z
+  name: Git
+  id: git
+  license: GPL-2.0-only
+  summary: Compare local revisions.
+  install: brew install git
+  verify: git --version
+  host: ""
+  warning: ""
+- repo: modelcontextprotocol/servers
+  last: 2026-12-11T07:52:52Z
+  name: Filesystem
+  id: mcp-server-filesystem
+  license: MIT AND Apache-2.0
+  summary: Expose one approved directory to an MCP client.
+  install: npm install -g @modelcontextprotocol/server-filesystem
+  verify: npm list -g @modelcontextprotocol/server-filesystem
+  host: ""
+  warning: Use an isolated directory. This server can change files.
+- repo: supabase/cli
+  last: 2026-12-11T21:52:07Z
+  name: Supabase
+  id: supabase
+  license: MIT
+  summary: Run a local Supabase project.
+  install: npm install -D supabase
+  verify: npm exec --offline -- supabase --version
+  host: ""
+  warning: Requires a container engine. Hosted projects require login.
+- repo: postgres/postgres
+  last: 2026-12-11T22:16:28Z
+  name: Postgres
+  id: psql
+  license: PostgreSQL
+  summary: Query local PostgreSQL databases.
+  install: brew install libpq
+  verify: psql --version
+  host: ""
+  warning: Add the libpq bin directory to PATH if unlinked.
+- repo: aws/aws-cli
+  last: 2026-12-12T00:26:29Z
+  name: AWS
+  id: aws
+  license: Apache-2.0
+  summary: Inspect AWS CLI command help and local settings.
+  install: brew install awscli
+  verify: aws --version
+  host: ""
+  warning: Online operations require authentication and may incur charges.
+- repo: hashicorp/terraform
+  last: 2026-12-08T14:01:36Z
+  name: Terraform
+  id: terraform
+  license: BUSL-1.1
+  summary: Format and validate local Terraform configuration.
+  install: brew install hashicorp/tap/terraform
+  verify: terraform version
+  host: ""
+  warning: Check BUSL restrictions. Cloud resources may cost money.
+- repo: DataDog/datadog-ci
+  last: 2026-12-11T20:15:39Z
+  name: Datadog
+  id: datadog-ci
+  license: Apache-2.0
+  summary: Inspect Datadog CI options locally.
+  install: npm install -g @datadog/datadog-ci
+  verify: datadog-ci --version
+  host: ""
+  warning: Use local commands only. Hosted features may require payment.
+- repo: PostHog/hog
+  last: 2026-12-12T03:40:58Z
+  name: PostHog
+  id: hog
+  license: MIT
+  summary: Manage PostHog project settings and analytics.
+  install: npm install -g hog
+  verify: hog --version
+  host: ""
+  warning: Use hog setup and stay within free quotas.
+- repo: slackapi/slack-cli
+  last: 2026-12-12T00:08:35Z
+  name: Slack
+  id: slack
+  license: Apache-2.0
+  summary: Develop Slack apps with the official CLI.
+  install: https://docs.slack.dev/tools/slack-cli/
+  verify: slack version
+  host: ""
+  warning: Check workspace permissions.
+- repo: stripe/stripe-cli
+  last: 2026-12-11T23:35:12Z
+  name: Stripe
+  id: stripe
+  license: Apache-2.0
+  summary: Work with Stripe test-mode events.
+  install: npm install -g @stripe/cli
+  verify: stripe version
+  host: ""
+  warning: Use stripe login in a sandbox only.
+- repo: snyk/cli
+  last: 2026-12-11T22:18:14Z
+  name: Snyk
+  id: snyk
+  license: Apache-2.0
+  summary: Check project dependency health on the free tier.
+  install: npm install -g snyk
+  verify: snyk --version
+  host: ""
+  warning: Authentication required for hosted analysis. Check data sharing.
+- repo: huggingface/huggingface_hub
+  last: 2026-12-11T13:32:22Z
+  name: Hugging Face
+  id: hf
+  license: Apache-2.0
+  summary: Inspect public Hub repositories and local caches.
+  install: pipx install huggingface_hub
+  verify: hf version
+  host: ""
+  warning: Gated repositories require authorization.
+- repo: googleworkspace/cli
+  last: 2026-11-24T21:29:50Z
+  name: Google Drive
+  id: gws
+  license: Apache-2.0
+  summary: Access Google Drive through the Workspace CLI.
+  install: npm install -g @googleworkspace/cli
+  verify: gws --version
+  host: ""
+  warning: Authorize only required OAuth scopes.
+- repo: atlassian/atlassian-mcp-server
+  last: 2026-11-30T21:40:05Z
+  name: Jira
+  id: jira
+  license: Apache-2.0
+  summary: Connect to Jira through Atlassian MCP.
+  install: https://mcp.atlassian.com/v2/mcp
+  verify: codex mcp list
+  host: codex
+  warning: Use OAuth with limited permissions.
+- repo: linear/linear
+  last: 2026-12-10T15:07:45Z
+  name: Linear
+  id: linear
+  license: MIT
+  summary: Read issue data through the Linear MCP service.
+  install: https://mcp.linear.app/mcp/readonly
+  verify: codex mcp list
+  host: codex
+  warning: Read-only endpoint. Hosted terms differ from SDK license.
+- repo: figma/mcp-server-guide
+  last: 2026-12-11T13:23:49Z
+  name: Figma
+  id: figma
+  license: Proprietary
+  summary: Read design context through Figma MCP.
+  install: https://mcp.figma.com/mcp
+  verify: codex mcp list
+  host: codex
+  warning: Starter seats have rate limits. Use free reading features only.

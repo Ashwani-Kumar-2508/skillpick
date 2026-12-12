@@ -10,3 +10,7 @@ Next task: Check GitHub Actions across all nine jobs.
 ## Follow-up 2. Keep all CI matrix results visible
 GitHub Actions run 49009496493 passed all nine Windows, macOS and Ubuntu jobs with Node 20, 22 and 24. Added a job timeout and disabled fail-fast to retain diagnostics for every platform. Matrix assertion passed.
 Next task: Close verification and tool coverage gaps, including scanner preflight.
+
+## Follow-up 3. Verify tools, sources, offline encoders and mandatory scanner preflight
+57 tests passed. Semgrep 1.188.0 and Gitleaks 8.30.1 passed temporary scanner controls. CPU and WASM retrieval smoke tests passed. See docs/VERIFICATION_GAPS.md for remaining dependencies. Gitleaks is in catalog/.work/scanner-check only.
+Next task: Antigravity-first evaluation workflow and bounded optional Qwen runs.

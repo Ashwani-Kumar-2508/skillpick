@@ -59,3 +59,9 @@ skillpick doctor
 ```
 
 If either binary name is already in use, avoid overwriting it. For the unpublished checkout, use the build and fixture instructions in [README](README.md).
+
+## Follow-up verification
+
+The current [gap register](docs/VERIFICATION_GAPS.md) supersedes the original M5 and M7 gap lists above. Restored 19 of the 22 substitutions. CodeRabbit, Mobbin and Brave Search remain excluded. The 80 records include alternatives. Hosted Figma and Linear use public vendor maintenance proxies. EGM is interpreted as Google's Elephant Goldfish Model and Conductor as the Gemini extension. There are 37 source pins. Unslop remains ambiguous.
+
+Semgrep CE 1.188.0 and SHA-256 verified Gitleaks 8.30.1 passed the isolated scanner controls. Gitleaks is available only in an ignored workspace scratch directory unless separately installed. Both pinned retrieval encoders produced valid output with network disabled on native ONNX and WASM. No real skill ingestion, evaluation generation or publication occurred. The benchmark command now uses the built router. Production acceptance checks are separate from fixture tests.

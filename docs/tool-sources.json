@@ -1,4 +1,99 @@
 {
+  "ralph-loop": {
+    "repo": "anthropics/claude-plugins-official",
+    "last": "2026-12-11T16:27:58Z",
+    "install": "claude plugin install ralph-loop@claude-plugins-official"
+  },
+  "conductor": {
+    "repo": "gemini-cli-extensions/conductor",
+    "last": "2026-09-01T22:58:24Z",
+    "install": "gemini extensions install https://github.com/gemini-cli-extensions/conductor"
+  },
+  "egm": {
+    "repo": "google/elephant-goldfish-model",
+    "last": "2026-12-11T22:31:10Z",
+    "install": "agy plugin install https://github.com/google/elephant-goldfish-model"
+  },
+  "git": {
+    "repo": "git/git",
+    "last": "2026-12-10T01:45:11Z",
+    "install": "brew install git"
+  },
+  "mcp-server-filesystem": {
+    "repo": "modelcontextprotocol/servers",
+    "last": "2026-12-11T07:52:52Z",
+    "install": "npm install -g @modelcontextprotocol/server-filesystem"
+  },
+  "supabase": {
+    "repo": "supabase/cli",
+    "last": "2026-12-11T21:52:07Z",
+    "install": "npm install -D supabase"
+  },
+  "psql": {
+    "repo": "postgres/postgres",
+    "last": "2026-12-11T22:16:28Z",
+    "install": "brew install libpq"
+  },
+  "aws": {
+    "repo": "aws/aws-cli",
+    "last": "2026-12-12T00:26:29Z",
+    "install": "brew install awscli"
+  },
+  "terraform": {
+    "repo": "hashicorp/terraform",
+    "last": "2026-12-08T14:01:36Z",
+    "install": "brew install hashicorp/tap/terraform"
+  },
+  "datadog-ci": {
+    "repo": "DataDog/datadog-ci",
+    "last": "2026-12-11T20:15:39Z",
+    "install": "npm install -g @datadog/datadog-ci"
+  },
+  "hog": {
+    "repo": "PostHog/hog",
+    "last": "2026-12-12T03:40:58Z",
+    "install": "npm install -g hog"
+  },
+  "slack": {
+    "repo": "slackapi/slack-cli",
+    "last": "2026-12-12T00:08:35Z",
+    "install": "https://docs.slack.dev/tools/slack-cli/"
+  },
+  "stripe": {
+    "repo": "stripe/stripe-cli",
+    "last": "2026-12-11T23:35:12Z",
+    "install": "npm install -g @stripe/cli"
+  },
+  "snyk": {
+    "repo": "snyk/cli",
+    "last": "2026-12-11T22:18:14Z",
+    "install": "npm install -g snyk"
+  },
+  "hf": {
+    "repo": "huggingface/huggingface_hub",
+    "last": "2026-12-11T13:32:22Z",
+    "install": "pipx install huggingface_hub"
+  },
+  "gws": {
+    "repo": "googleworkspace/cli",
+    "last": "2026-11-24T21:29:50Z",
+    "install": "npm install -g @googleworkspace/cli"
+  },
+  "jira": {
+    "repo": "atlassian/atlassian-mcp-server",
+    "last": "2026-11-30T21:40:05Z",
+    "install": "codex mcp add jira --url https://mcp.atlassian.com/v2/mcp"
+  },
+  "linear": {
+    "repo": "linear/linear",
+    "last": "2026-12-10T15:07:45Z",
+    "install": "codex mcp add linear --url https://mcp.linear.app/mcp/readonly"
+  },
+  "figma": {
+    "repo": "figma/mcp-server-guide",
+    "last": "2026-12-11T13:23:49Z",
+    "install": "codex mcp add figma --url https://mcp.figma.com/mcp"
+  },
   "gh": {
     "repo": "cli/cli",
     "last": "2026-12-10T17:45:27Z",
@@ -298,100 +393,5 @@
     "repo": "prometheus/prometheus",
     "last": "2026-12-11T15:03:50Z",
     "install": "brew install prometheus"
-  },
-  "loki": {
-    "repo": "grafana/loki",
-    "last": "2026-12-11T22:42:42Z",
-    "install": "brew install loki"
-  },
-  "zig": {
-    "repo": "ziglang/zig",
-    "last": "2026-12-09T17:41:02Z",
-    "install": "brew install zig"
-  },
-  "go": {
-    "repo": "golang/go",
-    "last": "2026-12-12T00:23:03Z",
-    "install": "brew install go"
-  },
-  "rustup": {
-    "repo": "rust-lang/rustup",
-    "last": "2026-12-12T08:47:16Z",
-    "install": "brew install rustup"
-  },
-  "php": {
-    "repo": "php/php-src",
-    "last": "2026-12-12T17:22:28Z",
-    "install": "brew install php"
-  },
-  "composer": {
-    "repo": "composer/composer",
-    "last": "2026-12-11T20:52:50Z",
-    "install": "brew install composer"
-  },
-  "gradle": {
-    "repo": "gradle/gradle",
-    "last": "2026-12-11T18:59:56Z",
-    "install": "brew install gradle"
-  },
-  "mvn": {
-    "repo": "apache/maven",
-    "last": "2026-12-11T09:49:00Z",
-    "install": "brew install maven"
-  },
-  "tmux": {
-    "repo": "tmux/tmux",
-    "last": "2026-12-12T04:13:39Z",
-    "install": "brew install tmux"
-  },
-  "vim": {
-    "repo": "vim/vim",
-    "last": "2026-12-10T20:58:12Z",
-    "install": "brew install vim"
-  },
-  "zoxide": {
-    "repo": "ajeetdsouza/zoxide",
-    "last": "2026-12-03T10:14:44Z",
-    "install": "brew install zoxide"
-  },
-  "starship": {
-    "repo": "starship/starship",
-    "last": "2026-12-09T20:04:49Z",
-    "install": "brew install starship"
-  },
-  "difft": {
-    "repo": "Wilfred/difftastic",
-    "last": "2026-12-03T11:31:51Z",
-    "install": "brew install difftastic"
-  },
-  "delta": {
-    "repo": "dandavison/delta",
-    "last": "2026-12-10T03:43:00Z",
-    "install": "brew install git-delta"
-  },
-  "lazygit": {
-    "repo": "jesseduffield/lazygit",
-    "last": "2026-12-12T15:21:01Z",
-    "install": "brew install lazygit"
-  },
-  "watchexec": {
-    "repo": "watchexec/watchexec",
-    "last": "2026-12-12T07:33:45Z",
-    "install": "brew install watchexec"
-  },
-  "hyperfine": {
-    "repo": "sharkdp/hyperfine",
-    "last": "2026-10-12T08:33:47Z",
-    "install": "brew install hyperfine"
-  },
-  "just": {
-    "repo": "casey/just",
-    "last": "2026-12-10T23:28:40Z",
-    "install": "brew install just"
-  },
-  "task": {
-    "repo": "go-task/task",
-    "last": "2026-12-10T18:31:20Z",
-    "install": "brew install go-task"
   }
 }
