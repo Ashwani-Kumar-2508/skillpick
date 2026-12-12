@@ -47,11 +47,11 @@ Cached files with matching digests are reused offline. An invalid download does 
 
 ### Source pins
 
-Each entry in catalog/sources.yaml must identify a public repository, numeric owner ID, allowed license and category. The commit field accepts a full SHA, short hash, tag or branch name. Quote numeric-looking tags. Preflight checks refs via GitHub and atomically writes resolved 40-character commit SHAs back to the same file. Review changes with `git diff -- catalog/sources.yaml`. Unavailable repositories, unsupported 64-character object IDs, changed ownership and disallowed licenses are skipped with a warning. Correct the named entry and retry if needed. A malformed YAML document, invalid credentials, exhausted API quota or no eligible repositories stops the run. Never shorten a 64-character object ID to 40 characters.
+Each entry in catalog/sources.yaml must identify a public repository, numeric owner ID and category. The commit field accepts a full SHA, short hash, tag or branch name. Quote numeric-looking tags. Preflight checks refs via GitHub and atomically writes resolved 40-character commit SHAs back to the same file. Review changes with `git diff -- catalog/sources.yaml`. Unavailable repositories, unsupported 64-character object IDs, forks and changed ownership are skipped with a warning. Missing, unclear or non-allow-listed licenses produce [link-only entries](SECURITY.md). See [candidate counts by category](CANDIDATES.md) for the pinned inventory. Eligibility is measured after validation and exact file deduplication. A malformed YAML document, invalid credentials, exhausted API quota or no eligible repositories stops the run. Never shorten a 64-character object ID to 40 characters.
 
 ## 3. Run pnpm pipeline
 
-This is the first real ingestion command. It reads GitHub metadata, checks pinned repositories and scans eligible skill directories. The initial pass can take hours. It pauses when external results are needed.
+This is the first real ingestion command. It reads GitHub metadata, checks pinned repositories and scans eligible skill directories. The initial pass can take hours. The first build under this policy uses a fresh catalog/.work/pinned-repos cache with Git long paths enabled and automatic CRLF conversion disabled for reproducible file hashes. Allow disk space for another checkout. Windows may require Developer Mode for repositories containing symlinks. Old records are ignored. It pauses when external results are needed.
 
 ```powershell
 pnpm.cmd pipeline
@@ -59,7 +59,7 @@ if ($LASTEXITCODE) { throw 'Check the reported pipeline error.' }
 pnpm.cmd pipeline status
 ```
 
-Re-run the same command after an interruption. If fewer than 1,200 eligible skills remain, add verified license-allowed sources and use `pnpm.cmd pipeline --from validate`. Never disable the scanners to fill a quota. The export preserves batch order across resumes. If the shortlist must change, back up the previous eval directory outside the repository before restarting with `--from shortlist`.
+Re-run the same command after an interruption. If fewer than 1,200 remain, the command prints a category shortfall table and exits successfully before export. Stop here and check `catalog/build/EXCLUSIONS_SAMPLE.md`. Add original sources in the deficient categories and use `pnpm.cmd pipeline --from validate`. For an isolated shortfall test use `pnpm.cmd pipeline --dry-run --allow-short`. Without `--dry-run`, `--allow-short` processes real sources and permits a reduced test catalog. Never release one. Never disable the scanners to fill a quota. The export preserves batch order across resumes. If the shortlist must change, back up the previous eval directory outside the repository before restarting with `--from shortlist`.
 
 ## 4. Use Antigravity first
 

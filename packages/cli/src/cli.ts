@@ -11,7 +11,15 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { zipSync } from "fflate";
-import { Store, project, home, atomic, dist, read } from "../../core/src/store";
+import {
+  Store,
+  project,
+  home,
+  atomic,
+  dist,
+  read,
+  researchEnabled,
+} from "../../core/src/store";
 import { agent, agents } from "../../core/src/schema";
 import { stack, sha } from "../../core/src/router";
 import { serve, cards } from "../../server/src/server";
@@ -144,13 +152,26 @@ export async function run(argv: string[]) {
     }
   });
   function resolveSkill(db: Store, name: string) {
-    const found = db.data.skills.filter(
-      (s) => s.id === name || s.name === name,
-    );
+    const found = db.visible().filter((s) => s.id === name || s.name === name);
     if (found.length !== 1) throw Error("Unknown or ambiguous skill");
     return found[0];
   }
-  for (const cmd of ["init", "pin", "unpin", "off", "use", "list"])
+  cli.command("pack <action> <name>").action((action, name) => {
+    if (
+      name !== "security-research" ||
+      !["enable", "disable", "status"].includes(action)
+    )
+      throw Error("Use pack enable, disable or status security-research");
+    const flag = join(home, "security-research.enabled");
+    if (action === "enable") atomic(flag, "enabled");
+    if (action === "disable") rmSync(flag, { force: true });
+    print({ pack: name, enabled: researchEnabled() });
+  });
+  cli.command("use <skill>").action(async (name) => {
+    const db = new Store();
+    print(await db.loadSkill(resolveSkill(db, name).id));
+  });
+  for (const cmd of ["init", "pin", "unpin", "off", "list"])
     cli
       .command(cmd + (["init", "list"].includes(cmd) ? "" : " <skill>"))
       .action((name: string) =>
@@ -169,10 +190,7 @@ export async function run(argv: string[]) {
           if (cmd !== "init") {
             const db = new Store(),
               s = resolveSkill(db, name);
-            if (cmd === "use") {
-              print(db.load(s.id));
-              return;
-            }
+
             data.pinned = data.pinned.filter((x) => x !== s.id);
             data.blocked = data.blocked.filter((x) => x !== s.id);
             if (cmd === "pin") data.pinned.push(s.id);
@@ -198,11 +216,13 @@ export async function run(argv: string[]) {
   cli
     .command("export <skill>")
     .option("--format <format>", "prompt or zip", "prompt")
-    .action((name, o) => {
+    .action(async (name, o) => {
       const db = new Store(),
         s = resolveSkill(db, name);
-      if (o.format === "prompt") print(db.load(s.id).body);
-      else if (o.format === "zip") {
+      if (o.format === "prompt") {
+        const item = await db.loadSkill(s.id);
+        print(s.tier === "standard" ? item.body : item);
+      } else if (o.format === "zip") {
         const p = s.name + ".zip";
         if (existsSync(p)) throw Error("File exists");
         atomic(

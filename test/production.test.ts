@@ -113,7 +113,9 @@ it("rejects production builds without explicit keyword-only consent", async () =
   );
   await expect(
     build(dir, [], { count: 1200, keywordOnly: true }),
-  ).rejects.toThrow("Insufficient eligible");
+  ).resolves.toMatchObject({
+    shortfall: expect.stringContaining("Eligible 0 of 1200"),
+  });
 });
 it.each(["feature/v2", "v2.3.4", "ab12cd3", "0123456"])(
   "resolves %s using authenticated GitHub and preserves YAML comments",

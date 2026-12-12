@@ -23,7 +23,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download "$GITHUB_REF_NAME" --pattern catalog-input.zip
-          unzip -q catalog-input.zip -d catalog/build
+          unzip -oq catalog-input.zip -d catalog/build
           pnpm exec tsx scripts/release.ts prepare
           pnpm benchmark
       - uses: sigstore/cosign-installer@v3

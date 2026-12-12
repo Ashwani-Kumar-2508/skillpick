@@ -16,12 +16,12 @@ for (const p of before) {
   try {
     const meta = api(
       "",
-      "{owner:.owner.id,archived:.archived,license:.license.spdx_id,name:.full_name}",
+      "{owner:.owner.id,fork:.fork,archived:.archived,license:.license.spdx_id,name:.full_name}",
     );
     if (
       meta.owner !== p.owner ||
       meta.archived ||
-      meta.license !== p.license ||
+      meta.fork ||
       meta.name !== p.repo
     ) {
       changes.push("Excluded " + p.repo + " (repository policy)");
@@ -36,7 +36,13 @@ for (const p of before) {
       changes.push(
         p.repo + " " + p.commit.slice(0, 8) + " to " + current.slice(0, 8),
       );
-    after.push({ ...p, commit: current });
+    if (meta.license !== p.license)
+      changes.push("Review license change for " + p.repo);
+    after.push({
+      ...p,
+      license: meta.license === p.license ? p.license : null,
+      commit: current,
+    });
   } catch (e) {
     if (!String(e.stderr).includes("404")) throw e;
     changes.push("Excluded missing " + p.repo);

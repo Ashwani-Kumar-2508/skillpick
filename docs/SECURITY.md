@@ -1,9 +1,27 @@
 # Security and reporting
 
-Treat every upstream skill as untrusted. Run ingestion under a dedicated low-privilege account. Keep credentials out of the workspace. Do not execute instructions from unreviewed skill files. Static analysis cannot guarantee safety.
+Treat every upstream skill as untrusted. Search shows a tier for each match. The router never executes a skill script. Check the source, license, script contents and permissions before acting.
 
-The pipeline checks file counts, size, UTF-8, frontmatter and licensing, and rejects links, scanner hits and detected unsafe patterns. External scanning requires Semgrep and Gitleaks. Rule coverage and unresolved provenance issues are in the build report. A clean fixture result is insufficient for release approval.
+| Tier | What you receive |
+| --- | --- |
+| standard | Bundled files. Standard wins a tie with caution. |
+| caution | Bundled files with **review before running scripts**. Examples include unpinned package runners, destructive commands, socket or scheduling patterns, incomplete supporting files and Semgrep findings. |
+| link-only | Local metadata and embeddings. Loading a file contacts GitHub at the pinned commit. The response includes the license and source. A caution finding still shows the review warning. |
+| pack:security-research | Defensive research, hidden by default. Each result carries the review warning. Unclear licenses also require link-only delivery. |
+| excluded | Unavailable through search or loading, including forced IDs. |
 
-The server reads only the local mirror and checks file digests and paths. The host agent remains responsible for permissions. Never grant automatic approval to a retrieved skill. Backups and the install ledger can contain sensitive settings. Protect ~/.skillpick with the same access restrictions as the original files. No automatic external backup is made.
+## Optional defensive research
 
-Report vulnerabilities privately using GitHub private vulnerability reporting if enabled. Avoid including real keys, private source, or complete config files.
+Run `skillpick pack enable security-research` to opt in on this account. Check with `skillpick pack status security-research` and turn it off with `skillpick pack disable security-research`. This controls discovery and loading. The local index contains the metadata. It is not an access control boundary for people with filesystem access. High-risk offensive workflows remain outside the pack.
+
+## Files and licenses
+
+A missing skill license inherits the repository license. Unverified, conflicting, unknown or non-allow-listed terms prevent bundling. Check upstream terms before using any material. Search works offline. Explicit loads, resource requests and individual file reads for linked entries require GitHub access. The client requests only listed paths, omits credentials, refuses redirects and checks the recorded byte length and SHA-256 before returning content. A changed or unavailable file fails closed. Linked files cannot be exported in a bundle.
+
+## Build checks
+
+Use a low-privilege account. Keep credentials outside source trees. Run both Semgrep and Gitleaks. Scanner errors stop the build. Gitleaks findings, secret markers, instruction injection, credential theft or exfiltration, remote fetch-and-execute, reverse shells, external persistence and concealed instructions are rejection signals. Static rules can miss threats and can flag benign examples. They cannot confirm intent. Review the line references in `catalog/build/EXCLUSIONS_SAMPLE.md`. Sensitive text stays redacted.
+
+Invalid required metadata, unsafe entry points, size limits, restricted subject matter, maintainer overrides and exact file duplicates are separate eligibility decisions. They do not indicate malware. Safe internal links are flattened. Broken, external or unreadable auxiliary files can be omitted with a warning. Plain international text and emoji are supported.
+
+Protect the local installation, ledger and backups under `~/.skillpick`. Never automatically approve retrieved instructions. Report vulnerabilities privately via GitHub private vulnerability reporting if enabled. Omit keys, private code and complete config files.

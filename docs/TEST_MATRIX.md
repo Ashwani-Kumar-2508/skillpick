@@ -1,6 +1,6 @@
 # Test matrix
 
-Sections 19 and 20 of the build brief. The initial audit found 20 Vitest cases. The audit reached 52 cases. The final suite has 93 passing individual cases, counting each parameterized example once. Multiple rows may use one case. Paths are relative to the repository root. Hardware, permission and network faults use controlled simulations. No real evals are generated.
+Sections 19 and 20 of the build brief. The initial audit found 20 Vitest cases. The audit reached 52 cases. The final suite has 115 passing individual cases, counting each parameterized example once. Multiple rows may use one case. Paths are relative to the repository root. Hardware, permission and network faults use controlled simulations. No real evals are generated.
 
 | Area | Requirement | Test file | Test name |
 | --- | --- | --- | --- |
@@ -81,7 +81,7 @@ Sections 19 and 20 of the build brief. The initial audit found 20 Vitest cases. 
 | 20.2 | Byte-identical install and uninstall property | test/audit.test.ts | round trips arbitrary unrelated JSONC byte for byte |
 | 20.2 | Traversal property | test/audit.test.ts | blocks encoded and platform-specific path variants |
 | 20.2 | Deterministic ranking property | test/router.test.ts | deterministic and cached |
-| 20.3 | Defanged rule samples and clean control | test/pipeline.test.ts | rejects every security sample |
+| 20.3 | Defanged rule samples and clean control | test/pipeline.test.ts | detects every security sample |
 | 20.3 | Injection neutralized at load | test/audit.test.ts | neutralizes injection in a hash-valid mirrored skill |
 | 20.4 | 30 inputs, under five minutes, mock LLM, exclusions, exact count, import, requeue, resume | test/pipeline.test.ts | resumes, rejects invalid batches and combines imports with mock outputs |
 | 20.5 | Stdio tools, extension methods, validation, stdout and response budget | test/server.test.ts | stdio protocol |
@@ -116,6 +116,23 @@ Sections 19 and 20 of the build brief. The initial audit found 20 Vitest cases. 
 ## Production preflight regressions
 
 The 22 cases in test/production.test.ts check download and cache integrity, native runtime failures, explicit keyword-only consent, authenticated GitHub resolution and atomic YAML edits, invalid or inaccessible repositories, and the first-blocker checklist. test/preflight.test.ts checks the CLI scanner failure path without ingestion.
+
+## Inclusion tests
+
+All cases below are in `test/tiers.test.ts`.
+
+| Behavior | Test |
+| --- | --- |
+| Ranking and discovery | ranks equal standard results before caution and returns link-only without fetching |
+| Hidden and excluded items | gates cached, forced and direct access on current pack opt-in |
+| Persistent opt-in | persists pack enable and disable across CLI processes |
+| Link integrity | fetches only declared pinned files and verifies their size and digest |
+| 13 marker fixtures | applies inclusion policy to {rule name} |
+| Ambiguous patterns | separates outside persistence and credential theft from ambiguous mentions |
+| Files and YAML | flattens internal links and skips escaped links and invalid support files |
+| Shortfall, ids and licensing | builds a short fixture with inherited and unclear licenses, collisions and a redacted rejection |
+| Unicode | accepts international names and preserves repaired main files |
+| License precedence | keeps uncertain pack licenses linked even when the pack is enabled |
 
 ## Operator-only gates
 

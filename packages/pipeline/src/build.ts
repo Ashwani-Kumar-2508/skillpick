@@ -7,22 +7,24 @@ import {
   renameSync,
   rmSync,
 } from "node:fs";
-import { join, basename, relative, dirname } from "node:path";
+import { join, basename, relative } from "node:path";
 import { encode, decode } from "gpt-tokenizer";
 import { parse } from "yaml";
 import { atomic, read, guarded } from "../../core/src/store";
 import {
   agents,
   skill,
-  license,
   catalog,
   tool,
   type SkillRecord,
 } from "../../core/src/schema";
-import { sha, index, Router, cosine } from "../../core/src/router";
+import { sha, index, Router } from "../../core/src/router";
 import type { Models } from "../../core/src/models";
-import { inspect } from "./security";
 import { explain } from "./sources";
+import { classifyTier, Samples, shortfall } from "./inclusion";
+import { linked, priority } from "../../core/src/tiers";
+import { inspect, Rejected, ScannerFailure, localTarget } from "./security";
+
 import { modelFiles } from "./model-cache";
 import { names } from "../../core/src/models";
 import { batches, local } from "./evals";
@@ -40,6 +42,7 @@ export const quotas = {
 };
 export interface Source {
   notice?: string;
+  forceLink?: boolean;
   repo: string;
   category: string;
   commit: string;
@@ -51,7 +54,10 @@ export interface Source {
 type Row = { s: SkillRecord; dir: string; body: string; score: number };
 function select(rows: Row[], count: number) {
   const sorted = rows.sort(
-    (a, b) => b.score - a.score || a.s.id.localeCompare(b.s.id),
+    (a, b) =>
+      b.score - a.score ||
+      priority(a.s) - priority(b.s) ||
+      a.s.id.localeCompare(b.s.id),
   );
   const picked = new Set<Row>();
   for (const [cat, n] of Object.entries(quotas))
@@ -110,6 +116,7 @@ export async function build(
     count: number;
     fixture?: boolean;
     keywordOnly?: boolean;
+    allowShort?: boolean;
     mode?: string;
     generate?: typeof local;
     model?: Models;
@@ -123,7 +130,7 @@ export async function build(
     );
   const work = join(base, ".work"),
     out = join(base, "build.tmp"),
-    check = join(work, "records.jsonl");
+    check = join(work, "tier-records.jsonl");
   mkdirSync(work, { recursive: true });
   const timers: Record<string, number> = {},
     excluded: Record<string, number> = {};
@@ -140,7 +147,9 @@ export async function build(
     for (const line of read(check).split("\n"))
       if (line)
         try {
-          const row = skill.parse(JSON.parse(line));
+          const parsed = JSON.parse(line);
+          if (!parsed.tier) continue;
+          const row = skill.parse(parsed);
           cache.set(row.source.commit + row.source.path, row);
         } catch {
           continue;
@@ -148,7 +157,8 @@ export async function build(
   const overrides = existsSync(join(base, "overrides.yaml"))
     ? parse(read(join(base, "overrides.yaml")))
     : {};
-  const rows: Row[] = [],
+  const samples = new Samples(),
+    rows: Row[] = [],
     seen = new Set<string>();
   let examined = 0;
   const all = sources.flatMap((src) =>
@@ -156,33 +166,24 @@ export async function build(
   );
   for (const { src, dir } of all) {
     const path = relative(src.root, dir).replaceAll("\\", "/") || ".";
-    const id = src.repo + "/" + basename(dir);
+    const baseId = src.repo + "/" + basename(dir);
+    const id = seen.has(baseId)
+      ? baseId + "-" + sha(path).slice(0, 12)
+      : baseId;
     try {
       if (overrides[id]?.exclude) throw Error("override");
-      const lic = license.parse(src.license);
-      if (!opts.fixture) {
-        if (!src.notice) throw Error("license");
-        for (
-          let current = dir;
-          current !== src.root;
-          current = dirname(current)
-        ) {
-          for (const file of readdirSync(current).filter((x) =>
-            /^licen[sc]e(?:$|\.)/i.test(x),
-          )) {
-            if (read(guarded(current, file)).trim() !== src.notice.trim())
-              throw Error("nested-license");
-          }
-        }
-      }
       const cached = cache.get(src.commit + path);
       let s: SkillRecord, body: string;
       if (
         cached &&
         cached.id === id &&
-        cached.license === lic &&
+        cached.category === src.category &&
+        (cached.license === src.license || linked(cached)) &&
+        (!src.forceLink || linked(cached)) &&
         cached.files.every(
-          (f) => sha(readFileSync(guarded(dir, f.path))) === f.sha256,
+          (f) =>
+            sha(readFileSync(guarded(dir, localTarget(dir, f.path)))) ===
+            f.sha256,
         )
       ) {
         s = cached;
@@ -194,7 +195,14 @@ export async function build(
         const result = inspect(dir, !opts.fixture);
         const { meta, files } = result;
         body = result.body;
-        if (meta.license && meta.license !== lic) throw Error("license");
+        const policy = classifyTier(
+          src,
+          dir,
+          meta.name,
+          meta.license,
+          result.findings,
+          !!opts.fixture,
+        );
         const scripts = [...files.keys()].some((k) =>
           /\.(sh|py|js|ps1|ts)$/.test(k),
         );
@@ -225,9 +233,10 @@ export async function build(
               "/" +
               path,
           },
-          license: lic,
+          ...policy,
           attribution: src.repo + " contributors",
           files: [...files].map(([path, b]) => ({
+            upstream_path: result.targets.get(path),
             path,
             sha256: sha(b),
             bytes: b.length,
@@ -249,7 +258,10 @@ export async function build(
           ),
           agent_specific_refs: refs,
           has_scripts: scripts,
-          risk: { level: "none", findings: [] },
+          risk: {
+            level: result.findings.length ? "low" : "none",
+            findings: result.findings,
+          },
           quality: {
             score: (quality + clarity) / 2,
             description: clarity,
@@ -272,7 +284,7 @@ export async function build(
         });
         appendFileSync(check, JSON.stringify(s) + "\n");
       }
-      if (seen.has(id)) throw Error("duplicate-id");
+      if (seen.has(id)) throw Error("duplicate");
       seen.add(id);
       const popularity =
         Math.min(1, Math.log1p(src.stars) / 12) * 0.8 +
@@ -290,34 +302,25 @@ export async function build(
           0.15 * s.quality.description,
       });
     } catch (e: any) {
-      if (
-        !opts.fixture &&
-        (e.name === "ZodError" ||
-          e.name === "YAMLParseError" ||
-          ["name", "frontmatter", "license", "nested-license"].includes(
-            e.message,
-          ))
-      )
-        console.error(
-          "Excluded " +
-            join(dir, "SKILL.md") +
-            " [" +
-            src.repo +
-            "] " +
-            ((
-              {
-                name: "skill name must match the directory and description must not be blank",
-                frontmatter: "missing YAML frontmatter",
-                license: "skill and repository licenses differ",
-                "nested-license": "conflicting nested license",
-              } as Record<string, string>
-            )[e.message] || explain(e)),
-        );
-      exclude(
-        e.name === "ZodError"
-          ? "schema or license"
-          : String(e.message).split("\n")[0].slice(0, 60),
+      if (e instanceof ScannerFailure) throw e;
+      const reason =
+        e instanceof Rejected
+          ? e.message
+          : e.name === "ZodError"
+            ? "schema"
+            : e.message === "duplicate"
+              ? "duplicate"
+              : e.message === "override"
+                ? "override"
+                : "unreadable";
+      const error = e instanceof Rejected ? e : undefined;
+      samples.add(
+        reason,
+        src.repo,
+        path + "/" + (error?.path || "SKILL.md"),
+        error,
       );
+      exclude(reason);
     }
     examined++;
     if (examined === opts.stopAfter) throw Error("Interrupted");
@@ -335,23 +338,30 @@ export async function build(
   }
   time("validation and security");
   const unique: Row[] = [],
-    signatures: Uint32Array[] = [],
-    vecs: Float32Array[] = [];
-  for (const r of rows.sort((a, b) => b.score - a.score)) {
-    const sig = minhash(r.body),
-      v = await opts.model?.embed(r.s.name + " " + r.s.description);
-    const duplicate = signatures.findIndex(
-      (other, i) =>
-        sig.filter((n, k) => n === other[k]).length / sig.length >= 0.92 ||
-        (v && cosine(v, vecs[i]) >= 0.92),
+    hashes = new Set<string>();
+  for (const r of rows.sort(
+    (a, b) => priority(a.s) - priority(b.s) || b.score - a.score,
+  )) {
+    const digest = sha(
+      JSON.stringify(r.s.files.map((f) => [f.path, f.sha256]).sort()),
     );
-    if (duplicate >= 0) {
+    if (hashes.has(digest)) {
       exclude("duplicate");
+      samples.add("duplicate", r.s.source.repo, r.s.source.path + "/SKILL.md");
       continue;
     }
-    if (v) vecs.push(v);
-    signatures.push(sig);
+    hashes.add(digest);
     unique.push(r);
+  }
+  const sample = samples.render();
+  atomic(join(base, "build", "EXCLUSIONS_SAMPLE.md"), sample);
+  const target = opts.allowShort
+    ? Math.min(opts.count, unique.length)
+    : opts.count;
+  if (unique.length < opts.count) {
+    const table = shortfall(quotas, unique, opts.count);
+    console.error(table);
+    if (!opts.allowShort || !target) return { shortfall: table, excluded };
   }
   time("dedupe");
   // Preserve batch boundaries across operator pauses even if upstream stars change.
@@ -372,15 +382,14 @@ export async function build(
         return row;
       })
     : select(unique, Math.ceil(opts.count * 1.25));
-  if (shortlist.length < opts.count)
-    throw Error(
-      "Insufficient eligible skills: " +
-        shortlist.length +
-        " of " +
-        opts.count +
-        " " +
-        JSON.stringify(excluded),
+  if (shortlist.length < target) {
+    const table = shortfall(quotas, shortlist, opts.count);
+    console.error(
+      table +
+        "\nSaved shortlist is too small. Back up the eval directory and restart with --from shortlist.",
     );
+    return { shortfall: table, excluded };
+  }
   const evals = await batches(
     join(work, "evals"),
     shortlist.map(({ s, body }) => ({ ...s, body })),
@@ -393,7 +402,10 @@ export async function build(
   const testVectors = new Float32Array(opts.model ? shortlist.length * 384 : 0);
   if (opts.model)
     for (const [i, r] of shortlist.entries()) {
-      testVectors.set(vecs[unique.indexOf(r)], i * 384);
+      testVectors.set(
+        await opts.model.embed(r.s.name + " " + r.s.description),
+        i * 384,
+      );
       r.s.chunk_ids = [String(i)];
     }
   const router = new Router(
@@ -402,6 +414,8 @@ export async function build(
     opts.model,
     testVectors,
     (s) => decode(encode(shortlist.find((r) => r.s === s)!.body).slice(0, 400)),
+    undefined,
+    () => true,
   );
   for (const r of shortlist) {
     const { s } = r,
@@ -420,14 +434,28 @@ export async function build(
       0.01 * s.quality.description;
   }
   time("self-test");
-  const selected = select(shortlist, opts.count),
+  const selected = select(shortlist, target),
     skills = selected.map((r) => r.s);
-  const core = groups
-    .map((g) => skills.find((s) => g.test(s.name) || g.test(s.family))?.id)
-    .filter((x): x is string => !!x);
-  if (!opts.fixture && new Set(core).size !== 8)
-    throw Error(
-      "Missing canonical core skills. Add pinned sources or family overrides.",
+  const core = [
+    ...new Set(
+      groups
+        .map(
+          (g) =>
+            skills.find(
+              (s) =>
+                s.tier === "standard" &&
+                !linked(s) &&
+                (g.test(s.name) || g.test(s.family)),
+            )?.id,
+        )
+        .filter((id): id is string => !!id),
+    ),
+  ];
+  if (!opts.fixture && core.length !== 8)
+    console.error(
+      "Only " +
+        core.length +
+        " eligible standard core skills. Release requires eight.",
     );
   const toolPath = join(base, "tools.yaml");
   let rawTools: unknown;
@@ -452,7 +480,7 @@ export async function build(
       );
     return result.data;
   });
-  if (!opts.fixture && tools.length !== 80)
+  if (!opts.fixture && !opts.allowShort && tools.length !== 80)
     throw Error("Expected 80 verified tools, found " + tools.length);
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
@@ -462,6 +490,7 @@ export async function build(
     atomic(join(out, path), bytes);
     manifest.push({ path, bytes: bytes.length, sha256: sha(bytes) });
   }
+  atomic(join(out, "EXCLUSIONS_SAMPLE.md"), sample);
   const chunks: { id: string; text: string }[] = [],
     vectors: Buffer[] = [];
   for (const { s, body, dir } of selected) {
@@ -475,15 +504,16 @@ export async function build(
       texts.push(decode(tokens.slice(i, i + 512)));
     for (const text of texts) {
       s.chunk_ids.push(String(chunks.length));
-      chunks.push({ id: s.id, text });
+      chunks.push({ id: s.id, text: linked(s) ? "" : text });
       if (opts.model) {
         const vec = await opts.model.embed(text);
         if (vec.length !== 384) throw Error("Invalid vector");
         vectors.push(Buffer.from(vec.buffer, vec.byteOffset, vec.byteLength));
       }
     }
+    if (linked(s)) continue;
     for (const f of s.files) {
-      const bytes = readFileSync(guarded(dir, f.path));
+      const bytes = readFileSync(guarded(dir, localTarget(dir, f.path)));
       if (sha(bytes) !== f.sha256)
         throw Error(
           f.path + " [" + s.source.repo + "] source changed after scanning",
@@ -513,7 +543,9 @@ export async function build(
       .join("\n") +
       "\n\n" +
       sources
-        .filter((src) => skills.some((s) => s.source.repo === src.repo))
+        .filter((src) =>
+          skills.some((s) => !linked(s) && s.source.repo === src.repo),
+        )
         .map((src) => src.repo + "\n" + (src.notice || ""))
         .join("\n\n"),
   );
@@ -525,6 +557,8 @@ export async function build(
   const report = {
     engine: opts.model ? "hybrid" : "keyword-only",
     skills: skills.length,
+    tiers: counts(skills.map((s) => s.tier)),
+    shortBuild: target < opts.count,
     tools: tools.length,
     excluded,
     families: new Set(skills.map((s) => s.family)).size,

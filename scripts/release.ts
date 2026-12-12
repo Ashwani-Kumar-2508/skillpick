@@ -32,7 +32,17 @@ if (
   db.data.core.length !== 8
 )
   throw Error("Catalog incomplete");
-for (const s of db.data.skills) for (const f of s.files) db.file(s, f.path);
+for (const s of db.data.skills)
+  for (const f of s.files) {
+    if (s.tier === "excluded") throw Error("Excluded skill in release");
+    const p = "skills/" + s.id + "/" + f.path;
+    if (s.tier === "link-only" || s.link_only) {
+      if (files[p]) throw Error("Linked file in release");
+      continue;
+    }
+    if (!files[p] || sha(Buffer.from(files[p])) !== f.sha256)
+      throw Error("Invalid mirror");
+  }
 const mode = process.argv[2];
 if (mode === "prepare") {
   atomic(

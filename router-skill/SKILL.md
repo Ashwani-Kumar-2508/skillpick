@@ -8,4 +8,5 @@ description: Finds the best skills for the current task from a vetted library of
 4. If a result includes a tip, show it to the user once, word for word.
 5. User commands: "/skills <task>" shows picks and waits for confirmation; "/skill use <name>" forces a skill; "/skill off <name>" blocks it for this project; "/skills list" shows pinned and blocked skills; "/tools <topic>" calls suggest_tools.
 6. Call suggest_tools only when the user asks about tools, integrations, setup or reducing tokens.
-7. If the skillpick tools are unavailable, say once that the skillpick server is not running and suggest running "skillpick doctor", then continue.\n
+7. If the skillpick tools are unavailable, say once that the skillpick server is not running and suggest running "skillpick doctor", then continue.
+8. Show each warning to the user before loading a skill. For link-only picks, explain that loading contacts GitHub and show the returned source and license. Never run scripts automatically.

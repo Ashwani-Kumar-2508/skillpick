@@ -8,7 +8,7 @@ import { scan, repoSignal, rules } from "../packages/pipeline/src/security";
 import { validate } from "../packages/pipeline/src/evals";
 import samples from "./fixtures/malicious/samples.json";
 import { Store, atomic, read } from "../packages/core/src/store";
-it("rejects every security sample", () => {
+it("detects every security sample", () => {
   expect(Object.keys(samples)).toEqual(Object.keys(rules));
   for (const [name, s] of Object.entries(samples))
     expect(scan(s, "clean")).toBe(name);
@@ -51,7 +51,7 @@ it("resumes, rejects invalid batches and combines imports with mock outputs", as
       last: "2026-01-01",
       license: "MIT",
     };
-    const sources = [src, { ...src, license: "invalid" }];
+    const sources = [src, { ...src, repo: "other/copy", license: "invalid" }];
     const opts = { fixture: true, count: 22 };
     await expect(
       build(base, sources, { ...opts, stopAfter: 4 }),
@@ -59,8 +59,8 @@ it("resumes, rejects invalid batches and combines imports with mock outputs", as
     const pending = await build(base, sources, opts);
     if (!("pending" in pending)) throw Error("missing pause");
     expect(pending.pending).toBe(28);
-    expect(pending.excluded.duplicate).toBe(1);
-    expect(pending.excluded["schema or license"]).toBe(30);
+    expect(pending.excluded.duplicate).toBe(30);
+    expect(pending.excluded["schema or license"]).toBeUndefined();
     const dir = join(base, ".work/evals"),
       name = "batch-001.json",
       todo = join(dir, "todo", name),
@@ -78,7 +78,7 @@ it("resumes, rejects invalid batches and combines imports with mock outputs", as
       mode: "local",
       generate: async (data) => mock(data),
     });
-    if ("pending" in report) throw Error("unexpected pause");
+    if (!("skills" in report)) throw Error("unexpected pause");
     expect(report.skills).toBe(22);
     expect(report.evals?.agent).toBeGreaterThan(0);
     expect(report.evals?.local).toBeGreaterThan(0);

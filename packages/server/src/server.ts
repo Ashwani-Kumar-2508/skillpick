@@ -8,7 +8,8 @@ import {
   ListResourcesRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
-import { parse } from "yaml";
+import { parseDocument } from "yaml";
+import { linked, label } from "../../core/src/tiers";
 import { join, delimiter } from "node:path";
 import { appendFileSync, existsSync, mkdirSync } from "node:fs";
 
@@ -133,13 +134,24 @@ export async function serve(
     timer: NodeJS.Timeout;
   const store = () => (db ??= new Store());
   function entry(s: SkillRecord) {
-    const raw = store().file(s, "SKILL.md").toString();
+    const raw = linked(s) ? "" : store().file(s, "SKILL.md").toString();
     const yaml = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    let frontmatter: Record<string, unknown> = {
+      name: s.name,
+      description: s.description,
+    };
+    if (yaml)
+      try {
+        const doc = parseDocument(yaml[1]);
+        if (!doc.errors.length)
+          frontmatter = { ...doc.toJS({ maxAliasCount: 0 }), ...frontmatter };
+      } catch {
+        /* use indexed metadata */
+      }
     return {
       uri: uri(s),
-      frontmatter: yaml
-        ? parse(yaml[1])
-        : { name: s.name, description: s.description },
+      frontmatter,
+      _meta: { ...label(s), license: s.license, source: s.source.url },
       resources: s.files.map((f) => ({
         uri: uri(s, f.path),
         digest: "sha256:" + f.sha256,
@@ -166,7 +178,7 @@ export async function serve(
         .int()
         .nonnegative()
         .parse(p.cursor ?? 0),
-      all = store().data.skills;
+      all = store().visible();
     return {
       ...cache,
       skills: all.slice(i, i + 20).map(entry),
@@ -174,22 +186,29 @@ export async function serve(
     };
   });
   custom("skills/get", (p) => {
-    const s = store().data.skills.find((x) => uri(x) === p.uri);
+    const s = store()
+      .visible()
+      .find((x) => uri(x) === p.uri);
     if (!s) throw Error("Unknown URI");
     return { ...cache, skill: entry(s) };
   });
   server.setRequestHandler(ListResourcesRequestSchema, () => ({
     resources: [],
   }));
-  server.setRequestHandler(ReadResourceRequestSchema, (r) => {
-    for (const s of store().data.skills)
+  server.setRequestHandler(ReadResourceRequestSchema, async (r) => {
+    for (const s of store().visible())
       for (const f of s.files)
         if (uri(s, f.path) === r.params.uri) {
-          const bytes = store().file(s, f.path);
+          const bytes = await store().content(s.id, f.path);
           return {
             contents: [
               {
                 uri: r.params.uri,
+                _meta: {
+                  ...label(s),
+                  license: s.license,
+                  source: s.source.url,
+                },
                 ...(f.path.endsWith(".md")
                   ? { text: bytes.toString(), mimeType: "text/markdown" }
                   : { blob: bytes.toString("base64") }),
@@ -270,11 +289,16 @@ export async function serve(
           .object({ id: string, light: z.boolean().optional() })
           .strict()
           .parse(args);
-        return store().load(p.id, p.light);
+        return store().loadSkill(p.id, p.light);
       }
       case "read_skill_file": {
         const p = z.object({ id: string, path: string }).strict().parse(args);
-        return sanitize(store().file(store().skill(p.id), p.path).toString());
+        const db = store(),
+          s = db.skill(p.id),
+          text = sanitize((await db.content(p.id, p.path)).toString());
+        return s.tier === "standard"
+          ? text
+          : { ...label(s), license: s.license, source: s.source.url, text };
       }
       case "suggest_tools":
         return cards(

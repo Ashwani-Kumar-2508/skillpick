@@ -31,3 +31,13 @@ Former entry 20, Masriyan/Claude-Code-CyberSecurity-Skill, was removed. GitHub a
 
 93 Vitest cases passed, plus lint, typecheck, build and fixture dry run. Core 97.33%, server 92.47%, CLI 87.96%. The temporary 30-skill run reached the handoff with two pending batches and no evaluations. Neither real ingestion nor generation ran.
 Next task: Operator sets GITHUB_TOKEN in their own session and follows docs/RUN_PIPELINE.md. The actual qualifying skill count and production benchmarks remain unknown.
+
+## 2026-12-13 | Inclusion policy and supply
+
+The operator reported 589 of 1,200 eligible. Implemented tiered routing and loading, license inheritance and pinned hash-verified on-demand reads, defensive research opt-in, exact file deduplication, schema and Unicode recovery, safe internal links and a clean shortfall table with --allow-short for testing. High-risk offensive content stays restricted. Six ambiguous defanged samples now warn. The seven hard markers still block.
+
+73 pins supplied 3,893 distinct candidate blobs with at least 25% headroom in every category before validation. See docs/CANDIDATES.md and catalog/build/EXCLUSIONS_SAMPLE.md for inventory limits and the provisional cached matches. The next production run will replace the preview. No production pipeline or eval generation ran.
+
+Stopped an initial Vitest run that discovered upstream checkout tests. Moved an untracked validator scratch file to ignored catalog/.work/interrupted-validator.txt. Restricted discovery to project tests. Fresh production checkouts will use catalog/.work/pinned-repos for consistent Git line endings and long paths.
+
+Windows verification passed with 115 cases, core 97.79%, CLI 86.88%, server 91.52%, typecheck, lint, build, both scanner controls and a 30-skill dry run. Two batches pending, zero completed and zero invalid. Production eligibility and final category totals remain unverified. See docs/RUN_PIPELINE.md.

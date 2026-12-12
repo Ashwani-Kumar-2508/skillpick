@@ -18,19 +18,23 @@ async function ingest(pins: Pin[]) {
   const sources: Source[] = [];
   for (const pin of pins) {
     try {
-      const pinnedLicense = await api(pin.repo + "/license?ref=" + pin.commit);
-      if (
-        pinnedLicense.license?.spdx_id !== pin.license ||
-        pinnedLicense.encoding !== "base64"
-      )
-        throw Error("Unverified pinned license");
-      const notice = Buffer.from(pinnedLicense.content, "base64").toString(
-        "utf8",
-      );
-      if (!notice.trim()) throw Error("Missing attribution");
+      let notice = "";
+      if (pin.license)
+        try {
+          const pinned = await api(pin.repo + "/license?ref=" + pin.commit);
+          if (
+            pinned.license?.spdx_id === pin.license &&
+            pinned.encoding === "base64"
+          )
+            notice = Buffer.from(pinned.content, "base64")
+              .toString("utf8")
+              .trim();
+        } catch (e) {
+          if (/GITHUB_TOKEN|rate limit/i.test(explain(e))) throw e;
+        }
       const root = join(
         work,
-        "repos",
+        "pinned-repos",
         pin.repo,
         pin.commit,
         pin.repo.split("/")[1],
@@ -44,6 +48,10 @@ async function ingest(pins: Pin[]) {
             "core.hooksPath=" + join(work, "disabled-hooks"),
             "-c",
             "core.symlinks=true",
+            "-c",
+            "core.longpaths=true",
+            "-c",
+            "core.autocrlf=false",
             "-C",
             root,
             ...cmd,
@@ -78,7 +86,8 @@ async function ingest(pins: Pin[]) {
         throw Error("Modified checkout");
       sources.push({
         ...pin,
-        license: pin.license!,
+        license: pin.license || "Unknown",
+        forceLink: !notice,
         notice,
         root,
         stars: pin.stars,
@@ -96,17 +105,20 @@ async function ingest(pins: Pin[]) {
 }
 async function main() {
   if (args.includes("--dry-run")) {
-    if (args.length !== 1) throw Error("Use pnpm pipeline --dry-run alone.");
+    if (args.some((a) => !["--dry-run", "--allow-short"].includes(a)))
+      throw Error("Use pnpm pipeline --dry-run alone or with --allow-short.");
     preflight();
     const { dryRun } = await import("./fixture");
-    console.log(JSON.stringify(await dryRun()));
+    console.log(
+      JSON.stringify(await dryRun(undefined, args.includes("--allow-short"))),
+    );
     return;
   }
   const dir = join(work, "evals");
   if (args[0] === "status" || args[0] === "evals") {
     const progress =
       args[0] === "evals" ? await exchange(dir, args.slice(1)) : status(dir);
-    const check = join(work, "records.jsonl");
+    const check = join(work, "tier-records.jsonl");
     console.log(
       JSON.stringify(
         {
@@ -130,6 +142,8 @@ async function main() {
     await model.close();
     return;
   }
+  const allowShort = args.includes("--allow-short");
+  if (allowShort) args.splice(args.indexOf("--allow-short"), 1);
   const keywordOnly = args.includes("--keyword-only");
   if (keywordOnly) args.splice(args.indexOf("--keyword-only"), 1);
   if (
@@ -138,7 +152,7 @@ async function main() {
     !(args[0] === "--from" && args.length === 2)
   )
     throw Error(
-      "Expected models, preflight, status, evals, --dry-run, --keyword-only or --from <stage>.",
+      "Expected models, preflight, status, evals, --dry-run, --allow-short, --keyword-only or --from <stage>.",
     );
   const from = args.includes("--from")
     ? z
@@ -165,6 +179,7 @@ async function main() {
     const result = await build(base, await ingest(pins), {
       keywordOnly,
       count: 1200,
+      allowShort,
       model,
       refresh:
         !!from &&
@@ -178,6 +193,7 @@ async function main() {
           "shortlist",
         ].includes(from),
     });
+    if ("shortfall" in result) return;
     if ("pending" in result)
       console.log(
         result.pending +

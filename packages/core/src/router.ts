@@ -1,3 +1,4 @@
+import { label, visible, priority } from "./tiers";
 import MiniSearch from "minisearch";
 import { createHash } from "node:crypto";
 import { lstatSync, readFileSync, readdirSync } from "node:fs";
@@ -99,7 +100,7 @@ export function index(skills: SkillRecord[]) {
   bm.addAll(skills.map((s) => ({ ...s, triggers: s.triggers.join(" ") })));
   return bm;
 }
-export type Match = {
+export type Match = ReturnType<typeof label> & {
   id: string;
   name: string;
   why: string;
@@ -123,6 +124,7 @@ export class Router {
     private vectors = new Float32Array(),
     private excerpt: (s: SkillRecord) => string = () => "",
     private threshold = 0.56,
+    private research = () => false,
   ) {
     this.byId = new Map(skills.map((s) => [s.id, s]));
   }
@@ -132,7 +134,8 @@ export class Router {
       const { encode, decode } = await import("gpt-tokenizer");
       q = decode(encode(q).slice(0, 512));
     }
-    const key = sha(JSON.stringify([q, c])),
+    const enabled = this.research(),
+      key = sha(JSON.stringify([q, c, enabled])),
       hit = this.cache.get(key);
     if (hit) return { ...hit, engine: "cache" };
     const terms = new Set(
@@ -166,13 +169,24 @@ export class Router {
     const lexical = terms.size
       ? this.bm
           .search([...terms].join(" "), { boost: { name: 3, description: 2 } })
+          .sort(
+            (a, b) =>
+              b.score - a.score ||
+              priority(this.byId.get(String(a.id))!) -
+                priority(this.byId.get(String(b.id))!),
+          )
           .map((x) => String(x.id))
+          .filter((id) => {
+            const s = this.byId.get(id);
+            return s && visible(s, enabled);
+          })
       : [];
     let dense: string[] = [];
     const hybrid = !!this.model && this.vectors.length > 0;
     if (hybrid && terms.size) {
       const v = await this.model!.embed(q);
       dense = this.skills
+        .filter((s) => visible(s, enabled))
         .map((s) => ({
           id: s.id,
           score: Math.max(
@@ -181,7 +195,11 @@ export class Router {
             ),
           ),
         }))
-        .sort((a, b) => b.score - a.score)
+        .sort(
+          (a, b) =>
+            b.score - a.score ||
+            priority(this.byId.get(a.id)!) - priority(this.byId.get(b.id)!),
+        )
         .map((x) => x.id);
     }
     const ids = c.force ? [c.force] : rrf(lexical, dense);
@@ -190,6 +208,7 @@ export class Router {
       .filter(
         (s): s is SkillRecord =>
           !!s &&
+          visible(s, enabled) &&
           !c.blocked?.includes(s.id) &&
           (!c.agent || s.compat[c.agent] !== "no") &&
           (c.bash !== false ||
@@ -239,7 +258,12 @@ export class Router {
               s.family.slice(0, 40).split(/\s+/).slice(0, 8).join(" "),
         });
     }
-    scored.sort((a, b) => b.score - a.score || a.s.id.localeCompare(b.s.id));
+    scored.sort(
+      (a, b) =>
+        b.score - a.score ||
+        priority(a.s) - priority(b.s) ||
+        a.s.id.localeCompare(b.s.id),
+    );
     const picks: typeof scored = [];
     function add(item: (typeof scored)[number]) {
       const { s } = item;
@@ -262,6 +286,7 @@ export class Router {
     }
     for (const item of scored) add(item);
     const results = picks.map(({ s, score, why }, i) => ({
+      ...label(s),
       id: s.id,
       name: s.name,
       why,

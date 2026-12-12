@@ -1,7 +1,7 @@
 import { isScalar, parseDocument } from "yaml";
 import { z } from "zod";
 import { join } from "node:path";
-import { license } from "../../core/src/schema";
+
 import { read, atomic } from "../../core/src/store";
 import { repoSignal } from "./security";
 import { api } from "./github";
@@ -12,7 +12,7 @@ const spec = z.object({
     .regex(/^[\w-]+\/(?!\.{1,2}$)[\w.-]+$/, "expected owner/repository"),
   owner: z.number().int().positive(),
   category: z.string().trim().min(1),
-  license: z.string().nullable(),
+  license: z.string().nullable().default(null),
   archived: z.boolean().optional(),
   commit: z
     .string()
@@ -122,10 +122,7 @@ export async function loadSources(
       exclude("archived repository");
       continue;
     }
-    if (!license.safeParse(pin.license).success) {
-      exclude("license is missing or not on the allow-list");
-      continue;
-    }
+
     if (/^[a-f0-9]{64}$/i.test(pin.commit)) {
       exclude(
         "unsupported 64-character Git object ID. A 40-character SHA is required.",
@@ -136,6 +133,7 @@ export async function loadSources(
       const { info, sha } = await lookup(pin.repo, pin.commit);
       if (
         info.private ||
+        info.fork ||
         info.full_name !== pin.repo ||
         repoSignal(
           {
@@ -145,11 +143,10 @@ export async function loadSources(
             stars: info.stargazers_count,
           },
           pin.owner,
-        ) ||
-        info.license?.spdx_id !== pin.license
+        )
       ) {
         exclude(
-          "repository visibility, identity, activity or license check failed",
+          "repository visibility, identity, fork or activity check failed",
         );
         continue;
       }
@@ -174,7 +171,12 @@ export async function loadSources(
           repo: pin.repo,
         });
       }
-      accepted.push({ ...pin, commit, stars: info.stargazers_count });
+      accepted.push({
+        ...pin,
+        license: info.license?.spdx_id === pin.license ? pin.license : null,
+        commit,
+        stars: info.stargazers_count,
+      });
     } catch (error) {
       const reason = explain(error);
       if (/GITHUB_TOKEN|rate limit/i.test(reason))

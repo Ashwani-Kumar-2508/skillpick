@@ -19,7 +19,7 @@ try {
   writeFileSync(file, "# clean control\n");
   assert.equal(inspect(base).files.size, 2);
   writeFileSync(file, "# defanged eval( marker\n");
-  assert.throws(() => inspect(base), /^Error: semgrep$/);
+  assert.ok(inspect(base).findings.includes("semgrep"));
   writeFileSync(
     file,
     '# github_token = "' +

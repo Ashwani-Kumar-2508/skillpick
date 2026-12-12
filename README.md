@@ -1,6 +1,6 @@
 # skillpick
 
-A local skill router for coding agents. A small installed skill asks a stdio MCP server for up to three relevant skills, then loads their files from a local catalog. Search does not require an API key. The router never runs skill scripts or installs suggested tools.
+A local skill router for coding agents. A small installed skill asks a stdio MCP server for up to three relevant skills, then loads bundled files locally. [Link-only entries](docs/SECURITY.md) fetch verified files from pinned GitHub commits on demand. Search does not require an API key. The router never runs skill scripts or installs suggested tools.
 
 **Development build.** The production catalog and npm release do not exist yet. This checkout has 30 pinned source repositories, 80 candidate tool records and a synthetic test catalog. The production target is 1,200 vetted skills. See [build status](BUILD_REPORT.md) before relying on a feature.
 

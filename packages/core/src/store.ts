@@ -1,3 +1,4 @@
+import { linked, label, visible } from "./tiers";
 import * as fs from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { homedir } from "node:os";
@@ -62,7 +63,7 @@ export function guarded(root: string, rel: string) {
 }
 export const sanitize = (s: string) =>
   s
-    .replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g, "")
+    .replace(/[\u200b\u200e\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g, "")
     .split(/\r?\n/)
     .filter(
       (l) =>
@@ -71,9 +72,67 @@ export const sanitize = (s: string) =>
         ),
     )
     .join("\n");
+export function researchEnabled(dir = home) {
+  const path = join(dir, "security-research.enabled");
+  return fs.existsSync(path) && read(path) === "enabled";
+}
+export async function upstream(s: SkillRecord, path: string) {
+  const f = s.files.find((x) => x.path === path);
+  if (
+    !f ||
+    !linked(s) ||
+    !/^[-\w]+\/[\w.-]+$/.test(s.source.repo) ||
+    s.source.repo !== s.id.split("/").slice(0, 2).join("/") ||
+    !/^[a-f0-9]{40}$/.test(s.source.commit)
+  )
+    throw Error("Invalid pinned source");
+  const rel = [
+    ...(s.source.path === "." ? [] : s.source.path.split("/")),
+    ...(f.upstream_path ?? path).split("/"),
+  ];
+  if (
+    rel.some((p) => !p || p === "." || p === ".." || /[\\:\x00-\x1f]/.test(p))
+  )
+    throw Error("Invalid upstream path");
+  const url =
+    "https://raw.githubusercontent.com/" +
+    s.source.repo +
+    "/" +
+    s.source.commit +
+    "/" +
+    rel.map(encodeURIComponent).join("/");
+  const response = await fetch(url, {
+    redirect: "error",
+    credentials: "omit",
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!response.ok || !response.body)
+    throw Error("Pinned file unavailable. Check network access and source.");
+  const reader = response.body.getReader(),
+    chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    for (;;) {
+      const part = await reader.read();
+      if (part.done) break;
+      total += part.value.byteLength;
+      if (total > f.bytes) throw Error("Size mismatch");
+      chunks.push(part.value);
+    }
+  } finally {
+    await reader.cancel();
+  }
+  const bytes = Buffer.concat(chunks);
+  if (total !== f.bytes || sha(bytes) !== f.sha256)
+    throw Error("Digest mismatch");
+  return bytes;
+}
 export class Store {
   data;
-  constructor(readonly root = current()) {
+  constructor(
+    readonly root = current(),
+    private research = researchEnabled,
+  ) {
     const bytes = read(guarded(root, "catalog.json"));
     if (/^[a-f0-9]{64}$/.test(root.split(/[\\/]/).pop()!)) {
       const signed = read(guarded(root, "manifest.json"));
@@ -98,12 +157,39 @@ export class Store {
     if (obj.schema !== 1) throw Error("Unsupported index. Update skillpick.");
     this.data = catalog.parse(obj);
   }
+  visible() {
+    const enabled = this.research();
+    return this.data.skills.filter((s) => visible(s, enabled));
+  }
   skill(id: string) {
     const s = this.data.skills.find((x) => x.id === id);
-    if (!s) throw Error("Unknown skill");
+    if (!s || !visible(s, this.research()))
+      throw Error("Unknown or disabled skill");
     return s;
   }
+  async content(id: string, path: string) {
+    const s = this.skill(id);
+    return linked(s) ? upstream(s, path) : this.file(s, path);
+  }
+  async loadSkill(id: string, light = false) {
+    const s = this.skill(id);
+    if (!linked(s)) return this.load(id, light);
+    const path = light ? s.light_version_path : "SKILL.md";
+    if (!path) throw Error("No light version");
+    const data = await this.content(id, path);
+    return {
+      ...label(s),
+      license: s.license,
+      source: s.source,
+      body: sanitize(
+        data.toString().replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ""),
+      ),
+      files: s.files.map((f) => f.path),
+    };
+  }
   file(s: SkillRecord, path: string) {
+    if (linked(s) || !visible(s, this.research()))
+      throw Error("File not available in the local catalog");
     const f = s.files.find((x) => x.path === path);
     if (!f) throw Error("Unknown file");
     const p = guarded(this.root, "skills/" + s.id + "/" + path);
@@ -117,6 +203,7 @@ export class Store {
     const path = light ? s.light_version_path : "SKILL.md";
     if (!path) throw Error("No light version");
     return {
+      ...label(s),
       body: sanitize(
         this.file(s, path)
           .toString()
@@ -143,8 +230,14 @@ export class Store {
         throw Error("Invalid vectors");
     }
     return {
-      router: new Router(this.data.skills, bm, model, vectors, (s) =>
-        this.load(s.id).body.slice(0, 1600),
+      router: new Router(
+        this.data.skills,
+        bm,
+        model,
+        vectors,
+        (s) => (linked(s) ? "" : this.load(s.id).body.slice(0, 1600)),
+        undefined,
+        this.research,
       ),
       model,
     };

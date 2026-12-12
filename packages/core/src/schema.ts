@@ -14,7 +14,7 @@ const str = z.string().min(1),
   list = z.array(str),
   count = z.number().int().nonnegative(),
   ratio = z.number().min(0).max(1);
-export const safePart = str.regex(/^(?!\.{1,2}$)[\w.-]+$/);
+export const safePart = str.regex(/^(?!\.{1,2}$)[\p{L}\p{N}_.-]+$/u);
 export const id = str.refine(
   (s) =>
     s.split("/").length === 3 &&
@@ -33,14 +33,16 @@ export const license = z.enum([
 ]);
 export const front = z
   .object({
-    name: str.max(64).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
-    description: str.max(1024),
+    name: str
+      .regex(/^[\p{Ll}\p{Lo}\p{N}]+(?:-[\p{Ll}\p{Lo}\p{N}]+)*$/u)
+      .refine((s) => [...s].length <= 64),
+    description: str.refine((s) => [...s].length <= 1024),
     license: str.optional(),
     compatibility: str.max(500).optional(),
     metadata: z.record(str).optional(),
     "allowed-tools": str.optional(),
   })
-  .strict();
+  .passthrough();
 const bool = z.boolean(),
   requires = z.object({
     bash: bool,
@@ -57,10 +59,20 @@ export const file = z.object({
       !/[\\:\x00]/.test(p) &&
       p.split("/").every((x) => x && x !== "." && x !== ".."),
   ),
+  upstream_path: str.optional(),
   sha256: digest,
   bytes: count,
 });
+export const tier = z.enum([
+  "standard",
+  "caution",
+  "link-only",
+  "pack:security-research",
+  "excluded",
+]);
 export const skill = z.object({
+  tier: tier.default("standard"),
+  link_only: z.boolean().optional(),
   id,
   name: front.shape.name,
   description: front.shape.description,
@@ -74,7 +86,7 @@ export const skill = z.object({
     commit: str.regex(/^[0-9a-f]{40}$/),
     url: str.url(),
   }),
-  license,
+  license: str,
   attribution: str,
   files: z
     .array(file)
@@ -93,7 +105,7 @@ export const skill = z.object({
     .refine((x) => agents.every((a) => x[a])),
   agent_specific_refs: list,
   has_scripts: bool,
-  risk: z.object({ level: z.enum(["none", "low"]), findings: list.max(0) }),
+  risk: z.object({ level: z.enum(["none", "low"]), findings: list }),
   quality: z.object({
     score: ratio,
     description: ratio,

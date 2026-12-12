@@ -5,7 +5,10 @@ import { atomic } from "../../core/src/store";
 import { status } from "./exchange";
 import { build } from "./build";
 import { scanExternal } from "./security";
-export async function dryRun(scan = scanExternal) {
+export async function dryRun(
+  scan: (root: string) => unknown = scanExternal,
+  allowShort = false,
+) {
   const base = mkdtempSync(join(tmpdir(), "skillpick-dry-"));
   try {
     const root = join(base, "skills");
@@ -35,7 +38,7 @@ export async function dryRun(scan = scanExternal) {
           last: "2026-01-01",
         },
       ],
-      { fixture: true, count: 24 },
+      { fixture: true, count: allowShort ? 1200 : 24, allowShort },
     );
     const summary = status(join(base, ".work/evals"));
     if (
