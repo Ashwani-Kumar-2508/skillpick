@@ -1,3 +1,4 @@
+import { record } from "../../core/src/telemetry";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import {
@@ -192,11 +193,21 @@ export async function serve(
         clearTimeout(timer);
         try {
           const { router } = await (pending ??= store().router());
-          return await router.find(task, {
+          const start = Date.now();
+          const reply = await router.find(task, {
             ...project(),
             ...context,
             stack: stack(process.cwd()),
           });
+          if (reply.results.length)
+            void record({
+              action: "find",
+              agent: context?.agent ?? "unknown",
+              skill_id: reply.results[0].id,
+              engine: reply.engine,
+              latency_ms: Date.now() - start,
+            });
+          return reply;
         } finally {
           timer = setTimeout(async () => {
             const old = pending;
@@ -236,6 +247,7 @@ export async function serve(
           join(home, "logs/feedback.jsonl"),
           JSON.stringify(p) + "\n",
         );
+        void record({ action: "feedback", skill_id: p.id, outcome: p.outcome });
         return { saved: true };
       }
       default:

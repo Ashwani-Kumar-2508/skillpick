@@ -1,3 +1,4 @@
+import { telemetry } from "../../core/src/telemetry";
 import { Command } from "commander";
 import { confirm } from "@clack/prompts";
 
@@ -224,24 +225,7 @@ export async function run(argv: string[]) {
         : 0,
     });
   });
-  cli.command("telemetry <action>").action((a) => {
-    const p = join(home, "telemetry"),
-      batch = join(home, "pending.jsonl");
-    if (a === "off" || a === "on") {
-      atomic(p, a);
-      if (a === "off") rmSync(batch, { force: true });
-    } else if (!["status", "show"].includes(a))
-      throw Error("Invalid telemetry action");
-    print(
-      a === "show"
-        ? existsSync(batch)
-          ? read(batch)
-          : ""
-        : existsSync(p)
-          ? read(p)
-          : "off",
-    );
-  });
+  cli.command("telemetry <action>").action((a) => print(telemetry(a)));
   cli.command("version").action(() => print("1.0.0"));
   cli.command("serve").action(async () => {
     await serve();
