@@ -47,3 +47,13 @@ Windows verification passed with 115 cases, core 97.79%, CLI 86.88%, server 91.5
 Moved the old clone directory intact to D:\skillkit-legacy-repos outside this checkout. New clones default to ~/.skillpick-pipeline/repos. SKILLPICK_REPOS_DIR overrides the location with a dedicated external absolute path. Preflight checks the cache volume. Git hooks, filesystem monitors and inherited system and global settings are disabled for ingestion. Removed the generated handoff copy from the index while preserving the local file. docs/ANTIGRAVITY.md remains the tracked source.
 
 Restricted development tools and workspaces. Verified the Git index contains no catalog/.work paths. All 118 Vitest cases passed along with typecheck, lint, build, scanner controls and a synthetic Semgrep exclusion test outside Git. The source scan's single finding was the defanged evaluation marker. The six caution decisions are tested and documented in docs/SECURITY.md. No real pipeline or eval generation ran.
+
+## 2026-12-13 | Eval diagnostics and checkout recovery
+
+Added token-free `pnpm pipeline evals --check`. The check reads the exported snapshot and submissions, prints all violations and writes only VALIDATION_REPORT.json. Normal import repairs prompt formatting and preserves rejected originals and revisions. Updated the tracked Antigravity handoff and the ignored local INSTRUCTIONS.md copy.
+
+Reproduced the original 51 failures across 24 active and 51 archived batches. The broad sensitive-text regex flagged 132 prompts in 50 batches. Skill names flagged 21 in eight batches, with seven batches overlapping. The revised rules pass 63 batches, including 39 archived submissions. The remaining 12 have 21 name matches, three URL schemes and two long numbers. No files in done, todo or invalid were changed. Review the report and restore reviewed submissions to done before importing as described in docs/RUN_PIPELINE.md.
+
+Both legacy Git indexes match the pins. Ignoring CRLF still leaves 16 missing HashiCorp files and one missing Azure file, all on long paths consistent with Windows checkout limits. Cache verification now compares Git objects, tolerates CRLF-only changes and backs up modified directories before re-cloning. Verified with a local Git fixture. No real ingestion, import or generation ran.
+
+Verification passed with 125 tests, typecheck and lint. The real validation-only command returned exit 1 for the 12 outstanding batches.

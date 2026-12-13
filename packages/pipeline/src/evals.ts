@@ -1,7 +1,14 @@
 import { fileURLToPath } from "node:url";
-import { z } from "zod";
+import { ValidationError, validate, type Result } from "./validation";
+export { validate } from "./validation";
 import { join } from "node:path";
-import { mkdirSync, existsSync, rmSync, readdirSync } from "node:fs";
+import {
+  mkdirSync,
+  existsSync,
+  rmSync,
+  renameSync,
+  readdirSync,
+} from "node:fs";
 import { atomic, read } from "../../core/src/store";
 import { sha } from "../../core/src/router";
 import { encode, decode } from "gpt-tokenizer";
@@ -15,55 +22,6 @@ export interface Input {
 export const instructions = read(
   fileURLToPath(new URL("../../../docs/ANTIGRAVITY.md", import.meta.url)),
 );
-const prompt = z
-  .string()
-  .trim()
-  .refine((s) => {
-    const n = s.split(/\s+/).length;
-    return (
-      n >= 8 &&
-      n <= 40 &&
-      !/(?:https?:|@|api.key|password|secret.token|\d{9})/i.test(s) &&
-      /[a-z]/i.test(s)
-    );
-  });
-const result = z
-  .object({
-    id: z.string(),
-    should_trigger: z.array(prompt).length(10),
-    should_not_trigger: z.array(prompt).length(10),
-  })
-  .strict();
-type Result = z.infer<typeof result>;
-export function validate(data: unknown, batch: string, skills: Input[]) {
-  const out = z
-    .object({
-      batch: z.literal(batch),
-      results: z.array(result).length(skills.length),
-    })
-    .strict()
-    .parse(data);
-  const ids = new Set<string>();
-  for (const row of out.results) {
-    const s = skills.find((s) => s.id === row.id);
-    if (!s || ids.has(row.id)) throw Error("Unknown or duplicate ID");
-    ids.add(row.id);
-    const prompts = new Set<string>();
-    for (const p of [...row.should_trigger, ...row.should_not_trigger]) {
-      const norm = p
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, " ")
-        .trim();
-      if (
-        prompts.has(norm) ||
-        (" " + norm + " ").includes(" " + s.name.replaceAll("-", " ") + " ")
-      )
-        throw Error("Duplicate or named skill");
-      prompts.add(norm);
-    }
-  }
-  return out.results;
-}
 export async function local(payload: unknown) {
   const url = new URL(
     process.env.SKILLPICK_LLM_URL || "http://127.0.0.1:18089/v1",
@@ -149,6 +107,22 @@ function templates(s: Input, others: Input[]) {
     ),
   };
 }
+export function batchInput(batch: string, snapshot: Input[], i: number) {
+  const group = snapshot.slice(i * 20, i * 20 + 20);
+  return {
+    batch,
+    skills: group.map((s) => ({
+      id: s.id,
+      name: s.name,
+      description: s.description,
+      body_excerpt: s.body,
+      sibling_families: [...new Set(snapshot.map((x) => x.family))]
+        .filter((x) => x !== s.family)
+        .slice(0, 6),
+    })),
+  };
+}
+export const rejectedFile = /^batch-\d{3}\.rejected(?:\.\d+)?\.json$/;
 export async function batches(
   dir: string,
   skills: Input[],
@@ -178,6 +152,7 @@ export async function batches(
   );
   for (const name of readdirSync(join(dir, "done")))
     if (
+      !rejectedFile.test(name) &&
       !jobs.some(
         (i) => name === "batch-" + String(i + 1).padStart(3, "0") + ".json",
       )
@@ -194,53 +169,51 @@ export async function batches(
         todo = join(dir, "todo", name),
         done = join(dir, "done", name),
         source = join(dir, "source", name);
-      const input = {
-        batch,
-        skills: group.map((s) => ({
-          id: s.id,
-          name: s.name,
-          description: s.description,
-          body_excerpt: snapshot[skills.indexOf(s)].body,
-          sibling_families: [...new Set(skills.map((x) => x.family))]
-            .filter((x) => x !== s.family)
-            .slice(0, 6),
-        })),
-      };
+      const input = batchInput(batch, snapshot, i);
       const fingerprint = sha(JSON.stringify(input));
       function accept() {
-        const rows = validate(JSON.parse(read(done)), batch, group);
+        const raw = read(done),
+          data = JSON.parse(raw),
+          rows = validate(data, batch, group);
         const tag = existsSync(source) ? JSON.parse(read(source)) : {};
-        if (
-          tag.input &&
-          tag.input !== fingerprint &&
-          tag.hash === sha(read(done))
-        )
-          throw Error("Stale batch");
-        const origin = tag.hash === sha(read(done)) ? tag.mode : "agent";
+        if (tag.input && tag.input !== fingerprint && tag.hash === sha(raw))
+          throw new ValidationError("Stale batch");
+        const origin = tag.hash === sha(raw) ? tag.mode : "agent";
         for (const row of rows)
           accepted.set(row.id, {
             ...row,
             source: typeof origin === "string" ? origin : origin[row.id],
           });
+        const repaired =
+          JSON.stringify(data.results) === JSON.stringify(rows)
+            ? raw
+            : JSON.stringify({ ...data, results: rows }, null, 2);
+        if (repaired !== raw) atomic(done, repaired);
         atomic(
           source,
           JSON.stringify({
-            hash: sha(read(done)),
+            hash: sha(repaired),
             mode: origin,
             input: fingerprint,
           }),
         );
         rmSync(todo, { force: true });
-        rmSync(join(dir, "invalid", name), { force: true });
       }
       if (existsSync(done))
         try {
           accept();
           continue;
-        } catch {
-          console.error("Invalid batch " + batch + " requeued");
-          atomic(join(dir, "invalid", name), read(done));
-          rmSync(done);
+        } catch (e) {
+          if (!(e instanceof SyntaxError || e instanceof ValidationError))
+            throw e;
+          const rejected = done.replace(/\.json$/, ".rejected");
+          if (existsSync(rejected + ".json")) {
+            let n = 1;
+            while (existsSync(rejected + "." + n + ".json")) n++;
+            renameSync(rejected + ".json", rejected + "." + n + ".json");
+          }
+          renameSync(done, rejected + ".json");
+          console.error("Invalid batch " + batch + " requeued: " + e.message);
         }
       atomic(todo, JSON.stringify(input, null, 2));
       if (!mode || (selected && !selected.has(i))) continue;

@@ -1,9 +1,17 @@
+import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
 import { it, expect, vi, afterEach, beforeEach } from "vitest";
-import { join } from "node:path";
+import { spawnSync } from "node:child_process";
+import { join, resolve } from "node:path";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { batches, instructions } from "../packages/pipeline/src/evals";
 import {
+  batches,
+  instructions,
+  validate,
+} from "../packages/pipeline/src/evals";
+import {
+  check,
   status,
   exchange,
   evalOptions,
@@ -136,5 +144,126 @@ it("refuses conflicting modes or limits on template", () => {
 it("refuses a local run without an exported shortlist", async () => {
   await expect(exchange(dir, ["--local", "--yes"])).rejects.toThrow(
     "No exported batches",
+  );
+});
+
+it("checks active and legacy files without importing and prints every violation", async () => {
+  await batches(dir, rows.slice(0, 21));
+  const todo = join(dir, "todo/batch-001.json"),
+    raw = read(todo);
+  const data = mock(JSON.parse(raw));
+  const p = "Please use UNIT0 to review this entire build";
+  data.results[0].should_trigger[0] = p;
+  data.results[0].should_not_trigger[2] = p;
+  data.results[1].should_trigger.pop();
+  const file = join(dir, "invalid/batch-001.json");
+  atomic(file, JSON.stringify(data));
+  submit("batch-002.json");
+  const log = vi.spyOn(console, "log").mockImplementation(() => {});
+  expect(check(dir).invalid).toBe(1);
+  const report = JSON.parse(read(join(dir, "VALIDATION_REPORT.json")));
+  expect(report.batches[0].issues.map((i: any) => i.rule)).toEqual([
+    "skill-name",
+    "skill-name",
+    "duplicate",
+    "count",
+  ]);
+  expect(log.mock.calls.flat().join(" ")).toContain(p);
+  expect(log.mock.calls.flat().join(" ")).toContain(rows[1].id);
+  expect(read(todo)).toBe(raw);
+  expect(read(file)).toBe(JSON.stringify(data));
+  expect(existsSync(join(dir, "source/batch-002.json"))).toBe(false);
+});
+it("keeps rejected originals across retries and corrections", async () => {
+  await batches(dir, rows.slice(0, 1));
+  const file = join(dir, "done/batch-001.json");
+  atomic(file, "{bad");
+  await exchange(dir, []);
+  expect(read(join(dir, "done/batch-001.rejected.json"))).toBe("{bad");
+  atomic(file, "bad again");
+  await exchange(dir, []);
+  submit();
+  expect((await exchange(dir, [])).invalid).toBe(0);
+  expect(read(join(dir, "done/batch-001.rejected.json"))).toBe("bad again");
+  expect(read(join(dir, "done/batch-001.rejected.1.json"))).toBe("{bad");
+});
+it("accepts short requests and distinct punctuation and case, repairs mechanical noise", () => {
+  const data = mock({ batch: "001", skills: rows.slice(0, 1) });
+  const a = data.results[0].should_trigger;
+  a.splice(
+    0,
+    3,
+    "  Review “build” logs for errors.  ",
+    'review "build" logs for errors.',
+    'Review "build" logs for errors?',
+  );
+  expect(validate(data, "001", rows.slice(0, 1))[0].should_trigger[0]).toBe(
+    'Review "build" logs for errors.',
+  );
+});
+it("allows credential topics and decorators but rejects values, email, URLs and long numbers", () => {
+  const data = mock({ batch: "001", skills: rows.slice(0, 1) });
+  const prompts = data.results[0].should_trigger;
+  prompts[0] =
+    "Review password rotation and API key handling for @example/test";
+  expect(validate(data, "001", rows.slice(0, 1))).toHaveLength(1);
+  for (const token of [
+    "password=hunter2",
+    "API_KEY: abc",
+    "secret token=abc",
+    "a@example.com",
+    "https://example.com",
+    "123456789",
+  ]) {
+    prompts[0] = "Review the following sample input " + token;
+    expect(() => validate(data, "001", rows.slice(0, 1))).toThrow();
+  }
+});
+it("runs the token-free --check CLI without touching candidates, then persists repairs on import", async () => {
+  const root = join(dir, "catalog/.work/evals");
+  await batches(root, rows.slice(0, 1));
+  const todo = join(root, "todo/batch-001.json"),
+    file = join(root, "done/batch-001.json");
+  const data = mock(JSON.parse(read(todo)));
+  data.results[0].should_trigger[0] = "  Review “build” logs for errors.  ";
+  const raw = JSON.stringify(data);
+  atomic(file, raw);
+  const result = spawnSync(
+    process.execPath,
+    [
+      "--import",
+      pathToFileURL(createRequire(import.meta.url).resolve("tsx")).href,
+      resolve("packages/pipeline/src/main.ts"),
+      "evals",
+      "--check",
+    ],
+    {
+      cwd: dir,
+      env: { ...process.env, GITHUB_TOKEN: undefined },
+      encoding: "utf8",
+    },
+  );
+  expect(result.status, result.stderr).toBe(0);
+  expect(result.stdout).toContain("Batch 001 done/batch-001.json valid");
+  expect(read(file)).toBe(raw);
+  expect(existsSync(todo)).toBe(true);
+  expect(JSON.parse(read(join(root, "VALIDATION_REPORT.json"))).invalid).toBe(
+    0,
+  );
+  await exchange(root, []);
+  expect(JSON.parse(read(file)).results[0].should_trigger[0]).toBe(
+    'Review "build" logs for errors.',
+  );
+});
+it("preserves literal code and rejects leaked IDs even when the name differs", () => {
+  const data = mock({ batch: "001", skills: rows.slice(0, 1) });
+  const prompts = data.results[0].should_trigger;
+  prompts[0] = "Find every occurrence of `“literal”` in this document";
+  expect(validate(data, "001", rows.slice(0, 1))[0].should_trigger[0]).toBe(
+    prompts[0],
+  );
+  prompts[0] = "Run fixture/test/unit0 for this project now";
+  expect(() => validate(data, "001", [{ ...rows[0], name: "other" }])).toThrow(
+    /skill-id/,
   );
 });

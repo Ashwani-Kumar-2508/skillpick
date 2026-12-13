@@ -1,9 +1,8 @@
-import { exchange, status } from "./exchange";
+import { check as checkEvals, exchange, status } from "./exchange";
 import { productionPreflight, disk, preflight } from "./preflight";
-import { execFileSync } from "node:child_process";
 import { join, resolve } from "node:path";
 import { existsSync } from "node:fs";
-import { checkoutPath } from "./clone-cache";
+import { checkout } from "./checkout";
 import { explain, type Pin } from "./sources";
 import { z } from "zod";
 import { api } from "./github";
@@ -33,57 +32,7 @@ async function ingest(pins: Pin[], cache: string) {
         } catch (e) {
           if (/GITHUB_TOKEN|rate limit/i.test(explain(e))) throw e;
         }
-      const root = checkoutPath(cache, pin.repo, pin.commit);
-      const git = (...cmd: string[]) =>
-        execFileSync(
-          "git",
-          [
-            "-c",
-            "core.hooksPath=/dev/null",
-            "-c",
-            "core.fsmonitor=false",
-            "-c",
-            "core.symlinks=true",
-            "-c",
-            "core.longpaths=true",
-            "-c",
-            "core.autocrlf=false",
-            "-C",
-            root,
-            ...cmd,
-          ],
-          {
-            encoding: "utf8",
-            stdio: ["ignore", "pipe", "pipe"],
-            env: {
-              ...process.env,
-              GIT_TERMINAL_PROMPT: "0",
-              GIT_CONFIG_NOSYSTEM: "1",
-              GIT_CONFIG_GLOBAL: "/dev/null",
-              GIT_CONFIG_COUNT: "0",
-              GIT_CONFIG_PARAMETERS: undefined,
-              GIT_LFS_SKIP_SMUDGE: "1",
-              GITHUB_TOKEN: "",
-            },
-          },
-        ).trim();
-      if (!existsSync(join(root, ".git"))) {
-        git("init");
-      }
-      if (!existsSync(join(root, ".git", "shallow")))
-        git(
-          "fetch",
-          "--no-tags",
-          "--depth=1",
-          "https://github.com/" + pin.repo + ".git",
-          pin.commit,
-        );
-      git("checkout", "--detach", pin.commit);
-      if (
-        git("rev-parse", "HEAD") !== pin.commit ||
-        git("status", "--porcelain", "--ignored")
-      )
-        throw Error("Modified checkout");
+      const { root, last } = checkout(cache, pin.repo, pin.commit);
       sources.push({
         ...pin,
         license: pin.license || "Unknown",
@@ -91,7 +40,7 @@ async function ingest(pins: Pin[], cache: string) {
         notice,
         root,
         stars: pin.stars,
-        last: git("log", "-1", "--format=%cI"),
+        last,
       });
     } catch (e: any) {
       if (/GITHUB_TOKEN|rate limit/i.test(e.message))
@@ -115,6 +64,10 @@ async function main() {
     return;
   }
   const dir = join(work, "evals");
+  if (args[0] === "evals" && args[1] === "--check" && args.length === 2) {
+    if (checkEvals(dir).invalid) process.exitCode = 1;
+    return;
+  }
   if (args[0] === "status" || args[0] === "evals") {
     const progress =
       args[0] === "evals" ? await exchange(dir, args.slice(1)) : status(dir);

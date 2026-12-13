@@ -53,7 +53,7 @@ New clones go to `%USERPROFILE%\.skillpick-pipeline\repos` on Windows or `~/.ski
 $env:SKILLPICK_REPOS_DIR = 'D:\skillpick-pipeline\repos'
 ```
 
-Use a dedicated absolute directory outside the checkout. Overlapping directories and links back into this repository are rejected. Keep earlier caches separate. Never run tests, package managers or formatters in a clone. Git uses isolated settings for public checkouts. If the network needs a proxy, use the environment settings for this session. See [security checks](SECURITY.md).
+Use a dedicated absolute directory outside the checkout. Overlapping directories and links back into this repository are rejected. Keep earlier caches separate. Git checks HEAD against the pinned commit and the index tree against its Git tree object. A Git diff against the pin ignores CR at line endings. Missing, edited or extra files (including ignored files), changed index trees and incomplete clones trigger a fresh shallow fetch with long paths enabled and core.autocrlf=false. The old directory stays beside the replacement with a .modified-UUID suffix. If a fresh checkout fails verification, inspect the logged error and local filesystem constraints. Never run tests, package managers or formatters in a clone. Git uses isolated settings for public checkouts. If the network needs a proxy, use the environment settings for this session. See [security checks](SECURITY.md).
 
 ### Source pins
 
@@ -85,7 +85,15 @@ In Antigravity, give this instruction.
 
 > Follow catalog/.work/evals/INSTRUCTIONS.md. Process the assigned todo batches only. Write complete matching JSON files to done. Leave all other files untouched. Report the filenames completed and any blockers.
 
-Wait for file writes to finish. Then import and validate with no local generation.
+Wait for file writes to finish. Check submissions before import. This command also works offline without GITHUB_TOKEN, scanners, models or a repository cache.
+
+```powershell
+pnpm.cmd pipeline evals --check
+```
+
+The check reads the exported inputs.json snapshot and source metadata. For each batch it prefers done/batch-NNN.json, then done/batch-NNN.rejected.json, then legacy invalid/batch-NNN.json. Numbered older revisions are ignored. Only catalog/.work/evals/VALIDATION_REPORT.json is written. Exit 1 indicates failures or an execution error. The console and report include each rule, skill ID and original prompt where available. Treat both as private. Counts are violations, so a prompt may appear more than once.
+
+A passing archive still needs to be copied to the ordinary done filename before import. Review the file paths in the report, copy passing archived results for current todo batches and fix failing prompts using [the handoff rules](ANTIGRAVITY.md). Preserve originals. Recheck, then import with no local generation. Only import persists mechanical prompt repairs.
 
 ```powershell
 pnpm.cmd pipeline evals
@@ -93,7 +101,7 @@ if ($LASTEXITCODE) { throw 'Check the import error.' }
 pnpm.cmd pipeline status
 ```
 
-Counts for todo, done and invalid refer to batches. Invalid results are quarantined in invalid and requeued, so invalid can overlap todo. An accepted correction clears the active invalid marker. The sources object counts **skills** by agent, local and template. Keep real results and credentials out of unreviewed commits. If todo is zero and invalid is zero, skip directly to step 7.
+Counts for todo, done and invalid refer to batches. Import renames a rejected submission to done/batch-NNN.rejected.json and requeues its input. Earlier rejections move to batch-NNN.rejected.1.json, .2.json and so on. Invalid can overlap todo. An accepted correction clears the active invalid marker. The sources object counts **skills** by agent, local and template. Keep real results and credentials out of unreviewed commits. If todo is zero and invalid is zero, skip directly to step 7.
 
 ## 5. Optional small Qwen run
 
