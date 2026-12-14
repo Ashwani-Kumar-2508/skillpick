@@ -1,5 +1,14 @@
 name: test
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      macos:
+        description: macOS runner for this matrix
+        type: choice
+        default: macos-latest
+        options: [macos-latest, macos-26-intel]
 permissions:
   contents: read
 jobs:
@@ -8,7 +17,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        # Hosted Arm jobs have been cancelled before a runner was assigned.
+        # Manual runs default to Apple Silicon for additional native coverage.
+        os:
+          - windows-latest
+          - ubuntu-latest
+          - ${{ inputs.macos || 'macos-26-intel' }}
         node: [20, 22, 24]
     runs-on: ${{ matrix.os }}
     steps:

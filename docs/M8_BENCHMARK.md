@@ -6,6 +6,8 @@ The compact index keeps one UTF-8 buffer with offsets and parses the passages it
 
 `pnpm benchmark --budgets` now selects adaptive routing, checks the required dataset counts and enforces precision above 90%, process peak below 350 MiB, cold time below 2.5 s, warm p95 below 300 ms and reply size up to 300 tokens. Use `--baseline` for the older official benchmark profile. Diagnostics continue to require `--adaptive` explicitly. Earlier results below describe previous builds.
 
+On the release candidate, the same 550 diagnostic task hashes gave 186 correct first choices out of 199 answered positives (93.47% precision and 49.75% coverage). Pooled warm p95 was 216 ms, peak process RSS was 313.2 MiB and diagnostic startup ranged from 1.40 to 1.74 seconds. One of 150 skill-specific negatives returned the prohibited skill. Independent precision is still unmeasured.
+
 ## Coverage and startup experiment
 
 The adaptive profile was opt-in during this experiment. All comparisons use the same local 1,200-skill catalog. The original split and the fresh set informed development. The additional set was sampled from other families. It was also measured during optimization. None of these sets is an independent release test.
