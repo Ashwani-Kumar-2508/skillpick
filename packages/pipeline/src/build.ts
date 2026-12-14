@@ -18,7 +18,7 @@ import {
   tool,
   type SkillRecord,
 } from "../../core/src/schema";
-import { sha, index, Router } from "../../core/src/router";
+import { sha, index } from "../../core/src/router";
 import type { Models } from "../../core/src/models";
 import { explain } from "./sources";
 import { classifyTier, Samples, shortfall } from "./inclusion";
@@ -27,6 +27,8 @@ import { inspect, Rejected, ScannerFailure, localTarget } from "./security";
 
 import { modelFiles } from "./model-cache";
 import { names } from "../../core/src/models";
+import { coverCore, groups } from "./core-selection";
+import { progress, embedTexts, selfTest } from "./self-test";
 import { batches, local } from "./evals";
 export const quotas = {
   popular: 500,
@@ -52,7 +54,7 @@ export interface Source {
   last: string;
 }
 type Row = { s: SkillRecord; dir: string; body: string; score: number };
-function select(rows: Row[], count: number) {
+function select(rows: Row[], count: number, required: boolean) {
   const sorted = rows.sort(
     (a, b) =>
       b.score - a.score ||
@@ -66,7 +68,13 @@ function select(rows: Row[], count: number) {
       .slice(0, Math.floor((n * count) / 1200)))
       picked.add(row);
   for (const r of sorted) if (picked.size < count) picked.add(r);
-  return [...picked].slice(0, count);
+  const { skills, core } = coverCore(
+    [...picked].slice(0, count).map((r) => r.s),
+    sorted.map((r) => r.s),
+    required,
+  );
+  const byId = new Map(sorted.map((r) => [r.s.id, r]));
+  return { selected: skills.map((s) => byId.get(s.id)!), core };
 }
 export function minhash(body: string) {
   const words = body.toLowerCase().split(/\s+/).slice(0, 4096);
@@ -99,16 +107,6 @@ export function findDirs(root: string) {
   walk(root);
   return result.sort();
 }
-const groups = [
-  /brainstorm|planning|writing-plans/,
-  /test-driven|tdd/,
-  /systematic-debug|debugging/,
-  /code-review/,
-  /frontend-design|design-taste/,
-  /writing|humanizer/,
-  /security-(review|audit)/,
-  /verification-before-completion/,
-];
 export async function build(
   base: string,
   sources: Source[],
@@ -164,6 +162,7 @@ export async function build(
   const all = sources.flatMap((src) =>
     findDirs(src.root).map((dir) => ({ src, dir })),
   );
+  const scanProgress = progress(work, "validation and security", all.length);
   for (const { src, dir } of all) {
     const path = relative(src.root, dir).replaceAll("\\", "/") || ".";
     const baseId = src.repo + "/" + basename(dir);
@@ -324,17 +323,7 @@ export async function build(
     }
     examined++;
     if (examined === opts.stopAfter) throw Error("Interrupted");
-    if (examined % 25 === 0 && !opts.fixture)
-      console.error(
-        examined +
-          "/" +
-          all.length +
-          " ETA " +
-          Math.ceil(
-            ((Date.now() - start) * (all.length - examined)) / examined / 1000,
-          ) +
-          "s",
-      );
+    if (!opts.fixture) scanProgress(examined, examined % 25 === 0);
   }
   time("validation and security");
   const unique: Row[] = [],
@@ -371,6 +360,7 @@ export async function build(
       ? JSON.parse(read(previousPath))
       : [];
   const eligible = new Map(unique.map((r) => [r.s.id, r]));
+  const required = !opts.fixture && target === opts.count;
   const shortlist = previous.length
     ? previous.map(({ id }) => {
         const row = eligible.get(id);
@@ -381,7 +371,7 @@ export async function build(
         eligible.delete(id);
         return row;
       })
-    : select(unique, Math.ceil(opts.count * 1.25));
+    : select(unique, Math.ceil(opts.count * 1.25), required).selected;
   if (shortlist.length < target) {
     const table = shortfall(quotas, shortlist, opts.count);
     console.error(
@@ -389,6 +379,10 @@ export async function build(
         "\nSaved shortlist is too small. Back up the eval directory and restart with --from shortlist.",
     );
     return { shortfall: table, excluded };
+  }
+  if (required && previous.length) {
+    const saved = shortlist.map((r) => r.s);
+    coverCore(saved, saved);
   }
   const evals = await batches(
     join(work, "evals"),
@@ -399,32 +393,11 @@ export async function build(
   if (evals.size !== shortlist.length)
     return { pending: shortlist.length - evals.size, excluded };
   time("evals");
-  const testVectors = new Float32Array(opts.model ? shortlist.length * 384 : 0);
-  if (opts.model)
-    for (const [i, r] of shortlist.entries()) {
-      testVectors.set(
-        await opts.model.embed(r.s.name + " " + r.s.description),
-        i * 384,
-      );
-      r.s.chunk_ids = [String(i)];
-    }
-  const router = new Router(
-    shortlist.map((x) => x.s),
-    undefined,
-    opts.model,
-    testVectors,
-    (s) => decode(encode(shortlist.find((r) => r.s === s)!.body).slice(0, 400)),
-    undefined,
-    () => true,
-  );
-  for (const r of shortlist) {
+  const scores = await selfTest(work, shortlist, evals, opts.model);
+  for (const [i, r] of shortlist.entries()) {
     const { s } = r,
-      row = evals.get(s.id)!;
-    let right = 0;
-    for (const p of row.should_trigger)
-      right += +(await router.find(p)).results.some((x) => x.id === s.id);
-    for (const p of row.should_not_trigger)
-      right += +!(await router.find(p)).results.some((x) => x.id === s.id);
+      row = evals.get(s.id)!,
+      right = scores[i];
     s.quality.eval_pass_rate = right / 20;
     s.eval_source = row.source;
     r.score =
@@ -434,29 +407,8 @@ export async function build(
       0.01 * s.quality.description;
   }
   time("self-test");
-  const selected = select(shortlist, target),
-    skills = selected.map((r) => r.s);
-  const core = [
-    ...new Set(
-      groups
-        .map(
-          (g) =>
-            skills.find(
-              (s) =>
-                s.tier === "standard" &&
-                !linked(s) &&
-                (g.test(s.name) || g.test(s.family)),
-            )?.id,
-        )
-        .filter((id): id is string => !!id),
-    ),
-  ];
-  if (!opts.fixture && core.length !== 8)
-    console.error(
-      "Only " +
-        core.length +
-        " eligible standard core skills. Release requires eight.",
-    );
+  const { selected, core } = select(shortlist, target, required);
+  const skills = selected.map((r) => r.s);
   const toolPath = join(base, "tools.yaml");
   let rawTools: unknown;
   try {
@@ -493,10 +445,13 @@ export async function build(
   atomic(join(out, "EXCLUSIONS_SAMPLE.md"), sample);
   const chunks: { id: string; text: string }[] = [],
     vectors: Buffer[] = [];
-  for (const { s, body, dir } of selected) {
+  const mirrorProgress = progress(work, "embed and mirror", selected.length);
+  mirrorProgress(0);
+  for (const [i, { s, body, dir }] of selected.entries()) {
     s.chunk_ids = [];
     const siblings = skills.filter((x) => x.family === s.family);
-    s.canonical = siblings[0] === s;
+    s.canonical =
+      (siblings.find((x) => core.includes(x.id)) ?? siblings[0]) === s;
     s.alternatives = siblings.filter((x) => x !== s).map((x) => x.id);
     const tokens = encode(body),
       texts = [s.name + " " + s.description];
@@ -505,21 +460,21 @@ export async function build(
     for (const text of texts) {
       s.chunk_ids.push(String(chunks.length));
       chunks.push({ id: s.id, text: linked(s) ? "" : text });
-      if (opts.model) {
-        const vec = await opts.model.embed(text);
-        if (vec.length !== 384) throw Error("Invalid vector");
-        vectors.push(Buffer.from(vec.buffer, vec.byteOffset, vec.byteLength));
+    }
+    if (opts.model) {
+      const block = await embedTexts(work, texts, opts.model.embed);
+      vectors.push(Buffer.from(block.buffer));
+    }
+    if (!linked(s))
+      for (const f of s.files) {
+        const bytes = readFileSync(guarded(dir, localTarget(dir, f.path)));
+        if (sha(bytes) !== f.sha256)
+          throw Error(
+            f.path + " [" + s.source.repo + "] source changed after scanning",
+          );
+        write("skills/" + s.id + "/" + f.path, bytes);
       }
-    }
-    if (linked(s)) continue;
-    for (const f of s.files) {
-      const bytes = readFileSync(guarded(dir, localTarget(dir, f.path)));
-      if (sha(bytes) !== f.sha256)
-        throw Error(
-          f.path + " [" + s.source.repo + "] source changed after scanning",
-        );
-      write("skills/" + s.id + "/" + f.path, bytes);
-    }
+    mirrorProgress(i + 1);
   }
   if (opts.model && !opts.fixture) {
     for (const name of names)
@@ -529,6 +484,8 @@ export async function build(
       }
   }
   time("embed and mirror");
+  const indexing = progress(work, "index and manifest", 1);
+  indexing(0);
   write(
     "catalog.json",
     JSON.stringify(catalog.parse({ schema: 1, skills, tools, core })),
@@ -557,6 +514,7 @@ export async function build(
   const report = {
     engine: opts.model ? "hybrid" : "keyword-only",
     skills: skills.length,
+    core,
     tiers: counts(skills.map((s) => s.tier)),
     shortBuild: target < opts.count,
     tools: tools.length,
@@ -581,5 +539,6 @@ export async function build(
   );
   rmSync(join(base, "build"), { recursive: true, force: true });
   renameSync(out, join(base, "build"));
+  indexing(1);
   return report;
 }

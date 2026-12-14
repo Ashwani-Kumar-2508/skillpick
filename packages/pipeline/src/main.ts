@@ -72,6 +72,7 @@ async function main() {
     const progress =
       args[0] === "evals" ? await exchange(dir, args.slice(1)) : status(dir);
     const check = join(work, "tier-records.jsonl");
+    const snapshot = join(work, "progress.json");
     console.log(
       JSON.stringify(
         {
@@ -79,6 +80,9 @@ async function main() {
             ? read(check).split("\n").filter(Boolean).length
             : 0,
           ...progress,
+          lastProgress: existsSync(snapshot)
+            ? JSON.parse(read(snapshot))
+            : undefined,
           built: existsSync(join(base, "build/manifest.json")),
         },
         null,

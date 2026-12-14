@@ -145,8 +145,18 @@ The final pass rechecks upstream eligibility, imports completed results, scores 
 pnpm.cmd pipeline --from evals
 if ($LASTEXITCODE) { throw 'Review the reported stage before continuing.' }
 pnpm.cmd pipeline status
-Get-Content .\catalog\build\REPORT.md -TotalCount 16
+Get-Content .\catalog\build\REPORT.md -TotalCount 25
 Remove-Item Env:GITHUB_TOKEN
 ```
 
 Require a fresh report with 1,200 skills and 80 tools, all eight core skills, zero todo and zero invalid. Local output is unsigned. Do not publish or install an unsigned bundle. After success, tell the coding agent the catalog is built and request M8. If blocked, share only the stage and a redacted error. Remove the token from the session when stopping early as well.
+
+### Monitor and resume a build
+
+Watch the original terminal or run `pnpm.cmd pipeline status` in a second terminal. The `lastProgress` field shows the last stage, completed units, total, percentage, estimated seconds left in that stage and the UTC update time. For a lighter check, read `catalog/.work/progress.json`. It is a snapshot, so it can remain after a process exits. A previous manifest can also remain visible during a rebuild.
+
+The scanner prints its final partial batch. Shortlist embeddings, self-test prompts, mirror embeddings and indexing report separately. The self-test reports after each skill or after about 15 seconds at the next prompt boundary. The first estimate appears after new work finishes. Progress includes reused scores and the estimate uses only work done this session.
+
+If a run stops during scoring or indexing, keep the work directory and repeat `pnpm.cmd pipeline --from evals` with the same settings after the old process exits. The command rechecks upstream inputs. Each finished set of 20 prompts is saved atomically under `catalog/.work/self-test`. Only an interrupted skill needs to restart when all prior inputs match. Prompt edits invalidate that skill. Changes to the ordered routing candidates, excerpts, routing implementation or model identity can invalidate all scores. The embedding cache under `catalog/.work/embeddings` reuses matching vector blocks. Both caches check for corruption. Keep them local.
+
+A full production shortlist must cover all eight core roles with distinct standard, locally available skills before self-testing begins. Final selection preserves coverage, replacing a non-core skill in the same category when possible. Inspect the core IDs in REPORT.md. If a saved shortlist lacks an eligible candidate, review source coverage and back up the eval directory before regenerating the shortlist. Do not change link-only or caution tiers to fill a slot.
