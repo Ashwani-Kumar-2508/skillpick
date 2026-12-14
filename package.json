@@ -25,6 +25,7 @@
     "NOTICE"
   ],
   "scripts": {
+    "demo": "tsx scripts/demo.ts",
     "build": "tsup --format esm --target node20 --clean && pnpm runtime",
     "test": "pnpm build && vitest run --reporter=dot",
     "coverage": "vitest run --coverage",

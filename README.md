@@ -1,53 +1,60 @@
-# skillpick
+# Skillpick
 
-A local skill router for coding agents. A small installed skill asks a stdio MCP server for up to three relevant skills, then loads bundled files locally. [Link-only entries](docs/SECURITY.md) fetch verified files from pinned GitHub commits on demand. Search does not require an API key. The router never runs skill scripts or installs suggested tools.
+**Describe a coding task. Skillpick finds a guide your AI coding assistant can use.**
 
-**Development build.** The local 1,200-skill hybrid catalog is unsigned and unpublished. The npm package excludes catalog data and models. The [M8 diagnostic](docs/M8_BENCHMARK.md) uses existing skill evaluations. Independent release testing is still pending.
+A skill is a short guide for a specific job. Say you want tests to run on every pull request. Instead of searching through folders or remembering a skill name, ask in plain English. Skillpick can suggest a GitHub Actions guide and explain why it fits.
 
-## Try the code
+> [!TIP]
+> **Found Skillpick useful?** Give this repo a ⭐ **Star** to help others find it.
+> For release notifications, choose **Watch → Custom → Releases → Apply** at the top of this page.
 
-Use Node 20 or newer and pnpm 10.28.0.
+## Try it in a minute
+
+You need [Node.js](https://nodejs.org/) 20 or newer, [pnpm](https://pnpm.io/installation) 10, and Git.
 
 ```sh
 git clone https://github.com/Piyush01singh/skillpick.git
 cd skillpick
 pnpm install --frozen-lockfile
-pnpm test
-node dist/cli.js --help
-node dist/cli.js --version
+pnpm demo "Run tests on every pull request with GitHub Actions"
 ```
 
-On Windows use pnpm.cmd when script execution is restricted. Tests create temporary agent homes. To build real data follow the [Windows pipeline runbook](docs/RUN_PIPELINE.md). Only the operator should start the real catalog run.
+You should see `github-actions`, the words that matched, and a tip about where to put your workflow.
 
-## Test the existing local catalog
-
-From a checkout with `catalog/build` and its local models, run these after `pnpm build`. They require no token, agent configuration, or global installation.
-
-```powershell
-pnpm exec tsx scripts/release.ts check
-pnpm exec tsx scripts/try-catalog.ts "Create a GitHub Actions workflow for CI and CD" "Write a blameless incident postmortem with timeline, root cause and action items" "What is the capital of France?"
-```
-
-The first command checks local file hashes and catalog counts. It cannot authenticate a release. The second runs adaptive retrieval against your local build, with the research pack disabled. Supply each task as a separate quoted argument. Look for `engine: hybrid`, a useful first match for the first two requests and an empty result for the last. The first search includes startup in a separate timing field. These examples are smoke tests only.
-
-## Try adaptive retrieval
-
-The CLI and MCP server default to adaptive retrieval when the catalog includes chunks. Set `SKILLPICK_ADAPTIVE=0` and restart to use the original profile. Unset it to restore adaptive routing. Adaptive search uses the local models and a matching chunk index. The first search expands the matching platform libraries under `~/.skillpick/runtime` and verifies their hashes. No native download or install script is required. Keep the MCP server running for repeated searches. Each standalone CLI invocation starts a new process.
-
-## After a signed release exists
-
-Check that neither binary name conflicts with another program before installation. Use cosign with local trust material for offline signature checking. A release package and its catalog must match.
+Try two more tasks.
 
 ```sh
-npm install -g @piyush01singh/skillpick@1.0.0
-skillpick install --agent codex --dry-run
-skillpick install --agent codex --offline-bundle ./offline.zip
-skillpick doctor
-skillpick search "frontend design" --json
-skillpick list
-skillpick uninstall --agent codex --keep-data
+pnpm demo "Test a login form with Playwright"
+pnpm demo "Write an incident postmortem"
 ```
 
-Restart the selected agents after configuration changes. Without an offline bundle, install requests the latest GitHub release if there is no current catalog. Search falls back to keyword-only when local models cannot load. English tasks work best. The confidence threshold awaits calibration.
+The demo searches three sample guides by keyword. It needs no API key and leaves your coding assistant’s settings alone.
 
-[Agent setup](docs/AGENTS.md) · [Architecture](docs/ARCHITECTURE.md) · [Security](docs/SECURITY.md) · [Privacy](docs/PRIVACY.md) · [Contributing](docs/CONTRIBUTING.md) · [Verification log](docs/VERIFIED.md)
+## Why use Skillpick?
+
+- **Save time.** Ask for the job you want done. Skillpick suggests up to three guides and explains each match.
+- **Keep your prompt local.** Search runs on your computer. Some guides download from GitHub when you open them.
+- **Stay in control.** Skillpick can return no match. It never runs a guide’s scripts or installs suggested tools.
+
+## Can I use it with my coding assistant?
+
+The **demo is available now**. The full 1,200-skill catalog and npm package have not been released yet. Cloning this repo gives you the demo and source code.
+
+Skillpick includes integrations for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, and Antigravity. See the [agent setup guide](docs/AGENTS.md) for supported settings and the [Releases page](https://github.com/Piyush01singh/skillpick/releases) for availability.
+
+<details>
+<summary>Already have the local catalog and models?</summary>
+
+Run these commands from the repository root.
+
+```sh
+pnpm build
+pnpm exec tsx scripts/release.ts check
+pnpm exec tsx scripts/try-catalog.ts "Create a GitHub Actions workflow for CI and CD"
+```
+
+The check verifies local file hashes and counts. The search uses the full catalog without changing your agent settings.
+
+</details>
+
+[Privacy](docs/PRIVACY.md) · [Security](docs/SECURITY.md) · [Benchmarks](docs/M8_BENCHMARK.md) · [Contributing](docs/CONTRIBUTING.md)
