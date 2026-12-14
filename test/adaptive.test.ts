@@ -1,11 +1,11 @@
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { Router, index, sha } from "../packages/core/src/router";
 import { atomic, Store } from "../packages/core/src/store";
 import { names } from "../packages/core/src/models";
 import { fake } from "./fixtures/home";
 
 import { it, expect, vi } from "vitest";
-import { AdaptiveIndex } from "../packages/core/src/adaptive";
+import { AdaptiveIndex, buildPostings } from "../packages/core/src/adaptive";
 
 import { fixtures } from "./fixtures/catalog";
 const skills = fixtures.slice(0, 6).map((s, i) => ({
@@ -115,6 +115,17 @@ it("loads adaptive search on request and rejects modified signed chunk text", as
     } finally {
       await model?.close();
     }
+    const { loadIndex } = await import("../packages/core/src/load-index");
+    const loaded = await loadIndex(
+      resolve("dist"),
+      skills,
+      join(root, "chunks.json"),
+      sha(JSON.stringify(chunks)),
+    );
+    expect(loaded).toBeInstanceOf(AdaptiveIndex);
+    await expect(
+      loadIndex(resolve("dist"), skills, join(root, "chunks.json"), "wrong"),
+    ).rejects.toThrow(/Corrupt chunk/);
     atomic(join(root, "chunks.json"), "[]");
     await expect(store.router(f.dir)).rejects.toThrow(/Corrupt chunk/);
   } finally {
@@ -125,4 +136,81 @@ it("loads adaptive search on request and rejects modified signed chunk text", as
 it("abstains when near-identical candidates tie without a preference", async () => {
   const { router } = setup();
   expect((await router.find("troubleshoot service queue")).results).toEqual([]);
+});
+
+it("checks a longer opening for a multi-term leader when short passages miss", async () => {
+  const extended = chunks.map((c, i) => ({
+    ...c,
+    text:
+      (i < 10 ? "queue service" : "other") + " ".repeat(400) + "confirmation",
+  }));
+  const index = new AdaptiveIndex(skills, extended);
+  const query = new Float32Array(384);
+  query[0] = 1;
+  const vectors = new Float32Array(384 * chunks.length);
+  for (let i = 0; i < chunks.length; i++) {
+    const v = i < 2 ? 0.8 : 0.75;
+    vectors[i * 384] = v;
+    vectors[i * 384 + 1] = Math.sqrt(1 - v * v);
+  }
+  const rank = vi.fn(async (_q: string, text: string) =>
+    text.includes("confirmation") ? 0.95 : 0.1,
+  );
+  const result = await index.rerank("queue service", query, vectors, skills, {
+    rank,
+    embed: async () => query,
+    close: async () => {},
+  });
+  expect(result.get(skills[0].id)).toBeGreaterThan(0.65);
+  expect(rank.mock.calls.at(-1)?.[1]).toContain("confirmation");
+  const rival = vi.fn(async (_q: string, text: string) =>
+    text.includes("confirmation")
+      ? 0.95
+      : text.includes("guide-0")
+        ? 0.1
+        : 0.51,
+  );
+  const disputed = await index.rerank("queue service", query, vectors, skills, {
+    rank: rival,
+    embed: async () => query,
+    close: async () => {},
+  });
+  expect(disputed.size).toBe(0);
+  expect(rival).toHaveBeenCalledTimes(2);
+});
+
+it("counts Unicode and programming language tokens once per skill and per chunk", () => {
+  const repeated = chunks.map((c) => ({
+    ...c,
+    text: "C++ C++ C# Café CAFÉ 你好",
+  }));
+  const postings = buildPostings(skills, repeated);
+  for (const token of ["c++", "c#", "café", "你好"]) {
+    expect(postings.get(token)?.frequency).toBe(skills.length);
+    expect(postings.get(token)?.chunks).toEqual([1, 3, 5, 7, 9, 11]);
+  }
+});
+
+it("preserves escaped JSON boundaries and rejects invalid chunk references", async () => {
+  const f = fake();
+  try {
+    const { prepareIndex } = await import("../packages/core/src/load-index");
+    const path = join(f.dir, "chunks.json");
+    const tricky = chunks.map((c) => ({
+      ...c,
+      text: c.text + ' },{"id":"fake"} café',
+    }));
+    for (const indent of [0, 2]) {
+      atomic(path, JSON.stringify(tricky, null, indent));
+      expect(prepareIndex(skills, path).postings.get("café")?.frequency).toBe(
+        skills.length,
+      );
+    }
+    expect(
+      () =>
+        new AdaptiveIndex([{ ...skills[0], chunk_ids: ["-1"] }], [chunks[0]]),
+    ).toThrow(/ownership/);
+  } finally {
+    f.cleanup();
+  }
 });

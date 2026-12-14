@@ -73,3 +73,13 @@ Ran two hybrid routing profiles on 150 existing, family-separated evaluation pro
 ## 2026-12-14 | M8 adaptive reranking
 
 Implemented optional hybrid retrieval over existing chunk text and vectors, with short passage comparisons and explicit abstention on close scores. Use SKILLPICK_ADAPTIVE=1 for a local runtime or pnpm benchmark:diagnostic --adaptive --fresh for the additional sample. See [M8 benchmark results](docs/M8_BENCHMARK.md). On fresh families, 71/75 answered positives were correct, 75/150 positives went unanswered, one of 50 targeted negatives returned the excluded skill and warm p95 was 172 ms. Cold load and sampled memory exceeded the separate budgets. Global precision still needs externally authored labels. The catalog was unchanged and no pipeline ran. Verified 140 tests, typecheck and lint.
+
+## 2026-12-14 | M8 coverage and startup
+
+Reused the existing catalog and verified matching hashes for 550 evaluation prompts. Adaptive coverage rose from 46.25% to 49.75% on 400 positive tasks, with 93.47% positive-answer precision and 209 ms pooled warm p95. Added bounded longer-context checks, parallel index loading, native model loading, CLI help and version fixes, and process peak reporting. See [results and release checks](docs/M8_BENCHMARK.md). Startup memory still exceeds 350 MiB transiently. The adaptive profile is opt-in pending independent evaluation. No catalog pipeline or self-test ran. Verified 144 tests, 94.18% line coverage, typecheck, lint and a clean npm tarball installation with one WebAssembly fallback search.
+
+## 2026-12-14 | Release candidate checks
+
+Adaptive retrieval now defaults on for catalogs with chunks. The worker transfers one UTF-8 buffer and indexes offsets. Verified 4,777 manifest entries and eight standard core skills. An isolated Windows install with compressed native backends, portable fallback and host cache took 119.3 MiB excluding catalog data. A real installed search peaked at 279.5 MiB. CPU and WASM offline checks, 145 tests, coverage (92.53% lines), typecheck, lint, clean npm install and dependency audits passed. The npm archive is larger because it now includes platform libraries.
+
+The protected release workflow verifies the signature and enforces independent benchmark and package checks before publishing. A separate manual workflow signs a candidate without publishing. A candidate signature cannot authorize a production catalog. Independent task sets, npm publisher authorization and final release approval are still required. See [the operator checks](docs/CONTRIBUTING.md).

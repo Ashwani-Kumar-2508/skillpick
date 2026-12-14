@@ -1,5 +1,6 @@
+import { version } from "../../../package.json";
 import { telemetry } from "../../core/src/telemetry";
-import { Command } from "commander";
+import { Command, CommanderError } from "commander";
 import { confirm } from "@clack/prompts";
 
 import {
@@ -27,7 +28,11 @@ import { adapter, install, transaction } from "./adapters";
 import { activate, rollback, release } from "./update";
 const json = process.argv.includes("--json");
 export async function run(argv: string[]) {
-  const cli = new Command("skillpick").option("--json").exitOverride();
+  const cli = new Command("skillpick")
+    .description("Find local skills for coding agents")
+    .option("--json", "write machine-readable output")
+    .version(version)
+    .exitOverride();
   const print = (x: unknown) =>
     console.log(
       json
@@ -94,6 +99,7 @@ export async function run(argv: string[]) {
           "current",
           "previous",
           "versions",
+          "runtime",
           "cache",
           "logs",
           "telemetry",
@@ -252,11 +258,16 @@ export async function run(argv: string[]) {
     });
   });
   cli.command("telemetry <action>").action((a) => print(telemetry(a)));
-  cli.command("version").action(() => print("1.0.0"));
+  cli.command("version").action(() => print(version));
   cli.command("serve").action(async () => {
     await serve();
   });
   if (Number(process.versions.node.split(".")[0]) < 20)
     throw Error("Node 20+ required");
-  await cli.parseAsync(argv, { from: "user" });
+  try {
+    await cli.parseAsync(argv, { from: "user" });
+  } catch (error) {
+    if (error instanceof CommanderError && error.exitCode === 0) return;
+    throw error;
+  }
 }

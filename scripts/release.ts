@@ -44,6 +44,28 @@ for (const s of db.data.skills)
       throw Error("Invalid mirror");
   }
 const mode = process.argv[2];
+if (mode === "check" || mode === "prepare") {
+  if (
+    new Set(db.data.core).size !== 8 ||
+    db.data.core.some((id) => db.skill(id).tier !== "standard")
+  )
+    throw Error("Core skills must be distinct standard entries");
+  for (const path of [
+    "catalog.json",
+    "bm25.json",
+    "chunks.json",
+    "vectors.f32",
+  ])
+    if (!files[path]) throw Error("Missing index " + path);
+  if (mode === "check")
+    console.log({
+      filesVerified: Object.keys(files).length,
+      skills: db.data.skills.length,
+      tools: db.data.tools.length,
+      core: db.data.core.length,
+      signature: "Not checked. This command verifies local integrity only.",
+    });
+}
 if (mode === "prepare") {
   atomic(
     join(root, "manifest.json"),
@@ -67,4 +89,4 @@ if (mode === "prepare") {
       ),
     ),
   );
-} else throw Error("Use prepare or bundle");
+} else if (mode !== "check") throw Error("Use check, prepare or bundle");

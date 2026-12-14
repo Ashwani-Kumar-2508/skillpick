@@ -163,3 +163,13 @@ it("atomic activation, invalid signature, corruption and rollback", () => {
     f.cleanup();
   }
 });
+
+it("exits successfully for help and reports the package version without a catalog", async () => {
+  const cli = resolve("dist/cli.js");
+  expect((await execa(process.execPath, [cli, "--help"])).stdout).toContain(
+    "Usage: skillpick",
+  );
+  const version = JSON.parse(read("package.json")).version;
+  for (const arg of ["version", "--version", "-V"])
+    expect((await execa(process.execPath, [cli, arg])).stdout).toBe(version);
+});

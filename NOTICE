@@ -2,3 +2,5 @@ skillpick is distributed under MIT. Independently licensed skills and model weig
 
 The generated text runtimes adapt Hugging Face Transformers.js 3.8.1 under Apache-2.0. The build removes the image backend and provides an ONNX WebAssembly variant. The upstream license is included in dist/TRANSFORMERS-LICENSE.
 Tool names and project summaries identify their respective upstream projects. Sources are recorded in docs/tool-sources.json.
+
+Native CPU libraries are repackaged from Microsoft's onnxruntime-node 1.21.0. Only the host binaries are expanded, with a modified binding loader. The portable fallback uses the Node WebAssembly files from onnxruntime-web 1.22.0-dev.20250409-89f8206ba4. ONNX Runtime and DirectML 1.15.4 notices and license terms are included under dist/ort.

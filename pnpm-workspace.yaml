@@ -14,6 +14,8 @@ packages:
   - '!**/clones/**'
   - '!**/.cache/**'
   - '!**/cache/**'
-onlyBuiltDependencies: [esbuild, onnxruntime-node]
+onlyBuiltDependencies: [esbuild]
 overrides:
   sharp: '-'
+  'onnxruntime-node@1.21.0>tar': '-'
+  esbuild: '0.28.1'

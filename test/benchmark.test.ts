@@ -105,6 +105,14 @@ it("samples fresh tasks from different families without leaking earlier prompts"
   const previous = sample(fixtures, rows, 2, 1);
   const next = sample(fixtures, rows, 3, 1, previous);
   expect(next).toHaveLength(4);
+  const all = [...previous, ...next];
+  const extra = sample(fixtures, rows, 3, 1, all);
+  expect(extra).toHaveLength(4);
+  expect(
+    extra.every(
+      (x) => !all.some((y) => x.family === y.family || x.task === y.task),
+    ),
+  ).toBe(true);
   expect(
     next.every(
       (x) => !previous.some((y) => x.family === y.family || x.task === y.task),

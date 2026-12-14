@@ -8,15 +8,21 @@ const { profile, tuning } = profileFor(process.argv);
 const store = new Store(resolve("catalog/build"), () => false);
 const work = resolve("catalog/.work"),
   dir = join(work, "evals/done");
-const rows = readdirSync(dir)
-  .filter((x) => /^batch-\d{3}\.json$/.test(x))
-  .flatMap((x) => JSON.parse(read(join(dir, x))).results);
-const original = sample(store.data.skills, rows);
-const fresh = process.argv.includes("--fresh");
-const tasks = fresh
-  ? sample(store.data.skills, rows, 150, 50, original)
-  : original;
-const name = profile + (fresh ? "-fresh" : "");
+const additional = process.argv.includes("--additional");
+const fresh = process.argv.includes("--fresh") || additional;
+function selectTasks() {
+  const rows = readdirSync(dir)
+    .filter((x) => /^batch-\d{3}\.json$/.test(x))
+    .flatMap((x) => JSON.parse(read(join(dir, x))).results);
+  const original = sample(store.data.skills, rows);
+  if (!fresh) return original;
+  const previous = sample(store.data.skills, rows, 150, 50, original);
+  return additional
+    ? sample(store.data.skills, rows, 150, 50, [...original, ...previous])
+    : previous;
+}
+const tasks = selectTasks();
+const name = profile + (additional ? "-additional" : fresh ? "-fresh" : "");
 const catalog = sha(read(join(store.root, "manifest.json")));
 const families = new Map(store.data.skills.map((s) => [s.id, s.family]));
 const start = performance.now();
@@ -76,7 +82,17 @@ try {
       atomic(
         join(work, "m8", name + ".json"),
         JSON.stringify(
-          { catalog, profile, tuning, fresh, coldMs, peakMiB, output },
+          {
+            catalog,
+            profile,
+            tuning,
+            fresh,
+            additional,
+            coldMs,
+            peakMiB,
+            processPeakMiB: process.resourceUsage().maxRSS / 1024,
+            output,
+          },
           null,
           2,
         ),
@@ -86,7 +102,11 @@ try {
       console.log(x.split, summary(output.filter((y) => y.split === x.split)));
   }
   if (fresh) console.log("fresh", summary(output));
-  console.log({ coldMs, peakMiB });
+  console.log({
+    coldMs,
+    peakMiB,
+    processPeakMiB: process.resourceUsage().maxRSS / 1024,
+  });
   console.log(
     "Rerank calls",
     output.reduce((n, x) => n + x.reranked, 0),

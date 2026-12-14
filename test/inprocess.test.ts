@@ -29,7 +29,7 @@ it("runs commands and serves SDK requests in an isolated home", async () => {
     );
     const { run } = await import("../packages/cli/src/cli");
     const { serve } = await import("../packages/server/src/server");
-    const { home } = await import("../packages/core/src/store");
+    const { home, Store } = await import("../packages/core/src/store");
     const { adapter } = await import("../packages/cli/src/adapters");
     expect(home).toBe(f.home);
     expect(adapter("cursor").mcpConfig()).toBe(join(f.dir, ".cursor/mcp.json"));
@@ -84,6 +84,29 @@ it("runs commands and serves SDK requests in an isolated home", async () => {
       z.object({ skill: z.unknown() }),
     );
     await client.readResource({ uri });
+    await client.listResources();
+    await expect(
+      client.readResource({ uri: "missing://skill" }),
+    ).rejects.toThrow();
+    const load = vi
+      .spyOn(Store.prototype, "router")
+      .mockRejectedValueOnce(Error("unavailable"));
+    const find = () =>
+      client.callTool({ name: "find_skills", arguments: { task: "keyword0" } });
+    expect((await find()).isError).toBe(true);
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      expect((await find()).isError).toBeFalsy();
+      expect((await find()).isError).toBeFalsy();
+      expect(load).toHaveBeenCalledTimes(2);
+      await vi.advanceTimersByTimeAsync(600000);
+      expect((await find()).isError).toBeFalsy();
+      expect(load).toHaveBeenCalledTimes(3);
+    } finally {
+      vi.useRealTimers();
+      load.mockRestore();
+    }
+
     const id = "test/repo/item-0";
     for (const [name, args] of Object.entries({
       find_skills: { task: "keyword0" },

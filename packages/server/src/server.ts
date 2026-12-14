@@ -163,7 +163,7 @@ export async function serve(
     server.setRequestHandler(
       z.object({
         method: z.literal(method),
-        params: z.record(z.unknown()).optional(),
+        params: z.record(z.string(), z.unknown()).optional(),
       }),
       (r) => fn(r.params || {}),
     );

@@ -1,4 +1,6 @@
-import { AdaptiveIndex } from "./adaptive";
+import { nativeModels } from "./native";
+import { loadIndex } from "./load-index";
+import type { AdaptiveIndex } from "./adaptive";
 import { linked, label, visible } from "./tiers";
 import * as fs from "node:fs";
 import { join, resolve, dirname } from "node:path";
@@ -223,31 +225,57 @@ export class Store {
     tuning?: { threshold: number; rerankLimit: number; adaptive?: boolean },
   ) {
     const p = join(this.root, "bm25.json");
-    const bm = fs.existsSync(p)
-      ? MiniSearch.loadJSON(read(p), options)
-      : undefined;
-    const model = await models(join(this.root, "models"), runtime);
+    const enabled =
+      tuning?.adaptive ??
+      (process.env.SKILLPICK_ADAPTIVE === "1" ||
+        (process.env.SKILLPICK_ADAPTIVE !== "0" &&
+          fs.existsSync(join(this.root, "chunks.json"))));
+    const dir = join(this.root, "models");
+    const pending =
+      enabled && fs.existsSync(join(this.root, "chunks.json"))
+        ? loadIndex(
+            runtime,
+            this.data.skills,
+            guarded(this.root, "chunks.json"),
+            this.signed ? (this.signedChunks ?? "") : undefined,
+          ).catch((error: unknown) => ({ error }))
+        : undefined;
+    const model =
+      (enabled ? await nativeModels(dir, runtime) : undefined) ??
+      (await models(dir, runtime));
+    let bm: MiniSearch | undefined;
     let adaptive: AdaptiveIndex | undefined;
     let vectors = new Float32Array();
-    if (model) {
-      try {
+    try {
+      bm =
+        enabled && model
+          ? new MiniSearch(options)
+          : fs.existsSync(p)
+            ? MiniSearch.loadJSON(read(p), options)
+            : undefined;
+      if (model) {
         const b = fs.readFileSync(guarded(this.root, "vectors.f32"));
-        vectors = new Float32Array(Uint8Array.from(b).buffer);
+        if (b.byteLength % 4) throw Error("Invalid vectors");
+        vectors = new Float32Array(
+          b.buffer as ArrayBuffer,
+          b.byteOffset,
+          b.byteLength / 4,
+        );
         if (
           vectors.length !==
           384 * this.data.skills.flatMap((x) => x.chunk_ids).length
         )
           throw Error("Invalid vectors");
-        if (tuning?.adaptive ?? process.env.SKILLPICK_ADAPTIVE === "1") {
-          const raw = read(guarded(this.root, "chunks.json"));
-          if (this.signed && sha(raw) !== this.signedChunks)
-            throw Error("Corrupt chunk index");
-          adaptive = new AdaptiveIndex(this.data.skills, JSON.parse(raw));
+        if (enabled) {
+          const index = await pending;
+          if (!index) throw Error("Missing chunk index");
+          if ("error" in index) throw index.error;
+          adaptive = index;
         }
-      } catch (e) {
-        await model.close();
-        throw e;
       }
+    } catch (e) {
+      await model?.close();
+      throw e;
     }
     return {
       router: new Router(

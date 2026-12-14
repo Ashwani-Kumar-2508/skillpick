@@ -39,7 +39,7 @@ export const front = z
     description: str.refine((s) => [...s].length <= 1024),
     license: str.optional(),
     compatibility: str.max(500).optional(),
-    metadata: z.record(str).optional(),
+    metadata: z.record(z.string(), str).optional(),
     "allowed-tools": str.optional(),
   })
   .passthrough();
@@ -143,7 +143,10 @@ export const tool = z.object({
   os: list,
   detect: command,
   install: z.object({ win: str, mac: str, linux: str }).partial(),
-  setup_per_agent: z.record(agent, z.union([str, z.record(z.unknown())])),
+  setup_per_agent: z.partialRecord(
+    agent,
+    z.union([str, z.record(z.string(), z.unknown())]),
+  ),
   verify: command,
   uninstall: str,
   warnings: list,
@@ -165,6 +168,6 @@ export const lock = z.object({
   version: z.literal(1).default(1),
   pinned: list.default([]),
   blocked: list.default([]),
-  preferred_by_family: z.record(str).default({}),
+  preferred_by_family: z.record(z.string(), str).default({}),
   stack_signature: z.string().default(""),
 });

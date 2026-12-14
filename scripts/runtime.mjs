@@ -1,3 +1,4 @@
+import "./pack-runtime.mjs";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 // Text-only distribution of Transformers.js 3.8.1 (Apache-2.0).
 const src = readFileSync(
@@ -17,10 +18,15 @@ for (const mode of ["cpu", "wasm"]) {
   if (mode === "wasm")
     code = code.replace(
       /^import \* as (\w+) from "onnxruntime-node";/m,
-      `import * as ort from "onnxruntime-web";
+      `import * as ort from "./ort.node.min.mjs";
 ort.env.wasm.numThreads=1;
-ort.env.wasm.wasmPaths=new URL("./",import.meta.resolve("onnxruntime-web")).href;
+ort.env.wasm.wasmPaths=new URL("./",import.meta.url).href;
 const $1={...ort,InferenceSession:{create:(model,opts)=>ort.InferenceSession.create(model,{...opts,executionProviders:["wasm"]})}};`,
+    );
+  if (mode === "cpu")
+    code = code.replace(
+      /^import \* as (\w+) from "onnxruntime-node";/m,
+      'import ortNative from "./ort/index.js"; const $1={...ortNative,default:ortNative}; export {ortNative};',
     );
   writeFileSync("dist/" + mode + ".mjs", code);
 }

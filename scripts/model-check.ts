@@ -7,7 +7,9 @@ globalThis.fetch = async () => {
 };
 for (const mode of ["cpu", "wasm"] as const) {
   const m = await models(
-    resolve(homedir(), ".skillpick-pipeline/model-check"),
+    process.argv.includes("--catalog")
+      ? resolve("catalog/build/models")
+      : resolve(homedir(), ".skillpick-pipeline/model-check"),
     resolve("dist"),
     [mode],
   );
@@ -18,6 +20,7 @@ for (const mode of ["cpu", "wasm"] as const) {
     assert.ok(Math.abs(Math.hypot(...v) - 1) < 0.001);
     const score = await m.rank("fixture", "fixture");
     assert.ok(Number.isFinite(score) && score >= 0 && score <= 1);
+    console.log(mode, "offline embedding and scoring passed");
   } finally {
     await m.close();
   }

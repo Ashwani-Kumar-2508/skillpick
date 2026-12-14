@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    timeout-minutes: 20
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -22,6 +22,8 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
+      - name: Load packaged native and portable runtimes
+        run: node --input-type=module -e "await import('./dist/cpu.mjs'); await import('./dist/wasm.mjs')"
       - if: matrix.os == 'ubuntu-latest' && matrix.node == 22
         run: pnpm coverage && pnpm exec tsx scripts/performance.ts
       - name: Exercise both scanners against temporary controls

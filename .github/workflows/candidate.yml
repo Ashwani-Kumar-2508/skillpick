@@ -1,0 +1,39 @@
+name: Verify signed candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  sign:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build && pnpm audit --audit-level high
+      - run: node scripts/check-package.mjs
+      - uses: sigstore/cosign-installer@v3
+      - name: Sign and verify a non-publishing npm candidate
+        run: |
+          printf %s "$GITHUB_SHA" > dist/revision
+          npm pack --silent
+          mv ./*.tgz candidate.tgz
+          cosign sign-blob --yes --bundle candidate.sig candidate.tgz
+          cosign verify-blob --bundle candidate.sig --certificate-identity "https://github.com/$GITHUB_REPOSITORY/.github/workflows/candidate.yml@$GITHUB_REF" --certificate-oidc-issuer https://token.actions.githubusercontent.com candidate.tgz
+          echo "Verified candidate for $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          sha256sum candidate.tgz >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-npm-candidate
+          path: |
+            candidate.tgz
+            candidate.sig
+          retention-days: 7
