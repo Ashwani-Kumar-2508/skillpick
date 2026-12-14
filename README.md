@@ -1,49 +1,78 @@
 # Skillpick
 
-**Describe a coding task. Skillpick finds a guide your AI coding assistant can use.**
+**Find the right guide for your coding task from a catalog of 1,200 skills.** Use plain English in your terminal or ask your AI coding assistant.
 
-A skill is a short guide for a specific job. Say you want tests to run on every pull request. Instead of searching through folders or remembering a skill name, ask in plain English. Skillpick can suggest a GitHub Actions guide and explain why it fits.
+A skill is a set of instructions for a specific job. For example, ask how to run tests on every pull request and Skillpick can find a GitHub Actions guide. Your assistant can read the guide and apply it to your project.
 
-> [!TIP]
-> **Found Skillpick useful?** Give this repo a ⭐ **Star** to help others find it.
-> For release notifications, choose **Watch → Custom → Releases → Apply** at the top of this page.
+## Why use it?
 
-## Install the public preview
+- **Skip the manual search.** Describe the job without knowing a skill name. Skillpick suggests up to three matches and explains why they fit.
+- **Keep the conversation focused.** Your assistant can load just the guide it needs. You can review the choice before it starts work.
+- **Search locally.** Skillpick runs on your computer without an API key. Your coding assistant still uses its own account and privacy settings.
 
-You need [Node.js](https://nodejs.org/) 20 or newer and npm. Run these commands in a terminal.
+## 1. Install Skillpick
+
+You need [Node.js](https://nodejs.org/) 20 or newer and npm. Open PowerShell or a terminal and run these two commands. You can skip cloning this repository.
 
 ```sh
 npm install -g @piyush01singh/skillpick@preview
 skillpick update
+```
+
+The first command installs Skillpick. The second downloads the [signed catalog](https://github.com/Piyush01singh/skillpick/releases/tag/v1.0.0-preview.1) from GitHub and two search models from Hugging Face.
+
+**Try a search right away.** This works even without a coding assistant.
+
+```sh
 skillpick search "Create a GitHub Actions workflow for CI and CD"
 ```
 
-The first command installs the CLI. The second downloads the matching [signed preview catalog](https://github.com/Piyush01singh/skillpick/releases/tag/v1.0.0-preview.1) from GitHub and two local search models from Hugging Face. No API key is required. If the models cannot download, you can still search by keyword. Run `skillpick update` to retry.
+In our preview test, the first result was `github-actions-templates`. Try replacing the text in quotes with your own task.
 
-Try `skillpick doctor` to check your setup. The preview includes 1,200 skills, with 36 research entries hidden by default. Search can miss relevant guides. [Early results](https://github.com/Piyush01singh/skillpick/blob/main/docs/M8_BENCHMARK.md) use existing evaluation prompts. Independent accuracy testing is pending.
+## 2. Connect your coding assistant
 
-## Use it with a coding assistant
+Run the command for the app you use in your **terminal**, then **restart the app**.
 
-For Codex, preview the changes first. Run the second command to apply them, then restart Codex.
+| Assistant          | Install command                         |
+| ------------------ | --------------------------------------- |
+| Antigravity        | `skillpick install --agent antigravity` |
+| Claude Code        | `skillpick install --agent claude-code` |
+| Codex              | `skillpick install --agent codex`       |
+| Cursor             | `skillpick install --agent cursor`      |
+| GitHub Copilot CLI | `skillpick install --agent copilot`     |
+| Gemini CLI         | `skillpick install --agent gemini-cli`  |
+| OpenCode           | `skillpick install --agent opencode`    |
 
-```sh
-skillpick install --agent codex --dry-run
-skillpick install --agent codex
-```
+The installer adds Skillpick's tools and a small set of guides to your assistant's user settings. To see what would change first, add `--dry-run` to the command.
 
-For another assistant, replace `codex` with `claude-code`, `cursor`, `copilot`, `gemini-cli`, `opencode`, or `antigravity`. See [agent setup](https://github.com/Piyush01singh/skillpick/blob/main/docs/AGENTS.md).
+## 3. See which skill your assistant picks
 
-Ask your assistant to “Use Skillpick to find a guide for writing an incident postmortem.” You can also search directly with `skillpick search "Write an incident postmortem" --json`.
+Open a new chat in your assistant and paste this prompt.
 
-To remove the Codex integration and keep the catalog, run `skillpick uninstall --agent codex --keep-data`. Remove any other integrations before uninstalling the CLI with `npm uninstall -g @piyush01singh/skillpick`.
+> Use Skillpick to find a guide for running tests on every pull request. Show me the top matches, tell me which one you would use and why, then wait. Don't edit any files.
 
-## Why use Skillpick?
+If the choice looks good, try this follow-up.
 
-- **Save time.** Ask for the job you want done. Skillpick suggests up to three guides and explains each match.
-- **Keep your prompt local.** Search runs on your computer. Some guides download from GitHub when you open them.
-- **Stay in control.** Skillpick can return no match. It never runs a guide’s scripts or installs suggested tools.
+> Load that skill and use it to write a plan for my project. Show me the plan before making changes.
 
-## Try the demo without installing globally
+If your app shows tool calls, look for `find_skills` to see the search and `load_skill` to see which guide it opened. Some assistants call Skillpick automatically. If yours doesn't, start your request with **“Use Skillpick to…”**
+
+## Help and removal
+
+- **No tools in your assistant?** Run `skillpick doctor`, restart the app and check its MCP tools. MCP is how the app connects to Skillpick. See [setup for each assistant](https://github.com/Piyush01singh/skillpick/blob/main/docs/AGENTS.md).
+- **Models didn't download?** Keyword search still works. Run `skillpick update` to retry. Some guides also need a connection to GitHub when first opened.
+- **No matching skill?** Try adding the language, framework or outcome you need. Skillpick can return no match. It never runs a guide's scripts or installs suggested tools.
+
+To disconnect Antigravity and keep your downloads, run `skillpick uninstall --agent antigravity --keep-data`. For another app, use its ID from the table. Disconnect all apps before removing the CLI with `npm uninstall -g @piyush01singh/skillpick`.
+
+## About the public preview
+
+The catalog contains **1,200 skills**, including 36 research entries hidden by default. Search can miss useful guides. [Early benchmarks](https://github.com/Piyush01singh/skillpick/blob/main/docs/M8_BENCHMARK.md) use existing evaluation prompts. Independent accuracy testing is still pending.
+
+If Skillpick helped you, give the repo a ⭐ **Star**. To hear about new versions, choose **Watch → Custom → Releases → Apply** on GitHub.
+
+<details>
+<summary>Developers · Try the three-skill demo from source</summary>
 
 With Git and [pnpm](https://pnpm.io/installation) 10, you can try three sample guides without downloading the full catalog or changing your agent settings.
 
@@ -53,6 +82,8 @@ cd skillpick
 pnpm install --frozen-lockfile
 pnpm demo "Test a login form with Playwright"
 ```
+
+</details>
 
 <details>
 <summary>Already have the local catalog and models?</summary>
