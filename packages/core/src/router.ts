@@ -1,3 +1,4 @@
+import type { AdaptiveIndex } from "./adaptive";
 import { label, visible, priority } from "./tiers";
 import MiniSearch from "minisearch";
 import { createHash } from "node:crypto";
@@ -125,6 +126,8 @@ export class Router {
     private excerpt: (s: SkillRecord) => string = () => "",
     private threshold = 0.56,
     private research = () => false,
+    private rerankLimit = 20,
+    private adaptive?: AdaptiveIndex,
   ) {
     this.byId = new Map(skills.map((s) => [s.id, s]));
   }
@@ -166,56 +169,73 @@ export class Router {
             ].includes(t),
         ),
     );
-    const lexical = terms.size
-      ? this.bm
-          .search([...terms].join(" "), { boost: { name: 3, description: 2 } })
+    const hybrid = !!this.model && this.vectors.length > 0;
+    const adaptive = hybrid && !c.force ? this.adaptive : undefined;
+    const allowed = (s: SkillRecord | undefined): s is SkillRecord =>
+      !!s &&
+      visible(s, enabled) &&
+      !c.blocked?.includes(s.id) &&
+      (!c.agent || s.compat[c.agent] !== "no") &&
+      (c.bash !== false ||
+        !(s.requires.bash || s.has_scripts) ||
+        !!s.light_version_path);
+    const lexical =
+      terms.size && !adaptive
+        ? this.bm
+            .search([...terms].join(" "), {
+              boost: { name: 3, description: 2 },
+            })
+            .sort(
+              (a, b) =>
+                b.score - a.score ||
+                priority(this.byId.get(String(a.id))!) -
+                  priority(this.byId.get(String(b.id))!),
+            )
+            .map((x) => String(x.id))
+            .filter((id) => {
+              const s = this.byId.get(id);
+              return s && visible(s, enabled);
+            })
+        : [];
+    let dense: string[] = [];
+    let ranked: Map<string, number> | undefined;
+    if (hybrid && terms.size) {
+      const v = await this.model!.embed(q);
+      if (adaptive)
+        ranked = await adaptive.rerank(
+          q,
+          v,
+          this.vectors,
+          this.skills.filter(allowed),
+          this.model!,
+        );
+      else
+        dense = this.skills
+          .filter((s) => visible(s, enabled))
+          .map((s) => ({
+            id: s.id,
+            score: Math.max(
+              ...s.chunk_ids.map((k) =>
+                cosine(v, this.vectors.subarray(+k * 384, +k * 384 + 384)),
+              ),
+            ),
+          }))
           .sort(
             (a, b) =>
               b.score - a.score ||
-              priority(this.byId.get(String(a.id))!) -
-                priority(this.byId.get(String(b.id))!),
+              priority(this.byId.get(a.id)!) - priority(this.byId.get(b.id)!),
           )
-          .map((x) => String(x.id))
-          .filter((id) => {
-            const s = this.byId.get(id);
-            return s && visible(s, enabled);
-          })
-      : [];
-    let dense: string[] = [];
-    const hybrid = !!this.model && this.vectors.length > 0;
-    if (hybrid && terms.size) {
-      const v = await this.model!.embed(q);
-      dense = this.skills
-        .filter((s) => visible(s, enabled))
-        .map((s) => ({
-          id: s.id,
-          score: Math.max(
-            ...s.chunk_ids.map((k) =>
-              cosine(v, this.vectors.subarray(+k * 384, +k * 384 + 384)),
-            ),
-          ),
-        }))
-        .sort(
-          (a, b) =>
-            b.score - a.score ||
-            priority(this.byId.get(a.id)!) - priority(this.byId.get(b.id)!),
-        )
-        .map((x) => x.id);
+          .map((x) => x.id);
     }
-    const ids = c.force ? [c.force] : rrf(lexical, dense);
+    const ids = c.force
+      ? [c.force]
+      : ranked
+        ? [...ranked.keys()]
+        : rrf(lexical, dense);
     const candidates = ids
       .map((id) => this.byId.get(id))
-      .filter(
-        (s): s is SkillRecord =>
-          !!s &&
-          visible(s, enabled) &&
-          !c.blocked?.includes(s.id) &&
-          (!c.agent || s.compat[c.agent] !== "no") &&
-          (c.bash !== false ||
-            !(s.requires.bash || s.has_scripts) ||
-            !!s.light_version_path),
-      )
-      .slice(0, 20);
+      .filter(allowed)
+      .slice(0, hybrid ? this.rerankLimit : 20);
     const scored: { s: SkillRecord; score: number; why: string }[] = [];
     for (const s of candidates) {
       const words = new Set(
@@ -226,10 +246,11 @@ export class Router {
       const common = [...terms].filter((t) => words.has(t));
       const context = c.stack?.some((t) => words.has(t)) ? 1 : 0;
       const relevance = hybrid
-        ? await this.model!.rank(
+        ? (ranked?.get(s.id) ??
+          (await this.model!.rank(
             q,
             s.name + " " + s.description + " " + this.excerpt(s),
-          )
+          )))
         : Math.min(
             1,
             (common.length / Math.max(1, terms.size)) * 0.65 +

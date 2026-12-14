@@ -2,7 +2,7 @@
 
 Use Node 20, 22 or 24. Install with pnpm install --frozen-lockfile. Run pnpm lint, pnpm typecheck, pnpm test, pnpm coverage, pnpm exec tsx scripts/performance.ts and node scripts/measure.mjs. Keep fixtures nonfunctional. Never run the production pipeline in a test. Check git status for accidentally staged data.
 
-Benchmarks use one JSON object per line. Golden records require task, id and family. Negatives require task. The command pnpm benchmark requires catalog/build/catalog.json and both populated datasets. Hold out evaluation examples before tuning the threshold.
+Benchmarks use one JSON object per line. Golden records require task, id and family. Negatives require task. The command pnpm benchmark requires catalog/build/catalog.json and both populated datasets. Hold out evaluation examples before tuning the threshold. See [M8 benchmarking](M8_BENCHMARK.md) for profile flags and the separate evaluation diagnostic. Keep raw tasks, local traces and generated indexes out of Git.
 
 The weekly job proposes metadata changes in a PR. Review owner IDs and licenses, inspect the report, and use the operator workflow for affected catalog evaluations. Do not merge incomplete or unverified additions.
 

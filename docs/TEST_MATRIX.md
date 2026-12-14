@@ -87,6 +87,8 @@ Sections 19 and 20 of the build brief. The initial audit found 20 Vitest cases. 
 | 20.5 | Stdio tools, extension methods, validation, stdout and response budget | test/server.test.ts | stdio protocol |
 | 20.5 | Tool schema size | test/server.test.ts | budget and guards |
 | 20.6 | Hit@1, Hit@3, family Hit@1 and negative FPR | test/audit.test.ts | computes four benchmark metrics with fixture labels |
+| 20.6 | Adaptive depth, close scores, blocked and forced skills, chunk integrity | test/adaptive.test.ts | local hybrid routing and digest validation |
+| 20.6 | Diagnostic splits, label validation, rerank limits | test/benchmark.test.ts | family separation and targeted negatives |
 | 20.7 | Packaged CLI against seven fake homes | test/cli.test.ts | runs packaged CLI for every adapter |
 | 20.8 | Three OS by three Node versions | test/audit.test.ts | checks the nine CI combinations |
 | 20.9 | Fixture latency and package size | test/audit.test.ts | checks fixture latency and distribution size budgets |
@@ -140,4 +142,4 @@ Three cases in `test/isolation.test.ts` check trusted Vitest, coverage, TypeScri
 
 ## Operator-only gates
 
-Run `node scripts/acceptance.mjs <isolated-install-root>` after supplying the production catalog, model files and externally authored benchmark sets. These checks are outside the fixture count. **MISSING** inputs are the approved golden and negative records, real hybrid catalog and measured isolated release installation. The no-generation instruction takes precedence. Mock tests do not certify third-party scanners, model behavior, hardware performance or agent applications.
+Run `node scripts/acceptance.mjs <isolated-install-root>` after supplying the production catalog, model files and externally authored benchmark sets. These checks are outside the fixture count. The real hybrid catalog is available locally. [M8 diagnostics](M8_BENCHMARK.md) cover existing skill-specific labels only. **MISSING** inputs are the approved golden and negative records and measured isolated release installation. The no-generation instruction takes precedence. Mock tests do not certify third-party scanners, model behavior, hardware performance or agent applications.

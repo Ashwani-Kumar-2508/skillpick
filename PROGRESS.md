@@ -1,7 +1,7 @@
 # Progress
 M1 through M7 implemented to the extent recorded in BUILD_REPORT.md. Local checks passed before commit.
-Current and next task: Operator runs docs/RUN_PIPELINE.md. Stop before M8 until the user confirms the catalog is built.
-Known issues: Gitleaks missing on PATH. No production catalog or release. See BUILD_REPORT.md for outstanding verification, tool substitutions and CI scope.
+Current status: Local hybrid catalog repaired and verified on 2026-12-14. M8 diagnostics are complete. Independent release benchmarking is pending.
+Known issues: Scanner availability depends on the PowerShell session. The local build is unsigned and unpublished. See BUILD_REPORT.md for outstanding verification, tool substitutions and CI scope.
 
 ## Follow-up 1. Audit edge cases and enforce per-package coverage
 52 individual Vitest cases passed. See docs/TEST_MATRIX.md for mappings and production-only checks. Benchmark now uses the installed router and optional strict budgets.
@@ -57,3 +57,19 @@ Reproduced the original 51 failures across 24 active and 51 archived batches. Th
 Both legacy Git indexes match the pins. Ignoring CRLF still leaves 16 missing HashiCorp files and one missing Azure file, all on long paths consistent with Windows checkout limits. Cache verification now compares Git objects, tolerates CRLF-only changes and backs up modified directories before re-cloning. Verified with a local Git fixture. No real ingestion, import or generation ran.
 
 Verification passed with 125 tests, typecheck and lint. The real validation-only command returned exit 1 for the 12 outstanding batches.
+
+## 2026-12-14 | Frontend core recovery and resumable builds
+
+Verified 1,200 skills, 80 tools, eight distinct standard local core skills, 75 accepted batches and zero pending or invalid batches. The original self-test took 71,201,960 ms. The archived build is in catalog/.work/core-recovery/original-build. Reused the 1,199 retained scores and vectors unchanged. Evaluated only the 20 prompts for garrytan/gstack/design-taste against the original shortlist (12 correct). It replaces alirezarezvani/claude-skills/social-content in the popular category. The Anthropic frontend skill stays link-only. Rebuilt the affected local indexes, attribution, report and manifest, verified 4,777 files and confirmed hybrid retrieval of the new core skill.
+
+Saved 1,201 verified score checkpoints from the union of the original and repaired catalogs. The other 299 shortlist scores were never persisted by the original build. A future unchanged full run can compute those missing scores. No rebuild is needed for the repaired catalog. Generated artifacts and checkpoints remain local.
+
+Full builds now check core coverage before self-testing and protect it through selection. Added stage progress, ETA, per-skill score checkpoints and reusable embedding blocks. See docs/RUN_PIPELINE.md for recovery instructions. All 129 tests, typecheck and lint passed.
+
+## 2026-12-14 | M8 first comparison
+
+Ran two hybrid routing profiles on 150 existing, family-separated evaluation prompts. See [M8 results](docs/M8_BENCHMARK.md). The faster candidate made more wrong first choices and remains opt-in. Fixed source benchmark model loading, added dataset checks and measured accuracy and latency in a single pass. Verified 133 tests, typecheck, lint, the original manifest hash and reuse of all 1,201 saved scores after adding the optional reranking limit. No pipeline run or catalog rebuild. The independent 150 golden and 50 no-match records are still missing.
+
+## 2026-12-14 | M8 adaptive reranking
+
+Implemented optional hybrid retrieval over existing chunk text and vectors, with short passage comparisons and explicit abstention on close scores. Use SKILLPICK_ADAPTIVE=1 for a local runtime or pnpm benchmark:diagnostic --adaptive --fresh for the additional sample. See [M8 benchmark results](docs/M8_BENCHMARK.md). On fresh families, 71/75 answered positives were correct, 75/150 positives went unanswered, one of 50 targeted negatives returned the excluded skill and warm p95 was 172 ms. Cold load and sampled memory exceeded the separate budgets. Global precision still needs externally authored labels. The catalog was unchanged and no pipeline ran. Verified 140 tests, typecheck and lint.

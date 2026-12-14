@@ -26,6 +26,7 @@
     "scan:source": "semgrep scan --metrics=off --disable-version-check --config catalog/semgrep.yaml packages scripts test benchmarks",
     "pipeline": "tsx packages/pipeline/src/main.ts",
     "benchmark": "tsx benchmarks/run.ts",
+    "benchmark:diagnostic": "tsx benchmarks/diagnose.ts",
     "runtime": "node scripts/runtime.mjs"
   },
   "dependencies": {
