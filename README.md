@@ -8,27 +8,34 @@ A skill is a short guide for a specific job. Say you want tests to run on every 
 > **Found Skillpick useful?** Give this repo a ⭐ **Star** to help others find it.
 > For release notifications, choose **Watch → Custom → Releases → Apply** at the top of this page.
 
-## Try it in a minute
+## Install the public preview
 
-You need [Node.js](https://nodejs.org/) 20 or newer, [pnpm](https://pnpm.io/installation) 10, and Git.
-
-```sh
-git clone https://github.com/Piyush01singh/skillpick.git
-cd skillpick
-pnpm install --frozen-lockfile
-pnpm demo "Run tests on every pull request with GitHub Actions"
-```
-
-You should see `github-actions`, the words that matched, and a tip about where to put your workflow.
-
-Try two more tasks.
+You need [Node.js](https://nodejs.org/) 20 or newer and npm. Run these commands in a terminal.
 
 ```sh
-pnpm demo "Test a login form with Playwright"
-pnpm demo "Write an incident postmortem"
+npm install -g @piyush01singh/skillpick@preview
+skillpick update
+skillpick search "Create a GitHub Actions workflow for CI and CD"
 ```
 
-The demo searches three sample guides by keyword. It needs no API key and leaves your coding assistant’s settings alone.
+The first command installs the CLI. The second downloads the matching [signed preview catalog](https://github.com/Piyush01singh/skillpick/releases/tag/v1.0.0-preview.1) from GitHub and two local search models from Hugging Face. No API key is required. If the models cannot download, you can still search by keyword. Run `skillpick update` to retry.
+
+Try `skillpick doctor` to check your setup. The preview includes 1,200 skills, with 36 research entries hidden by default. Search can miss relevant guides. [Early results](https://github.com/Piyush01singh/skillpick/blob/main/docs/M8_BENCHMARK.md) use existing evaluation prompts. Independent accuracy testing is pending.
+
+## Use it with a coding assistant
+
+For Codex, preview the changes first. Run the second command to apply them, then restart Codex.
+
+```sh
+skillpick install --agent codex --dry-run
+skillpick install --agent codex
+```
+
+For another assistant, replace `codex` with `claude-code`, `cursor`, `copilot`, `gemini-cli`, `opencode`, or `antigravity`. See [agent setup](https://github.com/Piyush01singh/skillpick/blob/main/docs/AGENTS.md).
+
+Ask your assistant to “Use Skillpick to find a guide for writing an incident postmortem.” You can also search directly with `skillpick search "Write an incident postmortem" --json`.
+
+To remove the Codex integration and keep the catalog, run `skillpick uninstall --agent codex --keep-data`. Remove any other integrations before uninstalling the CLI with `npm uninstall -g @piyush01singh/skillpick`.
 
 ## Why use Skillpick?
 
@@ -36,11 +43,16 @@ The demo searches three sample guides by keyword. It needs no API key and leaves
 - **Keep your prompt local.** Search runs on your computer. Some guides download from GitHub when you open them.
 - **Stay in control.** Skillpick can return no match. It never runs a guide’s scripts or installs suggested tools.
 
-## Can I use it with my coding assistant?
+## Try the demo without installing globally
 
-The **demo is available now**. The full 1,200-skill catalog and npm package have not been released yet. Cloning this repo gives you the demo and source code.
+With Git and [pnpm](https://pnpm.io/installation) 10, you can try three sample guides without downloading the full catalog or changing your agent settings.
 
-Skillpick includes integrations for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, and Antigravity. See the [agent setup guide](docs/AGENTS.md) for supported settings and the [Releases page](https://github.com/Piyush01singh/skillpick/releases) for availability.
+```sh
+git clone https://github.com/Piyush01singh/skillpick.git
+cd skillpick
+pnpm install --frozen-lockfile
+pnpm demo "Test a login form with Playwright"
+```
 
 <details>
 <summary>Already have the local catalog and models?</summary>
@@ -57,4 +69,4 @@ The check verifies local file hashes and counts. The search uses the full catalo
 
 </details>
 
-[Privacy](docs/PRIVACY.md) · [Security](docs/SECURITY.md) · [Benchmarks](docs/M8_BENCHMARK.md) · [Contributing](docs/CONTRIBUTING.md)
+[Privacy](https://github.com/Piyush01singh/skillpick/blob/main/docs/PRIVACY.md) · [Security](https://github.com/Piyush01singh/skillpick/blob/main/docs/SECURITY.md) · [Benchmarks](https://github.com/Piyush01singh/skillpick/blob/main/docs/M8_BENCHMARK.md) · [Contributing](https://github.com/Piyush01singh/skillpick/blob/main/docs/CONTRIBUTING.md)

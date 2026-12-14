@@ -1,3 +1,4 @@
+import { version as packageVersion } from "../package.json";
 import { it, expect } from "vitest";
 import { execa } from "execa";
 import { fake } from "./fixtures/home";
@@ -130,7 +131,7 @@ it("atomic activation, invalid signature, corruption and rollback", () => {
       return zipSync({
         "manifest.json": Buffer.from(
           JSON.stringify({
-            version: "1.0.0",
+            version: packageVersion,
             schema: 1,
             files: [
               { path: "catalog.json", bytes: data.length, sha256: sha(data) },

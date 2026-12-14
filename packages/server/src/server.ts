@@ -1,3 +1,4 @@
+import { version as packageVersion } from "../../../package.json";
 import { record } from "../../core/src/telemetry";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -126,7 +127,7 @@ export async function serve(
     !!process.env.PATH?.split(delimiter).some((d) =>
       existsSync(join(d, "bash.exe")),
     );
-  const info = { name: "skillpick", version: "1.0.0" };
+  const info = { name: "skillpick", version: packageVersion };
   const server = new Server(info, { capabilities });
   let active = 0;
   let db: Store | undefined,

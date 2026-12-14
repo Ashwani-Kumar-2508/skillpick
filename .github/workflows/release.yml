@@ -24,9 +24,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download "$GITHUB_REF_NAME" --pattern catalog-input.zip
+          if [[ "$GITHUB_REF_NAME" == "v1.0.0-preview.1" ]]; then
+            echo "dad5f4472e1f76fb984e8e518098ca90b7df2b58be591152ac7652a993ebbfa6  catalog-input.zip" | sha256sum -c -
+          fi
           unzip -oq catalog-input.zip -d catalog/build
           pnpm exec tsx scripts/release.ts prepare
+      - name: Verify preview catalog and source commit
+        if: github.ref_name == 'v1.0.0-preview.1'
+        run: |
+          pnpm exec tsx scripts/release.ts check
+          node scripts/measure.mjs
+          pnpm exec tsx scripts/performance.ts
       - name: Check independent accuracy and resource budgets
+        if: github.ref_name != 'v1.0.0-preview.1'
         env:
           GOLDEN_JSONL: ${{ secrets.GOLDEN_JSONL }}
           NEGATIVES_JSONL: ${{ secrets.NEGATIVES_JSONL }}
@@ -40,10 +50,26 @@ jobs:
           cosign verify-blob --bundle catalog/build/manifest.sig --certificate-identity "https://github.com/$GITHUB_REPOSITORY/.github/workflows/release.yml@$GITHUB_REF" --certificate-oidc-issuer https://token.actions.githubusercontent.com catalog/build/manifest.json
           pnpm exec tsx scripts/release.ts bundle
           node scripts/check-package.mjs
-      - run: npm publish --access public --provenance
+      - name: Sign and verify the bootstrap npm tarball
+        if: github.ref_name == 'v1.0.0-preview.1'
+        run: |
+          npm pack --silent
+          mv ./*.tgz skillpick-preview.tgz
+          cosign sign-blob --yes --bundle skillpick-preview.sig skillpick-preview.tgz
+          cosign verify-blob --bundle skillpick-preview.sig --certificate-identity "https://github.com/$GITHUB_REPOSITORY/.github/workflows/release.yml@$GITHUB_REF" --certificate-oidc-issuer https://token.actions.githubusercontent.com skillpick-preview.tgz
+          sha256sum skillpick-preview.tgz
+          gh release upload "$GITHUB_REF_NAME" skillpick-preview.tgz skillpick-preview.sig --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - if: github.ref_name != 'v1.0.0-preview.1'
+        run: npm publish --access public --provenance
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release upload "$GITHUB_REF_NAME" offline.zip index.zip catalog/build/{manifest.json,manifest.sig,REPORT.md}
+          gh release upload "$GITHUB_REF_NAME" offline.zip index.zip catalog/build/{manifest.json,manifest.sig,REPORT.md} --clobber
           gh release delete-asset "$GITHUB_REF_NAME" catalog-input.zip -y
-          gh release edit "$GITHUB_REF_NAME" --draft=false
+          if [[ "$GITHUB_REF_NAME" == "v1.0.0-preview.1" ]]; then
+            gh release edit "$GITHUB_REF_NAME" --prerelease --draft=false
+          else
+            gh release edit "$GITHUB_REF_NAME" --draft=false
+          fi

@@ -1,3 +1,4 @@
+import { version as packageVersion } from "../package.json";
 import { it, expect, vi, beforeEach, afterEach } from "vitest";
 import * as fs from "node:fs";
 import { join, resolve } from "node:path";
@@ -121,7 +122,7 @@ it("keeps active pointer on disk full", () => {
     "manifest.json": Buffer.from(
       JSON.stringify({
         schema: 1,
-        version: "1.0.0",
+        version: packageVersion,
         files: [
           { path: "catalog.json", sha256: sha(data), bytes: data.length },
         ],

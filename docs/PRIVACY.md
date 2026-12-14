@@ -1,6 +1,6 @@
 # Privacy
 
-Queries, task text, project filenames and source code are never sent by the router. Search reads top-level filenames and selected dependency manifests and keeps recent results in process memory. No remote embedding or generation is enabled. The build pipeline separately contacts GitHub, and local eval mode uses a loopback server. Updates contact GitHub. Loading a link-only file sends the upstream repository, commit and file path to raw.githubusercontent.com, which also sees the requesting IP address. No GitHub token or search query is attached.
+Queries, task text, project filenames and source code are never sent by the router. Search reads top-level filenames and selected dependency manifests and keeps recent results in process memory. No remote embedding or generation is enabled. The build pipeline separately contacts GitHub, and local eval mode uses a loopback server. Online preview installation and updates contact GitHub for the catalog and Hugging Face for missing or changed pinned model files. Those hosts receive your IP address and the requested paths. No prompt is included. Loading a link-only file sends the upstream repository, commit and file path to raw.githubusercontent.com, which also sees the requesting IP address. No GitHub token or search query is attached.
 
 Telemetry defaults to off. Interactive setup asks once. Unattended setup leaves it off. The feedback log in ~/.skillpick/logs/feedback.jsonl stores IDs and outcomes locally even if sharing is disabled.
 

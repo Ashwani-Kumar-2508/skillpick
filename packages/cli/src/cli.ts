@@ -1,3 +1,4 @@
+import { fetchPreviewModels } from "./preview-models-download";
 import { version } from "../../../package.json";
 import { telemetry } from "../../core/src/telemetry";
 import { Command, CommanderError } from "commander";
@@ -25,7 +26,7 @@ import { agent, agents } from "../../core/src/schema";
 import { stack, sha } from "../../core/src/router";
 import { serve, cards } from "../../server/src/server";
 import { adapter, install, transaction } from "./adapters";
-import { activate, rollback, release } from "./update";
+import { activate, rollback, release, preview } from "./update";
 const json = process.argv.includes("--json");
 export async function run(argv: string[]) {
   const cli = new Command("skillpick")
@@ -50,6 +51,11 @@ export async function run(argv: string[]) {
     if (!r.ok) throw Error("Catalog download failed: " + r.status);
     return new Uint8Array(await r.arrayBuffer());
   }
+  async function onlineCatalog() {
+    const id = activate(await download("offline.zip"));
+    if (preview) await fetchPreviewModels(join(home, "versions", id));
+    return id;
+  }
   const pointer = join(home, "current");
   cli
     .command("install")
@@ -69,7 +75,7 @@ export async function run(argv: string[]) {
         return;
       }
       if (o.offlineBundle && !o.dryRun) activate(readFileSync(o.offlineBundle));
-      else if (!existsSync(pointer)) activate(await download("offline.zip"));
+      else if (!existsSync(pointer)) await onlineCatalog();
       const result = install(ids, new Store(), false, o.dryRun);
       if (!o.dryRun && !existsSync(join(home, "telemetry"))) {
         const yes =
@@ -140,7 +146,7 @@ export async function run(argv: string[]) {
                 sha(Buffer.from(await download("manifest.json"))) !==
                   read(pointer),
             }
-          : activate(await download("offline.zip")),
+          : await onlineCatalog(),
       ),
     );
   cli.command("rollback").action(() => print(rollback()));

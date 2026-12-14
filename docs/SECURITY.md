@@ -44,3 +44,7 @@ Use a low-privilege account. Keep credentials outside source trees. Run both Sem
 Invalid required metadata, unsafe entry points, size limits, restricted subject matter, maintainer overrides and exact file duplicates are separate eligibility decisions. They do not indicate malware. Safe internal links are flattened. Broken, external or unreadable auxiliary files can be omitted with a warning. Plain international text and emoji are supported.
 
 Protect the local installation, ledger and backups under `~/.skillpick`. Never automatically approve retrieved instructions. Report vulnerabilities privately via GitHub private vulnerability reporting if enabled. Omit keys, private code and complete config files.
+
+## Preview verification
+
+The tag workflow signs and verifies the manifest with Cosign before packing the preview CLI. The published preview pins the SHA-256 digests of the exact verified manifest and signature in the npm package. The installer checks both pins, the source revision and all listed file hashes. This trusts the installed npm package. The preview fetches the model files separately from pinned upstream revisions, checking sizes and SHA-256. Source builds without the preview pins require local Cosign and cached trust data. The preview has its own GitHub prerelease and npm tag. Stable release benchmark requirements still apply.

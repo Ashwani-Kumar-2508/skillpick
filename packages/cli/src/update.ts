@@ -1,3 +1,5 @@
+import { version } from "../../../package.json";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { mkdtempSync, existsSync, rmSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -7,9 +9,26 @@ import { file } from "../../core/src/schema";
 import { home, atomic, Store, read, dist } from "../../core/src/store";
 import { sha } from "../../core/src/router";
 import { transaction } from "./adapters";
+export const preview = version.includes("-preview.");
 export const release =
-  "https://github.com/Piyush01singh/skillpick/releases/latest/download/";
+  "https://github.com/Piyush01singh/skillpick/releases/download/v" +
+  version +
+  "/";
+export function verifyPreviewPins(dir: string, pins: string) {
+  const trusted = JSON.parse(read(pins));
+  for (const name of ["manifest.sig", "manifest.json"]) {
+    if (sha(readFileSync(join(dir, name))) !== trusted[name])
+      throw Error("Signed catalog does not match the installed preview.");
+  }
+}
 export function verify(dir: string) {
+  // The preview tarball pins both files after the tag workflow verifies
+  // their Sigstore identity. Source builds still require local Cosign.
+  const pins = join(dist, "verified-preview.json");
+  if (preview && existsSync(pins)) {
+    verifyPreviewPins(dir, pins);
+    return;
+  }
   execFileSync(
     "cosign",
     [
@@ -18,7 +37,8 @@ export function verify(dir: string) {
       "--bundle",
       join(dir, "manifest.sig"),
       "--certificate-identity",
-      "https://github.com/Piyush01singh/skillpick/.github/workflows/release.yml@refs/tags/v1.0.0",
+      "https://github.com/Piyush01singh/skillpick/.github/workflows/release.yml@refs/tags/v" +
+        version,
       "--certificate-oidc-issuer",
       "https://token.actions.githubusercontent.com",
       join(dir, "manifest.json"),
@@ -43,7 +63,7 @@ export function activate(bytes: Uint8Array, state = home, check = verify) {
       check(temp);
       const manifest = z
         .object({
-          version: z.literal("1.0.0"),
+          version: z.literal(version),
           schema: z.literal(1),
           commit: z
             .string()
