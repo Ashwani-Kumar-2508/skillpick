@@ -291,13 +291,17 @@ it("computes four benchmark metrics with fixture labels", async () => {
   ).toEqual({ hit1: 1, hit3: 1, family1: 1, fpr: 0 });
 });
 it("checks the nine CI combinations", () => {
-  const matrix = parse(read(".github/workflows/ci.yml")).jobs.verify.strategy
-    .matrix;
-  expect(matrix.os.sort()).toEqual([
-    "macos-latest",
-    "ubuntu-latest",
+  const workflow = parse(read(".github/workflows/ci.yml"));
+  const matrix = workflow.jobs.verify.strategy.matrix;
+  expect(matrix.os).toEqual([
     "windows-latest",
+    "ubuntu-latest",
+    "${{ inputs.macos || 'macos-26-intel' }}",
   ]);
+  expect(workflow.on.workflow_dispatch.inputs.macos).toMatchObject({
+    default: "macos-latest",
+    options: ["macos-latest", "macos-26-intel"],
+  });
   expect(matrix.node).toEqual([20, 22, 24]);
 });
 it("checks fixture latency and distribution size budgets", async () => {
