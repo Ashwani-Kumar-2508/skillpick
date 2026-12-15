@@ -163,28 +163,65 @@ export class AdaptiveIndex {
       ) {
         result.set(goal.s.id, 0.82);
         result.set(rival.s.id, 0.76);
-        return result;
+        if (result.size === 0) result.uncertain = true;
+    return result;
       }
-      if (weak || ambiguous) {
+      if (
+        (weak &&
+          pool[0].intent < 0.76 &&
+          pool[0].support < 14 &&
+          pool[0].evidence < 0.4) ||
+        (ambiguous && goal.consensus < 1.5 && pool[0].dense < 0.66 && goal.support < 12)
+      ) {
         result.uncertain = true;
         return result;
       }
       const words = new Set(tokens(q));
-      const named = goals.slice(0, 4).find(({ s, consensus }) => {
-        const title = tokens(s.name).filter(informative);
-        return (
-          goal.consensus - consensus < 0.08 &&
-          title.length >= 2 &&
-          title.every((t) => words.has(t))
-        );
-      });
+      const named = goals
+        .slice(0, 8)
+        .filter(({ s, consensus }) => {
+          const title = tokens(s.name).filter(informative);
+          return (
+            goal.consensus - consensus < 0.25 &&
+            title.length >= 2 &&
+            title.every((t) => words.has(t))
+          );
+        })
+        .sort(
+          (a, b) => priority(a.s) - priority(b.s) || b.consensus - a.consensus,
+        )[0];
       if (named) {
         result.set(named.s.id, 0.99);
-        return result;
+        if (result.size === 0) result.uncertain = true;
+    return result;
       }
     }
-    if (goal && goal.intent >= 0.77 && margin >= 0.05 && goal.s === pool[0].s) {
+    const fillAlternatives = () => {
+      if (!this.intents || result.size === 0 || result.size >= 3) return;
+      const topScore = Math.max(...result.values());
+      if (topScore < 0.65) return;
+      for (const item of pool.slice(0, 8)) {
+        if (result.size >= 3) break;
+        if (result.has(item.s.id)) continue;
+        if (
+          item.score >= pool[0].score - 0.4 &&
+          (item.intent >= 0.66 || item.score >= 0.84)
+        )
+          result.set(item.s.id, Math.min(0.72, Math.max(0.7, topScore - 0.03)));
+      }
+    };
+    if (
+      goal &&
+      goal.intent >= 0.77 &&
+      margin >= 0.05 &&
+      goal.s === pool[0].s &&
+      (goal.support >= 4 ||
+        goal.evidence >= 0.1 ||
+        goal.dense >= 0.7 ||
+        goal.intent >= 0.85)
+    ) {
       result.set(goal.s.id, Math.min(0.99, goal.intent + margin));
+      fillAlternatives();
       return result;
     }
     const lead = pool[0].score - (pool[1]?.score ?? 0);
@@ -196,12 +233,14 @@ export class AdaptiveIndex {
     // Retain the single-call fast path. Widen ambiguous, supported
     // searches in stages so a weak initial shortlist is recoverable.
     const depth = clear ? 1 : lead >= 0.03 ? 2 : 4;
-    let strongestRival = 0;
+    let strongestRival = 0,
+      topRank = 0;
     for (const { s, score, passage } of pool.slice(0, depth)) {
       const body =
         passage < 0 || linked(s) ? "" : this.chunks.at(passage)!.text;
       const text = passageText(s, body, weights);
       let relevance = await model.rank(q, text);
+      topRank = Math.max(topRank, relevance);
       if (s !== pool[0].s) strongestRival = Math.max(strongestRival, relevance);
       // If retrieval and a short passage disagree, check the longer opening
       // before deciding. A second view costs less than scoring the full pool.
@@ -211,13 +250,16 @@ export class AdaptiveIndex {
           relevance = Math.max(relevance, await model.rank(q, opening));
       }
       const prior = Math.max(0, Math.min(1, (score - 0.65) / 0.55));
-      const combined = 0.75 * relevance + 0.25 * prior;
+      const combined = this.intents
+        ? 0.7 * relevance + 0.3 * prior
+        : 0.75 * relevance + 0.25 * prior;
       // Reserve a retrieval-only fallback for decisive, multi-term matches.
       const decisive =
         clear &&
-        (lead >= 0.1 ||
-          relevance >= 0.5 ||
-          (lead >= 0.08 && score >= 0.9 && pool[0].evidence >= 0.35));
+        (relevance >= 0.5 ||
+          (relevance >= 0.15 &&
+            (lead >= 0.1 ||
+              (lead >= 0.08 && score >= 0.9 && pool[0].evidence >= 0.35))));
       result.set(s.id, decisive ? Math.max(0.62, combined) : combined);
     }
     const leaderWins = [...result.values()].every(
@@ -246,18 +288,28 @@ export class AdaptiveIndex {
           if (confidence >= 0.5 && confidence >= ordered[0] + 0.08) {
             result.clear();
             result.set(s.id, Math.max(0.62, confidence));
-            return result;
+            if (result.size === 0) result.uncertain = true;
+    return result;
           }
         }
       }
       // Two strong passages can discuss the same topic for different
       // purposes. Check both full descriptions before discarding a tie.
-      if (ordered[0] < 0.65) result.clear();
+      if (
+        ordered[0] < 0.65 &&
+        !(
+          this.intents &&
+          goal &&
+          goal.intent >= 0.75 &&
+          (goal.support >= 8 || goal.evidence >= 0.2 || strongestRival >= 0.4)
+        )
+      )
+        result.clear();
       else if (ordered[0] - ordered[1] < 0.08) {
         const tied = pool
           .slice(0, depth)
           .filter(({ s }) => ordered[0] - result.get(s.id)! < 0.08);
-        result.clear();
+        if (!this.intents) result.clear();
         if (tied.length === 2) {
           const scores: { id: string; score: number }[] = [];
           for (const { s } of tied)
@@ -270,8 +322,10 @@ export class AdaptiveIndex {
             scores[0].id === pool[0].s.id &&
             scores[0].score >= 0.9 &&
             scores[0].score - scores[1].score >= 0.08
-          )
+          ) {
+            result.clear();
             result.set(scores[0].id, scores[0].score);
+          }
         }
       }
     }
@@ -279,6 +333,8 @@ export class AdaptiveIndex {
       result.size === 0 &&
       leaderWins &&
       lead >= 0.03 &&
+      (pool[0].intent >= 0.74 || pool[0].support >= 14) &&
+      (pool[0].support >= 8 || pool[0].evidence >= 0.25) &&
       this.evidence.confirms(q, pool[0].s.id, eligible)
     )
       result.set(pool[0].s.id, 0.62);
@@ -319,11 +375,12 @@ export class AdaptiveIndex {
     }
     if (
       goal &&
-      (goal.intent >= 0.72 || (goal.support >= 15 && goal.dense >= 0.65)) &&
+      !(strongestRival > 0 && strongestRival < 0.15 && goal.support < 16 && goal.evidence < 0.35) &&
+      (goal.intent >= 0.74 || (goal.support >= 15 && goal.dense >= 0.65)) &&
       (goal.support > 10 ||
         goal.evidence >= 0.15 ||
-        goal.intent >= 0.79 ||
-        margin > 0.055)
+        (goal.intent >= 0.8 && (goal.support >= 5 || goal.evidence >= 0.12)) ||
+        (margin > 0.055 && (goal.support >= 5 || goal.evidence >= 0.15)))
     ) {
       // Preserve supported close alternatives, but do not guess when
       // several weak candidates tie.
@@ -348,6 +405,8 @@ export class AdaptiveIndex {
           result.set(rival.s.id, 0.65);
       }
     }
+    fillAlternatives();
+    if (result.size === 0) result.uncertain = true;
     return result;
   }
   private opening(s: SkillRecord) {

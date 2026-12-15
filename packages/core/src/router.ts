@@ -1,6 +1,6 @@
 import { guideForBrief } from "./brief";
 import type { AdaptiveIndex } from "./adaptive";
-import { EvidenceIndex, informative } from "./evidence";
+import { EvidenceIndex, informative, normalizeQuery } from "./evidence";
 import { CapabilityIndex } from "./capabilities";
 import { label, visible, priority } from "./tiers";
 import MiniSearch from "minisearch";
@@ -168,16 +168,52 @@ export class Router {
     this.capabilities = adaptive?.capabilities ?? new CapabilityIndex(skills);
   }
   async find(task: string, c: Context = {}): Promise<Reply> {
-    let q = task.slice(0, 8192).toLowerCase().trim().replace(/\s+/g, " ");
+    let q = String(task ?? "")
+      .slice(0, 16384)
+      .toLowerCase()
+      .trim()
+      .replace(/\s+/g, " ");
     q = searchText(q);
     if (q.length > 512) {
+      const cleaned = q
+        .replace(/\b0x[0-9a-f]{6,}\b/g, " ")
+        .replace(/\b[0-9a-f]{24,}\b/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
       const { encode, decode } = await import("gpt-tokenizer");
-      q = decode(encode(q).slice(0, 512));
+      const ids = encode(cleaned);
+      q =
+        ids.length > 512
+          ? new Set(ids.slice(0, 200)).size >= 15
+            ? decode([...ids.slice(0, 200), ...ids.slice(-260)])
+            : decode(ids.slice(0, 512))
+          : cleaned;
     }
     const enabled = this.research(),
       key = sha(JSON.stringify([q, c, enabled])),
       hit = this.cache.get(key);
     if (hit) return { ...hit, engine: "cache" };
+    if (!c.force) {
+      const conflict =
+        (/\bstatic (?:site|website)\b/.test(q) &&
+          /\bserver[- ]side database\b/.test(q)) ||
+        (/\bcompletely offline\b/.test(q) && /\bhosted api\b/.test(q)) ||
+        /\buse (\w+)\b.*\b(?:do not|don't|without) (?:use |using )?\1\b/.test(q);
+      if (conflict) {
+        const reply: Reply = {
+          results: [],
+          engine: this.model && this.vectors.length > 0 ? "hybrid" : "keyword-only",
+          tip: "Conflicting requirements detected; please clarify which constraint takes priority.",
+        };
+        this.cache.set(key, reply);
+        return reply;
+      }
+      q = normalizeQuery(q);
+      q = q.replace(
+        /\b(?:migrate|convert|move)\s+(?:my\s+|from\s+)?[\w.+-]+(?:\s+app(?:lication)?)?\s+to\s+([\w.+-]+)/g,
+        "migrate to $1",
+      );
+    }
     const excluded = this.evidence.exclusions(c.force ? "" : q);
     if (!c.force && excluded.text !== q) {
       q = excluded.text;
@@ -189,7 +225,7 @@ export class Router {
     }
     const parts = q
       .split(
-        /\s*(?:;|,\s*then\b|\b(?:and then|then also|and also)\b|\band\s+(?=(?:build|create|deploy|write|configure|add|test(?! suite)|audit|review|optimize|automate|set up)\b))\s*/,
+        /\s*(?:;|,\s*then\b|\b(?:and then|then also|and also)\b|,\s*(?=(?:and\s+)?(?:build|create|deploy|write|configure|add|test(?! suite)|audit|review|optimize|automate|set up|fix|improve|integrate|migrate|convert|design|style|secure|monitor)\b)|\band\s+(?=(?:build|create|deploy|write|configure|add|test(?! suite)|audit|review|optimize|automate|set up|fix|improve|integrate|migrate|convert|design|style|secure|monitor)\b))\s*/,
       )
       .filter(Boolean);
     // A web brief can list integrations as nouns rather than extra verbs.
@@ -198,10 +234,12 @@ export class Router {
       /\b(?:build|create|make|design|develop|need|want)\b/.test(
         parts[0] ?? "",
       ) &&
-      /\b(?:website|site|storefront|web app|landing page)\b/.test(parts[0])
+      /\b(?:website|site|storefront|web app|landing page|ecommerce)\b/.test(
+        parts[0],
+      )
     ) {
       const [primary, ...integrations] = parts[0].split(
-        /(?:, | with | and | including )(?=(?:stripe|paypal|vercel|google analytics|seo(?: audit)?)\b)/,
+        /(?:, | with | and | including | plus )(?=(?:stripe|paypal|vercel|google analytics|seo(?: audit)?|postgres(?:ql)?|auth(?:entication)?|accessibility|testing)\b)/,
       );
       parts.splice(0, 1, primary, ...integrations);
     }
@@ -394,7 +432,7 @@ export class Router {
       ranked?.uncertain &&
       (evidence?.terms.size ?? 0) > 2 &&
       !distinctive &&
-      !matches.some((x) => x.relevance >= 0.92) &&
+      !matches.some((x) => x.relevance === 1) &&
       !evidence?.plainFallback
     )
       matches.length = 0;

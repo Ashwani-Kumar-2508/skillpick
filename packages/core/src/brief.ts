@@ -61,7 +61,7 @@ export function webBrief(q: string) {
     return;
   if (
     !has(
-      /\b(?:build|built|create|creating|develop|design|redesign|restyle|revamp|polish|make|need|want|generate|implement|improve|style|refresh|craft|put together|set up|looking for)\b/,
+      /\b(?:build|built|create|creating|develop|design|redesign|restyle|revamp|polish|make|need|want|generate|implement|improve|style|refresh|craft|turn|put together|set up|looking for)\b|\bgive\b.*\blook\b/,
     ) &&
     !has(
       /^(?:a |an )?(?:website|homepage|portfolio site|web app|landing page)\b/,
