@@ -12,7 +12,31 @@ const aliases = new Map(
     "front end": "frontend",
     "back end": "backend",
     powerpoint: "pptx",
+    postgres: "postgres",
     postgresql: "postgres",
+    swagger: "openapi",
+    "open api": "openapi",
+    "spring boot": "springboot",
+    "machine learning": "ml",
+    "large language model": "llm",
+    "large language models": "llm",
+    adrs: "adr",
+    opentelemetry: "otel",
+    "test driven development": "tdd",
+    "monthly recurring revenue": "mrr",
+    "customer acquisition cost": "cac",
+    "lifetime value": "ltv",
+    "on call": "oncall",
+    "json ld": "jsonld",
+    "c++": "cpp",
+    documentation: "document",
+    k8s: "kubernetes",
+    "node js": "nodejs",
+    "next js": "nextjs",
+    "vue js": "vuejs",
+    queries: "query",
+    indexes: "index",
+    retries: "retry",
     javascript: "js",
     typescript: "ts",
     debugging: "debug",
@@ -36,6 +60,7 @@ export function tokens(text: string) {
   const words =
     text
       .toLowerCase()
+      .replace(/\bversion v?(\d{1,3})\b/g, "v$1")
       .replace(/-/g, " ")
       .replace(/\b(\w+)\.js\b/g, "$1js")
       .replace(phrases, (phrase) => aliases.get(phrase)!)
@@ -50,12 +75,12 @@ export function tokens(text: string) {
 }
 
 const filler = new Set(
-  "a an the of and or on in to it this that my our for with can how is i you me help please using use from set up new some need want what which why who where when would should could do does did are was were many much there here your their these those by at as into after before through".split(
+  "a an the of long take between right la es de el las los le les des du une un we its has have had now each and or on in to it this that my our for with can how is i you me help please using use from set up new some need want what which why who where when would should could do does did are was were many much there here your their these those by at as into after before through".split(
     " ",
   ),
 );
 const generic = new Set(
-  "make build create develop implement generate write add plan check app project code get give show tell about explain".split(
+  "difference make build create develop implement generate write add plan check app project code get give show tell about explain suggest convert".split(
     " ",
   ),
 );
@@ -96,6 +121,7 @@ const creation = new Set([
 
 // Plain-language vocabulary for the last retrieval pass. Each group
 // contributes once, even if a guide repeats its synonyms throughout.
+const reviewWords = "check review inspect mistake audit correctness";
 const vocabulary = [
   "phone mobile tablet responsive breakpoint screen layout display viewport",
   "site web website frontend ui page interface",
@@ -103,7 +129,7 @@ const vocabulary = [
   "slow slowly latency speed performance optimize tuning faster",
   "app application software program",
   "code change diff patch",
-  "check review inspect mistake audit correctness",
+  reviewWords,
   "repo repository codebase",
   "explain understand onboarding orientation",
   "readme documentation document docs",
@@ -116,7 +142,7 @@ const vocabulary = [
 ].map((group) => new Set(group.split(" ")));
 
 const software = new Set(
-  "app application software code codebase repo repository website site frontend backend ui api database git github gitlab commit patch diff change readme bug page".split(
+  "app application software code codebase repo repository website site frontend backend ui api database git prisma github gitlab commit patch diff change readme bug page".split(
     " ",
   ),
 );
@@ -128,10 +154,26 @@ const broad = new Set(
 );
 function plainTerms(raw: string[]) {
   const words = new Set(raw);
-  if (!raw.some((t) => software.has(t))) return [];
+  const reviewing = reviewWords.split(" ").some((w) => words.has(w));
+  if (!raw.some((t) => software.has(t) && (t !== "change" || reviewing)))
+    return [];
   if (raw.some((t) => creation.has(t))) words.add("design");
   return vocabulary.filter((group) => [...group].some((t) => words.has(t)));
 }
+
+// Product names and standard acronyms can identify a domain even
+// when users describe the rest of the task in their own words.
+const technical = new Set(
+  `openapi postgres mysql sqlite redis mongodb dynamodb elasticsearch graphql kafka
+   python django flask fastapi asyncio pytest js ts react vuejs angular angularjs ngupgrade nextjs nodejs
+   java springboot kotlin jpa hibernate rust tokio golang goroutine cpp swift laravel php ruby
+   tailwind vite webpack bazel terraform docker kubernetes helm istio ansible nginx
+   prisma github gitlab jenkins azure aws gcp grafana prometheus jaeger otel
+   spark dbt sql ml llm rag jsonld adr tdd cqrs slo saas mrr ltv cac unity flutter
+   nvda voiceover figma pdf pptx xlsx docx stripe shopify wordpress slack notion readme`.split(
+    /\s+/,
+  ),
+);
 
 export class EvidenceIndex {
   private records;
@@ -150,6 +192,139 @@ export class EvidenceIndex {
         if (t.endsWith("js") && t.length > 2) this.compounds.add(t);
       return { s, title, body, triggers: s.triggers.map(tokens) };
     });
+  }
+
+  hasTechnicalTerm(words: string[]) {
+    return words.some((word) => technical.has(word));
+  }
+
+  // Keep opt-outs out of both retrieval and agent-provided hints. Block
+  // matching titles even if the semantic model independently suggests one.
+  exclusions(q: string) {
+    const ids = new Set<string>();
+    const excluded: string[][] = [];
+    const text = q
+      .replace(
+        /\b(?:without|avoid|skip|do not use|don't use|instead of|excluding)\s+(?:using\s+)?([\w+#.-]+)(?:\s+([\w+#-]+))?/g,
+        (match, first: string, second?: string) => {
+          const [word] = tokens(first);
+          if (!word || !informative(word) || word.length < 2) return match;
+          const pair = second ? tokens(first + " " + second) : [word];
+          const phrase = pair.length === 1 ? pair[0] : word;
+          const entries =
+            this.postings.get(phrase)?.filter((x) => x.title) ?? [];
+          if (!entries.length && !technical.has(phrase)) return match;
+          const qualifiers = new Set(
+            this.postings
+              .get(pair[1])
+              ?.filter((x) => x.title)
+              .map((x) => x.id),
+          );
+          const specific = entries.filter((x) => qualifiers.has(x.id));
+          // A guide can name the platform in its title and the product
+          // in its description (for example, GitHub workflow authoring).
+          if (specific.length) {
+            for (const { s, title, body } of this.records)
+              if (title.has(word) && (title.has(pair[1]) || body.has(pair[1])))
+                ids.add(s.id);
+          } else for (const x of entries) ids.add(x.id);
+          const both = pair.length === 1 || specific.length > 0;
+          excluded.push(both ? pair : [word]);
+          return both ? " " : " " + second;
+        },
+      )
+      .trim();
+    const keep = (hint: string) => {
+      const terms = tokens(hint);
+      return !excluded.some((group) => group.every((t) => terms.includes(t)));
+    };
+    return { text, ids, keep };
+  }
+
+  // Rank normalized metadata independently of passage length. A rare
+  // term in the description can disambiguate a common word in a title.
+  distinctive(q: string, allowed: (s: SkillRecord) => boolean) {
+    const scores = new Map<
+      string,
+      {
+        score: number;
+        words: string[];
+        rare: number;
+        title: number;
+        anchors: number;
+      }
+    >();
+    const terms = [...new Set(tokens(q).filter(informative))];
+    // The main search handles framework qualifiers and rejects incidental redirects.
+    if (terms.some((t) => this.compounds.has(t))) return;
+    let anchored = false;
+    for (const t of terms) {
+      const list = this.postings.get(t);
+      if (!list) continue;
+      const weight = Math.log((this.records.length + 1) / (list.length + 1));
+      if (weight <= 0) continue;
+      const version = /^v\d+$/.test(t);
+      const anchor = technical.has(t) || version;
+      anchored ||= anchor;
+      for (const { id, title } of list) {
+        const hit = scores.get(id) ?? {
+          score: 0,
+          words: [],
+          rare: 0,
+          title: 0,
+          anchors: 0,
+        };
+        hit.score +=
+          weight *
+          (title ? 1.6 : 1) *
+          (version && title ? 4 : anchor ? 2.2 : 1);
+        hit.rare = Math.max(hit.rare, weight);
+        hit.title += Number(title);
+        hit.anchors += Number(anchor);
+        hit.words.push(t);
+        scores.set(id, hit);
+      }
+    }
+    const [best, next] = this.records
+      .filter(({ s }) => scores.has(s.id) && allowed(s))
+      .map(({ s, title }) => {
+        const hit = scores.get(s.id)!;
+        const coverage = hit.title >= 2 ? hit.title / title.size : 0;
+        return {
+          id: s.id,
+          name: s.name,
+          ...hit,
+          score: hit.score * (1 + 0.5 * coverage),
+        };
+      })
+      .sort((a, b) => b.score - a.score);
+    if (!best || (anchored && !best.anchors)) return;
+    const margin = best.score / (next?.score || 1);
+    const uniqueTechnology =
+      technical.has(best.words[0]) &&
+      this.postings.get(best.words[0])?.length === 1 &&
+      (best.title || best.words[0].length >= 6);
+    if (
+      !best.title &&
+      best.words.length === 2 &&
+      best.rare < Math.log((this.records.length + 1) / 6)
+    )
+      return;
+    if (best.words.length < 2 && !uniqueTechnology) return;
+    if (margin < (anchored ? 1.08 : 1.18) && best.name !== next?.name) return;
+    if (!anchored && (best.rare < 3 || (!best.title && best.words.length < 3)))
+      return;
+    return {
+      id: best.id,
+      relevance: Math.min(
+        0.98,
+        0.74 +
+          0.04 * best.words.length +
+          0.04 * best.title +
+          0.08 * best.anchors,
+      ),
+      why: "Matches " + best.words.slice(0, 4).join(", ").slice(0, 48),
+    };
   }
 
   // Independent of body chunks and model logits. Require agreement on

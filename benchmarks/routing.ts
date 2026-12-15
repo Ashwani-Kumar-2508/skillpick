@@ -1,3 +1,4 @@
+import { checkTrainingOverlap } from "./independence";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Store } from "../packages/core/src/store";
@@ -15,6 +16,7 @@ const base = validateSets(
   rows.filter((x) => x.id),
   rows.filter((x) => !x.id),
 );
+checkTrainingOverlap([...base.positives, ...base.negatives]);
 const variants = [
   (t: string) => t,
   (t: string) => "Could you help me with this? " + t,

@@ -1,0 +1,30 @@
+{"task":"Customers want to pay by card. Add a hosted Stripe checkout session and handle the webhook","accept":["stripe-integration","stripe-integration-expert"]}
+{"task":"Can we extract the VPC into a reusable Terraform module?","accept":["terraform-module-library"]}
+{"task":"I need a mapped type that makes selected fields optional in TypeScript","accept":["typescript-advanced-types"]}
+{"task":"Move this AngularJS front end to modern Angular gradually","accept":["angular-migration"]}
+{"task":"Wire a Postgres database into my new Prisma project","accept":["prisma-postgres-setup","prisma-orm-setup"]}
+{"task":"Help upgrade our repository from Prisma 6 to version 7","accept":["prisma-upgrade-v7"]}
+{"task":"Spin up the API and its worker together with Docker Compose","accept":["docker-compose-patterns","docker-patterns"]}
+{"task":"Shrink our Docker image using multi-stage builds","accept":["docker-build-strategies","docker-patterns"]}
+{"task":"Audit our checkout for screen reader and keyboard accessibility","accept":["accessibility-compliance","accessibility-engineering","accessibility"]}
+{"task":"I have a Word document and need to edit its headings while preserving formatting","accept":["docx"]}
+{"task":"Turn the quarterly sales notes into PowerPoint slides","accept":["pptx","board-deck-builder"]}
+{"task":"Build a React Native app with offline sync and native navigation","accept":["react-native-architecture"]}
+{"task":"Find out why our store is dropping in Google rankings and check technical SEO","accept":["seo-audit"]}
+{"task":"I want to test my Rust crate with cargo and mock collaborators","accept":["rust-testing"]}
+{"task":"Replace deprecated SwiftUI calls in our iPhone project","accept":["swiftui-pro","update-swiftui-apis"]}
+{"task":"My Android app stutters. Profile memory and CPU usage to find out why","accept":["android-profiler"]}
+{"task":"We need to roll out a database migration with zero downtime","accept":["database-migration","database-migrations","migration-architect"]}
+{"task":"Generate a new Figma design file for our settings screen","accept":["figma-create-new-file","figma-generate-design"]}
+{"task":"Publish my NuGet package from CI without long lived secrets","accept":["nuget-trusted-publishing"]}
+{"task":"Write an operator that reconciles custom resources in Kubernetes","accept":["kubernetes-operator"]}
+{"task":"Could you please suggest names for my new kitten?","accept":[]}
+{"task":"How much does a blue whale weigh?","accept":[]}
+{"task":"I'm making pasta, when should I salt the water?","accept":[]}
+{"task":"What day comes after Tuesday?","accept":[]}
+{"task":"Explain how to convert miles into metres","accept":[]}
+{"task":"Help me choose a gift for my grandmother","accept":[]}
+{"task":"How do I get a coffee stain out of cotton?","accept":[]}
+{"task":"Name three countries in South America","accept":[]}
+{"task":"Write me a haiku about the seasons","accept":[]}
+{"task":"How long does it take to boil an egg?","accept":[]}

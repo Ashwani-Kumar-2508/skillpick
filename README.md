@@ -69,7 +69,7 @@ To disconnect Antigravity and keep your downloads, run `skillpick uninstall --ag
 
 The catalog contains **1,200 skills**, including 36 research entries hidden by default. Search can miss useful guides. The [routing evaluation](benchmarks/ROUTING.md) reports first-choice accuracy, missed matches and false positives separately. It uses authored tasks and synthetic wording changes. Live usage may differ.
 
-The shared router accepts a plain task from any supported agent. Agents can also send short goals, confirmed technologies and an action in the optional MCP context. Re-run your agent's install command after upgrading the package to refresh its router instructions, then restart the agent.
+Try **Use Skillpick to make a website with Stripe payments and deploy it to Vercel**. With Bash available, the expected suggestions are `frontend-design`, `stripe-integration` and `vercel-deploy`. The router can search up to three separate goals in order and filters incompatible, blocked and conflicting guides. Use **/skills** followed by the request to see suggestions before loading. Agents can pass concise goals, shared technologies and an action in the optional MCP context. Re-run your agent's install command after upgrading the package to refresh its router instructions, then restart the agent.
 
 If Skillpick helped you, give the repo a ⭐ **Star**. To hear about new versions, choose **Watch → Custom → Releases → Apply** on GitHub.
 
@@ -98,6 +98,8 @@ pnpm exec tsx scripts/release.ts check
 pnpm check:profiles
 pnpm check:routing
 pnpm benchmark:routing
+pnpm benchmark:breadth
+pnpm benchmark:agents
 pnpm exec tsx scripts/try-catalog.ts "Create a GitHub Actions workflow for CI and CD"
 ```
 

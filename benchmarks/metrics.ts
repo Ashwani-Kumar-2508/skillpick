@@ -65,3 +65,21 @@ export async function metrics(
     fpr: falseHits / n.length,
   };
 }
+export function checkRelevance({
+  precision,
+  hit3,
+  fpr,
+}: {
+  precision: number | null;
+  hit3: number;
+  fpr: number;
+}) {
+  if (precision === null || !(precision > 0.9))
+    throw Error("precision must exceed 90%");
+  if (!(hit3 >= 0.85))
+    throw Error(
+      "Expected skill must appear in the top three for at least 85% of tasks",
+    );
+  if (!(fpr <= 0.05))
+    throw Error("At most 5% of unrelated requests may receive picks");
+}

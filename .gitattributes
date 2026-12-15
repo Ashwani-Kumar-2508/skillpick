@@ -1,1 +1,3 @@
 scripts/runtime-notices/* -text -diff
+packages/core/*.bin binary
+benchmarks/training.bin binary

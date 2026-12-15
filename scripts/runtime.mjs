@@ -6,6 +6,8 @@ const src = readFileSync(
   "utf8",
 );
 mkdirSync("dist", { recursive: true });
+for (const file of ["intents.bin", "vocabulary.bin", "postings.bin"])
+  writeFileSync("dist/" + file, readFileSync("packages/core/" + file));
 writeFileSync(
   "dist/TRANSFORMERS-LICENSE",
   readFileSync("node_modules/@huggingface/transformers/LICENSE"),

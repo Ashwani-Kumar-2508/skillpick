@@ -62,6 +62,14 @@ export function extractProfile(s: SkillRecord, body = "") {
         examples.push(bullet);
     }
   const name = s.name.replaceAll("-", " ");
+  // Also retain task descriptions buried after the first sentence of a
+  // long metadata field. Never treat a negative clause as a positive example.
+  for (const clause of positive) {
+    const task = clause.match(
+      /^(?:use (?:this skill )?(?:when|for)|triggers?|examples?|ideal for)[: ]+(.+)/i,
+    )?.[1];
+    if (task) examples.push(task);
+  }
   const tasks = take(examples, 6);
   const phrases = take([...positive, ...capabilities], 10);
   const concepts = [
@@ -79,11 +87,51 @@ export function extractProfile(s: SkillRecord, body = "") {
 }
 export type Profile = ReturnType<typeof extractProfile>;
 
+export type CachedCapabilities = {
+  terms: [string, number[][]][];
+  exclusions: [number, string[][]][];
+};
+export type CapabilityLookup = {
+  hash: (term: string) => string;
+  exclusions: CachedCapabilities["exclusions"];
+  find: (key: string) => { id: string; weight: number }[] | undefined;
+};
 export class CapabilityIndex {
-  readonly profiles = new Map<string, Profile>();
+  private rows?: Map<string, Profile>;
+  get profiles(): Map<string, Profile> {
+    return (this.rows ??= new CapabilityIndex(
+      this.skills,
+      this.chunks,
+    ).profiles);
+  }
+  pack(hash: (term: string) => string): CachedCapabilities {
+    const indexes = new Map(this.skills.map((s, i) => [s.id, i]));
+    return {
+      terms: Array.from(this.postings, ([term, list]) => [
+        hash(term),
+        list.map((x) => [indexes.get(x.id)!, x.weight]),
+      ]),
+      exclusions: Array.from(this.exclusions, ([id, groups]) => [
+        indexes.get(id)!,
+        groups.map((group) => group.map(hash)),
+      ]),
+    };
+  }
+  private hash = (term: string) => term;
   private postings = new Map<string, { id: string; weight: number }[]>();
   private exclusions = new Map<string, string[][]>();
-  constructor(skills: SkillRecord[], chunks?: ChunkSource) {
+  constructor(
+    private skills: SkillRecord[],
+    private chunks?: ChunkSource,
+    private cached?: CapabilityLookup,
+  ) {
+    if (cached) {
+      this.hash = cached.hash;
+      for (const [i, groups] of cached.exclusions)
+        this.exclusions.set(skills[i].id, groups);
+      return;
+    }
+    this.rows = new Map();
     for (const s of skills) {
       const profile = s.routing
         ? {
@@ -100,7 +148,7 @@ export class CapabilityIndex {
                   .join("\n")
               : "",
           );
-      this.profiles.set(s.id, profile);
+      this.rows.set(s.id, profile);
       const weights = new Map<string, number>();
       const add = (text: string, weight: number) => {
         for (const t of tokens(text))
@@ -108,6 +156,8 @@ export class CapabilityIndex {
             weights.set(t, Math.max(weight, weights.get(t) ?? 0));
       };
       add(profile.routing.capabilities.join(" "), 0.7);
+      add(profile.routing.examples.join(" "), 1.1);
+      add(profile.routing.concepts.join(" "), 0.6);
       add(profile.triggers.join(" "), 1);
       add(s.name, 1.6);
       for (const [term, weight] of weights) {
@@ -127,16 +177,17 @@ export class CapabilityIndex {
 
   search(query: string) {
     const terms = new Set(tokens(query).filter(informative));
+    const keys = new Map([...terms].map((t) => [this.hash(t), t]));
     const hits = new Map<string, { score: number; words: string[] }>(),
       excluded = new Set<string>();
     for (const [id, negatives] of this.exclusions)
-      if (negatives.some((ts) => ts.every((t) => terms.has(t))))
+      if (negatives.some((ts) => ts.every((t) => keys.has(t))))
         excluded.add(id);
     let total = 0;
-    for (const t of terms) {
-      const list = this.postings.get(t);
+    for (const [k, t] of keys) {
+      const list = this.cached ? this.cached.find(k) : this.postings.get(k);
       if (!list) continue;
-      const idf = Math.log((1 + this.profiles.size) / (1 + list.length));
+      const idf = Math.log((1 + this.skills.length) / (1 + list.length));
       if (idf <= 0) continue;
       total += idf;
       for (const { id, weight } of list) {

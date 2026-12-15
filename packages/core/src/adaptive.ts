@@ -1,9 +1,11 @@
 import type { SkillRecord } from "./schema";
+import type { Vocabulary } from "./vocabulary";
+import type { IntentModel } from "./intents";
 import type { Models } from "./models";
 import { linked, priority } from "./tiers";
 import { cosine, options } from "./router";
-import { EvidenceIndex, informative } from "./evidence";
-import { CapabilityIndex } from "./capabilities";
+import { EvidenceIndex, informative, tokens } from "./evidence";
+import { CapabilityIndex, type CapabilityLookup } from "./capabilities";
 
 export interface Chunk {
   id: string;
@@ -29,11 +31,18 @@ export class AdaptiveIndex {
   constructor(
     skills: SkillRecord[],
     private chunks: ChunkSource,
-    private postings = buildPostings(skills, chunks),
+    private postings: {
+      get(
+        term: string,
+      ): { frequency: number; chunks: Iterable<number> } | undefined;
+    } = buildPostings(skills, chunks),
+    readonly intents?: IntentModel,
+    readonly vocabulary?: Vocabulary,
+    cached?: CapabilityLookup,
   ) {
     this.count = skills.length;
     this.evidence = new EvidenceIndex(skills);
-    this.capabilities = new CapabilityIndex(skills, chunks);
+    this.capabilities = new CapabilityIndex(skills, chunks, cached);
   }
 
   async rerank(
@@ -44,6 +53,7 @@ export class AdaptiveIndex {
     model: Models,
     capabilities = this.capabilities.search(q),
   ) {
+    const learned = this.vocabulary?.search(q);
     const matches = new Uint16Array(this.chunks.length);
     const overlap = new Float32Array(this.chunks.length),
       weights = new Map<string, number>();
@@ -88,13 +98,20 @@ export class AdaptiveIndex {
         const hit = capabilities.hits.get(s.id);
         const boost =
           hit && hit.words.length >= 2 ? 0.14 * Math.min(1, hit.score) : 0;
-        const score = 0.35 * header + 0.65 * dense + 0.6 * evidence + boost;
+        const intent = this.intents?.similarity(s.id, query) ?? 0;
+        const retrieval = 0.35 * header + 0.65 * dense + 0.6 * evidence + boost;
+        const support = learned?.get(s.id) ?? 0;
+        const score =
+          retrieval + Math.max(0, intent - 0.7) * 1.25 + 0.009 * support;
         return {
           s,
           score,
           evidence,
           passage,
           dense,
+          intent,
+          support,
+          consensus: intent + 0.2 * header + 0.6 * dense + 0.01 * support,
           capability: hit?.score ?? 0,
         };
       })
@@ -112,8 +129,64 @@ export class AdaptiveIndex {
         ...[...pool].sort((a, b) => b.dense - a.dense).slice(0, 8),
       ]),
     ];
-    const result = new Map<string, number>();
+    const result: Map<string, number> & { uncertain?: boolean } = new Map();
     if (!pool.length) return result;
+    // No extra calls to the encoder. Compare the request with prior goals
+    // as well as the text that explains how to perform them.
+    const goals = this.intents
+      ? pool
+          .filter((x) => x.intent > 0)
+          .sort((a, b) => b.consensus - a.consensus)
+      : [];
+    const [goal, rival] = goals;
+    const margin = goal ? goal.consensus - (rival?.consensus ?? 0) : 0;
+    // Use agreement between distinct sources. Do not break close ties by
+    // catalog order. Translations of the same guide are not rival goals.
+    if (goal && learned) {
+      const weak = goal.consensus < 1.31 && goal.support < 16;
+      const ambiguous =
+        rival &&
+        goal.s.name !== rival.s.name &&
+        goal.s.family !== rival.s.family &&
+        (margin < 0.014 || (margin < 0.032 && goal.consensus < 1.5));
+      // Distinct high-support alternatives can both serve a detailed
+      // request. Very short requests need more context to resolve a tie.
+      if (
+        ambiguous &&
+        !weak &&
+        goal.consensus >= 1.5 &&
+        goal.support >= 15 &&
+        rival.support >= 15 &&
+        goal.intent >= 0.76 &&
+        rival.intent >= 0.76 &&
+        tokens(q).filter(informative).length >= 5
+      ) {
+        result.set(goal.s.id, 0.82);
+        result.set(rival.s.id, 0.76);
+        return result;
+      }
+      if (weak || ambiguous) {
+        result.uncertain = true;
+        return result;
+      }
+      const words = new Set(tokens(q));
+      const named = goals.slice(0, 4).find(({ s, consensus }) => {
+        const title = tokens(s.name).filter(informative);
+        return (
+          goal.consensus - consensus < 0.08 &&
+          title.length >= 2 &&
+          title.every((t) => words.has(t))
+        );
+      });
+      if (named) {
+        result.set(named.s.id, 0.99);
+        return result;
+      }
+    }
+    if (goal && goal.intent >= 0.77 && margin >= 0.05 && goal.s === pool[0].s) {
+      result.set(goal.s.id, Math.min(0.99, goal.intent + margin));
+      return result;
+    }
     const lead = pool[0].score - (pool[1]?.score ?? 0);
     const clear =
       lead >= 0.06 &&
@@ -243,6 +316,37 @@ export class AdaptiveIndex {
         best.rank - (alternatives[1]?.rank ?? 0) >= 0.08
       )
         result.set(best.id, best.rank);
+    }
+    if (
+      goal &&
+      (goal.intent >= 0.72 || (goal.support >= 15 && goal.dense >= 0.65)) &&
+      (goal.support > 10 ||
+        goal.evidence >= 0.15 ||
+        goal.intent >= 0.79 ||
+        margin > 0.055)
+    ) {
+      // Preserve supported close alternatives, but do not guess when
+      // several weak candidates tie.
+      const supported = goal.s === pool[0].s || result.has(goal.s.id);
+      if (
+        margin >= 0.018 ||
+        (supported && goal.intent >= 0.75) ||
+        goal.support >= 15
+      ) {
+        const relevance = Math.min(
+          0.98,
+          goal.intent + margin + (supported ? 0.06 : 0),
+        );
+        result.set(goal.s.id, Math.max(result.get(goal.s.id) ?? 0, relevance));
+        if (
+          rival &&
+          margin < 0.085 &&
+          rival.intent >= 0.72 &&
+          rival.support >= 10 &&
+          !result.has(rival.s.id)
+        )
+          result.set(rival.s.id, 0.65);
+      }
     }
     return result;
   }

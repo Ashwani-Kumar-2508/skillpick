@@ -68,7 +68,7 @@ export const tools = defs.map(([name, properties, required]) => ({
   ...(name === "find_skills"
     ? {
         description:
-          "Find coding guides for the original task. Optionally supply short goals in context.intents, confirmed technologies and a task_type. Omit secrets.",
+          "Find relevant skills for the original task. For complex requests, give context.intents in priority order, one phrase per goal with its technology. Use context.technologies for shared tools. Omit secrets.",
       }
     : {}),
   inputSchema: {
