@@ -6,11 +6,15 @@ import { packPostings } from "../packages/core/src/postings";
 import { Store } from "../packages/core/src/store";
 import { nativeModels } from "../packages/core/src/native";
 import { encodeIntents, splitExamples } from "../packages/core/src/intents";
+import { extractProfile } from "../packages/core/src/capabilities";
+import { linked } from "../packages/core/src/tiers";
 import { sha } from "../packages/core/src/router";
 const { skills } = new Store(resolve("catalog/build"), () => false).data;
+const chunksRaw = readFileSync("catalog/build/chunks.json");
+const chunks = JSON.parse(chunksRaw.toString("utf8")) as { id: string; text: string }[];
 writeFileSync(
   "packages/core/postings.bin",
-  packPostings(skills, readFileSync("catalog/build/chunks.json")),
+  packPostings(skills, chunksRaw),
 );
 if (process.argv.includes("--postings-only")) process.exit(0);
 const dir = "catalog/.work/evals/done/";
@@ -24,6 +28,15 @@ for (const file of readdirSync(dir)
   }
 }
 const split = skills.map((s) => splitExamples(s.id, labels.get(s.id) ?? []));
+const enrichedSkills = skills.map((s) => {
+  const body = !linked(s)
+    ? s.chunk_ids
+        .slice(1, 4)
+        .map((id) => chunks[Number(id)]?.text ?? "")
+        .join("\n")
+    : "";
+  return { ...s, ...extractProfile(s, body) };
+});
 const fingerprints = fingerprintCorpus(split.flatMap((x) => x.train));
 assertUnseen(
   fingerprints,
@@ -31,7 +44,7 @@ assertUnseen(
 );
 writeFileSync("benchmarks/training.bin", fingerprints);
 const vocab = encodeVocabulary(
-  skills,
+  enrichedSkills,
   split.map((x) => x.train),
 );
 writeFileSync("packages/core/vocabulary.bin", vocab);

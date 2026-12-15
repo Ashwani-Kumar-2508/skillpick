@@ -32,8 +32,9 @@ export function extractProfile(s: SkillRecord, body = "") {
       avoid.push(clause.replace(negative, "").replace(/^[: ]+/, ""));
   let section = "",
     fence = false;
+  const fallbackExamples: string[] = [];
   if (!linked(s))
-    for (const line of body.slice(0, 6000).split(/\r?\n/)) {
+    for (const line of body.slice(0, 8000).split(/\r?\n/)) {
       if (/^\s*(?:```|~~~)/.test(line)) {
         fence = !fence;
         continue;
@@ -52,24 +53,35 @@ export function extractProfile(s: SkillRecord, body = "") {
         continue;
       }
       const bullet = /^\s*(?:[-*+]|\d+\.)\s+(.+)/.exec(line)?.[1];
-      if (!bullet) continue;
-      if (negative.test(section)) avoid.push(bullet);
-      else if (
-        /when to|use cases|triggers|examples|capabilities|what .* does/i.test(
-          section,
+      if (bullet) {
+        if (negative.test(section) || negative.test(bullet))
+          avoid.push(bullet.replace(negative, "").replace(/^[: ]+/, ""));
+        else if (
+          /when to|use cases|triggers|examples|capabilities|what .* does|workflow|checklist|rules|patterns|guidelines/i.test(
+            section,
+          )
         )
-      )
-        examples.push(bullet);
+          examples.push(bullet);
+        else if (bullet.length >= 12 && bullet.length <= 140)
+          fallbackExamples.push(bullet);
+        continue;
+      }
+      const negMatch = line.match(
+        /\b(?:do not use|don't use|avoid using|not for|not intended for|skip when|out of scope)\b[: ]+([^.;!\n]+)/i,
+      );
+      if (negMatch?.[1]) avoid.push(negMatch[1]);
     }
   const name = s.name.replaceAll("-", " ");
   // Also retain task descriptions buried after the first sentence of a
   // long metadata field. Never treat a negative clause as a positive example.
   for (const clause of positive) {
     const task = clause.match(
-      /^(?:use (?:this skill )?(?:when|for)|triggers?|examples?|ideal for)[: ]+(.+)/i,
+      /^(?:use (?:this skill )?(?:when|for)|triggers?|examples?|ideal for|helps? (?:you )?(?:to|with))[: ]+(.+)/i,
     )?.[1];
     if (task) examples.push(task);
   }
+  if (!examples.length && fallbackExamples.length)
+    examples.push(...fallbackExamples.slice(0, 4));
   const tasks = take(examples, 6);
   const phrases = take([...positive, ...capabilities], 10);
   const concepts = [
