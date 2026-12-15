@@ -67,7 +67,9 @@ To disconnect Antigravity and keep your downloads, run `skillpick uninstall --ag
 
 ## About the public preview
 
-The catalog contains **1,200 skills**, including 36 research entries hidden by default. Search can miss useful guides. [Early benchmarks](https://github.com/Piyush01singh/skillpick/blob/main/docs/M8_BENCHMARK.md) use existing evaluation prompts. Independent accuracy testing is still pending.
+The catalog contains **1,200 skills**, including 36 research entries hidden by default. Search can miss useful guides. The [routing evaluation](benchmarks/ROUTING.md) reports first-choice accuracy, missed matches and false positives separately. It uses authored tasks and synthetic wording changes. Live usage may differ.
+
+The shared router accepts a plain task from any supported agent. Agents can also send short goals, confirmed technologies and an action in the optional MCP context. Re-run your agent's install command after upgrading the package to refresh its router instructions, then restart the agent.
 
 If Skillpick helped you, give the repo a ⭐ **Star**. To hear about new versions, choose **Watch → Custom → Releases → Apply** on GitHub.
 
@@ -93,10 +95,13 @@ Run these commands from the repository root.
 ```sh
 pnpm build
 pnpm exec tsx scripts/release.ts check
+pnpm check:profiles
+pnpm check:routing
+pnpm benchmark:routing
 pnpm exec tsx scripts/try-catalog.ts "Create a GitHub Actions workflow for CI and CD"
 ```
 
-The check verifies local file hashes and counts. The search uses the full catalog without changing your agent settings.
+The release check verifies local file hashes and counts. `pnpm check:routing` runs the built MCP server for all seven agent configurations and compares the top choices against expected guides. It also checks keyword search, sessions without Bash and unrelated requests. These regression tests use a temporary home and leave your agent settings alone. They complement the independent accuracy benchmark.
 
 </details>
 

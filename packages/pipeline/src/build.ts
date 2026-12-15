@@ -19,6 +19,7 @@ import {
   type SkillRecord,
 } from "../../core/src/schema";
 import { sha, index } from "../../core/src/router";
+import { extractProfile } from "../../core/src/capabilities";
 import type { Models } from "../../core/src/models";
 import { explain } from "./sources";
 import { classifyTier, Samples, shortfall } from "./inclusion";
@@ -283,6 +284,7 @@ export async function build(
         });
         appendFileSync(check, JSON.stringify(s) + "\n");
       }
+      Object.assign(s, extractProfile(s, body));
       if (seen.has(id)) throw Error("duplicate");
       seen.add(id);
       const popularity =

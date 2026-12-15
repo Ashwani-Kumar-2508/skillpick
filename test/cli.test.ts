@@ -174,3 +174,18 @@ it("exits successfully for help and reports the package version without a catalo
   for (const arg of ["version", "--version", "-V"])
     expect((await execa(process.execPath, [cli, arg])).stdout).toBe(version);
 });
+
+it("reports an incomplete model download without claiming models are ready", async () => {
+  const f = fake();
+  try {
+    atomic(join(f.root, "models", "partial"), "not a model");
+    const { stdout } = await execa(
+      process.execPath,
+      [resolve("dist/cli.js"), "doctor", "--json"],
+      { env: f.env, cwd: f.dir },
+    );
+    expect(JSON.parse(stdout).models).toBe(false);
+  } finally {
+    f.cleanup();
+  }
+});

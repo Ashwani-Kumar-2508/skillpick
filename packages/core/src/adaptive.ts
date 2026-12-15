@@ -2,6 +2,8 @@ import type { SkillRecord } from "./schema";
 import type { Models } from "./models";
 import { linked, priority } from "./tiers";
 import { cosine, options } from "./router";
+import { EvidenceIndex, informative } from "./evidence";
+import { CapabilityIndex } from "./capabilities";
 
 export interface Chunk {
   id: string;
@@ -18,6 +20,11 @@ interface Posting {
 // The first vector for each skill represents its name and description.
 // Local body chunks follow. Linked entries have no local body.
 export class AdaptiveIndex {
+  readonly evidence: EvidenceIndex;
+  readonly capabilities: CapabilityIndex;
+  get profiles() {
+    return this.capabilities.profiles;
+  }
   private count: number;
   constructor(
     skills: SkillRecord[],
@@ -25,6 +32,8 @@ export class AdaptiveIndex {
     private postings = buildPostings(skills, chunks),
   ) {
     this.count = skills.length;
+    this.evidence = new EvidenceIndex(skills);
+    this.capabilities = new CapabilityIndex(skills, chunks);
   }
 
   async rerank(
@@ -33,6 +42,7 @@ export class AdaptiveIndex {
     vectors: Float32Array,
     eligible: SkillRecord[],
     model: Models,
+    capabilities = this.capabilities.search(q),
   ) {
     const matches = new Uint16Array(this.chunks.length);
     const overlap = new Float32Array(this.chunks.length),
@@ -46,10 +56,11 @@ export class AdaptiveIndex {
       total += w;
       for (const i of posting.chunks) {
         overlap[i] += w;
-        if (w > 0) matches[i]++;
+        if (w > 0 && informative(term)) matches[i]++;
       }
     }
     const pool = eligible
+      .filter((s) => !capabilities.excluded.has(s.id))
       .map((s) => {
         let dense = 0,
           header = 0,
@@ -74,8 +85,18 @@ export class AdaptiveIndex {
           dense = Math.max(dense, similarity);
         }
         const evidence = 0.4 * first + 0.6 * best;
-        const score = 0.35 * header + 0.65 * dense + 0.6 * evidence;
-        return { s, score, evidence, passage };
+        const hit = capabilities.hits.get(s.id);
+        const boost =
+          hit && hit.words.length >= 2 ? 0.14 * Math.min(1, hit.score) : 0;
+        const score = 0.35 * header + 0.65 * dense + 0.6 * evidence + boost;
+        return {
+          s,
+          score,
+          evidence,
+          passage,
+          dense,
+          capability: hit?.score ?? 0,
+        };
       })
       .sort(
         (a, b) =>
@@ -83,6 +104,14 @@ export class AdaptiveIndex {
           priority(a.s) - priority(b.s) ||
           a.s.id.localeCompare(b.s.id),
       );
+    // Reserve places for candidates that excel at only one signal.
+    const shortlist = [
+      ...new Set([
+        ...pool.slice(0, 24),
+        ...[...pool].sort((a, b) => b.capability - a.capability).slice(0, 8),
+        ...[...pool].sort((a, b) => b.dense - a.dense).slice(0, 8),
+      ]),
+    ];
     const result = new Map<string, number>();
     if (!pool.length) return result;
     const lead = pool[0].score - (pool[1]?.score ?? 0);
@@ -91,6 +120,8 @@ export class AdaptiveIndex {
       pool[0].evidence >= 0.2 &&
       pool[0].score >= 0.84 &&
       matches[pool[0].passage] >= 2;
+    // Retain the single-call fast path. Widen ambiguous, supported
+    // searches in stages so a weak initial shortlist is recoverable.
     const depth = clear ? 1 : lead >= 0.03 ? 2 : 4;
     let strongestRival = 0;
     for (const { s, score, passage } of pool.slice(0, depth)) {
@@ -116,6 +147,9 @@ export class AdaptiveIndex {
           (lead >= 0.08 && score >= 0.9 && pool[0].evidence >= 0.35));
       result.set(s.id, decisive ? Math.max(0.62, combined) : combined);
     }
+    const leaderWins = [...result.values()].every(
+      (score) => score <= result.get(pool[0].s.id)!,
+    );
     if (!clear) {
       const ordered = [...result.values()].sort((a, b) => b - a);
       const { s, passage, evidence, score } = pool[0];
@@ -143,10 +177,72 @@ export class AdaptiveIndex {
           }
         }
       }
-      // A cluster of nearly equal alternatives carries little evidence
-      // for a particular skill. Avoid choosing by ID or tiny logit differences.
-      if (ordered.length > 1 && ordered[0] - ordered[1] < 0.08) result.clear();
-      else if (ordered[0] < 0.65) result.clear();
+      // Two strong passages can discuss the same topic for different
+      // purposes. Check both full descriptions before discarding a tie.
+      if (ordered[0] < 0.65) result.clear();
+      else if (ordered[0] - ordered[1] < 0.08) {
+        const tied = pool
+          .slice(0, depth)
+          .filter(({ s }) => ordered[0] - result.get(s.id)! < 0.08);
+        result.clear();
+        if (tied.length === 2) {
+          const scores: { id: string; score: number }[] = [];
+          for (const { s } of tied)
+            scores.push({
+              id: s.id,
+              score: await model.rank(q, s.name + " " + s.description),
+            });
+          scores.sort((a, b) => b.score - a.score);
+          if (
+            scores[0].id === pool[0].s.id &&
+            scores[0].score >= 0.9 &&
+            scores[0].score - scores[1].score >= 0.08
+          )
+            result.set(scores[0].id, scores[0].score);
+        }
+      }
+    }
+    if (
+      result.size === 0 &&
+      leaderWins &&
+      lead >= 0.03 &&
+      this.evidence.confirms(q, pool[0].s.id, eligible)
+    )
+      result.set(pool[0].s.id, 0.62);
+    if (
+      !result.size &&
+      !clear &&
+      strongestRival < 0.5 &&
+      shortlist.length >= 8 &&
+      options.tokenize(q).filter(informative).length >= 2
+    ) {
+      const rest = shortlist
+        .slice(depth)
+        .sort(
+          (a, b) =>
+            b.score + 0.25 * b.capability - (a.score + 0.25 * a.capability),
+        );
+      const alternatives: { id: string; rank: number }[] = [];
+      for (const { s } of rest.slice(0, 8 - depth)) {
+        if (
+          (capabilities.hits.get(s.id)?.words.length ?? 0) < 2 &&
+          !s.description.toLowerCase().includes(q)
+        )
+          continue;
+        const rank = await model.rank(
+          q,
+          (s.name + " " + s.description).slice(0, 240),
+        );
+        alternatives.push({ id: s.id, rank });
+      }
+      alternatives.sort((a, b) => b.rank - a.rank);
+      const best = alternatives[0];
+      if (
+        best &&
+        best.rank >= 0.9 &&
+        best.rank - (alternatives[1]?.rank ?? 0) >= 0.08
+      )
+        result.set(best.id, best.rank);
     }
     return result;
   }

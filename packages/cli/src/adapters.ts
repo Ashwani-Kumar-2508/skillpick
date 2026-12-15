@@ -9,7 +9,7 @@ import {
   accessSync,
   constants,
 } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, resolve } from "node:path";
 import { homedir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { lockSync } from "proper-lockfile";
@@ -150,6 +150,7 @@ export function install(
   server = join(dist, "server.js"),
   router = join(dist, "../router-skill/SKILL.md"),
 ) {
+  base = resolve(base);
   const ledger = join(state, "installed.json"),
     journal = join(state, "transaction.json");
   function recover() {

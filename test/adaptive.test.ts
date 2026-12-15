@@ -214,3 +214,115 @@ it("preserves escaped JSON boundaries and rejects invalid chunk references", asy
     f.cleanup();
   }
 });
+
+it("uses full descriptions to resolve competing high passage scores", async () => {
+  const candidates = skills.slice(0, 2).map((s, i) => ({
+    ...s,
+    description:
+      "Shared context ".repeat(30) +
+      (i ? "irrelevant details" : "handles recovery"),
+  }));
+  const data = chunks
+    .slice(0, 4)
+    .map((c, i) => ({ ...c, text: i % 2 ? "shared failure" : "title" }));
+  const query = new Float32Array(384).fill(1);
+  const result = await new AdaptiveIndex(candidates, data).rerank(
+    "shared failure",
+    query,
+    new Float32Array(384 * 4).fill(1),
+    candidates,
+    {
+      embed: async () => query,
+      rank: async (_, text) =>
+        text.includes("handles recovery")
+          ? 0.99
+          : text.includes("irrelevant details")
+            ? 0.1
+            : 0.94,
+      close: async () => {},
+    },
+  );
+  expect([...result.keys()]).toEqual([candidates[0].id]);
+});
+
+it("recovers a distinct metadata leader when passage relevance is weak", async () => {
+  const records = skills.map((s, i) => ({
+    ...s,
+    description:
+      i === 0 ? "compare quartz histogram bucket boundaries" : "compare values",
+    chunk_ids: [String(i)],
+  }));
+  const query = new Float32Array(384);
+  query[0] = 1;
+  const vectors = new Float32Array(384 * records.length);
+  for (let i = 0; i < records.length; i++) {
+    vectors[i * 384] = 0.18;
+    vectors[i * 384 + 1] = 0.96;
+  }
+  const index = new AdaptiveIndex(
+    records,
+    records.map((s) => ({ id: s.id, text: s.description })),
+  );
+  const result = await index.rerank(
+    "compare quartz histogram boundaries across deployments",
+    query,
+    vectors,
+    records,
+    {
+      embed: async () => query,
+      rank: async () => 0.01,
+      close: async () => {},
+    },
+  );
+  expect([...result.keys()]).toEqual([records[0].id]);
+});
+
+it("does not give a retrieval-only pass for generic instruction words", async () => {
+  const records = skills.map((s, i) => ({
+    ...s,
+    description: i === 0 ? "make a" : "other",
+    chunk_ids: [String(i)],
+  }));
+  const query = new Float32Array(384).fill(1);
+  const index = new AdaptiveIndex(
+    records,
+    records.map((s) => ({ id: s.id, text: s.description })),
+  );
+  const result = await index.rerank(
+    "make a sandwich",
+    query,
+    new Float32Array(384 * records.length).fill(1),
+    records,
+    {
+      embed: async () => query,
+      rank: async () => 0,
+      close: async () => {},
+    },
+  );
+  expect(result.size).toBe(0);
+});
+
+it("can recover a relevant candidate outside the initial four without reranking the whole catalog", async () => {
+  const records = Array.from({ length: 16 }, (_, i) => ({
+    ...fixtures[i],
+    id: "test/repo/adapter-" + String(i).padStart(2, "0"),
+    name: "adapter-" + i,
+    description:
+      "quartz conversion " + (i === 7 ? "preserve ordering" : "guide"),
+    chunk_ids: [String(i)],
+  }));
+  const chunks = records.map((s) => ({ id: s.id, text: s.description }));
+  const v = new Float32Array(384).fill(1);
+  const rank = vi.fn(async (_q: string, text: string) =>
+    text.includes("preserve ordering") ? 0.99 : 0.01,
+  );
+  const result = await new AdaptiveIndex(records, chunks).rerank(
+    "quartz conversion",
+    v,
+    new Float32Array(384 * records.length).fill(1),
+    records,
+    { embed: async () => v, rank, close: async () => {} },
+  );
+  expect(result.has(records[7].id)).toBe(true);
+  expect(rank.mock.calls.length).toBeLessThanOrEqual(12);
+});

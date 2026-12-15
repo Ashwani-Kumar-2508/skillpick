@@ -12,7 +12,7 @@ type Row = { s: SkillRecord; body: string };
 type Log = (message: string) => void;
 const modelKey = sha(JSON.stringify(assets.map((a) => a.hash)));
 const routingKey = sha(
-  ["router", "models", "tiers"]
+  ["router", "models", "tiers", "evidence", "capabilities", "adaptive"]
     .map((name) =>
       readFileSync(
         new URL("../../core/src/" + name + ".ts", import.meta.url),
@@ -115,6 +115,8 @@ export function scoringContext(rows: Row[], hybrid: boolean) {
         s.family,
         s.tier,
         s.triggers,
+        s.anti_triggers,
+        s.routing,
         s.quality.score,
         s.conflicts_with,
         s.supersedes,

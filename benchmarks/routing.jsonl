@@ -1,0 +1,200 @@
+{"id":"wshobson/agents/github-actions-templates","family":"github-actions-templates","task":"Run eslint and the test suite on each PR with GitHub Actions"}
+{"id":"wshobson/agents/github-actions-templates","family":"github-actions-templates","task":"Meri GitHub Actions pipeline mein node version matrix add karo"}
+{"id":"wshobson/agents/bazel-build-optimization","family":"bazel-build-optimization","task":"Speed up an enormous Bazel monorepo with remote caching"}
+{"id":"wshobson/agents/bazel-build-optimization","family":"bazel-build-optimization","task":"Cut Bazel build times after a branch switch"}
+{"id":"wshobson/agents/istio-traffic-management","family":"istio-traffic-management","task":"Canary ten percent of requests to v2 using Istio"}
+{"id":"wshobson/agents/istio-traffic-management","family":"istio-traffic-management","task":"Set retries on the Istio virtual service for checkout"}
+{"id":"wshobson/agents/python-background-jobs","family":"python-background-jobs","task":"Move slow email delivery into Python background workers"}
+{"id":"wshobson/agents/python-background-jobs","family":"python-background-jobs","task":"Queue an image resize operation outside a Python web request"}
+{"id":"wshobson/agents/python-resilience","family":"python-resilience","task":"Retry transient network failures in my Python client using backoff"}
+{"id":"wshobson/agents/python-resilience","family":"python-resilience","task":"Give a Python service a circuit breaker and request deadlines"}
+{"id":"wshobson/agents/python-type-safety","family":"python-type-safety","task":"Enforce stricter type annotations in my Python library"}
+{"id":"wshobson/agents/python-type-safety","family":"python-type-safety","task":"Mypy can't infer types for my generic Python protocol"}
+{"id":"wshobson/agents/python-resource-management","family":"python-resource-management","task":"Ensure Python file handles close after an exception"}
+{"id":"wshobson/agents/python-resource-management","family":"python-resource-management","task":"Write a Python context manager for borrowed connections"}
+{"id":"wshobson/agents/async-python-patterns","family":"async-python-patterns","task":"Parallelise HTTP requests with asyncio and bound concurrency"}
+{"id":"wshobson/agents/async-python-patterns","family":"async-python-patterns","task":"Cancel a group of asyncio tasks cleanly on shutdown"}
+{"id":"wshobson/agents/python-project-structure","family":"python-project-structure","task":"Organize my Python package with a src layout"}
+{"id":"wshobson/agents/python-project-structure","family":"python-project-structure","task":"Split this giant Python module into importable subpackages"}
+{"id":"wshobson/agents/python-error-handling","family":"python-error-handling","task":"Design custom Python exceptions for validation failures"}
+{"id":"wshobson/agents/python-error-handling","family":"python-error-handling","task":"Chain a Python exception without losing its original cause"}
+{"id":"wshobson/agents/python-code-style","family":"python-code-style","task":"Apply consistent Python docstrings and naming conventions"}
+{"id":"wshobson/agents/python-code-style","family":"python-code-style","task":"Format Python modules with Ruff and define lint rules"}
+{"id":"affaan-m/ECC/react-testing","family":"react-testing","task":"Test a React modal with Testing Library and simulated user clicks"}
+{"id":"affaan-m/ECC/react-testing","family":"react-testing","task":"React component ka unit test likho with Vitest"}
+{"id":"wshobson/agents/react-state-management","family":"react-state-management","task":"Choose between Zustand and Redux to share React state"}
+{"id":"wshobson/agents/react-state-management","family":"react-state-management","task":"My React shopping cart needs global state across routes"}
+{"id":"wshobson/agents/nextjs-app-router-patterns","family":"nextjs-app-router-patterns","task":"Stream server components through the Next.js App Router"}
+{"id":"wshobson/agents/nextjs-app-router-patterns","family":"nextjs-app-router-patterns","task":"Implement parallel routes for a Next.js admin console"}
+{"id":"affaan-m/ECC/nextjs-turbopack-6e7f87be320a","family":"nextjs-turbopack","task":"Speed up Next.js local builds using Turbopack"}
+{"id":"affaan-m/ECC/nextjs-turbopack-6e7f87be320a","family":"nextjs-turbopack","task":"Configura la caché de Turbopack en Next.js"}
+{"id":"wshobson/agents/godot-gdscript-patterns","family":"godot-gdscript-patterns","task":"Implement a player state machine in Godot GDScript"}
+{"id":"wshobson/agents/godot-gdscript-patterns","family":"godot-gdscript-patterns","task":"Wire GDScript signals between Godot scene nodes"}
+{"id":"wshobson/agents/unity-ecs-patterns","family":"unity-ecs-patterns","task":"Use Unity ECS jobs to update thousands of simulated fish"}
+{"id":"wshobson/agents/unity-ecs-patterns","family":"unity-ecs-patterns","task":"Convert a MonoBehaviour loop into Unity DOTS entities"}
+{"id":"wshobson/agents/angular-migration","family":"angular-migration","task":"Move an AngularJS controller gradually to modern Angular"}
+{"id":"wshobson/agents/angular-migration","family":"angular-migration","task":"Plan a hybrid AngularJS upgrade with ngUpgrade"}
+{"id":"wshobson/agents/tailwind-design-system","family":"tailwind-design-system","task":"Turn Tailwind color utilities into consistent brand tokens"}
+{"id":"wshobson/agents/tailwind-design-system","family":"tailwind-design-system","task":"Build a shared Tailwind component library with dark mode"}
+{"id":"wshobson/agents/screen-reader-testing","family":"screen-reader-testing","task":"Check keyboard announcements with NVDA and VoiceOver"}
+{"id":"wshobson/agents/screen-reader-testing","family":"screen-reader-testing","task":"Test whether a screen reader announces validation messages"}
+{"id":"wshobson/agents/responsive-design","family":"responsive-design","task":"Make a product listing adapt to tablet and phone widths"}
+{"id":"wshobson/agents/responsive-design","family":"responsive-design","task":"Use CSS container queries for a responsive sidebar"}
+{"id":"wshobson/agents/interaction-design","family":"interaction-design","task":"Animate the feedback when an item is saved"}
+{"id":"wshobson/agents/interaction-design","family":"interaction-design","task":"Add loading transitions and subtle button microinteractions"}
+{"id":"wshobson/agents/postgresql-table-design","family":"postgresql-table-design","task":"Design PostgreSQL tables for tenants with foreign keys"}
+{"id":"wshobson/agents/postgresql-table-design","family":"postgresql-table-design","task":"Choose Postgres column types for UUIDs and timestamps"}
+{"id":"wshobson/agents/sql-optimization-patterns","family":"sql-optimization-patterns","task":"Read an EXPLAIN plan to speed up a slow join"}
+{"id":"wshobson/agents/sql-optimization-patterns","family":"sql-optimization-patterns","task":"SQL query bahut slow hai, indexes kaise optimize karun"}
+{"id":"wshobson/agents/dbt-transformation-patterns","family":"dbt-transformation-patterns","task":"Add incremental models and source tests in dbt"}
+{"id":"wshobson/agents/dbt-transformation-patterns","family":"dbt-transformation-patterns","task":"Structure staging and marts layers in a dbt warehouse"}
+{"id":"wshobson/agents/airflow-dag-patterns","family":"airflow-dag-patterns","task":"Schedule an idempotent Airflow DAG with dependencies"}
+{"id":"wshobson/agents/airflow-dag-patterns","family":"airflow-dag-patterns","task":"Backfill a week of runs in Apache Airflow"}
+{"id":"wshobson/agents/spark-optimization","family":"spark-optimization","task":"Reduce shuffle spill in a Spark join"}
+{"id":"wshobson/agents/spark-optimization","family":"spark-optimization","task":"Tune PySpark partition sizes for skewed data"}
+{"id":"wshobson/agents/grafana-dashboards","family":"grafana-dashboards","task":"Chart HTTP latency quantiles in Grafana"}
+{"id":"wshobson/agents/grafana-dashboards","family":"grafana-dashboards","task":"Create a Grafana dashboard with a namespace dropdown"}
+{"id":"wshobson/agents/prometheus-configuration","family":"prometheus-configuration","task":"Set Prometheus scrape intervals for a new exporter"}
+{"id":"wshobson/agents/prometheus-configuration","family":"prometheus-configuration","task":"Add a Prometheus recording rule for request rate"}
+{"id":"wshobson/agents/distributed-tracing","family":"distributed-tracing","task":"Propagate OpenTelemetry trace IDs between microservices"}
+{"id":"wshobson/agents/distributed-tracing","family":"distributed-tracing","task":"Correlate spans from two services in Jaeger"}
+{"id":"wshobson/agents/slo-implementation","family":"slo-implementation","task":"Define SLI metrics and a monthly error budget"}
+{"id":"wshobson/agents/slo-implementation","family":"slo-implementation","task":"Calculate the availability target for a checkout SLO"}
+{"id":"wshobson/agents/postmortem-writing","family":"writing","task":"Write a blameless postmortem for an outage"}
+{"id":"wshobson/agents/postmortem-writing","family":"writing","task":"Turn an incident timeline into a postmortem with followups"}
+{"id":"wshobson/agents/on-call-handoff-patterns","family":"on-call-handoff-patterns","task":"Prepare a handoff for the next engineer on pager duty"}
+{"id":"wshobson/agents/on-call-handoff-patterns","family":"on-call-handoff-patterns","task":"Document unresolved alerts for tomorrow's on-call shift"}
+{"id":"alirezarezvani/claude-skills/runbook-generator","family":"runbook-generator","task":"Produce a runbook for handling full disks in production"}
+{"id":"alirezarezvani/claude-skills/runbook-generator","family":"runbook-generator","task":"Create an operational runbok with recovery and verification steps"}
+{"id":"wshobson/agents/architecture-decision-records","family":"architecture-decision-records","task":"Document why we picked a monolith in an ADR"}
+{"id":"wshobson/agents/architecture-decision-records","family":"architecture-decision-records","task":"Write an architecture decision record comparing storage options"}
+{"id":"wshobson/agents/openapi-spec-generation","family":"openapi-spec-generation","task":"Generate an OpenAPI 3 spec from our REST handlers"}
+{"id":"wshobson/agents/openapi-spec-generation","family":"openapi-spec-generation","task":"Document the pagination response schema in Swagger"}
+{"id":"affaan-m/ECC/fastapi-patterns","family":"fastapi-patterns","task":"Build a FastAPI router with Pydantic validation"}
+{"id":"affaan-m/ECC/fastapi-patterns","family":"fastapi-patterns","task":"Inject dependencies into a FastAPI endpoint"}
+{"id":"affaan-m/ECC/nestjs-patterns","family":"nestjs-patterns","task":"Structure NestJS modules and injectable providers"}
+{"id":"affaan-m/ECC/nestjs-patterns","family":"nestjs-patterns","task":"Add a validation pipe to my NestJS service"}
+{"id":"affaan-m/ECC/springboot-patterns","family":"springboot-patterns","task":"Separate controllers and service classes in Spring Boot"}
+{"id":"affaan-m/ECC/springboot-patterns","family":"springboot-patterns","task":"Implement a paged Spring Boot REST endpoint"}
+{"id":"affaan-m/ECC/jpa-patterns","family":"jpa-patterns","task":"Resolve N+1 queries in Hibernate entity associations"}
+{"id":"affaan-m/ECC/jpa-patterns","family":"jpa-patterns","task":"Map a composite primary key with JPA"}
+{"id":"wshobson/agents/go-concurrency-patterns","family":"go-concurrency-patterns","task":"Implement a Go worker pool with bounded channels"}
+{"id":"wshobson/agents/go-concurrency-patterns","family":"go-concurrency-patterns","task":"Cancel goroutines using a shared context"}
+{"id":"wshobson/agents/rust-async-patterns","family":"rust-async-patterns","task":"Schedule concurrent IO tasks on Tokio"}
+{"id":"wshobson/agents/rust-async-patterns","family":"rust-async-patterns","task":"Handle cancellation of an async Rust future"}
+{"id":"affaan-m/ECC/rust-testing","family":"rust-testing","task":"Write Rust integration tests with cargo test"}
+{"id":"affaan-m/ECC/rust-testing","family":"rust-testing","task":"Exercise error cases with Rust unit tests"}
+{"id":"affaan-m/ECC/golang-testing","family":"golang-testing","task":"Add table-driven tests for a Go parser"}
+{"id":"affaan-m/ECC/golang-testing","family":"golang-testing","task":"Benchmark allocations using Go testing.B"}
+{"id":"affaan-m/ECC/cpp-testing","family":"cpp-testing","task":"Use GoogleTest fixtures to test a C++ class"}
+{"id":"affaan-m/ECC/cpp-testing","family":"cpp-testing","task":"Add Catch2 assertions for the C++ parser"}
+{"id":"affaan-m/ECC/kotlin-testing","family":"kotlin-testing","task":"Write Kotlin coroutine tests with MockK"}
+{"id":"affaan-m/ECC/kotlin-testing","family":"kotlin-testing","task":"Set up JUnit tests for Kotlin services"}
+{"id":"affaan-m/ECC/django-tdd","family":"test-driven","task":"Use pytest-django to drive a new model feature"}
+{"id":"affaan-m/ECC/django-tdd","family":"test-driven","task":"Django ke view ke liye failing test pehle likho"}
+{"id":"affaan-m/ECC/laravel-tdd","family":"test-driven","task":"Drive a Laravel controller change with Pest feature tests"}
+{"id":"affaan-m/ECC/laravel-tdd","family":"test-driven","task":"Test a Laravel Eloquent model with factories"}
+{"id":"wshobson/agents/git-advanced-workflows","family":"git-advanced-workflows","task":"Recover a lost local commit using reflog"}
+{"id":"wshobson/agents/git-advanced-workflows","family":"git-advanced-workflows","task":"Find the commit that broke parsing with git bisect"}
+{"id":"wshobson/agents/saga-orchestration","family":"saga-orchestration","task":"Coordinate order reservation and compensating steps as a saga"}
+{"id":"wshobson/agents/saga-orchestration","family":"saga-orchestration","task":"Undo a distributed checkout transaction with saga compensation"}
+{"id":"wshobson/agents/cqrs-implementation","family":"cqrs-implementation","task":"Split command and query models for inventory"}
+{"id":"wshobson/agents/cqrs-implementation","family":"cqrs-implementation","task":"Implement CQRS for an event sourced order service"}
+{"id":"wshobson/agents/event-store-design","family":"event-store-design","task":"Design an append-only event store with version checks"}
+{"id":"wshobson/agents/event-store-design","family":"event-store-design","task":"Persist events with optimistic concurrency and streams"}
+{"id":"wshobson/agents/projection-patterns","family":"projection-patterns","task":"Rebuild a read projection from historical events"}
+{"id":"wshobson/agents/projection-patterns","family":"projection-patterns","task":"Materialize a read model from an event stream"}
+{"id":"wshobson/agents/hybrid-search-implementation","family":"hybrid-search-implementation","task":"Combine full text and dense vector search with rank fusion"}
+{"id":"wshobson/agents/hybrid-search-implementation","family":"hybrid-search-implementation","task":"Blend BM25 results with semantic retrieval"}
+{"id":"wshobson/agents/vector-index-tuning","family":"vector-index-tuning","task":"Tune HNSW recall against query latency"}
+{"id":"wshobson/agents/vector-index-tuning","family":"vector-index-tuning","task":"Reduce memory usage of a vector index with quantization"}
+{"id":"wshobson/agents/embedding-strategies","family":"embedding-strategies","task":"Pick an embedding model and chunk size for long documents"}
+{"id":"wshobson/agents/embedding-strategies","family":"embedding-strategies","task":"Compare text embeddings for a multilingual search engine"}
+{"id":"wshobson/agents/rag-implementation","family":"rag-implementation","task":"Ground a chatbot in retrieved internal documents"}
+{"id":"wshobson/agents/rag-implementation","family":"rag-implementation","task":"Build a retrieval augmented generation pipeline with citations"}
+{"id":"wshobson/agents/llm-evaluation","family":"llm-evaluation","task":"Evaluate LLM answers for factual consistency and relevance"}
+{"id":"wshobson/agents/llm-evaluation","family":"llm-evaluation","task":"Compare two language models on a rubric with human raters"}
+{"id":"wshobson/agents/ml-pipeline-workflow","family":"ml-pipeline-workflow","task":"Automate training and deployment of a classifier"}
+{"id":"wshobson/agents/ml-pipeline-workflow","family":"ml-pipeline-workflow","task":"Create a reproducible machine learning pipeline"}
+{"id":"alirezarezvani/claude-skills/md-slides","family":"md-slides","task":"Convert Markdown notes to portable HTML slides"}
+{"id":"alirezarezvani/claude-skills/md-slides","family":"md-slides","task":"Make a keyboard navigable slide deck from markdown"}
+{"id":"alirezarezvani/claude-skills/changelog-generator","family":"changelog-generator","task":"Generate user-facing release notes from the git log"}
+{"id":"alirezarezvani/claude-skills/changelog-generator","family":"changelog-generator","task":"Group commits since the last tag into a changelog"}
+{"id":"alirezarezvani/claude-skills/readme-polish","family":"readme-polish","task":"Clean up the getting started section of our README"}
+{"id":"alirezarezvani/claude-skills/readme-polish","family":"readme-polish","task":"Improve README structure for new contributors"}
+{"id":"alirezarezvani/claude-skills/codebase-onboarding","family":"codebase-onboarding","task":"Orient a new developer in an unfamiliar repository"}
+{"id":"alirezarezvani/claude-skills/codebase-onboarding","family":"codebase-onboarding","task":"Plan an onboarding walkthrough of this codebase"}
+{"id":"alirezarezvani/claude-skills/email-sequence","family":"email-sequence","task":"Draft a three email welcome sequence for trial accounts"}
+{"id":"alirezarezvani/claude-skills/email-sequence","family":"email-sequence","task":"Build a drip campaign for inactive subscribers"}
+{"id":"alirezarezvani/claude-skills/ab-test-setup","family":"ab-test-setup","task":"Plan an A/B test for a pricing headline"}
+{"id":"alirezarezvani/claude-skills/ab-test-setup","family":"ab-test-setup","task":"Define a primary metric and sample size for a split test"}
+{"id":"alirezarezvani/claude-skills/campaign-analytics","family":"campaign-analytics","task":"Compare acquisition campaign performance by channel"}
+{"id":"alirezarezvani/claude-skills/campaign-analytics","family":"campaign-analytics","task":"Measure the return on our latest marketing campaign"}
+{"id":"alirezarezvani/claude-skills/churn-prevention","family":"churn-prevention","task":"Improve the subscription cancellation flow to reduce churn"}
+{"id":"alirezarezvani/claude-skills/churn-prevention","family":"churn-prevention","task":"Design win-back offers for customers about to cancel"}
+{"id":"alirezarezvani/claude-skills/schema-markup","family":"schema-markup","task":"Add JSON-LD structured data for a product page"}
+{"id":"alirezarezvani/claude-skills/schema-markup","family":"schema-markup","task":"Fix invalid FAQ rich result markup"}
+{"id":"alirezarezvani/claude-skills/form-cro","family":"form-cro","task":"Reduce abandonment in a long lead capture form"}
+{"id":"alirezarezvani/claude-skills/form-cro","family":"form-cro","task":"Improve conversion on the demo request form"}
+{"id":"alirezarezvani/claude-skills/competitor-alternatives","family":"competitor-alternatives","task":"Draft an alternative-to page comparing two SaaS products"}
+{"id":"alirezarezvani/claude-skills/competitor-alternatives","family":"competitor-alternatives","task":"Create a competitor comparison page for search visitors"}
+{"id":"alirezarezvani/claude-skills/saas-metrics-coach","family":"saas-metrics-coach","task":"Explain monthly recurring revenue retention in our SaaS report"}
+{"id":"alirezarezvani/claude-skills/saas-metrics-coach","family":"saas-metrics-coach","task":"Interpret LTV versus acquisition cost for our subscription business"}
+{"id":"anthropics/claude-plugins-official/supplier-quote-request","family":"supplier-quote-request","task":"Prepare an RFQ to send to component suppliers"}
+{"id":"anthropics/claude-plugins-official/supplier-quote-request","family":"supplier-quote-request","task":"Request supplier pricing for a batch of custom parts"}
+{"id":"alirezarezvani/claude-skills/board-deck-builder","family":"board-deck-builder","task":"Structure a quarterly board presentation for investors"}
+{"id":"alirezarezvani/claude-skills/board-deck-builder","family":"board-deck-builder","task":"Create a board deck with KPIs and strategic priorities"}
+{"id":"alirezarezvani/claude-skills/feature-flags-architect","family":"feature-flags-architect","task":"Design a feature flag rollout with a kill switch"}
+{"id":"alirezarezvani/claude-skills/feature-flags-architect","family":"feature-flags-architect","task":"Plan retirement of stale feature toggles"}
+{"id":"wshobson/agents/typescript-advanced-types","family":"typescript-advanced-types","task":"Infer TypeScript tuple elements using conditional types"}
+{"id":"wshobson/agents/typescript-advanced-types","family":"typescript-advanced-types","task":"Create a mapped type that strips readonly modifiers"}
+{"task":"What color is a ripe banana"}
+{"task":"How many legs does a spider have"}
+{"task":"Name the capital city of Peru"}
+{"task":"Which ocean is the largest"}
+{"task":"Calculate nineteen times seven"}
+{"task":"Convert five miles to kilometers"}
+{"task":"What is the plural of goose"}
+{"task":"Tell me a bedtime story about a fox"}
+{"task":"Give me a riddle about snow"}
+{"task":"Who painted the Mona Lisa"}
+{"task":"What is the next leap year"}
+{"task":"Which planet is closest to the Sun"}
+{"task":"Draw a smiley using punctuation"}
+{"task":"Suggest a name for my pet rabbit"}
+{"task":"How do I fold a fitted sheet"}
+{"task":"Make a shopping list for pancakes"}
+{"task":"What does bonjour mean in English"}
+{"task":"Recommend a mystery novel"}
+{"task":"Explain why leaves change color"}
+{"task":"How long is a standard chessboard in squares"}
+{"task":"What is the opposite of north"}
+{"task":"Give me a synonym for cheerful"}
+{"task":"Tell me a knock knock joke"}
+{"task":"Is 97 a prime number"}
+{"task":"What's the square root of 144"}
+{"task":"Translate good morning into Italian"}
+{"task":"What are the rules of badminton"}
+{"task":"Help me choose a picnic blanket"}
+{"task":"Name the tallest mountain on Earth"}
+{"task":"Write a limerick about ducks"}
+{"task":"Tell me the months of the year backwards"}
+{"task":"Which musical instrument has 88 keys"}
+{"task":"How many strings are on a violin"}
+{"task":"When was the Eiffel Tower completed"}
+{"task":"Why does the moon appear to change shape"}
+{"task":"What is a group of lions called"}
+{"task":"How many vowels are in pineapple"}
+{"task":"What time is it in Tokyo right now"}
+{"task":"Recommend an indoor plant for a shady room"}
+{"task":"Tell me the ingredients in hummus"}
+{"task":"Mujhe ek mazedaar chutkula sunao"}
+{"task":"Batao aasman neela kyun hai"}
+{"task":"Cuál es la capital de Japón"}
+{"task":"Combien de jours en février"}
+{"task":"What is the Roman numeral for forty"}
+{"task":"Pick a random number between one and ten"}
+{"task":"What does the idiom break the ice mean"}
+{"task":"Explain the water cycle to a child"}
+{"task":"What is the difference between a lime and a lemon"}
+{"task":"How do I tune a ukulele by ear"}

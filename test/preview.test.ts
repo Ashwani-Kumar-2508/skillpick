@@ -71,3 +71,17 @@ it("rejects either file when a verified preview is replaced", () => {
     f.cleanup();
   }
 });
+
+it("ships the published preview catalog pins and matching revision in a local build", () => {
+  if (version !== "1.0.0-preview.1") return;
+  const pins = JSON.parse(readFileSync("dist/verified-preview.json", "utf8"));
+  expect(pins["manifest.json"]).toBe(
+    "e0f740d97828f0e49c2020ccd4a2924ff9f460f5cef2ae8693791a8b921efa33",
+  );
+  expect(pins["manifest.sig"]).toBe(
+    "bb6d59742888e729ad8ee83be10e513fd2b8e0e901585c6f349b6a8e413f61ba",
+  );
+  expect(readFileSync("dist/revision", "utf8").trim()).toBe(
+    "c21b32e0bfbd3b2808a25bc05fca810cc178690a",
+  );
+});

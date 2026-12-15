@@ -118,19 +118,23 @@ export async function run(argv: string[]) {
   cli
     .command("doctor")
     .option("--fix")
-    .action((o) => {
+    .action(async (o) => {
       const db = new Store(),
         ledger = join(home, "installed.json");
       const ids = selected(
         Object.keys(existsSync(ledger) ? JSON.parse(read(ledger)) : {}),
       );
       const repair = o.fix && ids.length ? install(ids, db) : undefined;
+      const { model } = await db.router();
+      const ready = !!model;
+      await model?.close();
       print({
         node: process.execPath,
         server: join(dist, "server.js"),
         agents: ids,
         skills: db.data.skills.length,
-        models: existsSync(join(db.root, "models")),
+        models: ready,
+        engine: ready ? "hybrid" : "keyword-only",
         repair,
       });
     });

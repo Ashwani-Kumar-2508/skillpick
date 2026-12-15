@@ -1,4 +1,6 @@
 import type { AdaptiveIndex } from "./adaptive";
+import { EvidenceIndex } from "./evidence";
+import { CapabilityIndex } from "./capabilities";
 import { label, visible, priority } from "./tiers";
 import MiniSearch from "minisearch";
 import { createHash } from "node:crypto";
@@ -79,6 +81,9 @@ export function rrf(...lists: string[][]) {
   );
 }
 export interface Context {
+  intents?: string[];
+  technologies?: string[];
+  task_type?: string;
   agent?: Agent;
   bash?: boolean;
   blocked?: string[];
@@ -115,8 +120,11 @@ type Reply = {
   engine: "cache" | "keyword-only" | "hybrid";
   tip?: string;
 };
+
 export class Router {
   private byId: Map<string, SkillRecord>;
+  private evidence: EvidenceIndex;
+  private capabilities: CapabilityIndex;
   private cache = new Map<string, Reply>();
   constructor(
     readonly skills: SkillRecord[],
@@ -130,6 +138,8 @@ export class Router {
     private adaptive?: AdaptiveIndex,
   ) {
     this.byId = new Map(skills.map((s) => [s.id, s]));
+    this.evidence = adaptive?.evidence ?? new EvidenceIndex(skills);
+    this.capabilities = adaptive?.capabilities ?? new CapabilityIndex(skills);
   }
   async find(task: string, c: Context = {}): Promise<Reply> {
     let q = task.slice(0, 8192).toLowerCase().trim().replace(/\s+/g, " ");
@@ -141,6 +151,15 @@ export class Router {
       key = sha(JSON.stringify([q, c, enabled])),
       hit = this.cache.get(key);
     if (hit) return { ...hit, engine: "cache" };
+    // Preserve the user's task. Optional host hints add retrieval terms
+    // and never change compatibility, force or project preferences.
+    const hints = [...(c.intents ?? []), ...(c.technologies ?? [])]
+      .map((t) => t?.toLowerCase().trim())
+      .filter((t): t is string => !!t && !q.includes(t));
+    if (!c.force && hints.length)
+      q += " " + [...new Set(hints)].join(" ").slice(0, 320);
+    const capabilities = this.capabilities.search(q);
+    const hybrid = !!this.model && this.vectors.length > 0;
     const terms = new Set(
       options
         .tokenize(q)
@@ -162,6 +181,7 @@ export class Router {
               "how",
               "with",
               "please",
+              "help",
               "on",
               "this",
               "of",
@@ -169,13 +189,15 @@ export class Router {
             ].includes(t),
         ),
     );
-    const hybrid = !!this.model && this.vectors.length > 0;
     const adaptive = hybrid && !c.force ? this.adaptive : undefined;
-    const allowed = (s: SkillRecord | undefined): s is SkillRecord =>
+    const compatible = (s: SkillRecord | undefined): s is SkillRecord =>
       !!s &&
       visible(s, enabled) &&
+      (c.force === s.id || !capabilities.excluded.has(s.id)) &&
       !c.blocked?.includes(s.id) &&
-      (!c.agent || s.compat[c.agent] !== "no") &&
+      (!c.agent || s.compat[c.agent] !== "no");
+    const allowed = (s: SkillRecord | undefined): s is SkillRecord =>
+      compatible(s) &&
       (c.bash !== false ||
         !(s.requires.bash || s.has_scripts) ||
         !!s.light_version_path);
@@ -194,13 +216,15 @@ export class Router {
             .map((x) => String(x.id))
             .filter((id) => {
               const s = this.byId.get(id);
-              return s && visible(s, enabled);
+              return allowed(s);
             })
         : [];
     let dense: string[] = [];
     let ranked: Map<string, number> | undefined;
     if (hybrid && terms.size) {
-      const v = await this.model!.embed(q);
+      const semantic =
+        c.task_type && !c.force ? q + " (" + c.task_type.slice(0, 48) + ")" : q;
+      const v = await this.model!.embed(semantic);
       if (adaptive)
         ranked = await adaptive.rerank(
           q,
@@ -208,10 +232,11 @@ export class Router {
           this.vectors,
           this.skills.filter(allowed),
           this.model!,
+          capabilities,
         );
       else
         dense = this.skills
-          .filter((s) => visible(s, enabled))
+          .filter(allowed)
           .map((s) => ({
             id: s.id,
             score: Math.max(
@@ -227,35 +252,45 @@ export class Router {
           )
           .map((x) => x.id);
     }
+    const evidence =
+      !c.force && terms.size ? this.evidence.search(q, allowed) : undefined;
+    const matches =
+      hybrid && evidence?.plainFallback ? [] : (evidence?.matches ?? []);
+    const byCapability = [...capabilities.hits]
+      .filter(([id, x]) => allowed(this.byId.get(id)) && x.words.length >= 2)
+      .sort((a, b) => b[1].score - a[1].score);
+    const [first, second] = byCapability;
+    if (
+      !c.force &&
+      first &&
+      first[1].score >= 0.55 &&
+      first[1].score >= 1.3 * (second?.[1].score ?? 0) &&
+      (first[1].words.length >= 3 || first[1].score > 1.05) &&
+      !matches.length
+    ) {
+      matches.unshift({
+        id: first[0],
+        relevance: Math.min(0.98, 0.58 + first[1].score * 0.3),
+        why: "Matches " + first[1].words.slice(0, 4).join(", ").slice(0, 48),
+      });
+    }
     const ids = c.force
       ? [c.force]
       : ranked
         ? [...ranked.keys()]
         : rrf(lexical, dense);
-    const candidates = ids
+    const useMatches = matches.length && !hybrid;
+    const candidates = [...new Set(useMatches ? matches.map((x) => x.id) : ids)]
       .map((id) => this.byId.get(id))
       .filter(allowed)
       .slice(0, hybrid ? this.rerankLimit : 20);
     const scored: { s: SkillRecord; score: number; why: string }[] = [];
-    for (const s of candidates) {
-      const words = new Set(
-        options.tokenize(
-          [s.name, s.description, s.family, ...s.triggers].join(" "),
-        ),
-      );
-      const common = [...terms].filter((t) => words.has(t));
-      const context = c.stack?.some((t) => words.has(t)) ? 1 : 0;
-      const relevance = hybrid
-        ? (ranked?.get(s.id) ??
-          (await this.model!.rank(
-            q,
-            s.name + " " + s.description + " " + this.excerpt(s),
-          )))
-        : Math.min(
-            1,
-            (common.length / Math.max(1, terms.size)) * 0.65 +
-              Math.min(0.35, common.length * 0.175),
-          );
+    function scoreSkill(
+      s: SkillRecord,
+      relevance: number,
+      why: string,
+      context: number,
+    ) {
       const score = c.force
         ? 1
         : Math.min(
@@ -269,15 +304,72 @@ export class Router {
                 : 0)) *
               (/[^\x00-\x7f]/.test(q) ? 0.92 : 1),
           );
-      if (score >= this.threshold)
-        scored.push({
-          s,
-          score,
-          why: common.length
-            ? "Matches " + common.slice(0, 4).join(", ").slice(0, 48)
-            : "Relevant to " +
-              s.family.slice(0, 40).split(/\s+/).slice(0, 8).join(" "),
-        });
+      return { s, score, why };
+    }
+    for (const s of candidates) {
+      const words = new Set(
+        options.tokenize(
+          [s.name, s.description, s.family, ...s.triggers].join(" "),
+        ),
+      );
+      const common = [...terms].filter((t) => words.has(t));
+      const context = c.stack?.some((t) => words.has(t)) ? 1 : 0;
+      const match = matches.find((x) => x.id === s.id);
+
+      if (
+        !hybrid &&
+        evidence &&
+        !match &&
+        (!evidence.terms.size ||
+          (terms.size <= 3 && common.length < terms.size) ||
+          common.filter((t) => evidence.terms.has(t)).length <
+            Math.min(2, evidence.terms.size))
+      )
+        continue;
+      const relevance = hybrid
+        ? (ranked?.get(s.id) ??
+          (await this.model!.rank(
+            q,
+            s.name + " " + s.description + " " + this.excerpt(s),
+          )))
+        : (match?.relevance ??
+          Math.min(
+            1,
+            (common.length / Math.max(1, terms.size)) * 0.65 +
+              Math.min(0.35, common.length * 0.175),
+          ));
+      const why = common.length
+        ? "Matches " + common.slice(0, 4).join(", ").slice(0, 48)
+        : "Relevant to " +
+          s.family.slice(0, 40).split(/\s+/).slice(0, 8).join(" ");
+      const item = scoreSkill(
+        s,
+        relevance,
+        useMatches && match ? match.why : why,
+        context,
+      );
+      if (item.score >= this.threshold) scored.push(item);
+    }
+    // Broad synonyms can recover an empty search, but should never
+    // replace a result already supported by the model or catalog.
+    if (hybrid && !scored.length && !matches.length && evidence?.plainFallback)
+      matches.push(...evidence.matches);
+    // Give a corroborated metadata match a chance when the reranker
+    // abstained or only found a weak passage. Preserve strong model hits.
+    if (hybrid && matches.length && !scored.some((x) => x.score >= 0.65)) {
+      const fallback = matches
+        .map((m) => {
+          const s = this.byId.get(m.id)!;
+          const words = new Set(options.tokenize(s.name + " " + s.description));
+          return scoreSkill(
+            s,
+            m.relevance,
+            m.why,
+            c.stack?.some((t) => words.has(t)) ? 1 : 0,
+          );
+        })
+        .filter((x) => x.score >= this.threshold);
+      if (fallback.length) scored.splice(0, scored.length, ...fallback);
     }
     scored.sort(
       (a, b) =>
@@ -316,10 +408,23 @@ export class Router {
       has_scripts: s.has_scripts,
       light: c.bash === false && !!s.light_version_path,
     }));
+    const needsBash =
+      !results.length &&
+      !c.force &&
+      c.bash === false &&
+      this.evidence
+        .search(q, compatible)
+        .matches.some((m) => !allowed(this.byId.get(m.id)));
     const reply: Reply = {
       results,
       engine: hybrid ? "hybrid" : "keyword-only",
-      ...(!results.length ? { tip: "no confident match" } : {}),
+      ...(!results.length
+        ? {
+            tip: needsBash
+              ? "A matching guide requires Bash or scripts, which are unavailable in this session."
+              : "no confident match",
+          }
+        : {}),
     };
     if (this.cache.size >= 128)
       this.cache.delete(this.cache.keys().next().value!);

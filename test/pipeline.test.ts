@@ -84,6 +84,11 @@ it("resumes, rejects invalid batches and combines imports with mock outputs", as
     expect(report.evals?.local).toBeGreaterThan(0);
     const db = new Store(join(base, "build"));
     expect(db.data.skills).toHaveLength(22);
+    expect(
+      db.data.skills.every(
+        (s) => s.triggers.length && s.routing?.capabilities.length,
+      ),
+    ).toBe(true);
     expect((await db.router()).router.skills).toHaveLength(22);
   } finally {
     rmSync(base, { recursive: true, force: true });

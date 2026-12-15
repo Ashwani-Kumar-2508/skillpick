@@ -116,6 +116,13 @@ export const skill = z.object({
   popularity: z.object({ installs: count, stars: count, last_commit: str }),
   triggers: list,
   anti_triggers: list,
+  routing: z
+    .object({
+      capabilities: z.array(str.max(140)).max(10),
+      concepts: z.array(str.max(32)).max(32),
+      examples: z.array(str.max(140)).max(6),
+    })
+    .optional(),
   eval_source: z.enum(["agent", "local", "template"]),
   pairs_with: list,
   next: list,

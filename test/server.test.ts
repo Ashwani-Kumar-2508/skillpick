@@ -58,6 +58,26 @@ it("stdio protocol", async () => {
     expect((await rpc("resources/read", { uri })).contents[0].text).toContain(
       "Fixture",
     );
+    const guided = await call("find_skills", {
+      task: "help",
+      context: {
+        intents: ["keyword5"],
+        technologies: [],
+        task_type: "implementation",
+      },
+    });
+    expect(guided.isError).toBeFalsy();
+    expect(JSON.parse(guided.content[0].text).results[0]?.id).toBe(
+      "test/repo/item-5",
+    );
+    expect(
+      (
+        await call("find_skills", {
+          task: "help",
+          context: { intents: Array(20).fill("test") },
+        })
+      ).isError,
+    ).toBe(true);
     const secret = "test-secret-do-not-log";
     const privateResult = await call("find_skills", { task: secret });
     expect(JSON.stringify(privateResult)).not.toContain(secret);

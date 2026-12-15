@@ -51,3 +51,21 @@ for (const dir of bundled) {
   );
 }
 writeFileSync("dist/THIRD-PARTY-NOTICES", notices.join("\n\n"));
+
+// Local packages of the already-released preview use its signed catalog.
+// These are the catalog revision and verification pins distributed in
+// @piyush01singh/skillpick@1.0.0-preview.1, never values from a download.
+if (
+  JSON.parse(readFileSync("package.json", "utf8")).version === "1.0.0-preview.1"
+) {
+  writeFileSync("dist/revision", "c21b32e0bfbd3b2808a25bc05fca810cc178690a");
+  writeFileSync(
+    "dist/verified-preview.json",
+    JSON.stringify({
+      "manifest.json":
+        "e0f740d97828f0e49c2020ccd4a2924ff9f460f5cef2ae8693791a8b921efa33",
+      "manifest.sig":
+        "bb6d59742888e729ad8ee83be10e513fd2b8e0e901585c6f349b6a8e413f61ba",
+    }),
+  );
+}

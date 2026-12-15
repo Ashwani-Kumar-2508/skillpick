@@ -22,6 +22,12 @@ import {
 } from "../../core/src/schema";
 import { stack } from "../../core/src/router";
 const str = { type: "string" };
+const hints = {
+  type: "array",
+  items: { type: "string", minLength: 1, maxLength: 80 },
+  maxItems: 6,
+};
+const hintList = z.array(z.string().trim().min(1).max(80)).max(6).optional();
 const defs = [
   [
     "find_skills",
@@ -29,7 +35,14 @@ const defs = [
       task: str,
       context: {
         type: "object",
-        properties: { agent: str, bash: { type: "boolean" }, force: str },
+        properties: {
+          agent: str,
+          bash: { type: "boolean" },
+          force: str,
+          intents: hints,
+          technologies: hints,
+          task_type: { type: "string", minLength: 1, maxLength: 48 },
+        },
         additionalProperties: false,
       },
     },
@@ -52,6 +65,12 @@ const defs = [
 ] as const;
 export const tools = defs.map(([name, properties, required]) => ({
   name,
+  ...(name === "find_skills"
+    ? {
+        description:
+          "Find coding guides for the original task. Optionally supply short goals in context.intents, confirmed technologies and a task_type. Omit secrets.",
+      }
+    : {}),
   inputSchema: {
     type: "object" as const,
     properties,
@@ -232,6 +251,9 @@ export async function serve(
                 agent: agent.optional(),
                 bash: z.boolean().optional(),
                 force: string.optional(),
+                intents: hintList,
+                technologies: hintList,
+                task_type: z.string().trim().min(1).max(48).optional(),
               })
               .strict()
               .optional(),
@@ -250,15 +272,15 @@ export async function serve(
           const start = Date.now();
           const reply = await router.find(task, {
             ...project(),
-            agent: host,
             bash,
             ...context,
+            agent: host ?? context?.agent,
             stack: stack(process.cwd()),
           });
           if (reply.results.length)
             void record({
               action: "find",
-              agent: context?.agent ?? host ?? "unknown",
+              agent: host ?? context?.agent ?? "unknown",
               skill_id: reply.results[0].id,
               engine: reply.engine,
               latency_ms: Date.now() - start,
