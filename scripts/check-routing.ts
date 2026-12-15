@@ -17,6 +17,9 @@ import { Store } from "../packages/core/src/store";
 // Development regressions, separate from independent benchmark labels.
 // Run after building with a local catalog and models. No agent settings change.
 const cases = [
+  ["I need a website for my gym", "frontend-design"],
+  ["Create a blog in React", "frontend-patterns"],
+  ["make this website mobile friendly", "responsive-design"],
   ["built a login page", "frontend-design"],
   [
     "build a login page using next js",
@@ -39,6 +42,7 @@ const cases = [
     "sql-database-assistant",
   ],
   ["blorp quux"],
+  ["Do not use GitHub Actions"],
   ["what is the capital of France"],
   ["make a sandwich"],
 ];
@@ -93,6 +97,41 @@ try {
           result.results[0]?.name,
           expected,
           agent + " " + technology,
+        );
+        checked++;
+      }
+      const shop = await client.callTool({
+        name: "find_skills",
+        arguments: {
+          task: "Use Skillpick to make a website with Stripe payments and deploy it to Vercel",
+          context: { bash: true },
+        },
+      });
+      assert.ok(!shop.isError);
+      const picks = JSON.parse(
+        (shop.content as { text: string }[])[0].text,
+      ).results;
+      assert.deepEqual(
+        picks.map((x: { name: string }) => x.name),
+        ["frontend-design", "stripe-integration", "vercel-deploy"],
+        agent + " online store",
+      );
+      checked++;
+      const multi =
+        "Create a Grafana dashboard and then set up GitHub Actions for CI";
+      const call = await client.callTool({
+        name: "find_skills",
+        arguments: { task: multi, context: { bash: false } },
+      });
+      assert.ok(!call.isError);
+      for (const reply of [
+        JSON.parse((call.content as { text: string }[])[0].text),
+        await keywords.find(multi, { agent, bash: false }),
+      ]) {
+        assert.deepEqual(
+          reply.results.map((x: { name: string }) => x.name),
+          ["grafana-dashboards", "github-actions-templates"],
+          agent + " " + reply.engine,
         );
         checked++;
       }

@@ -1,0 +1,200 @@
+{"task":"I run a small pottery studio and want a beautiful website for it","name":"frontend-design"}
+{"task":"Build me an online portfolio for my landscape photography","name":"frontend-design"}
+{"task":"Create a modern homepage for a neighborhood pharmacy","name":"frontend-design"}
+{"task":"Can you make my web app look more professional","name":"frontend-design"}
+{"task":"Design a clean sign up screen for our product","name":"frontend-design"}
+{"task":"Turn our boring shop into an elegant online storefront","name":"frontend-design"}
+{"task":"Give the website a bolder look with better typography and color","name":"frontend-design"}
+{"task":"Build a personal blog with a nice reading experience","name":"frontend-design"}
+{"task":"I need a polished restaurant website with a menu and hours","name":"frontend-design"}
+{"task":"Make a sleek web interface for my habit tracker","name":"frontend-design"}
+{"task":"Our navigation spills off the edge on small phones","name":"responsive-design"}
+{"task":"Can the pricing grid switch to a single column on mobile","name":"responsive-design"}
+{"task":"Adapt our checkout layout to different screen sizes","name":"responsive-design"}
+{"task":"Fix the responsive breakpoints for tablet landscape mode","name":"responsive-design"}
+{"task":"Build a password reset form using Next.js","name":"frontend-patterns"}
+{"task":"Create an account page in React for our customers","name":"frontend-patterns"}
+{"task":"How do I stream a slow server component in the Next.js app router","name":"nextjs-app-router-patterns"}
+{"task":"Move Next.js pages to nested layouts with parallel routes","name":"nextjs-app-router-patterns"}
+{"task":"Manage shared React state across my inventory screens with Zustand","name":"react-state-management"}
+{"task":"Help us decide between Redux and Context for global state in React","name":"react-state-management"}
+{"task":"Use Vitest to test a React dropdown with user events","name":"react-testing"}
+{"task":"Mock server requests in my React Testing Library tests","name":"react-testing"}
+{"task":"Design a reusable component library for Vue and Svelte","name":"web-component-design"}
+{"task":"Set up shared design tokens and a component system with Tailwind","name":"tailwind-design-system"}
+{"task":"Create a scalable Tailwind design system across three brands","name":"tailwind-design-system"}
+{"task":"Generate a Tailwind and Next.js landing page for our launch campaign","name":"landing-page-generator"}
+{"task":"Interview me about my brand identity before designing the landing page","name":"brand-landingpage"}
+{"task":"Review my UI code against web interface guidelines","name":"web-design-guidelines"}
+{"task":"Check our forms for WCAG 2.2 accessibility compliance","name":"accessibility-compliance"}
+{"task":"Walk through the shopping cart using VoiceOver and NVDA","name":"screen-reader-testing"}
+{"task":"Audit my site's SEO after search impressions fell","name":"seo-audit"}
+{"task":"Diagnose why Google stopped indexing our localized pages","name":"seo-audit"}
+{"task":"Plan a sitemap and internal links for our company website","name":"site-architecture"}
+{"task":"Improve conversion on a long lead generation form","name":"form-cro"}
+{"task":"Reduce dropoff during trial signup and registration","name":"signup"}
+{"task":"Accept recurring subscription payments in Stripe","name":"stripe-integration"}
+{"task":"Add PayPal checkout and refunds to my marketplace","name":"paypal-integration"}
+{"task":"Deploy my web app to Vercel and send me the live link","name":"vercel-deploy"}
+{"task":"Start a blank Figma file for a new project","name":"figma-create-new-file"}
+{"task":"Add microinteractions and loading transitions for button feedback","name":"interaction-design"}
+{"task":"Write a GitHub Actions workflow that runs the build for every push","name":"github-actions-templates"}
+{"task":"Make reusable GitHub Actions templates for our CI jobs","name":"github-actions-templates"}
+{"task":"Set up Docker Compose for a database, a worker and an API","name":"docker-compose-patterns"}
+{"task":"Cut the Docker build time by caching layers","name":"docker-build-strategies"}
+{"task":"Design reusable Terraform modules for common cloud resources","name":"terraform-module-library"}
+{"task":"Create a Kubernetes custom controller and its reconciliation loop","name":"kubernetes-operator"}
+{"task":"Configure Istio traffic splitting between two releases","name":"istio-traffic-management"}
+{"task":"Configure Prometheus to scrape my container metrics","name":"prometheus-configuration"}
+{"task":"Build a Grafana dashboard for queue throughput","name":"grafana-dashboards"}
+{"task":"Trace a request through multiple services with Jaeger","name":"distributed-tracing"}
+{"task":"Write a blameless postmortem for yesterday's outage","name":"postmortem-writing"}
+{"task":"Summarize open incidents for the next on-call engineer","name":"on-call-handoff-patterns"}
+{"task":"Build a service level objective and error budget from availability data","name":"slo-implementation"}
+{"task":"Design a multi-cloud architecture spanning AWS and Azure","name":"multi-cloud-architecture"}
+{"task":"Reduce our monthly cloud bill by rightsizing compute instances","name":"cost-optimization"}
+{"task":"Why does Bazel rebuild everything instead of using the remote cache","name":"bazel-build-optimization"}
+{"task":"Create an Airflow DAG with task dependencies and retry policies","name":"airflow-dag-patterns"}
+{"task":"Fix Spark jobs that spend most of their time shuffling data","name":"spark-optimization"}
+{"task":"Organize dbt models into staging and intermediate layers","name":"dbt-transformation-patterns"}
+{"task":"Optimize a slow SQL query with indexes and explain plans","name":"sql-optimization-patterns"}
+{"task":"Speed up a SQL report that joins several large tables","name":"sql-optimization-patterns"}
+{"task":"Design PostgreSQL tables with unique constraints and foreign keys","name":"postgresql-table-design"}
+{"task":"Pick PostgreSQL column types and indexes for a new schema","name":"postgresql-table-design"}
+{"task":"Plan a zero downtime database migration across regions","name":"database-migration"}
+{"task":"Connect a brand new Prisma project to a Prisma Postgres database","name":"prisma-postgres-setup"}
+{"task":"Migrate my Prisma ORM project from v6 to v7","name":"prisma-upgrade-v7"}
+{"task":"Generate an OpenAPI specification from our existing endpoints","name":"openapi-spec-generation"}
+{"task":"Document this REST API using Swagger","name":"openapi-spec-generation"}
+{"task":"Review the design of our REST API resources and versioning","name":"api-design-principles"}
+{"task":"Break a monolithic backend into independently deployed microservices","name":"microservices-patterns"}
+{"task":"Coordinate a distributed transaction with compensating actions using a saga","name":"saga-orchestration"}
+{"task":"Separate read and write models with CQRS for the order service","name":"cqrs-implementation"}
+{"task":"Design an event store for an event sourced billing service","name":"event-store-design"}
+{"task":"Write an architecture decision record for choosing a queue","name":"architecture-decision-records"}
+{"task":"Write parametrized pytest tests with fixtures for our Python library","name":"python-testing"}
+{"task":"Add unit tests to a Python script that calls an external API","name":"python-testing"}
+{"task":"Process Python export jobs in a background queue","name":"python-background-jobs"}
+{"task":"Handle transient failures in Python with exponential backoff","name":"python-resilience"}
+{"task":"Create a consistent Python exception hierarchy for input validation","name":"python-error-handling"}
+{"task":"Improve type safety in Python with mypy and protocols","name":"python-type-safety"}
+{"task":"Organize my Python codebase into a maintainable package structure","name":"python-project-structure"}
+{"task":"Add structured logging and tracing to a Python service","name":"python-observability"}
+{"task":"Use asyncio to fetch many URLs concurrently","name":"async-python-patterns"}
+{"task":"Use Python context managers to guarantee cleanup of connections","name":"python-resource-management"}
+{"task":"Implement dependency injection and request validation in FastAPI","name":"fastapi-patterns"}
+{"task":"Use test driven development to implement a Django view","name":"django-tdd"}
+{"task":"Review Django cookie settings and CSRF protection","name":"django-security"}
+{"task":"Design a layered REST backend with Spring Boot","name":"springboot-patterns"}
+{"task":"Solve a Hibernate lazy loading problem in a JPA repository","name":"jpa-patterns"}
+{"task":"Build a Laravel feature test using Pest and database factories","name":"laravel-tdd"}
+{"task":"Organize my Laravel controllers and Eloquent relationships","name":"laravel-patterns"}
+{"task":"Use Tokio to run concurrent Rust tasks and handle timeouts","name":"rust-async-patterns"}
+{"task":"Organize integration tests for a Rust library","name":"rust-testing"}
+{"task":"Build a bounded worker pool with Go channels and goroutines","name":"go-concurrency-patterns"}
+{"task":"Create table driven tests and subtests in Go","name":"golang-testing"}
+{"task":"Use TypeScript conditional types to infer the result of a function","name":"typescript-advanced-types"}
+{"task":"Make a type safe set of mapped types for nested properties in TypeScript","name":"typescript-advanced-types"}
+{"task":"Migrate a legacy AngularJS project to Angular in small steps","name":"angular-migration"}
+{"task":"Help with Vue 3 composition API conventions and reactivity","name":"vue-best-practices"}
+{"task":"Plan the architecture of our offline first React Native app","name":"react-native-architecture"}
+{"task":"Style a React Native app with gestures and smooth animations","name":"react-native-design"}
+{"task":"Design an Android settings screen following Material Design","name":"mobile-android-design"}
+{"task":"Investigate CPU spikes and high memory usage in an Android app","name":"android-profiler"}
+{"task":"Symbolicate a native Android tombstone from our dotnet app","name":"android-tombstone-symbolication"}
+{"task":"Store Swift application data safely using an actor","name":"swift-actor-persistence"}
+{"task":"Modernize my deprecated SwiftUI APIs","name":"update-swiftui-apis"}
+{"task":"Move a large Unity entity simulation to ECS","name":"unity-ecs-patterns"}
+{"task":"Structure Godot scenes and signals using GDScript","name":"godot-gdscript-patterns"}
+{"task":"Enable trusted publishing to NuGet from a workflow","name":"nuget-trusted-publishing"}
+{"task":"Convert the NUnit suite to MSTest","name":"migrate-nunit-to-mstest"}
+{"task":"Move our xUnit tests to xUnit v3","name":"migrate-xunit-to-xunit-v3"}
+{"task":"Centralize NuGet package versions across our .NET solution","name":"convert-to-cpm"}
+{"task":"Scaffold a new Blazor web project","name":"create-blazor-project"}
+{"task":"Use retrieval augmented generation to answer questions from our wiki","name":"rag-implementation"}
+{"task":"Choose embeddings and a chunking strategy for a vector search project","name":"embedding-strategies"}
+{"task":"Combine keyword search with dense vector retrieval","name":"hybrid-search-implementation"}
+{"task":"Tune the HNSW index for better recall without increasing latency too much","name":"vector-index-tuning"}
+{"task":"Evaluate LLM output quality with automated metrics and human feedback","name":"llm-evaluation"}
+{"task":"Reduce our LLM API bill by caching responses and routing models","name":"llm-cost-optimizer"}
+{"task":"Create an end to end ML pipeline from training to production deployment","name":"ml-pipeline-workflow"}
+{"task":"Design a tool using agent with LangChain","name":"langchain-architecture"}
+{"task":"Look over this code change for mistakes before merging","name":"code-review"}
+{"task":"Find bugs in the uncommitted changes on this branch","name":"find-bugs"}
+{"task":"Help a new hire understand the layout of our repository","name":"codebase-onboarding"}
+{"task":"Recover a deleted branch using git reflog","name":"git-advanced-workflows"}
+{"task":"Use git bisect to pinpoint a regression","name":"git-advanced-workflows"}
+{"task":"Write a failing test before implementing the new feature","name":"test-driven-development"}
+{"task":"Polish our existing README with badges and clearer sections","name":"readme-polish"}
+{"task":"Turn the last ten commits into a readable changelog","name":"changelog-generator"}
+{"task":"Create a PowerPoint presentation for my team meeting","name":"pptx"}
+{"task":"Reformat headings in a Word docx document","name":"docx"}
+{"task":"Make a PDF report from the supplied text","name":"make-pdf"}
+{"task":"Prepare a board deck with progress and financial KPIs","name":"board-deck-builder"}
+{"task":"Write a five email onboarding sequence for new customers","name":"email-sequence"}
+{"task":"Plan an A/B test of two subscription prices","name":"ab-test-setup"}
+{"task":"Reduce customer churn with a better cancellation experience","name":"churn-prevention"}
+{"task":"Improve the conversion rate of our newsletter popup","name":"popup-cro"}
+{"task":"Validate structured data markup on my product pages","name":"schema-markup"}
+{"task":"Write a competitor alternatives page for our SaaS","name":"competitor-alternatives"}
+{"task":"Help me understand our SaaS MRR and churn numbers","name":"saas-metrics-coach"}
+{"task":"Calculate the ROI of our marketing campaigns","name":"campaign-analytics"}
+{"task":"Draft a LinkedIn post sharing a lesson from my first startup","name":"linkedin-post-writer"}
+{"task":"Plan a content strategy for reaching our target audience","name":"content-strategy"}
+{"task":"Define a consistent brand voice for our customer communications","name":"brand-voice"}
+{"task":"Research the market size and competitive landscape for my idea","name":"market-research"}
+{"task":"Draft a short introduction email to potential investors","name":"investor-outreach"}
+{"task":"Build a filtered Obsidian Bases view of my notes","name":"obsidian-bases"}
+{"task":"Connect notes with edges in an Obsidian JSON canvas","name":"json-canvas"}
+{"task":"Design a GDPR compliant process for personal data deletion requests","name":"gdpr-data-handling"}
+{"task":"Write technical documentation for developers using our library","name":"technical-writer"}
+{"task":"How tall is an adult giraffe"}
+{"task":"Tell me a pun about penguins"}
+{"task":"Who wrote Pride and Prejudice"}
+{"task":"What is a baby kangaroo called"}
+{"task":"How far is Mars from Earth"}
+{"task":"Explain why the sky is blue"}
+{"task":"What is 32 multiplied by 14"}
+{"task":"Do penguins live in the Arctic"}
+{"task":"How do you say happy birthday in German"}
+{"task":"Give me a simple recipe for banana bread"}
+{"task":"Which city hosted the first modern Olympics"}
+{"task":"What time of year do cherry trees bloom"}
+{"task":"How do I clean a cast iron pan"}
+{"task":"Name a few popular dog breeds"}
+{"task":"What is the capital of Finland"}
+{"task":"Why do cats knead blankets"}
+{"task":"What is the past tense of swim"}
+{"task":"Convert 20 degrees Celsius to Fahrenheit"}
+{"task":"How many ounces are in a pound"}
+{"task":"Can you tell me a short story about a dragon"}
+{"task":"Help me pick a name for my pet fish"}
+{"task":"Describe a rainbow in three words"}
+{"task":"When was the telephone invented"}
+{"task":"How do I fold a paper crane"}
+{"task":"What is the difference between a lake and a pond"}
+{"task":"Where is the tallest waterfall in the world"}
+{"task":"What do wild elephants eat"}
+{"task":"Which month has the fewest days"}
+{"task":"What does a violin sound like"}
+{"task":"Do whales have teeth"}
+{"task":"How can I remove grass stains from jeans"}
+{"task":"Can you rhyme something with moon"}
+{"task":"Which sport uses a shuttlecock"}
+{"task":"What is half of ninety six"}
+{"task":"Explain why the tide goes out"}
+{"task":"What day comes before Sunday"}
+{"task":"Why is the sea salty"}
+{"task":"Is a cucumber a fruit"}
+{"task":"Tell me three facts about Saturn"}
+{"task":"Name the largest desert in Africa"}
+{"task":"Which instruments are part of a string quartet"}
+{"task":"How many wheels does a tricycle have"}
+{"task":"What is the plural of cactus"}
+{"task":"Which bird can fly backwards"}
+{"task":"What is the opposite of expensive"}
+{"task":"How long do tortoises live"}
+{"task":"What is the square root of 169"}
+{"task":"Describe the taste of a mango"}
+{"task":"Why do people yawn"}
+{"task":"Give me directions for tying a bow tie"}

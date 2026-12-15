@@ -1,0 +1,2402 @@
+{
+  "total": 1164,
+  "answered": 1047,
+  "first": 689,
+  "three": 760,
+  "precision": 65.81,
+  "hit3": 65.29,
+  "recallPercent": {
+    "dense": {
+      "1": 36.6,
+      "3": 52.84,
+      "5": 60.31,
+      "10": 69.59,
+      "20": 76.72,
+      "50": 86.86,
+      "100": 91.92
+    },
+    "intent": {
+      "1": 53.09,
+      "3": 69.67,
+      "5": 76.55,
+      "10": 84.28,
+      "20": 89.26,
+      "50": 95.36,
+      "100": 97.77
+    },
+    "vocab": {
+      "1": 60.65,
+      "3": 76.63,
+      "5": 81.44,
+      "10": 86.86,
+      "20": 90.81,
+      "50": 94.33,
+      "100": 97.08
+    },
+    "pool": {
+      "1": 71.74,
+      "3": 85.74,
+      "5": 89.86,
+      "10": 93.99,
+      "20": 96.48,
+      "50": 98.37,
+      "100": 99.66
+    },
+    "rrfAll": {
+      "1": 57.22,
+      "3": 78.35,
+      "5": 83.76,
+      "10": 90.29,
+      "20": 96.48,
+      "50": 98.63,
+      "100": 99.4
+    }
+  },
+  "failureCategories": {
+    "2_entered_pool_but_ranked_poorly_or_dropped": 231,
+    "2_in_top3_but_not_first": 71,
+    "4_confidence_threshold_or_abstention": 117,
+    "1_never_entered_top24_candidate_pool": 29,
+    "6_same_family_competing_skill": 6,
+    "13_catalog_duplicate_name_same_skill": 21
+  },
+  "sampleFailures": [
+    {
+      "prompt": "Draft the nonconformance report with all five containment locations, then run root-cause correlation after Gate 1.",
+      "expected": {
+        "id": "anthropics/claude-plugins-official/inspection-to-capa",
+        "name": "inspection-to-capa",
+        "family": "inspection-to-capa"
+      },
+      "actual": [
+        {
+          "id": "anthropics/claude-plugins-official/ncr-writeup",
+          "name": "ncr-writeup",
+          "confidence": 0.84,
+          "why": "Matches nonconformance, report, all, five"
+        },
+        {
+          "id": "anthropics/claude-plugins-official/root-cause-capa",
+          "name": "root-cause-capa",
+          "confidence": 0.808,
+          "why": "Matches root, cause, correlation"
+        }
+      ],
+      "ranks": {
+        "poolRank": 4,
+        "denseRank": 24,
+        "intentRank": 2
+      },
+      "expectedSignals": {
+        "dense": 0.601,
+        "header": 0.591,
+        "intent": 0.691,
+        "evidence": 0.575,
+        "support": 27.71,
+        "score": 1.219,
+        "consensus": 1.447
+      },
+      "top1Signals": {
+        "dense": 0.613,
+        "header": 0.613,
+        "intent": 0.666,
+        "evidence": 0.633,
+        "support": 35.86,
+        "score": 1.364,
+        "consensus": 1.515
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Block unauthorized WebFetch or Bash calls with an authoritative Cedar deny rule before execution.",
+      "expected": {
+        "id": "wshobson/agents/protect-mcp-setup",
+        "name": "protect-mcp-setup",
+        "family": "protect-mcp-setup"
+      },
+      "actual": [
+        {
+          "id": "docker/skills/docker-sandboxes-network-credentials",
+          "name": "docker-sandboxes-network-credentials",
+          "confidence": 0.78,
+          "why": "Matches block, call, deny, rule"
+        },
+        {
+          "id": "wshobson/agents/protect-mcp-setup",
+          "name": "protect-mcp-setup",
+          "confidence": 0.775,
+          "why": "Matches or, calls, cedar, execution"
+        }
+      ],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 2,
+        "intentRank": 2
+      },
+      "expectedSignals": {
+        "dense": 0.75,
+        "header": 0.701,
+        "intent": 0.79,
+        "evidence": 0.551,
+        "support": 21.34,
+        "score": 1.412,
+        "consensus": 1.594
+      },
+      "top1Signals": {
+        "dense": 0.682,
+        "header": 0.621,
+        "intent": 0.749,
+        "evidence": 0.235,
+        "support": 18.84,
+        "score": 1.062,
+        "consensus": 1.471
+      },
+      "cause": "2_in_top3_but_not_first"
+    },
+    {
+      "prompt": "Prepare a redacted customer-facing corrective action pack behind a reviewable diff.",
+      "expected": {
+        "id": "anthropics/claude-plugins-official/root-cause-capa",
+        "name": "root-cause-capa",
+        "family": "root-cause-capa"
+      },
+      "actual": [
+        {
+          "id": "anthropics/claude-plugins-official/inspection-to-capa",
+          "name": "inspection-to-capa",
+          "confidence": 0.844,
+          "why": "Matches customer, corrective, action, pack"
+        }
+      ],
+      "ranks": {
+        "poolRank": 2,
+        "denseRank": 4,
+        "intentRank": 115
+      },
+      "expectedSignals": {
+        "dense": 0.693,
+        "header": 0.584,
+        "intent": 0.718,
+        "evidence": 0.493,
+        "support": 13.64,
+        "score": 1.122,
+        "consensus": 1.387
+      },
+      "top1Signals": {
+        "dense": 0.67,
+        "header": 0.652,
+        "intent": 0.76,
+        "evidence": 0.523,
+        "support": 40.8,
+        "score": 1.453,
+        "consensus": 1.7
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Build a marketing landing page for our open-source database tool that explains value clearly to visitors.",
+      "expected": {
+        "id": "wshobson/agents/brand-landingpage",
+        "name": "brand-landingpage",
+        "family": "brand-landingpage"
+      },
+      "actual": [
+        {
+          "id": "alirezarezvani/claude-skills/landing-page-generator",
+          "name": "landing-page-generator",
+          "confidence": 0.808,
+          "why": "Matches marketing, landing, page"
+        }
+      ],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 7,
+        "intentRank": 1
+      },
+      "expectedSignals": {
+        "dense": 0.675,
+        "header": 0.646,
+        "intent": 0.761,
+        "evidence": 0.44,
+        "support": 14.32,
+        "score": 1.196,
+        "consensus": 1.438
+      },
+      "top1Signals": {
+        "dense": 0.684,
+        "header": 0.635,
+        "intent": 0.741,
+        "evidence": 0.261,
+        "support": 17.4,
+        "score": 1.111,
+        "consensus": 1.452
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Perform an initial codebase analysis to generate foundational docs for downstream coding agents.",
+      "expected": {
+        "id": "wshobson/agents/scan",
+        "name": "scan",
+        "family": "scan"
+      },
+      "actual": [
+        {
+          "id": "mattpocock/skills/codebase-design",
+          "name": "codebase-design",
+          "confidence": 0.829,
+          "why": "Related to codebase, design"
+        }
+      ],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 5,
+        "intentRank": 8
+      },
+      "expectedSignals": {
+        "dense": 0.71,
+        "header": 0.681,
+        "intent": 0.763,
+        "evidence": 0.298,
+        "support": 10.6,
+        "score": 1.076,
+        "consensus": 1.431
+      },
+      "top1Signals": {
+        "dense": 0.654,
+        "header": 0.64,
+        "intent": 0.692,
+        "evidence": 0.113,
+        "support": 3.81,
+        "score": 0.751,
+        "consensus": 1.251
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Finalize NEXT-DIRECTIONS.md and advance goal_state.py to phase=done for our completed agent build.",
+      "expected": {
+        "id": "alirezarezvani/claude-skills/wrap-up",
+        "name": "wrap-up",
+        "family": "wrap-up"
+      },
+      "actual": [],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 1,
+        "intentRank": 6
+      },
+      "expectedSignals": {
+        "dense": 0.741,
+        "header": 0.644,
+        "intent": 0.747,
+        "evidence": 0.592,
+        "support": 12.61,
+        "score": 1.268,
+        "consensus": 1.446
+      },
+      "top1Signals": null,
+      "cause": "4_confidence_threshold_or_abstention"
+    },
+    {
+      "prompt": "Set up automated PreToolUse scanning for risky GitHub Actions ${{ }} workflow expressions.",
+      "expected": {
+        "id": "alirezarezvani/claude-skills/security-guidance",
+        "name": "security-guidance",
+        "family": "security-guidance"
+      },
+      "actual": [
+        {
+          "id": "wshobson/agents/github-actions-templates",
+          "name": "github-actions-templates",
+          "confidence": 0.843,
+          "why": "Matches up, automated, github, actions"
+        }
+      ],
+      "ranks": {
+        "poolRank": 2,
+        "denseRank": 10,
+        "intentRank": 5
+      },
+      "expectedSignals": {
+        "dense": 0.736,
+        "header": 0.736,
+        "intent": 0.825,
+        "evidence": 0.544,
+        "support": 21.27,
+        "score": 1.411,
+        "consensus": 1.627
+      },
+      "top1Signals": {
+        "dense": 0.812,
+        "header": 0.787,
+        "intent": 0.885,
+        "evidence": 0.371,
+        "support": 25.3,
+        "score": 1.556,
+        "consensus": 1.782
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Bring our local knowledge index up to date with the latest codebase changes and update CLAUDE.md.",
+      "expected": {
+        "id": "garrytan/gstack/sync-gbrain",
+        "name": "sync-gbrain",
+        "family": "sync-gbrain"
+      },
+      "actual": [
+        {
+          "id": "anthropics/claude-plugins-official/claude-md-improver",
+          "name": "claude-md-improver",
+          "confidence": 0.808,
+          "why": "Matches update, claude, md"
+        },
+        {
+          "id": "garrytan/gstack/sync-gbrain",
+          "name": "sync-gbrain",
+          "confidence": 0.742,
+          "why": "Matches claude, md"
+        }
+      ],
+      "ranks": {
+        "poolRank": 2,
+        "denseRank": 8,
+        "intentRank": 1
+      },
+      "expectedSignals": {
+        "dense": 0.688,
+        "header": 0.643,
+        "intent": 0.815,
+        "evidence": 0.17,
+        "support": 27.18,
+        "score": 1.183,
+        "consensus": 1.628
+      },
+      "top1Signals": {
+        "dense": 0.752,
+        "header": 0.703,
+        "intent": 0.809,
+        "evidence": 0.206,
+        "support": 19.62,
+        "score": 1.216,
+        "consensus": 1.597
+      },
+      "cause": "2_in_top3_but_not_first"
+    },
+    {
+      "prompt": "Can we quote this machined bracket job? Check manufacturability first and tell me what's missing from the RFQ.",
+      "expected": {
+        "id": "anthropics/claude-plugins-official/customer-inquiry-intake",
+        "name": "customer-inquiry-intake",
+        "family": "customer-inquiry-intake"
+      },
+      "actual": [
+        {
+          "id": "anthropics/claude-plugins-official/rfq-to-quote",
+          "name": "rfq-to-quote",
+          "confidence": 0.843,
+          "why": "Matches quote, job, what, s"
+        }
+      ],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 3,
+        "intentRank": 9
+      },
+      "expectedSignals": {
+        "dense": 0.723,
+        "header": 0.693,
+        "intent": 0.707,
+        "evidence": 0.592,
+        "support": 18.47,
+        "score": 1.381,
+        "consensus": 1.464
+      },
+      "top1Signals": {
+        "dense": 0.743,
+        "header": 0.692,
+        "intent": 0.699,
+        "evidence": 0.447,
+        "support": 22.43,
+        "score": 1.295,
+        "consensus": 1.508
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Ensure automated coding sessions can't circumvent pre-commit formatting and security scans.",
+      "expected": {
+        "id": "wshobson/agents/block-no-verify-hook",
+        "name": "block-no-verify-hook",
+        "family": "block-no-verify-hook"
+      },
+      "actual": [
+        {
+          "id": "mattpocock/skills/setup-pre-commit",
+          "name": "setup-pre-commit",
+          "confidence": 0.808,
+          "why": "Matches pre, commit, formatting"
+        },
+        {
+          "id": "wshobson/agents/block-no-verify-hook",
+          "name": "block-no-verify-hook",
+          "confidence": 0.781,
+          "why": "Matches pre, commit"
+        }
+      ],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 1,
+        "intentRank": 1
+      },
+      "expectedSignals": {
+        "dense": 0.721,
+        "header": 0.682,
+        "intent": 0.837,
+        "evidence": 0.371,
+        "support": 13.9,
+        "score": 1.255,
+        "consensus": 1.545
+      },
+      "top1Signals": {
+        "dense": 0.614,
+        "header": 0.609,
+        "intent": 0.744,
+        "evidence": 0.279,
+        "support": 21.42,
+        "score": 1.09,
+        "consensus": 1.448
+      },
+      "cause": "2_in_top3_but_not_first"
+    },
+    {
+      "prompt": "Use Istio fault injection to simulate 500ms delays and 5% aborts for chaos testing.",
+      "expected": {
+        "id": "wshobson/agents/istio-traffic-management",
+        "name": "istio-traffic-management",
+        "family": "istio-traffic-management"
+      },
+      "actual": [
+        {
+          "id": "alirezarezvani/claude-skills/chaos-engineering",
+          "name": "chaos-engineering",
+          "confidence": 0.795,
+          "why": "Matches use, fault, injection, chaos"
+        }
+      ],
+      "ranks": {
+        "poolRank": 2,
+        "denseRank": 3,
+        "intentRank": 1
+      },
+      "expectedSignals": {
+        "dense": 0.708,
+        "header": 0.681,
+        "intent": 0.787,
+        "evidence": 0.344,
+        "support": 15.63,
+        "score": 1.246,
+        "consensus": 1.504
+      },
+      "top1Signals": {
+        "dense": 0.717,
+        "header": 0.664,
+        "intent": 0.778,
+        "evidence": 0.358,
+        "support": 30.59,
+        "score": 1.364,
+        "consensus": 1.647
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Diagnose why a plugin directory only runs the static layer regardless of the requested eval depth.",
+      "expected": {
+        "id": "wshobson/agents/evaluation-methodology",
+        "name": "evaluation-methodology",
+        "family": "evaluation-methodology"
+      },
+      "actual": [],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 4,
+        "intentRank": 35
+      },
+      "expectedSignals": {
+        "dense": 0.712,
+        "header": 0.563,
+        "intent": 0.719,
+        "evidence": 0.41,
+        "support": 15.28,
+        "score": 1.11,
+        "consensus": 1.412
+      },
+      "top1Signals": null,
+      "cause": "4_confidence_threshold_or_abstention"
+    },
+    {
+      "prompt": "Set up cryptographically signed receipts in ./review-receipts/ whenever an agent touches GitHub PRs or releases.",
+      "expected": {
+        "id": "wshobson/agents/review-agent-setup",
+        "name": "review-agent-setup",
+        "family": "review-agent-setup"
+      },
+      "actual": [
+        {
+          "id": "wshobson/agents/signed-audit-trails-recipe",
+          "name": "signed-audit-trails-recipe",
+          "confidence": 0.724,
+          "why": "Matches up, cryptographically, signed, receipts"
+        },
+        {
+          "id": "wshobson/agents/review-agent-setup",
+          "name": "review-agent-setup",
+          "confidence": 0.682,
+          "why": "Matches up, cryptographically, review, agent"
+        }
+      ],
+      "ranks": {
+        "poolRank": 2,
+        "denseRank": 2,
+        "intentRank": 1
+      },
+      "expectedSignals": {
+        "dense": 0.739,
+        "header": 0.652,
+        "intent": 0.829,
+        "evidence": 0.418,
+        "support": 24.68,
+        "score": 1.407,
+        "consensus": 1.65
+      },
+      "top1Signals": {
+        "dense": 0.728,
+        "header": 0.636,
+        "intent": 0.816,
+        "evidence": 0.479,
+        "support": 27.37,
+        "score": 1.443,
+        "consensus": 1.654
+      },
+      "cause": "2_in_top3_but_not_first"
+    },
+    {
+      "prompt": "Evaluate whether cryptographic tool-call receipts fit our healthcare compliance requirements.",
+      "expected": {
+        "id": "wshobson/agents/signed-audit-trails-recipe",
+        "name": "signed-audit-trails-recipe",
+        "family": "signed-audit-trails-recipe"
+      },
+      "actual": [
+        {
+          "id": "wshobson/agents/protect-mcp-setup",
+          "name": "protect-mcp-setup",
+          "confidence": 0.809,
+          "why": "Matches cryptographic, tool, receipts, compliance"
+        }
+      ],
+      "ranks": {
+        "poolRank": 2,
+        "denseRank": 2,
+        "intentRank": 3
+      },
+      "expectedSignals": {
+        "dense": 0.696,
+        "header": 0.62,
+        "intent": 0.789,
+        "evidence": 0.404,
+        "support": 18.13,
+        "score": 1.257,
+        "consensus": 1.512
+      },
+      "top1Signals": {
+        "dense": 0.69,
+        "header": 0.653,
+        "intent": 0.8,
+        "evidence": 0.608,
+        "support": 30.99,
+        "score": 1.519,
+        "consensus": 1.654
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Prevent circular reasoning when multiple C-level advisor skills call each other during a meeting.",
+      "expected": {
+        "id": "alirezarezvani/claude-skills/agent-protocol",
+        "name": "agent-protocol",
+        "family": "agent-protocol"
+      },
+      "actual": [
+        {
+          "id": "alirezarezvani/claude-skills/c-level-skills",
+          "name": "c-level-skills",
+          "confidence": 0.836,
+          "why": "Matches c, level, advisor, skill"
+        },
+        {
+          "id": "alirezarezvani/claude-skills/agent-protocol",
+          "name": "agent-protocol",
+          "confidence": 0.824,
+          "why": "Matches when, c, advisor, call"
+        }
+      ],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 4,
+        "intentRank": 1
+      },
+      "expectedSignals": {
+        "dense": 0.716,
+        "header": 0.716,
+        "intent": 0.824,
+        "evidence": 0.616,
+        "support": 25.4,
+        "score": 1.539,
+        "consensus": 1.651
+      },
+      "top1Signals": {
+        "dense": 0.705,
+        "header": 0.705,
+        "intent": 0.755,
+        "evidence": 0.36,
+        "support": 19.44,
+        "score": 1.228,
+        "consensus": 1.513
+      },
+      "cause": "2_in_top3_but_not_first"
+    },
+    {
+      "prompt": "Explain how cs-onboard, chief-of-staff, boardroom deliberation, and decision memory fit together.",
+      "expected": {
+        "id": "alirezarezvani/claude-skills/c-level-skills",
+        "name": "c-level-skills",
+        "family": "c-level-skills"
+      },
+      "actual": [
+        {
+          "id": "alirezarezvani/claude-skills/chief-of-staff",
+          "name": "chief-of-staff",
+          "confidence": 0.724,
+          "why": "Matches chief, staff, decision"
+        },
+        {
+          "id": "alirezarezvani/claude-skills/board-meeting",
+          "name": "board-meeting",
+          "confidence": 0.682,
+          "why": "Matches boardroom, deliberation, decision"
+        }
+      ],
+      "ranks": {
+        "poolRank": 6,
+        "denseRank": 6,
+        "intentRank": 5
+      },
+      "expectedSignals": {
+        "dense": 0.732,
+        "header": 0.7,
+        "intent": 0.774,
+        "evidence": 0.464,
+        "support": 1.84,
+        "score": 1.108,
+        "consensus": 1.371
+      },
+      "top1Signals": {
+        "dense": 0.754,
+        "header": 0.727,
+        "intent": 0.778,
+        "evidence": 0.514,
+        "support": 21.06,
+        "score": 1.398,
+        "consensus": 1.586
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Register a new engineering experiment named bundle-size targeting dist/app.js where lower bytes is better.",
+      "expected": {
+        "id": "alirezarezvani/claude-skills/setup",
+        "name": "setup",
+        "family": "setup"
+      },
+      "actual": [
+        {
+          "id": "alirezarezvani/claude-skills/chaos-engineering",
+          "name": "chaos-engineering",
+          "confidence": 0.78,
+          "why": "Matches engineering, experiment, size"
+        }
+      ],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 170,
+        "intentRank": 20
+      },
+      "expectedSignals": {
+        "dense": 0.653,
+        "header": 0.633,
+        "intent": 0.756,
+        "evidence": 0.321,
+        "support": 14.55,
+        "score": 1.039,
+        "consensus": 1.419
+      },
+      "top1Signals": {
+        "dense": 0.641,
+        "header": 0.606,
+        "intent": 0.713,
+        "evidence": 0.178,
+        "support": 12.63,
+        "score": 0.907,
+        "consensus": 1.345
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Generate adversarial input, oversized file-upload, and rate-limit burst tests for our Django REST endpoints.",
+      "expected": {
+        "id": "alirezarezvani/claude-skills/api-test-suite-builder",
+        "name": "api-test-suite-builder",
+        "family": "api-test-suite-builder"
+      },
+      "actual": [
+        {
+          "id": "affaan-m/ECC/django-tdd",
+          "name": "django-tdd",
+          "confidence": 0.822,
+          "why": "Test the requested framework or language"
+        }
+      ],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 2,
+        "intentRank": 1
+      },
+      "expectedSignals": {
+        "dense": 0.735,
+        "header": 0.642,
+        "intent": 0.81,
+        "evidence": 0.531,
+        "support": 11.86,
+        "score": 1.349,
+        "consensus": 1.498
+      },
+      "top1Signals": {
+        "dense": 0.739,
+        "header": 0.73,
+        "intent": 0.777,
+        "evidence": 0.186,
+        "support": 15.76,
+        "score": 1.127,
+        "consensus": 1.524
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Produce a single unbroken PNG of our entire annual-report web page without installing Puppeteer.",
+      "expected": {
+        "id": "alirezarezvani/claude-skills/full-page-screenshot",
+        "name": "full-page-screenshot",
+        "family": "full-page-screenshot"
+      },
+      "actual": [
+        {
+          "id": "dotnet/skills/use-igniteui-blazor",
+          "name": "use-igniteui-blazor",
+          "confidence": 0.808,
+          "why": "Matches single, web, page, without"
+        },
+        {
+          "id": "alirezarezvani/claude-skills/full-page-screenshot",
+          "name": "full-page-screenshot",
+          "confidence": 0.771,
+          "why": "Matches web, page"
+        }
+      ],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 9,
+        "intentRank": 1
+      },
+      "expectedSignals": {
+        "dense": 0.648,
+        "header": 0.624,
+        "intent": 0.77,
+        "evidence": 0.175,
+        "support": 18.31,
+        "score": 1.025,
+        "consensus": 1.467
+      },
+      "top1Signals": {
+        "dense": 0.558,
+        "header": 0.475,
+        "intent": 0.638,
+        "evidence": 0.226,
+        "support": 11.93,
+        "score": 0.806,
+        "consensus": 1.188
+      },
+      "cause": "2_in_top3_but_not_first"
+    },
+    {
+      "prompt": "We're ready to cut a new release; help me pick the right semantic version bump, tag it, and write changelog notes.",
+      "expected": {
+        "id": "addyosmani/agent-skills/git-workflow-and-versioning",
+        "name": "git-workflow-and-versioning",
+        "family": "git-workflow-and-versioning"
+      },
+      "actual": [
+        {
+          "id": "vercel/vercel-plugin/release",
+          "name": "release",
+          "confidence": 0.752,
+          "why": "Matches cut, release"
+        },
+        {
+          "id": "addyosmani/agent-skills/git-workflow-and-versioning",
+          "name": "git-workflow-and-versioning",
+          "confidence": 0.752,
+          "why": "Matches semantic, version, bump"
+        },
+        {
+          "id": "alirezarezvani/claude-skills/changelog-generator",
+          "name": "changelog-generator",
+          "confidence": 0.682,
+          "why": "Matches changelog, note"
+        }
+      ],
+      "ranks": {
+        "poolRank": 4,
+        "denseRank": 4,
+        "intentRank": 5
+      },
+      "expectedSignals": {
+        "dense": 0.719,
+        "header": 0.644,
+        "intent": 0.801,
+        "evidence": 0.455,
+        "support": 18.75,
+        "score": 1.334,
+        "consensus": 1.549
+      },
+      "top1Signals": {
+        "dense": 0.662,
+        "header": 0.635,
+        "intent": 0.768,
+        "evidence": 0.286,
+        "support": 22.06,
+        "score": 1.17,
+        "consensus": 1.513
+      },
+      "cause": "2_in_top3_but_not_first"
+    },
+    {
+      "prompt": "What MCP servers and subagents would actually help our team in this TypeScript monorepo?",
+      "expected": {
+        "id": "anthropics/claude-plugins-official/claude-automation-recommender",
+        "name": "claude-automation-recommender",
+        "family": "claude-automation-recommender"
+      },
+      "actual": [
+        {
+          "id": "alirezarezvani/claude-skills/mcp-server-builder",
+          "name": "mcp-server-builder",
+          "confidence": 0.824,
+          "why": "Matches mcp, typescript"
+        },
+        {
+          "id": "affaan-m/ECC/mcp-server-patterns-5251dfc375dd",
+          "name": "mcp-server-patterns",
+          "confidence": 0.605,
+          "why": "Matches mcp, servers, typescript"
+        }
+      ],
+      "ranks": {
+        "poolRank": 4,
+        "denseRank": 1,
+        "intentRank": 32
+      },
+      "expectedSignals": {
+        "dense": 0.774,
+        "header": 0.665,
+        "intent": 0.761,
+        "evidence": 0.477,
+        "support": 14.06,
+        "score": 1.282,
+        "consensus": 1.499
+      },
+      "top1Signals": {
+        "dense": 0.749,
+        "header": 0.73,
+        "intent": 0.855,
+        "evidence": 0.25,
+        "support": 18.45,
+        "score": 1.326,
+        "consensus": 1.635
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Take the variant manifest from our CAD parameter sweep and simulation outputs and produce a ranked decision table.",
+      "expected": {
+        "id": "anthropics/claude-plugins-official/trade-study-report",
+        "name": "trade-study-report",
+        "family": "trade-study-report"
+      },
+      "actual": [
+        {
+          "id": "anthropics/claude-plugins-official/design-space-explore",
+          "name": "design-space-explore",
+          "confidence": 0.836,
+          "why": "Matches variant, from, cad, parameter"
+        }
+      ],
+      "ranks": {
+        "poolRank": 2,
+        "denseRank": 2,
+        "intentRank": 2
+      },
+      "expectedSignals": {
+        "dense": 0.692,
+        "header": 0.633,
+        "intent": 0.759,
+        "evidence": 0.365,
+        "support": 19.44,
+        "score": 1.173,
+        "consensus": 1.494
+      },
+      "top1Signals": {
+        "dense": 0.713,
+        "header": 0.689,
+        "intent": 0.765,
+        "evidence": 0.415,
+        "support": 32.23,
+        "score": 1.386,
+        "consensus": 1.653
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Add domain-specific exact-term matching alongside embeddings for legal contract retrieval.",
+      "expected": {
+        "id": "wshobson/agents/hybrid-search-implementation",
+        "name": "hybrid-search-implementation",
+        "family": "hybrid-search-implementation"
+      },
+      "actual": [
+        {
+          "id": "wshobson/agents/embedding-strategies",
+          "name": "embedding-strategies",
+          "confidence": 0.832,
+          "why": "Matches specific"
+        }
+      ],
+      "ranks": {
+        "poolRank": 2,
+        "denseRank": 2,
+        "intentRank": 2
+      },
+      "expectedSignals": {
+        "dense": 0.732,
+        "header": 0.721,
+        "intent": 0.784,
+        "evidence": 0.228,
+        "support": 11.13,
+        "score": 1.158,
+        "consensus": 1.478
+      },
+      "top1Signals": {
+        "dense": 0.754,
+        "header": 0.67,
+        "intent": 0.826,
+        "evidence": 0.188,
+        "support": 24.28,
+        "score": 1.259,
+        "consensus": 1.655
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Stop us from jumping straight to LoRA hyperparameters until our evaluation suite and baseline are ready.",
+      "expected": {
+        "id": "wshobson/agents/eval-harness-first",
+        "name": "eval-harness-first",
+        "family": "eval-harness-first"
+      },
+      "actual": [
+        {
+          "id": "wshobson/agents/lora-qlora-recipes",
+          "name": "lora-qlora-recipes",
+          "confidence": 0.758,
+          "why": "Matches lora, hyperparameters"
+        }
+      ],
+      "ranks": {
+        "poolRank": 5,
+        "denseRank": 79,
+        "intentRank": 9
+      },
+      "expectedSignals": {
+        "dense": 0.605,
+        "header": 0.556,
+        "intent": 0.722,
+        "evidence": 0.156,
+        "support": 9.01,
+        "score": 0.809,
+        "consensus": 1.286
+      },
+      "top1Signals": {
+        "dense": 0.619,
+        "header": 0.559,
+        "intent": 0.733,
+        "evidence": 0.272,
+        "support": 19.32,
+        "score": 1.022,
+        "consensus": 1.409
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Replace our slow flake8, isort, and black setup with a unified ruff configuration.",
+      "expected": {
+        "id": "wshobson/agents/python-code-style",
+        "name": "python-code-style",
+        "family": "python-code-style"
+      },
+      "actual": [],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 35,
+        "intentRank": 1
+      },
+      "expectedSignals": {
+        "dense": 0.645,
+        "header": 0.492,
+        "intent": 0.76,
+        "evidence": 0.392,
+        "support": 6.27,
+        "score": 0.958,
+        "consensus": 1.308
+      },
+      "top1Signals": null,
+      "cause": "4_confidence_threshold_or_abstention"
+    },
+    {
+      "prompt": "Check the confidence signal of our company profile and warn if key fields like runway are missing.",
+      "expected": {
+        "id": "alirezarezvani/claude-skills/context-engine",
+        "name": "context-engine",
+        "family": "context-engine"
+      },
+      "actual": [
+        {
+          "id": "anthropics/skills/discernment-nudge",
+          "name": "discernment-nudge",
+          "confidence": 0.752,
+          "why": "Matches if, key, missing"
+        }
+      ],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 34,
+        "intentRank": 61
+      },
+      "expectedSignals": {
+        "dense": 0.63,
+        "header": 0.551,
+        "intent": 0.693,
+        "evidence": 0.477,
+        "support": 16.48,
+        "score": 1.071,
+        "consensus": 1.347
+      },
+      "top1Signals": {
+        "dense": 0.565,
+        "header": 0.553,
+        "intent": 0.657,
+        "evidence": 0.134,
+        "support": 8.3,
+        "score": 0.716,
+        "consensus": 1.189
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Run adversarial multi-seed validation on our strategic pivot brief when only Claude is available.",
+      "expected": {
+        "id": "alirezarezvani/claude-skills/cross-eval",
+        "name": "cross-eval",
+        "family": "cross-eval"
+      },
+      "actual": [
+        {
+          "id": "alirezarezvani/claude-skills/brief",
+          "name": "brief",
+          "confidence": 0.752,
+          "why": "Matches strategic, brief"
+        }
+      ],
+      "ranks": {
+        "poolRank": 2,
+        "denseRank": 9,
+        "intentRank": 85
+      },
+      "expectedSignals": {
+        "dense": 0.692,
+        "header": 0.683,
+        "intent": 0.726,
+        "evidence": 0.332,
+        "support": 7.65,
+        "score": 1,
+        "consensus": 1.354
+      },
+      "top1Signals": {
+        "dense": 0.68,
+        "header": 0.68,
+        "intent": 0.687,
+        "evidence": 0.249,
+        "support": 16.39,
+        "score": 1.017,
+        "consensus": 1.395
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "e2e/login.spec.ts only fails intermittently—run repeat-each burn-in and trace capture to stabilize it.",
+      "expected": {
+        "id": "alirezarezvani/claude-skills/fix",
+        "name": "fix",
+        "family": "fix"
+      },
+      "actual": [
+        {
+          "id": "mattpocock/skills/setup-ts-deep-modules",
+          "name": "setup-ts-deep-modules",
+          "confidence": 0.743,
+          "why": "Matches ts, only"
+        },
+        {
+          "id": "alirezarezvani/claude-skills/fix",
+          "name": "fix",
+          "confidence": 0.718,
+          "why": "Matches only, fails, intermittently"
+        }
+      ],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 14,
+        "intentRank": 2
+      },
+      "expectedSignals": {
+        "dense": 0.702,
+        "header": 0.597,
+        "intent": 0.795,
+        "evidence": 0.213,
+        "support": 25.85,
+        "score": 1.18,
+        "consensus": 1.594
+      },
+      "top1Signals": {
+        "dense": 0.676,
+        "header": 0.528,
+        "intent": 0.673,
+        "evidence": 0.095,
+        "support": 10.67,
+        "score": 0.8,
+        "consensus": 1.291
+      },
+      "cause": "2_in_top3_but_not_first"
+    },
+    {
+      "prompt": "Check whether our io_context::run() multi-threaded setup needs make_work_guard and per-session strands.",
+      "expected": {
+        "id": "alirezarezvani/claude-skills/boost-asio-pro",
+        "name": "boost-asio-pro",
+        "family": "boost-asio-pro"
+      },
+      "actual": [
+        {
+          "id": "wshobson/agents/session-guard",
+          "name": "session-guard",
+          "confidence": 0.836,
+          "why": "Matches context, multi, guard, session"
+        },
+        {
+          "id": "alirezarezvani/claude-skills/boost-asio-pro",
+          "name": "boost-asio-pro",
+          "confidence": 0.79,
+          "why": "Matches io, context, strands"
+        }
+      ],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 57,
+        "intentRank": 15
+      },
+      "expectedSignals": {
+        "dense": 0.679,
+        "header": 0.647,
+        "intent": 0.756,
+        "evidence": 0.312,
+        "support": 20.28,
+        "score": 1.107,
+        "consensus": 1.496
+      },
+      "top1Signals": {
+        "dense": 0.66,
+        "header": 0.643,
+        "intent": 0.668,
+        "evidence": 0.228,
+        "support": 18.64,
+        "score": 1.017,
+        "consensus": 1.379
+      },
+      "cause": "2_in_top3_but_not_first"
+    },
+    {
+      "prompt": "Replace our brittle copy-pasted GitHub Actions YAML with a clean pipeline matching our pnpm lockfile.",
+      "expected": {
+        "id": "alirezarezvani/claude-skills/ci-cd-pipeline-builder",
+        "name": "ci-cd-pipeline-builder",
+        "family": "ci-cd-pipeline-builder"
+      },
+      "actual": [
+        {
+          "id": "wshobson/agents/github-actions-templates",
+          "name": "github-actions-templates",
+          "confidence": 0.77,
+          "why": "Matches github, actions"
+        },
+        {
+          "id": "alirezarezvani/claude-skills/ci-cd-pipeline-builder",
+          "name": "ci-cd-pipeline-builder",
+          "confidence": 0.737,
+          "why": "Matches yaml, pipeline"
+        }
+      ],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 35,
+        "intentRank": 2
+      },
+      "expectedSignals": {
+        "dense": 0.703,
+        "header": 0.599,
+        "intent": 0.793,
+        "evidence": 0.24,
+        "support": 19.27,
+        "score": 1.161,
+        "consensus": 1.528
+      },
+      "top1Signals": {
+        "dense": 0.744,
+        "header": 0.66,
+        "intent": 0.81,
+        "evidence": 0.184,
+        "support": 15.51,
+        "score": 1.133,
+        "consensus": 1.544
+      },
+      "cause": "2_in_top3_but_not_first"
+    },
+    {
+      "prompt": "We're deploying our new billing service to production tomorrow; walk me through a pre-launch checklist and rollback plan.",
+      "expected": {
+        "id": "addyosmani/agent-skills/shipping-and-launch",
+        "name": "shipping-and-launch",
+        "family": "shipping-and-launch"
+      },
+      "actual": [
+        {
+          "id": "google/skills/google-cloud-recipe-onboarding",
+          "name": "google-cloud-recipe-onboarding",
+          "confidence": 0.766,
+          "why": "Matches deploying, new, billing"
+        },
+        {
+          "id": "addyosmani/agent-skills/shipping-and-launch",
+          "name": "shipping-and-launch",
+          "confidence": 0.842,
+          "why": "Matches pre, launch, checklist, rollback"
+        }
+      ],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 15,
+        "intentRank": 1
+      },
+      "expectedSignals": {
+        "dense": 0.64,
+        "header": 0.64,
+        "intent": 0.826,
+        "evidence": 0.411,
+        "support": 27.41,
+        "score": 1.369,
+        "consensus": 1.612
+      },
+      "top1Signals": {
+        "dense": 0.607,
+        "header": 0.607,
+        "intent": 0.763,
+        "evidence": 0.217,
+        "support": 15.41,
+        "score": 0.983,
+        "consensus": 1.403
+      },
+      "cause": "2_in_top3_but_not_first"
+    },
+    {
+      "prompt": "Resolve the Telegram state directory and update group policy to require bot mentions.",
+      "expected": {
+        "id": "anthropics/claude-plugins-official/access-dc875304cda4",
+        "name": "access",
+        "family": "access"
+      },
+      "actual": [
+        {
+          "id": "anthropics/claude-plugins-official/configure-711efd43f580",
+          "name": "configure",
+          "confidence": 0.724,
+          "why": "Matches telegram, policy, bot"
+        },
+        {
+          "id": "anthropics/claude-plugins-official/access-dc875304cda4",
+          "name": "access",
+          "confidence": 0.682,
+          "why": "Matches telegram, group, policy"
+        }
+      ],
+      "ranks": {
+        "poolRank": 2,
+        "denseRank": 2,
+        "intentRank": 2
+      },
+      "expectedSignals": {
+        "dense": 0.718,
+        "header": 0.703,
+        "intent": 0.834,
+        "evidence": 0.4,
+        "support": 33.9,
+        "score": 1.477,
+        "consensus": 1.744
+      },
+      "top1Signals": {
+        "dense": 0.78,
+        "header": 0.689,
+        "intent": 0.839,
+        "evidence": 0.477,
+        "support": 30.95,
+        "score": 1.542,
+        "consensus": 1.754
+      },
+      "cause": "2_in_top3_but_not_first"
+    },
+    {
+      "prompt": "Design heartbeat progress reporting and idempotent activities for a long-running media transcoding job.",
+      "expected": {
+        "id": "wshobson/agents/workflow-orchestration-patterns",
+        "name": "workflow-orchestration-patterns",
+        "family": "workflow-orchestration-patterns"
+      },
+      "actual": [],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 417,
+        "intentRank": 22
+      },
+      "expectedSignals": {
+        "dense": 0.607,
+        "header": 0.592,
+        "intent": 0.746,
+        "evidence": 0.498,
+        "support": 12.97,
+        "score": 1.094,
+        "consensus": 1.359
+      },
+      "top1Signals": null,
+      "cause": "4_confidence_threshold_or_abstention"
+    },
+    {
+      "prompt": "Design consistent input variable validation and output contracts across our Azure VNet and AKS modules.",
+      "expected": {
+        "id": "wshobson/agents/terraform-module-library",
+        "name": "terraform-module-library",
+        "family": "terraform-module-library"
+      },
+      "actual": [],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 35,
+        "intentRank": 27
+      },
+      "expectedSignals": {
+        "dense": 0.682,
+        "header": 0.626,
+        "intent": 0.765,
+        "evidence": 0.442,
+        "support": 17.3,
+        "score": 1.207,
+        "consensus": 1.472
+      },
+      "top1Signals": null,
+      "cause": "4_confidence_threshold_or_abstention"
+    },
+    {
+      "prompt": "Set up resilient typed HttpClient policies in .NET for calling third-party enterprise APIs.",
+      "expected": {
+        "id": "wshobson/agents/dotnet-backend-patterns",
+        "name": "dotnet-backend-patterns",
+        "family": "dotnet-backend-patterns"
+      },
+      "actual": [],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 10,
+        "intentRank": 1
+      },
+      "expectedSignals": {
+        "dense": 0.691,
+        "header": 0.691,
+        "intent": 0.79,
+        "evidence": 0.322,
+        "support": 11.6,
+        "score": 1.135,
+        "consensus": 1.459
+      },
+      "top1Signals": null,
+      "cause": "4_confidence_threshold_or_abstention"
+    },
+    {
+      "prompt": "Prepare game-day chaos drills to test whether our production outage guides actually work under pressure.",
+      "expected": {
+        "id": "wshobson/agents/incident-runbook-templates",
+        "name": "incident-runbook-templates",
+        "family": "incident-runbook-templates"
+      },
+      "actual": [
+        {
+          "id": "alirezarezvani/claude-skills/chaos-engineering",
+          "name": "chaos-engineering",
+          "confidence": 0.796,
+          "why": "Matches chaos"
+        }
+      ],
+      "ranks": {
+        "poolRank": 2,
+        "denseRank": 16,
+        "intentRank": 8
+      },
+      "expectedSignals": {
+        "dense": 0.59,
+        "header": 0.589,
+        "intent": 0.708,
+        "evidence": 0.344,
+        "support": 11.05,
+        "score": 0.928,
+        "consensus": 1.291
+      },
+      "top1Signals": {
+        "dense": 0.669,
+        "header": 0.599,
+        "intent": 0.76,
+        "evidence": 0.311,
+        "support": 16,
+        "score": 1.107,
+        "consensus": 1.441
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Compare ReAct create_react_agent versus a Plan-and-Execute graph for our complex tool-using assistant.",
+      "expected": {
+        "id": "wshobson/agents/langchain-architecture",
+        "name": "langchain-architecture",
+        "family": "langchain-architecture"
+      },
+      "actual": [],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 8,
+        "intentRank": 37
+      },
+      "expectedSignals": {
+        "dense": 0.717,
+        "header": 0.598,
+        "intent": 0.729,
+        "evidence": 0.378,
+        "support": 15.76,
+        "score": 1.117,
+        "consensus": 1.437
+      },
+      "top1Signals": null,
+      "cause": "4_confidence_threshold_or_abstention"
+    },
+    {
+      "prompt": "Size the candidate base-model class and check off-ramps before committing GPU budget to training.",
+      "expected": {
+        "id": "wshobson/agents/finetuning-method-selection",
+        "name": "finetuning-method-selection",
+        "family": "finetuning-method-selection"
+      },
+      "actual": [],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 25,
+        "intentRank": 5
+      },
+      "expectedSignals": {
+        "dense": 0.665,
+        "header": 0.624,
+        "intent": 0.769,
+        "evidence": 0.524,
+        "support": 12.31,
+        "score": 1.216,
+        "consensus": 1.416
+      },
+      "top1Signals": null,
+      "cause": "4_confidence_threshold_or_abstention"
+    },
+    {
+      "prompt": "Trace how an error propagates from our API gateway through three internal workers.",
+      "expected": {
+        "id": "wshobson/agents/distributed-tracing",
+        "name": "distributed-tracing",
+        "family": "distributed-tracing"
+      },
+      "actual": [],
+      "ranks": {
+        "poolRank": 12,
+        "denseRank": 67,
+        "intentRank": 26
+      },
+      "expectedSignals": {
+        "dense": 0.674,
+        "header": 0.641,
+        "intent": 0.742,
+        "evidence": 0.093,
+        "support": 8,
+        "score": 0.884,
+        "consensus": 1.355
+      },
+      "top1Signals": null,
+      "cause": "4_confidence_threshold_or_abstention"
+    },
+    {
+      "prompt": "Debug why our Stripe webhook signature verification fails on raw Express request bodies.",
+      "expected": {
+        "id": "wshobson/agents/stripe-integration",
+        "name": "stripe-integration",
+        "family": "stripe-integration"
+      },
+      "actual": [
+        {
+          "id": "alirezarezvani/claude-skills/stripe-integration-expert",
+          "name": "stripe-integration-expert",
+          "confidence": 0.836,
+          "why": "Matches stripe, webhook, express"
+        }
+      ],
+      "ranks": {
+        "poolRank": 3,
+        "denseRank": 9,
+        "intentRank": 17
+      },
+      "expectedSignals": {
+        "dense": 0.703,
+        "header": 0.677,
+        "intent": 0.724,
+        "evidence": 0.195,
+        "support": 15.54,
+        "score": 1.024,
+        "consensus": 1.437
+      },
+      "top1Signals": {
+        "dense": 0.762,
+        "header": 0.708,
+        "intent": 0.761,
+        "evidence": 0.458,
+        "support": 30.54,
+        "score": 1.453,
+        "consensus": 1.665
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Debug why our Python asyncio background task throws a 'Task was destroyed but it is pending' warning.",
+      "expected": {
+        "id": "wshobson/agents/async-python-patterns",
+        "name": "async-python-patterns",
+        "family": "async-python-patterns"
+      },
+      "actual": [
+        {
+          "id": "wshobson/agents/python-background-jobs",
+          "name": "python-background-jobs",
+          "confidence": 0.836,
+          "why": "Matches python, background, task"
+        },
+        {
+          "id": "wshobson/agents/async-python-patterns",
+          "name": "async-python-patterns",
+          "confidence": 0.778,
+          "why": "Matches python, asyncio"
+        }
+      ],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 1,
+        "intentRank": 1
+      },
+      "expectedSignals": {
+        "dense": 0.776,
+        "header": 0.698,
+        "intent": 0.799,
+        "evidence": 0.276,
+        "support": 18.97,
+        "score": 1.259,
+        "consensus": 1.594
+      },
+      "top1Signals": {
+        "dense": 0.708,
+        "header": 0.679,
+        "intent": 0.769,
+        "evidence": 0.2,
+        "support": 16.59,
+        "score": 1.107,
+        "consensus": 1.495
+      },
+      "cause": "2_in_top3_but_not_first"
+    },
+    {
+      "prompt": "Decide where unit and integration test files should live relative to src/ in a Python repository.",
+      "expected": {
+        "id": "wshobson/agents/python-project-structure",
+        "name": "python-project-structure",
+        "family": "python-project-structure"
+      },
+      "actual": [
+        {
+          "id": "wshobson/agents/temporal-python-testing",
+          "name": "temporal-python-testing",
+          "confidence": 0.836,
+          "why": "Matches unit, integration, test, python"
+        }
+      ],
+      "ranks": {
+        "poolRank": 7,
+        "denseRank": 188,
+        "intentRank": 2
+      },
+      "expectedSignals": {
+        "dense": 0.663,
+        "header": 0.581,
+        "intent": 0.77,
+        "evidence": 0.291,
+        "support": 13.88,
+        "score": 1.056,
+        "consensus": 1.423
+      },
+      "top1Signals": {
+        "dense": 0.721,
+        "header": 0.664,
+        "intent": 0.742,
+        "evidence": 0.325,
+        "support": 16.42,
+        "score": 1.156,
+        "consensus": 1.471
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "I want an overnight support-email triage agent; turn my rough idea into a validated build-sheet.json.",
+      "expected": {
+        "id": "alirezarezvani/claude-skills/interview",
+        "name": "interview",
+        "family": "interview"
+      },
+      "actual": [
+        {
+          "id": "mattpocock/skills/triage",
+          "name": "triage",
+          "confidence": 0.752,
+          "why": "Matches triage, agent"
+        },
+        {
+          "id": "alirezarezvani/claude-skills/interview",
+          "name": "interview",
+          "confidence": 0.843,
+          "why": "Matches idea, build, sheet"
+        }
+      ],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 6,
+        "intentRank": 1
+      },
+      "expectedSignals": {
+        "dense": 0.714,
+        "header": 0.681,
+        "intent": 0.842,
+        "evidence": 0.445,
+        "support": 24.5,
+        "score": 1.401,
+        "consensus": 1.652
+      },
+      "top1Signals": {
+        "dense": 0.745,
+        "header": 0.618,
+        "intent": 0.708,
+        "evidence": 0.191,
+        "support": 10.35,
+        "score": 0.945,
+        "consensus": 1.383
+      },
+      "cause": "2_in_top3_but_not_first"
+    },
+    {
+      "prompt": "Fix our incident-comms runbook so it includes explicit success signals and how to retract a false alert.",
+      "expected": {
+        "id": "alirezarezvani/claude-skills/knowledge-ops",
+        "name": "knowledge-ops",
+        "family": "knowledge-ops"
+      },
+      "actual": [
+        {
+          "id": "wshobson/agents/incident-runbook-templates",
+          "name": "incident-runbook-templates",
+          "confidence": 0.808,
+          "why": "Matches incident, runbook"
+        }
+      ],
+      "ranks": {
+        "poolRank": 2,
+        "denseRank": 18,
+        "intentRank": 3
+      },
+      "expectedSignals": {
+        "dense": 0.67,
+        "header": 0.614,
+        "intent": 0.767,
+        "evidence": 0.497,
+        "support": 8.22,
+        "score": 1.156,
+        "consensus": 1.374
+      },
+      "top1Signals": {
+        "dense": 0.739,
+        "header": 0.734,
+        "intent": 0.792,
+        "evidence": 0.235,
+        "support": 21.77,
+        "score": 1.246,
+        "consensus": 1.6
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Decompose our SaaS retention into gross retention, contraction, and expansion to see if NRR is masking churn.",
+      "expected": {
+        "id": "alirezarezvani/claude-skills/chief-customer-officer-advisor",
+        "name": "chief-customer-officer-advisor",
+        "family": "chief-customer-officer-advisor"
+      },
+      "actual": [
+        {
+          "id": "alirezarezvani/claude-skills/saas-metrics-coach",
+          "name": "saas-metrics-coach",
+          "confidence": 0.836,
+          "why": "Matches saas, nrr, churn"
+        }
+      ],
+      "ranks": {
+        "poolRank": 2,
+        "denseRank": 2,
+        "intentRank": 38
+      },
+      "expectedSignals": {
+        "dense": 0.677,
+        "header": 0.635,
+        "intent": 0.696,
+        "evidence": 0.627,
+        "support": 16.84,
+        "score": 1.236,
+        "consensus": 1.398
+      },
+      "top1Signals": {
+        "dense": 0.652,
+        "header": 0.584,
+        "intent": 0.787,
+        "evidence": 0.384,
+        "support": 33.23,
+        "score": 1.318,
+        "consensus": 1.627
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Set up Playwright storageState auth fixtures so E2E tests don't log in before every single spec.",
+      "expected": {
+        "id": "alirezarezvani/claude-skills/senior-qa",
+        "name": "senior-qa",
+        "family": "senior-qa"
+      },
+      "actual": [
+        {
+          "id": "affaan-m/ECC/e2e-testing",
+          "name": "e2e-testing",
+          "confidence": 0.822,
+          "why": "Test the requested framework or language"
+        }
+      ],
+      "ranks": {
+        "poolRank": 7,
+        "denseRank": 6,
+        "intentRank": 41
+      },
+      "expectedSignals": {
+        "dense": 0.732,
+        "header": 0.678,
+        "intent": 0.749,
+        "evidence": 0.527,
+        "support": 14.14,
+        "score": 1.25,
+        "consensus": 1.465
+      },
+      "top1Signals": {
+        "dense": 0.752,
+        "header": 0.731,
+        "intent": 0.783,
+        "evidence": 0.534,
+        "support": 25.95,
+        "score": 1.448,
+        "consensus": 1.64
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Set up a CI step that parses Conventional Commits and outputs release notes as structured JSON.",
+      "expected": {
+        "id": "alirezarezvani/claude-skills/changelog-generator",
+        "name": "changelog-generator",
+        "family": "changelog-generator"
+      },
+      "actual": [
+        {
+          "id": "wshobson/agents/changelog-automation",
+          "name": "changelog-automation",
+          "confidence": 0.779,
+          "why": "Matches up, commits, release, notes"
+        }
+      ],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 6,
+        "intentRank": 27
+      },
+      "expectedSignals": {
+        "dense": 0.7,
+        "header": 0.651,
+        "intent": 0.733,
+        "evidence": 0.456,
+        "support": 18.2,
+        "score": 1.291,
+        "consensus": 1.465
+      },
+      "top1Signals": {
+        "dense": 0.648,
+        "header": 0.641,
+        "intent": 0.782,
+        "evidence": 0.413,
+        "support": 22.37,
+        "score": 1.268,
+        "consensus": 1.523
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Determine where human review actually adds safety instead of rubber-stamping 40 test variants a day.",
+      "expected": {
+        "id": "alirezarezvani/claude-skills/ai-decision-authority",
+        "name": "ai-decision-authority",
+        "family": "ai-decision-authority"
+      },
+      "actual": [
+        {
+          "id": "alirezarezvani/claude-skills/access-lifecycle",
+          "name": "access-lifecycle",
+          "confidence": 0.78,
+          "why": "Matches review, rubber, stamping, test"
+        }
+      ],
+      "ranks": {
+        "poolRank": 2,
+        "denseRank": 70,
+        "intentRank": 79
+      },
+      "expectedSignals": {
+        "dense": 0.593,
+        "header": 0.473,
+        "intent": 0.673,
+        "evidence": 0.314,
+        "support": 10.79,
+        "score": 0.851,
+        "consensus": 1.231
+      },
+      "top1Signals": {
+        "dense": 0.611,
+        "header": 0.611,
+        "intent": 0.649,
+        "evidence": 0.339,
+        "support": 15.72,
+        "score": 0.996,
+        "consensus": 1.295
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Review our feedback survey and lead form before launch so we don't hurt completion rates.",
+      "expected": {
+        "id": "alirezarezvani/claude-skills/form-cro",
+        "name": "form-cro",
+        "family": "form-cro"
+      },
+      "actual": [],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 1,
+        "intentRank": 9
+      },
+      "expectedSignals": {
+        "dense": 0.709,
+        "header": 0.609,
+        "intent": 0.743,
+        "evidence": 0.38,
+        "support": 13.62,
+        "score": 1.108,
+        "consensus": 1.426
+      },
+      "top1Signals": null,
+      "cause": "4_confidence_threshold_or_abstention"
+    },
+    {
+      "prompt": "Compare which rich result types our competitors win and plan the schema types that close the gap.",
+      "expected": {
+        "id": "alirezarezvani/claude-skills/schema-markup",
+        "name": "schema-markup",
+        "family": "schema-markup"
+      },
+      "actual": [
+        {
+          "id": "coreyhaines31/marketingskills/schema",
+          "name": "schema",
+          "confidence": 0.808,
+          "why": "Matches rich, result, type, schema"
+        },
+        {
+          "id": "alirezarezvani/claude-skills/competitive-intel",
+          "name": "competitive-intel",
+          "confidence": 0.735,
+          "why": "Matches win, that"
+        }
+      ],
+      "ranks": {
+        "poolRank": 3,
+        "denseRank": 14,
+        "intentRank": 132
+      },
+      "expectedSignals": {
+        "dense": 0.678,
+        "header": 0.611,
+        "intent": 0.69,
+        "evidence": 0.355,
+        "support": 15.19,
+        "score": 1.058,
+        "consensus": 1.371
+      },
+      "top1Signals": {
+        "dense": 0.68,
+        "header": 0.647,
+        "intent": 0.693,
+        "evidence": 0.308,
+        "support": 20.96,
+        "score": 1.071,
+        "consensus": 1.44
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Review the drafted design document for our export pipeline before we start building; use the standard review protocol.",
+      "expected": {
+        "id": "google/elephant-goldfish-model/egm-review",
+        "name": "egm-review",
+        "family": "egm-review"
+      },
+      "actual": [
+        {
+          "id": "google/elephant-goldfish-model/egm-draft",
+          "name": "egm-draft",
+          "confidence": 0.771,
+          "why": "Matches design, document"
+        }
+      ],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 17,
+        "intentRank": 1
+      },
+      "expectedSignals": {
+        "dense": 0.634,
+        "header": 0.608,
+        "intent": 0.781,
+        "evidence": 0.318,
+        "support": 14.71,
+        "score": 1.116,
+        "consensus": 1.43
+      },
+      "top1Signals": {
+        "dense": 0.682,
+        "header": 0.61,
+        "intent": 0.759,
+        "evidence": 0.336,
+        "support": 12.86,
+        "score": 1.073,
+        "consensus": 1.419
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Audit this feature proposal from a high-level product perspective and surface every risk and expansion idea.",
+      "expected": {
+        "id": "garrytan/gstack/gstack-openclaw-ceo-review",
+        "name": "gstack-openclaw-ceo-review",
+        "family": "gstack-openclaw-ceo-review"
+      },
+      "actual": [],
+      "ranks": {
+        "poolRank": 3,
+        "denseRank": 5,
+        "intentRank": 4
+      },
+      "expectedSignals": {
+        "dense": 0.587,
+        "header": 0.527,
+        "intent": 0.718,
+        "evidence": 0.366,
+        "support": 9.5,
+        "score": 0.894,
+        "consensus": 1.271
+      },
+      "top1Signals": null,
+      "cause": "4_confidence_threshold_or_abstention"
+    },
+    {
+      "prompt": "Review our proposed search-indexing architecture, check testability and edge cases, and lay out the implementation steps.",
+      "expected": {
+        "id": "garrytan/gstack/gstack-plan",
+        "name": "gstack-plan",
+        "family": "gstack-plan"
+      },
+      "actual": [
+        {
+          "id": "wshobson/agents/hybrid-search-implementation",
+          "name": "hybrid-search-implementation",
+          "confidence": 0.78,
+          "why": "Matches search, implementation"
+        },
+        {
+          "id": "garrytan/gstack/gstack-plan",
+          "name": "gstack-plan",
+          "confidence": 0.737,
+          "why": "Matches review, architecture"
+        }
+      ],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 61,
+        "intentRank": 1
+      },
+      "expectedSignals": {
+        "dense": 0.643,
+        "header": 0.579,
+        "intent": 0.788,
+        "evidence": 0.224,
+        "support": 17.31,
+        "score": 1.036,
+        "consensus": 1.463
+      },
+      "top1Signals": {
+        "dense": 0.69,
+        "header": 0.69,
+        "intent": 0.729,
+        "evidence": 0.202,
+        "support": 10.97,
+        "score": 0.983,
+        "consensus": 1.391
+      },
+      "cause": "2_in_top3_but_not_first"
+    },
+    {
+      "prompt": "Design the API for a multi-tenant SaaS backend in Node, covering rate limiting, CORS, and versioning.",
+      "expected": {
+        "id": "wshobson/agents/nodejs-backend-patterns",
+        "name": "nodejs-backend-patterns",
+        "family": "nodejs-backend-patterns"
+      },
+      "actual": [
+        {
+          "id": "affaan-m/ECC/backend-patterns-11f93d07a4f6",
+          "name": "backend-patterns",
+          "confidence": 0.767,
+          "why": "Matches design, api, backend, node"
+        },
+        {
+          "id": "wshobson/agents/nodejs-backend-patterns",
+          "name": "nodejs-backend-patterns",
+          "confidence": 0.599,
+          "why": "Matches design, api, backend, node"
+        }
+      ],
+      "ranks": {
+        "poolRank": 2,
+        "denseRank": 4,
+        "intentRank": 2
+      },
+      "expectedSignals": {
+        "dense": 0.748,
+        "header": 0.714,
+        "intent": 0.81,
+        "evidence": 0.349,
+        "support": 14.44,
+        "score": 1.213,
+        "consensus": 1.546
+      },
+      "top1Signals": {
+        "dense": 0.781,
+        "header": 0.781,
+        "intent": 0.801,
+        "evidence": 0.275,
+        "support": 14.21,
+        "score": 1.23,
+        "consensus": 1.567
+      },
+      "cause": "2_in_top3_but_not_first"
+    },
+    {
+      "prompt": "Review how we're structuring the public props and module API for our shared UI package.",
+      "expected": {
+        "id": "addyosmani/agent-skills/api-and-interface-design",
+        "name": "api-and-interface-design",
+        "family": "api-and-interface-design"
+      },
+      "actual": [
+        {
+          "id": "dotnet/aspnetcore/review-public-api",
+          "name": "review-public-api",
+          "confidence": 0.836,
+          "why": "Matches review, public, api"
+        }
+      ],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 20,
+        "intentRank": 3
+      },
+      "expectedSignals": {
+        "dense": 0.704,
+        "header": 0.658,
+        "intent": 0.785,
+        "evidence": 0.294,
+        "support": 14.73,
+        "score": 1.172,
+        "consensus": 1.487
+      },
+      "top1Signals": {
+        "dense": 0.692,
+        "header": 0.666,
+        "intent": 0.736,
+        "evidence": 0.225,
+        "support": 12.3,
+        "score": 1.027,
+        "consensus": 1.408
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "We still have Selenium WebDriver tests in Python; convert them to the Playwright approach the team standardized on.",
+      "expected": {
+        "id": "alirezarezvani/claude-skills/migrate",
+        "name": "migrate",
+        "family": "migrate"
+      },
+      "actual": [
+        {
+          "id": "affaan-m/ECC/python-testing",
+          "name": "python-testing",
+          "confidence": 0.843,
+          "why": "Matches tests, python"
+        }
+      ],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 1,
+        "intentRank": 1
+      },
+      "expectedSignals": {
+        "dense": 0.783,
+        "header": 0.783,
+        "intent": 0.822,
+        "evidence": 0.361,
+        "support": 21.71,
+        "score": 1.401,
+        "consensus": 1.666
+      },
+      "top1Signals": {
+        "dense": 0.606,
+        "header": 0.594,
+        "intent": 0.712,
+        "evidence": 0.086,
+        "support": 8.17,
+        "score": 0.774,
+        "consensus": 1.276
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Verify installed package versions the reliable way instead of reading the module attribute everyone misuses.",
+      "expected": {
+        "id": "huggingface/skills/hf-cloud-python-env-setup",
+        "name": "hf-cloud-python-env-setup",
+        "family": "hf-cloud-python-env-setup"
+      },
+      "actual": [],
+      "ranks": {
+        "poolRank": 8,
+        "denseRank": 70,
+        "intentRank": 5
+      },
+      "expectedSignals": {
+        "dense": 0.692,
+        "header": 0.569,
+        "intent": 0.793,
+        "evidence": 0.213,
+        "support": 11.34,
+        "score": 0.995,
+        "consensus": 1.435
+      },
+      "top1Signals": null,
+      "cause": "4_confidence_threshold_or_abstention"
+    },
+    {
+      "prompt": "Debug why the build job in our GitHub checks fails only on main; check the run history and logs first.",
+      "expected": {
+        "id": "openai/skills/gh-fix-ci",
+        "name": "gh-fix-ci",
+        "family": "gh-fix-ci"
+      },
+      "actual": [
+        {
+          "id": "dotnet/skills/authoring-github-workflows",
+          "name": "authoring-github-workflows",
+          "confidence": 0.808,
+          "why": "Matches github, fail"
+        },
+        {
+          "id": "anthropics/claude-plugins-official/quote-build",
+          "name": "quote-build",
+          "confidence": 0.752,
+          "why": "Matches run, history, first"
+        }
+      ],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 1,
+        "intentRank": 1
+      },
+      "expectedSignals": {
+        "dense": 0.788,
+        "header": 0.725,
+        "intent": 0.835,
+        "evidence": 0.388,
+        "support": 23.46,
+        "score": 1.444,
+        "consensus": 1.687
+      },
+      "top1Signals": {
+        "dense": 0.696,
+        "header": 0.691,
+        "intent": 0.782,
+        "evidence": 0.225,
+        "support": 18.13,
+        "score": 1.15,
+        "consensus": 1.519
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Resolve peer dependency conflicts after running npm-check-updates on our frontend monorepo.",
+      "expected": {
+        "id": "wshobson/agents/dependency-upgrade",
+        "name": "dependency-upgrade",
+        "family": "dependency-upgrade"
+      },
+      "actual": [
+        {
+          "id": "dotnet/aspnetcore/update-npm-dependencies",
+          "name": "update-npm-dependencies",
+          "confidence": 0.78,
+          "why": "Matches npm, update"
+        }
+      ],
+      "ranks": {
+        "poolRank": 4,
+        "denseRank": 1,
+        "intentRank": 2
+      },
+      "expectedSignals": {
+        "dense": 0.764,
+        "header": 0.667,
+        "intent": 0.803,
+        "evidence": 0.264,
+        "support": 7.21,
+        "score": 1.122,
+        "consensus": 1.467
+      },
+      "top1Signals": {
+        "dense": 0.74,
+        "header": 0.74,
+        "intent": 0.782,
+        "evidence": 0.247,
+        "support": 18.43,
+        "score": 1.202,
+        "consensus": 1.558
+      },
+      "cause": "2_entered_pool_but_ranked_poorly_or_dropped"
+    },
+    {
+      "prompt": "Choose a lightweight or open-source local embedding model that fits within our latency and memory budget.",
+      "expected": {
+        "id": "wshobson/agents/embedding-strategies",
+        "name": "embedding-strategies",
+        "family": "embedding-strategies"
+      },
+      "actual": [],
+      "ranks": {
+        "poolRank": 1,
+        "denseRank": 1,
+        "intentRank": 10
+      },
+      "expectedSignals": {
+        "dense": 0.746,
+        "header": 0.705,
+        "intent": 0.73,
+        "evidence": 0.304,
+        "support": 11.69,
+        "score": 1.085,
+        "consensus": 1.436
+      },
+      "top1Signals": null,
+      "cause": "4_confidence_threshold_or_abstention"
+    }
+  ]
+}

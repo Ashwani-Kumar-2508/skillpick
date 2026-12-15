@@ -1,5 +1,6 @@
+import { guideForBrief } from "./brief";
 import type { AdaptiveIndex } from "./adaptive";
-import { EvidenceIndex } from "./evidence";
+import { EvidenceIndex, informative, normalizeQuery } from "./evidence";
 import { CapabilityIndex } from "./capabilities";
 import { label, visible, priority } from "./tiers";
 import MiniSearch from "minisearch";
@@ -121,6 +122,31 @@ type Reply = {
   tip?: string;
 };
 
+// Remove assistant invocations and unambiguous response-format requests.
+// Only drop trailing preferences after a separate task. "Write a summary"
+// by itself, or "summarize this report", is still a real search.
+function searchText(text: string) {
+  return text
+    .replace(
+      /^(?:hey [\w-]+,?\s+)?(?:please )?(?:use skillpick to |\/skills\s+)/,
+      "",
+    )
+    .replace(
+      /^(?:my |our |the )?(?:task|goal|request)(?: today)? is (?:to )?/,
+      "",
+    )
+    .replace(
+      /^(?:please )?(?:walk|guide|take) me through (?:this|it)(?: step by step)?:\s+/,
+      "",
+    )
+    .replace(/,?\s+(?:thanks(?: for your help)?|thank you)[!.]*$/, "")
+    .replace(
+      /(?:[.,?!:;\u2014\u2013]|\s+and|\s+please,?)\s*(?:please )?(?:keep (?:it|this|the answer) (?:simple|brief|short|concise)|(?:outline|explain|describe) (?:the|your) (?:approach|reasoning|steps)(?: first)?|(?:give|send|provide)(?: me)? a (?:short|brief|concise) (?:summary|recap))[.!]*$/,
+      "",
+    )
+    .trim();
+}
+
 export class Router {
   private byId: Map<string, SkillRecord>;
   private evidence: EvidenceIndex;
@@ -142,15 +168,134 @@ export class Router {
     this.capabilities = adaptive?.capabilities ?? new CapabilityIndex(skills);
   }
   async find(task: string, c: Context = {}): Promise<Reply> {
-    let q = task.slice(0, 8192).toLowerCase().trim().replace(/\s+/g, " ");
+    let q = String(task ?? "")
+      .slice(0, 16384)
+      .toLowerCase()
+      .trim()
+      .replace(/\s+/g, " ");
+    q = searchText(q);
     if (q.length > 512) {
+      const cleaned = q
+        .replace(/\b0x[0-9a-f]{6,}\b/g, " ")
+        .replace(/\b[0-9a-f]{24,}\b/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
       const { encode, decode } = await import("gpt-tokenizer");
-      q = decode(encode(q).slice(0, 512));
+      const ids = encode(cleaned);
+      q =
+        ids.length > 512
+          ? new Set(ids.slice(0, 200)).size >= 15
+            ? decode([...ids.slice(0, 200), ...ids.slice(-260)])
+            : decode(ids.slice(0, 512))
+          : cleaned;
     }
     const enabled = this.research(),
       key = sha(JSON.stringify([q, c, enabled])),
       hit = this.cache.get(key);
     if (hit) return { ...hit, engine: "cache" };
+    if (!c.force) {
+      const conflict =
+        (/\bstatic (?:site|website)\b/.test(q) &&
+          /\bserver[- ]side database\b/.test(q)) ||
+        (/\bcompletely offline\b/.test(q) && /\bhosted api\b/.test(q)) ||
+        /\buse (\w+)\b.*\b(?:do not|don't|without) (?:use |using )?\1\b/.test(q);
+      if (conflict) {
+        const reply: Reply = {
+          results: [],
+          engine: this.model && this.vectors.length > 0 ? "hybrid" : "keyword-only",
+          tip: "Conflicting requirements detected; please clarify which constraint takes priority.",
+        };
+        this.cache.set(key, reply);
+        return reply;
+      }
+      q = normalizeQuery(q);
+      q = q.replace(
+        /\b(?:migrate|convert|move)\s+(?:my\s+|from\s+)?[\w.+-]+(?:\s+app(?:lication)?)?\s+to\s+([\w.+-]+)/g,
+        "migrate to $1",
+      );
+    }
+    const excluded = this.evidence.exclusions(c.force ? "" : q);
+    if (!c.force && excluded.text !== q) {
+      q = excluded.text;
+      c = {
+        ...c,
+        intents: c.intents?.filter(excluded.keep),
+        technologies: c.technologies?.filter(excluded.keep),
+      };
+    }
+    const parts = q
+      .split(
+        /\s*(?:;|,\s*then\b|\b(?:and then|then also|and also)\b|,\s*(?=(?:and\s+)?(?:build|create|deploy|write|configure|add|test(?! suite)|audit|review|optimize|automate|set up|fix|improve|integrate|migrate|convert|design|style|secure|monitor)\b)|\band\s+(?=(?:build|create|deploy|write|configure|add|test(?! suite)|audit|review|optimize|automate|set up|fix|improve|integrate|migrate|convert|design|style|secure|monitor)\b))\s*/,
+      )
+      .filter(Boolean);
+    // A web brief can list integrations as nouns rather than extra verbs.
+    if (
+      !c.force &&
+      /\b(?:build|create|make|design|develop|need|want)\b/.test(
+        parts[0] ?? "",
+      ) &&
+      /\b(?:website|site|storefront|web app|landing page|ecommerce)\b/.test(
+        parts[0],
+      )
+    ) {
+      const [primary, ...integrations] = parts[0].split(
+        /(?:, | with | and | including | plus )(?=(?:stripe|paypal|vercel|google analytics|seo(?: audit)?|postgres(?:ql)?|auth(?:entication)?|accessibility|testing)\b)/,
+      );
+      parts.splice(0, 1, primary, ...integrations);
+    }
+    const intents = [
+      ...new Set(c.intents?.map((t) => t.trim().toLowerCase()).filter(Boolean)),
+    ];
+    const goals = c.force
+      ? [q]
+      : parts.length > 1
+        ? parts
+        : intents.length > 1
+          ? intents.map((t) => q + " " + t)
+          : [q];
+    const context = { ...c, blocked: [...(c.blocked ?? []), ...excluded.ids] };
+    let reply: Reply;
+    if (goals.length === 1) reply = await this.search(q, context, enabled);
+    else {
+      for (const id of this.capabilities.search(q).excluded)
+        context.blocked.push(id);
+      const replies: Reply[] = [];
+      for (const goal of goals.slice(0, 3))
+        replies.push(
+          await this.search(goal, { ...context, intents: undefined }, enabled),
+        );
+      const results: Match[] = [];
+      for (const part of replies) {
+        const choice = part.results.find((x) => {
+          const s = this.byId.get(x.id)!;
+          return results.every((y) => {
+            const prior = this.byId.get(y.id)!;
+            return (
+              prior.family !== s.family &&
+              !prior.conflicts_with.includes(s.id) &&
+              !s.conflicts_with.includes(prior.id) &&
+              !prior.supersedes.includes(s.id) &&
+              !s.supersedes.includes(prior.id)
+            );
+          });
+        });
+        if (choice) results.push({ ...choice, order: results.length + 1 });
+      }
+      reply = results.length
+        ? { results, engine: replies[0].engine }
+        : await this.search(q, context, enabled);
+    }
+    if (this.cache.size >= 128)
+      this.cache.delete(this.cache.keys().next().value!);
+    this.cache.set(key, reply);
+    return reply;
+  }
+
+  private async search(
+    q: string,
+    c: Context,
+    enabled: boolean,
+  ): Promise<Reply> {
     // Preserve the user's task. Optional host hints add retrieval terms
     // and never change compatibility, force or project preferences.
     const hints = [...(c.intents ?? []), ...(c.technologies ?? [])]
@@ -201,8 +346,9 @@ export class Router {
       (c.bash !== false ||
         !(s.requires.bash || s.has_scripts) ||
         !!s.light_version_path);
+    const brief = !c.force && guideForBrief(this.skills, q, allowed);
     const lexical =
-      terms.size && !adaptive
+      terms.size && !adaptive && !brief
         ? this.bm
             .search([...terms].join(" "), {
               boost: { name: 3, description: 2 },
@@ -220,8 +366,8 @@ export class Router {
             })
         : [];
     let dense: string[] = [];
-    let ranked: Map<string, number> | undefined;
-    if (hybrid && terms.size) {
+    let ranked: Awaited<ReturnType<AdaptiveIndex["rerank"]>> | undefined;
+    if (hybrid && terms.size && !brief) {
       const semantic =
         c.task_type && !c.force ? q + " (" + c.task_type.slice(0, 48) + ")" : q;
       const v = await this.model!.embed(semantic);
@@ -253,7 +399,9 @@ export class Router {
           .map((x) => x.id);
     }
     const evidence =
-      !c.force && terms.size ? this.evidence.search(q, allowed) : undefined;
+      !c.force && !brief && terms.size
+        ? this.evidence.search(q, allowed)
+        : undefined;
     const matches =
       hybrid && evidence?.plainFallback ? [] : (evidence?.matches ?? []);
     const byCapability = [...capabilities.hits]
@@ -274,12 +422,32 @@ export class Router {
         why: "Matches " + first[1].words.slice(0, 4).join(", ").slice(0, 48),
       });
     }
+    const distinctive =
+      !c.force && !brief && terms.size
+        ? this.evidence.distinctive(q, allowed)
+        : undefined;
+    if (distinctive && !matches.some((m) => m.relevance === 1))
+      matches.splice(0, matches.length, distinctive);
+    if (
+      ranked?.uncertain &&
+      (evidence?.terms.size ?? 0) > 2 &&
+      !distinctive &&
+      !matches.some((x) => x.relevance === 1) &&
+      !evidence?.plainFallback
+    )
+      matches.length = 0;
+    if (brief)
+      matches.splice(0, matches.length, {
+        id: brief.skill.id,
+        why: brief.why,
+        relevance: 0.96,
+      });
     const ids = c.force
       ? [c.force]
       : ranked
         ? [...ranked.keys()]
         : rrf(lexical, dense);
-    const useMatches = matches.length && !hybrid;
+    const useMatches = matches.length && (!hybrid || !!brief);
     const candidates = [...new Set(useMatches ? matches.map((x) => x.id) : ids)]
       .map((id) => this.byId.get(id))
       .filter(allowed)
@@ -322,22 +490,27 @@ export class Router {
         !match &&
         (!evidence.terms.size ||
           (terms.size <= 3 && common.length < terms.size) ||
+          (common.filter(informative).length < 3 &&
+            !this.evidence.hasTechnicalTerm(common) &&
+            !common.some((t) => options.tokenize(s.name).includes(t)) &&
+            common.length < terms.size) ||
           common.filter((t) => evidence.terms.has(t)).length <
             Math.min(2, evidence.terms.size))
       )
         continue;
-      const relevance = hybrid
-        ? (ranked?.get(s.id) ??
-          (await this.model!.rank(
-            q,
-            s.name + " " + s.description + " " + this.excerpt(s),
-          )))
-        : (match?.relevance ??
-          Math.min(
-            1,
-            (common.length / Math.max(1, terms.size)) * 0.65 +
-              Math.min(0.35, common.length * 0.175),
-          ));
+      const relevance =
+        hybrid && !brief
+          ? (ranked?.get(s.id) ??
+            (await this.model!.rank(
+              q,
+              s.name + " " + s.description + " " + this.excerpt(s),
+            )))
+          : (match?.relevance ??
+            Math.min(
+              1,
+              (common.length / Math.max(1, terms.size)) * 0.65 +
+                Math.min(0.35, common.length * 0.175),
+            ));
       const why = common.length
         ? "Matches " + common.slice(0, 4).join(", ").slice(0, 48)
         : "Relevant to " +
@@ -348,6 +521,14 @@ export class Router {
         useMatches && match ? match.why : why,
         context,
       );
+      if (
+        !c.force &&
+        !match &&
+        item.score < 0.62 &&
+        common.length &&
+        !common.some(informative)
+      )
+        continue;
       if (item.score >= this.threshold) scored.push(item);
     }
     // Broad synonyms can recover an empty search, but should never
@@ -370,6 +551,13 @@ export class Router {
         })
         .filter((x) => x.score >= this.threshold);
       if (fallback.length) scored.splice(0, scored.length, ...fallback);
+    }
+    if (hybrid && distinctive && matches[0] === distinctive) {
+      const s = this.byId.get(distinctive.id)!;
+      const item = scoreSkill(s, distinctive.relevance, distinctive.why, 0);
+      const existing = scored.find((x) => x.s.id === distinctive.id);
+      if (existing) existing.score = Math.max(existing.score, item.score);
+      else if (item.score >= this.threshold) scored.push(item);
     }
     scored.sort(
       (a, b) =>
@@ -426,9 +614,6 @@ export class Router {
           }
         : {}),
     };
-    if (this.cache.size >= 128)
-      this.cache.delete(this.cache.keys().next().value!);
-    this.cache.set(key, reply);
     return reply;
   }
 }

@@ -1,5 +1,5 @@
 import { Router } from "../packages/core/src/router";
-import { validateSets } from "../benchmarks/metrics";
+import { validateSets, checkRelevance } from "../benchmarks/metrics";
 import { it, expect } from "vitest";
 import { sample, summary } from "../benchmarks/diagnostic";
 import { fixtures } from "./fixtures/catalog";
@@ -118,4 +118,53 @@ it("samples fresh tasks from different families without leaking earlier prompts"
       (x) => !previous.some((y) => x.family === y.family || x.task === y.task),
     ),
   ).toBe(true);
+});
+
+it("fails the release gate when high precision hides missed tasks or unrelated picks", () => {
+  const good = { precision: 0.93, hit3: 0.85, fpr: 0.05 };
+  expect(() => checkRelevance(good)).not.toThrow();
+  expect(() => checkRelevance({ ...good, precision: 1, hit3: 0.01 })).toThrow(
+    /top three/,
+  );
+  expect(() => checkRelevance({ ...good, fpr: 0.06 })).toThrow(/unrelated/);
+  for (const precision of [0.9, null])
+    expect(() => checkRelevance({ ...good, precision })).toThrow(/precision/);
+});
+it("rejects reuse of training prompts after cosmetic edits", async () => {
+  const { fingerprintCorpus, assertUnseen } =
+    await import("../benchmarks/independence");
+  const corpus = fingerprintCorpus(["Write a Kotlin test!", "Make a to-do UI"]);
+  expect(() =>
+    assertUnseen(corpus, [{ task: "write   a Kotlin test." }]),
+  ).toThrow(/overlap/i);
+  expect(() => assertUnseen(corpus, [{ task: "Make a TODO ui" }])).toThrow(
+    /overlap/i,
+  );
+  expect(() =>
+    assertUnseen(corpus, [{ task: "Explain a coroutine" }]),
+  ).not.toThrow();
+  expect(() =>
+    assertUnseen(Buffer.alloc(0), [{ task: "irrelevant" }]),
+  ).toThrow();
+});
+
+it("rejects public tasks and duplicate wording in private evaluation", async () => {
+  const { checkPrivateSet } = await import("../benchmarks/independence");
+  const { readFileSync } = await import("node:fs");
+  for (const name of ["generalization", "breadth", "routing"]) {
+    const row = JSON.parse(
+      readFileSync("benchmarks/" + name + ".jsonl", "utf8").split("\n")[0],
+    );
+    expect(() => checkPrivateSet([{ task: row.task + "!" }])).toThrow(
+      /overlap/i,
+    );
+  }
+  expect(() =>
+    checkPrivateSet([{ task: "Unique example" }, { task: "Unique-example!" }]),
+  ).toThrow(/duplicate/i);
+  expect(() =>
+    checkPrivateSet([
+      { task: "A standalone evaluation example with no matches" },
+    ]),
+  ).not.toThrow();
 });

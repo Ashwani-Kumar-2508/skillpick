@@ -1,0 +1,313 @@
+{"category":"business","task":"Create a website for my accounting firm","accept":["frontend-design","web-design-guidelines","frontend-patterns"]}
+{"category":"business","task":"Build a website for a local dental clinic","accept":["frontend-design","web-design-guidelines","frontend-patterns"]}
+{"category":"business","task":"I need a site for my architecture studio","accept":["frontend-design","web-design-guidelines","frontend-patterns"]}
+{"category":"business","task":"Make a website for a boutique hotel","accept":["frontend-design","web-design-guidelines","frontend-patterns"]}
+{"category":"business","task":"Build a website for a logistics company","accept":["frontend-design","web-design-guidelines","frontend-patterns"]}
+{"category":"business","task":"Create an online presence for my law practice","accept":["frontend-design","web-design-guidelines","frontend-patterns"]}
+{"category":"business","task":"I need a website for my plumbing business","accept":["frontend-design","web-design-guidelines","frontend-patterns"]}
+{"category":"business","task":"Build a website for a veterinary hospital","accept":["frontend-design","web-design-guidelines","frontend-patterns"]}
+{"category":"business","task":"Create a website for an interior design agency","accept":["frontend-design","web-design-guidelines","frontend-patterns"]}
+{"category":"business","task":"Make a site for my catering service","accept":["frontend-design","web-design-guidelines","frontend-patterns"]}
+{"category":"business","task":"Build a website for a solar installation company","accept":["frontend-design","web-design-guidelines","frontend-patterns"]}
+{"category":"business","task":"I need a website for my auto repair shop","accept":["frontend-design","web-design-guidelines","frontend-patterns"]}
+{"category":"business","task":"Create a site for a coworking space","accept":["frontend-design","web-design-guidelines","frontend-patterns"]}
+{"category":"business","task":"Build a website for a fitness coaching business","accept":["frontend-design","web-design-guidelines","frontend-patterns"]}
+{"category":"portfolio","task":"Make a portfolio for me","accept":["frontend-design","frontend-patterns"]}
+{"category":"portfolio","task":"Build a personal portfolio for a UX designer","accept":["frontend-design","frontend-patterns"]}
+{"category":"portfolio","task":"Create a showcase website for a 3D artist","accept":["frontend-design","frontend-patterns"]}
+{"category":"portfolio","task":"I need a portfolio site for my freelance writing","accept":["frontend-design","frontend-patterns"]}
+{"category":"portfolio","task":"Build a minimalist developer portfolio","accept":["frontend-design","frontend-patterns"]}
+{"category":"portfolio","task":"Make a photography portfolio with clean galleries","accept":["frontend-design","frontend-patterns"]}
+{"category":"portfolio","task":"Create a portfolio website for an illustrator","accept":["frontend-design","frontend-patterns"]}
+{"category":"portfolio","task":"Build a film director showcase website","accept":["frontend-design","frontend-patterns"]}
+{"category":"portfolio","task":"I want a portfolio site for my product design work","accept":["frontend-design","frontend-patterns"]}
+{"category":"portfolio","task":"Create a personal website with my resume and projects","accept":["frontend-design","frontend-patterns"]}
+{"category":"portfolio","task":"Build an architect portfolio website","accept":["frontend-design","frontend-patterns"]}
+{"category":"portfolio","task":"Make a sleek portfolio for a motion designer","accept":["frontend-design","frontend-patterns"]}
+{"category":"portfolio","task":"Create a portfolio site for a sound engineer","accept":["frontend-design","frontend-patterns"]}
+{"category":"ecommerce","task":"I want to sell my products online","accept":["frontend-design","stripe-integration","paypal-integration"]}
+{"category":"ecommerce","task":"Create a website for my clothing brand","accept":["frontend-design","stripe-integration","paypal-integration"]}
+{"category":"ecommerce","task":"Build an online store for handmade ceramics","accept":["frontend-design","stripe-integration","paypal-integration"]}
+{"category":"ecommerce","task":"Make an ecommerce storefront for specialty coffee","accept":["frontend-design","stripe-integration","paypal-integration"]}
+{"category":"ecommerce","task":"I need a web store for selling digital art prints","accept":["frontend-design","stripe-integration","paypal-integration"]}
+{"category":"ecommerce","task":"Build a storefront for organic skincare products","accept":["frontend-design","stripe-integration","paypal-integration"]}
+{"category":"ecommerce","task":"Create an online shop for custom sneakers","accept":["frontend-design","stripe-integration","paypal-integration"]}
+{"category":"ecommerce","task":"I want to launch an online jewelry store","accept":["frontend-design","stripe-integration","paypal-integration"]}
+{"category":"ecommerce","task":"Build an ecommerce website for pet accessories","accept":["frontend-design","stripe-integration","paypal-integration"]}
+{"category":"ecommerce","task":"Create a product catalog and storefront for furniture","accept":["frontend-design","stripe-integration","paypal-integration"]}
+{"category":"ecommerce","task":"Build an online store for selling vintage books","accept":["frontend-design","stripe-integration","paypal-integration"]}
+{"category":"ecommerce","task":"Make a storefront for artisan chocolates","accept":["frontend-design","stripe-integration","paypal-integration"]}
+{"category":"ecommerce","task":"I need an online shop for athletic apparel","accept":["frontend-design","stripe-integration","paypal-integration"]}
+{"category":"landing-pages","task":"Create a beautiful landing page","accept":["frontend-design","landing-page-generator","brand-landingpage","page-cro"]}
+{"category":"landing-pages","task":"Build a product launch landing page for our mobile app","accept":["frontend-design","landing-page-generator","brand-landingpage","page-cro"]}
+{"category":"landing-pages","task":"Make a waitlist landing page for an AI writing tool","accept":["frontend-design","landing-page-generator","brand-landingpage","page-cro"]}
+{"category":"landing-pages","task":"Design a high-converting landing page for a webinar","accept":["frontend-design","landing-page-generator","brand-landingpage","page-cro"]}
+{"category":"landing-pages","task":"Create a landing page for our developer conference","accept":["frontend-design","landing-page-generator","brand-landingpage","page-cro"]}
+{"category":"landing-pages","task":"Build a pre-order landing page for a hardware gadget","accept":["frontend-design","landing-page-generator","brand-landingpage","page-cro"]}
+{"category":"landing-pages","task":"I need a clean landing page for a newsletter","accept":["frontend-design","landing-page-generator","brand-landingpage","page-cro"]}
+{"category":"landing-pages","task":"Create a campaign landing page for a B2B SaaS","accept":["frontend-design","landing-page-generator","brand-landingpage","page-cro"]}
+{"category":"landing-pages","task":"Make a hero landing page for a podcast network","accept":["frontend-design","landing-page-generator","brand-landingpage","page-cro"]}
+{"category":"landing-pages","task":"Build a landing page for an open-source CLI tool","accept":["frontend-design","landing-page-generator","brand-landingpage","page-cro"]}
+{"category":"landing-pages","task":"Design a landing page for a fitness challenge","accept":["frontend-design","landing-page-generator","brand-landingpage","page-cro"]}
+{"category":"landing-pages","task":"Create a landing page for a crowdfunding campaign","accept":["frontend-design","landing-page-generator","brand-landingpage","page-cro"]}
+{"category":"landing-pages","task":"Build a coming soon landing page for our startup","accept":["frontend-design","landing-page-generator","brand-landingpage","page-cro"]}
+{"category":"saas","task":"Build a modern SaaS application","accept":["frontend-design","frontend-patterns","saas-scaffolder","nextjs-app-router-patterns"]}
+{"category":"saas","task":"Create a multi-tenant SaaS web app","accept":["frontend-design","frontend-patterns","saas-scaffolder","nextjs-app-router-patterns"]}
+{"category":"saas","task":"Build a subscription SaaS platform for team scheduling","accept":["frontend-design","frontend-patterns","saas-scaffolder","nextjs-app-router-patterns"]}
+{"category":"saas","task":"I need a SaaS web app for invoice management","accept":["frontend-design","frontend-patterns","saas-scaffolder","nextjs-app-router-patterns"]}
+{"category":"saas","task":"Create a SaaS application for social media planning","accept":["frontend-design","frontend-patterns","saas-scaffolder","nextjs-app-router-patterns"]}
+{"category":"saas","task":"Build a B2B SaaS portal for customer feedback","accept":["frontend-design","frontend-patterns","saas-scaffolder","nextjs-app-router-patterns"]}
+{"category":"saas","task":"Make a SaaS web app for project time tracking","accept":["frontend-design","frontend-patterns","saas-scaffolder","nextjs-app-router-patterns"]}
+{"category":"saas","task":"Create a SaaS tool for document signing","accept":["frontend-design","frontend-patterns","saas-scaffolder","nextjs-app-router-patterns"]}
+{"category":"saas","task":"Build a cloud SaaS app for inventory forecasting","accept":["frontend-design","frontend-patterns","saas-scaffolder","nextjs-app-router-patterns"]}
+{"category":"saas","task":"I want to build a SaaS platform for podcast hosting","accept":["frontend-design","frontend-patterns","saas-scaffolder","nextjs-app-router-patterns"]}
+{"category":"saas","task":"Create a SaaS web application for HR onboarding","accept":["frontend-design","frontend-patterns","saas-scaffolder","nextjs-app-router-patterns"]}
+{"category":"saas","task":"Build a SaaS product for automated reporting","accept":["frontend-design","frontend-patterns","saas-scaffolder","nextjs-app-router-patterns"]}
+{"category":"saas","task":"Make a SaaS dashboard app for email outreach","accept":["frontend-design","frontend-patterns","saas-scaffolder","nextjs-app-router-patterns"]}
+{"category":"dashboards","task":"Create an admin dashboard","accept":["frontend-design","kpi-dashboard-design","frontend-patterns","grafana-dashboards"]}
+{"category":"dashboards","task":"Build an executive KPI dashboard web app","accept":["frontend-design","kpi-dashboard-design","frontend-patterns","grafana-dashboards"]}
+{"category":"dashboards","task":"Make a sales analytics dashboard interface","accept":["frontend-design","kpi-dashboard-design","frontend-patterns","grafana-dashboards"]}
+{"category":"dashboards","task":"Create an operations monitoring dashboard","accept":["frontend-design","kpi-dashboard-design","frontend-patterns","grafana-dashboards"]}
+{"category":"dashboards","task":"Build a customer support metrics dashboard","accept":["frontend-design","kpi-dashboard-design","frontend-patterns","grafana-dashboards"]}
+{"category":"dashboards","task":"I need an admin panel for managing users and orders","accept":["frontend-design","kpi-dashboard-design","frontend-patterns","grafana-dashboards"]}
+{"category":"dashboards","task":"Create a financial reporting web dashboard","accept":["frontend-design","kpi-dashboard-design","frontend-patterns","grafana-dashboards"]}
+{"category":"dashboards","task":"Build a logistics fleet tracking dashboard","accept":["frontend-design","kpi-dashboard-design","frontend-patterns","grafana-dashboards"]}
+{"category":"dashboards","task":"Make a marketing attribution dashboard UI","accept":["frontend-design","kpi-dashboard-design","frontend-patterns","grafana-dashboards"]}
+{"category":"dashboards","task":"Create a real-time warehouse inventory dashboard","accept":["frontend-design","kpi-dashboard-design","frontend-patterns","grafana-dashboards"]}
+{"category":"dashboards","task":"Build an HR headcount and retention dashboard","accept":["frontend-design","kpi-dashboard-design","frontend-patterns","grafana-dashboards"]}
+{"category":"dashboards","task":"Design an admin console for content moderation","accept":["frontend-design","kpi-dashboard-design","frontend-patterns","grafana-dashboards"]}
+{"category":"dashboards","task":"Create a billing and revenue metrics dashboard","accept":["frontend-design","kpi-dashboard-design","frontend-patterns","grafana-dashboards"]}
+{"category":"blogs","task":"Build a minimalist tech blog website","accept":["frontend-design","frontend-patterns","nextjs-app-router-patterns"]}
+{"category":"blogs","task":"Create a food and recipe blog website","accept":["frontend-design","frontend-patterns","nextjs-app-router-patterns"]}
+{"category":"blogs","task":"Make a travel journal blog site","accept":["frontend-design","frontend-patterns","nextjs-app-router-patterns"]}
+{"category":"blogs","task":"I need a company engineering blog","accept":["frontend-design","frontend-patterns","nextjs-app-router-patterns"]}
+{"category":"blogs","task":"Build a markdown-powered personal blog","accept":["frontend-design","frontend-patterns","nextjs-app-router-patterns"]}
+{"category":"blogs","task":"Create a magazine-style editorial blog website","accept":["frontend-design","frontend-patterns","nextjs-app-router-patterns"]}
+{"category":"blogs","task":"Make a photography and essays blog","accept":["frontend-design","frontend-patterns","nextjs-app-router-patterns"]}
+{"category":"blogs","task":"Build a developer notes and blog site","accept":["frontend-design","frontend-patterns","nextjs-app-router-patterns"]}
+{"category":"blogs","task":"Create a book review blog website","accept":["frontend-design","frontend-patterns","nextjs-app-router-patterns"]}
+{"category":"blogs","task":"Build a parenting and lifestyle blog","accept":["frontend-design","frontend-patterns","nextjs-app-router-patterns"]}
+{"category":"blogs","task":"Make a clean publication website for essays","accept":["frontend-design","frontend-patterns","nextjs-app-router-patterns"]}
+{"category":"blogs","task":"Create a bilingual community blog site","accept":["frontend-design","frontend-patterns","nextjs-app-router-patterns"]}
+{"category":"blogs","task":"Build a changelog and product updates blog","accept":["frontend-design","frontend-patterns","nextjs-app-router-patterns"]}
+{"category":"educational","task":"Create an online learning platform","accept":["frontend-design","frontend-patterns","saas-scaffolder"]}
+{"category":"educational","task":"Build a course website for teaching Python","accept":["frontend-design","frontend-patterns","saas-scaffolder"]}
+{"category":"educational","task":"Make an interactive coding bootcamp portal","accept":["frontend-design","frontend-patterns","saas-scaffolder"]}
+{"category":"educational","task":"I need a tutoring and video lessons website","accept":["frontend-design","frontend-patterns","saas-scaffolder"]}
+{"category":"educational","task":"Create an LMS web app with quizzes and progress","accept":["frontend-design","frontend-patterns","saas-scaffolder"]}
+{"category":"educational","task":"Build a language learning web platform","accept":["frontend-design","frontend-patterns","saas-scaffolder"]}
+{"category":"educational","task":"Make a website for selling video workshops","accept":["frontend-design","frontend-patterns","saas-scaffolder"]}
+{"category":"educational","task":"Create a student portal for music lessons","accept":["frontend-design","frontend-patterns","saas-scaffolder"]}
+{"category":"educational","task":"Build an educational resource hub for teachers","accept":["frontend-design","frontend-patterns","saas-scaffolder"]}
+{"category":"educational","task":"Create an online certification training website","accept":["frontend-design","frontend-patterns","saas-scaffolder"]}
+{"category":"educational","task":"Make a study flashcard web application","accept":["frontend-design","frontend-patterns","saas-scaffolder"]}
+{"category":"educational","task":"Build a university department course catalog site","accept":["frontend-design","frontend-patterns","saas-scaffolder"]}
+{"category":"educational","task":"Create a cohort-based course website","accept":["frontend-design","frontend-patterns","saas-scaffolder"]}
+{"category":"booking","task":"I need a booking website for my salon","accept":["frontend-design","frontend-patterns"]}
+{"category":"booking","task":"Build an appointment scheduling website for a clinic","accept":["frontend-design","frontend-patterns"]}
+{"category":"booking","task":"Create a table reservation website for a bistro","accept":["frontend-design","frontend-patterns"]}
+{"category":"booking","task":"Make a class booking website for a yoga studio","accept":["frontend-design","frontend-patterns"]}
+{"category":"booking","task":"I need a consultation booking site for a therapist","accept":["frontend-design","frontend-patterns"]}
+{"category":"booking","task":"Build a room booking website for a recording studio","accept":["frontend-design","frontend-patterns"]}
+{"category":"booking","task":"Create a tour reservation website for a travel agency","accept":["frontend-design","frontend-patterns"]}
+{"category":"booking","task":"Make a pet grooming appointment website","accept":["frontend-design","frontend-patterns"]}
+{"category":"booking","task":"Build a car detailing booking website","accept":["frontend-design","frontend-patterns"]}
+{"category":"booking","task":"Create an equipment rental booking site","accept":["frontend-design","frontend-patterns"]}
+{"category":"booking","task":"I need a tutoring session booking website","accept":["frontend-design","frontend-patterns"]}
+{"category":"booking","task":"Build a spa appointment booking web app","accept":["frontend-design","frontend-patterns"]}
+{"category":"booking","task":"Make a fitness trainer session booking site","accept":["frontend-design","frontend-patterns"]}
+{"category":"marketplaces","task":"Build a two-sided marketplace website for tutors","accept":["frontend-design","frontend-patterns","saas-scaffolder","stripe-integration"]}
+{"category":"marketplaces","task":"Create a freelance services marketplace web app","accept":["frontend-design","frontend-patterns","saas-scaffolder","stripe-integration"]}
+{"category":"marketplaces","task":"Make a peer-to-peer gear rental marketplace","accept":["frontend-design","frontend-patterns","saas-scaffolder","stripe-integration"]}
+{"category":"marketplaces","task":"Build a local farmers market online marketplace","accept":["frontend-design","frontend-patterns","saas-scaffolder","stripe-integration"]}
+{"category":"marketplaces","task":"Create a digital templates marketplace website","accept":["frontend-design","frontend-patterns","saas-scaffolder","stripe-integration"]}
+{"category":"marketplaces","task":"I need a vintage furniture marketplace web app","accept":["frontend-design","frontend-patterns","saas-scaffolder","stripe-integration"]}
+{"category":"marketplaces","task":"Build a B2B wholesale marketplace platform","accept":["frontend-design","frontend-patterns","saas-scaffolder","stripe-integration"]}
+{"category":"marketplaces","task":"Create a community craft marketplace website","accept":["frontend-design","frontend-patterns","saas-scaffolder","stripe-integration"]}
+{"category":"marketplaces","task":"Make a job board and talent marketplace site","accept":["frontend-design","frontend-patterns","saas-scaffolder","stripe-integration"]}
+{"category":"marketplaces","task":"Build a photography licensing marketplace","accept":["frontend-design","frontend-patterns","saas-scaffolder","stripe-integration"]}
+{"category":"marketplaces","task":"Create a home services marketplace web app","accept":["frontend-design","frontend-patterns","saas-scaffolder","stripe-integration"]}
+{"category":"marketplaces","task":"Make an event venue marketplace website","accept":["frontend-design","frontend-patterns","saas-scaffolder","stripe-integration"]}
+{"category":"marketplaces","task":"Build a secondhand books marketplace site","accept":["frontend-design","frontend-patterns","saas-scaffolder","stripe-integration"]}
+{"category":"documentation","task":"Build a developer documentation website for our SDK","accept":["technical-writer","frontend-design"]}
+{"category":"documentation","task":"Create a searchable API documentation portal","accept":["technical-writer","frontend-design"]}
+{"category":"documentation","task":"Make a clean product help center website","accept":["technical-writer","frontend-design"]}
+{"category":"documentation","task":"I need a knowledge base site for customer support","accept":["technical-writer","frontend-design"]}
+{"category":"documentation","task":"Build a docs site with guides and code examples","accept":["technical-writer","frontend-design"]}
+{"category":"documentation","task":"Create a component library documentation website","accept":["technical-writer","frontend-design"]}
+{"category":"documentation","task":"Make an internal engineering handbook site","accept":["technical-writer","frontend-design"]}
+{"category":"documentation","task":"Build a CLI reference documentation website","accept":["technical-writer","frontend-design"]}
+{"category":"documentation","task":"Create a versioned product docs portal","accept":["technical-writer","frontend-design"]}
+{"category":"documentation","task":"Make a public changelog and API docs site","accept":["technical-writer","frontend-design"]}
+{"category":"documentation","task":"Build a quickstart documentation website","accept":["technical-writer","frontend-design"]}
+{"category":"documentation","task":"Create an onboarding guide website for partners","accept":["technical-writer","frontend-design"]}
+{"category":"documentation","task":"Make a static documentation site for our library","accept":["technical-writer","frontend-design"]}
+{"category":"responsive","task":"Build a website that works well on mobile","accept":["responsive-design","frontend-design"]}
+{"category":"responsive","task":"Make my existing site adapt cleanly to tablets and phones","accept":["responsive-design","frontend-design"]}
+{"category":"responsive","task":"Fix the mobile layout of our product grid","accept":["responsive-design","frontend-design"]}
+{"category":"responsive","task":"Create a responsive header and drawer navigation","accept":["responsive-design","frontend-design"]}
+{"category":"responsive","task":"Make our pricing table usable on small viewports","accept":["responsive-design","frontend-design"]}
+{"category":"responsive","task":"Fix horizontal overflow on mobile devices","accept":["responsive-design","frontend-design"]}
+{"category":"responsive","task":"Adapt our web dashboard for tablet screens","accept":["responsive-design","frontend-design"]}
+{"category":"responsive","task":"Make our blog typography scale across screen sizes","accept":["responsive-design","frontend-design"]}
+{"category":"responsive","task":"Build a mobile-first responsive landing page","accept":["responsive-design","frontend-design"]}
+{"category":"responsive","task":"Fix responsive image sizing on our storefront","accept":["responsive-design","frontend-design"]}
+{"category":"responsive","task":"Make the checkout form work smoothly on phones","accept":["responsive-design","frontend-design"]}
+{"category":"responsive","task":"Improve mobile breakpoints on our marketing site","accept":["responsive-design","frontend-design"]}
+{"category":"responsive","task":"Ensure our web app layout fits narrow screens","accept":["responsive-design","frontend-design"]}
+{"category":"accessibility","task":"Make my website accessible to screen readers","accept":["accessibility-compliance","accessibility-engineering","screen-reader-testing","accessibility"]}
+{"category":"accessibility","task":"Audit our web app for WCAG 2.2 compliance","accept":["accessibility-compliance","accessibility-engineering","screen-reader-testing","accessibility"]}
+{"category":"accessibility","task":"Fix keyboard navigation across our modal dialogs","accept":["accessibility-compliance","accessibility-engineering","screen-reader-testing","accessibility"]}
+{"category":"accessibility","task":"Check color contrast and ARIA labels on our forms","accept":["accessibility-compliance","accessibility-engineering","screen-reader-testing","accessibility"]}
+{"category":"accessibility","task":"Ensure our checkout flow passes accessibility checks","accept":["accessibility-compliance","accessibility-engineering","screen-reader-testing","accessibility"]}
+{"category":"accessibility","task":"Test our navigation menu with VoiceOver and NVDA","accept":["accessibility-compliance","accessibility-engineering","screen-reader-testing","accessibility"]}
+{"category":"accessibility","task":"Add proper focus management to our React tabs","accept":["accessibility-compliance","accessibility-engineering","screen-reader-testing","accessibility"]}
+{"category":"accessibility","task":"Fix accessibility issues in our data tables","accept":["accessibility-compliance","accessibility-engineering","screen-reader-testing","accessibility"]}
+{"category":"accessibility","task":"Make our video player keyboard accessible","accept":["accessibility-compliance","accessibility-engineering","screen-reader-testing","accessibility"]}
+{"category":"accessibility","task":"Audit our signup page for screen reader announcements","accept":["accessibility-compliance","accessibility-engineering","screen-reader-testing","accessibility"]}
+{"category":"accessibility","task":"Improve accessibility of our custom dropdowns","accept":["accessibility-compliance","accessibility-engineering","screen-reader-testing","accessibility"]}
+{"category":"accessibility","task":"Check our landing page for WCAG AA contrast","accept":["accessibility-compliance","accessibility-engineering","screen-reader-testing","accessibility"]}
+{"category":"accessibility","task":"Fix missing alt text and landmark roles on our site","accept":["accessibility-compliance","accessibility-engineering","screen-reader-testing","accessibility"]}
+{"category":"authentication","task":"Add user login and registration to my website","accept":["configure-auth","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"authentication","task":"Implement JWT and session authentication for our web app","accept":["configure-auth","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"authentication","task":"Add OAuth social login with Google and GitHub","accept":["configure-auth","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"authentication","task":"Build a secure password reset flow for our site","accept":["configure-auth","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"authentication","task":"Protect private routes in our Next.js web app","accept":["configure-auth","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"authentication","task":"Add role-based access control to our admin panel","accept":["configure-auth","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"authentication","task":"Implement magic link email login on our website","accept":["configure-auth","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"authentication","task":"Add two-factor authentication to user accounts","accept":["configure-auth","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"authentication","task":"Set up session cookies and refresh tokens safely","accept":["configure-auth","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"authentication","task":"Build an authentication flow with email verification","accept":["configure-auth","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"authentication","task":"Secure our web API endpoints with bearer tokens","accept":["configure-auth","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"authentication","task":"Add SSO login to our B2B web application","accept":["configure-auth","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"authentication","task":"Implement account signup and login state in React","accept":["configure-auth","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"payments","task":"Accept credit card payments on my website","accept":["stripe-integration","paypal-integration"]}
+{"category":"payments","task":"Integrate Stripe checkout into our online store","accept":["stripe-integration","paypal-integration"]}
+{"category":"payments","task":"Add recurring monthly subscriptions with Stripe","accept":["stripe-integration","paypal-integration"]}
+{"category":"payments","task":"Set up Stripe webhooks for invoice payment events","accept":["stripe-integration","paypal-integration"]}
+{"category":"payments","task":"Add PayPal checkout to our ecommerce site","accept":["stripe-integration","paypal-integration"]}
+{"category":"payments","task":"Implement a billing portal for SaaS customers","accept":["stripe-integration","paypal-integration"]}
+{"category":"payments","task":"Handle refunds and failed payments in Stripe","accept":["stripe-integration","paypal-integration"]}
+{"category":"payments","task":"Add Apple Pay and card checkout to our web app","accept":["stripe-integration","paypal-integration"]}
+{"category":"payments","task":"Integrate Stripe Connect for marketplace payouts","accept":["stripe-integration","paypal-integration"]}
+{"category":"payments","task":"Set up usage-based metered billing in Stripe","accept":["stripe-integration","paypal-integration"]}
+{"category":"payments","task":"Add one-time product checkout with Stripe","accept":["stripe-integration","paypal-integration"]}
+{"category":"payments","task":"Implement PayPal subscriptions on our website","accept":["stripe-integration","paypal-integration"]}
+{"category":"payments","task":"Handle Stripe checkout session verification","accept":["stripe-integration","paypal-integration"]}
+{"category":"databases","task":"Design a PostgreSQL database schema for my website","accept":["postgresql-table-design","sql-optimization-patterns","prisma-orm-setup"]}
+{"category":"databases","task":"Set up a database for users, orders, and products","accept":["postgresql-table-design","sql-optimization-patterns","prisma-orm-setup"]}
+{"category":"databases","task":"Choose between PostgreSQL and MongoDB for our web app","accept":["postgresql-table-design","sql-optimization-patterns","prisma-orm-setup"]}
+{"category":"databases","task":"Create normalized SQL tables with foreign keys","accept":["postgresql-table-design","sql-optimization-patterns","prisma-orm-setup"]}
+{"category":"databases","task":"Add database migrations for our SaaS web app","accept":["postgresql-table-design","sql-optimization-patterns","prisma-orm-setup"]}
+{"category":"databases","task":"Design a multi-tenant Postgres schema for our site","accept":["postgresql-table-design","sql-optimization-patterns","prisma-orm-setup"]}
+{"category":"databases","task":"Set up Supabase Postgres tables and row-level security","accept":["postgresql-table-design","sql-optimization-patterns","prisma-orm-setup"]}
+{"category":"databases","task":"Model shopping cart and order items in PostgreSQL","accept":["postgresql-table-design","sql-optimization-patterns","prisma-orm-setup"]}
+{"category":"databases","task":"Add indexes to speed up product catalog queries","accept":["postgresql-table-design","sql-optimization-patterns","prisma-orm-setup"]}
+{"category":"databases","task":"Design a database schema for a booking platform","accept":["postgresql-table-design","sql-optimization-patterns","prisma-orm-setup"]}
+{"category":"databases","task":"Configure connection pooling for our web app database","accept":["postgresql-table-design","sql-optimization-patterns","prisma-orm-setup"]}
+{"category":"databases","task":"Structure relational tables for a blog and comments","accept":["postgresql-table-design","sql-optimization-patterns","prisma-orm-setup"]}
+{"category":"databases","task":"Design a Postgres schema for an e-learning site","accept":["postgresql-table-design","sql-optimization-patterns","prisma-orm-setup"]}
+{"category":"deployment","task":"Deploy my existing website","accept":["vercel-deploy","deploy-to-vercel","netlify-deploy","deployment-pipeline-design","deployment-patterns","docker-patterns","github-actions-templates"]}
+{"category":"deployment","task":"Publish my Next.js site to Vercel","accept":["vercel-deploy","deploy-to-vercel","netlify-deploy","deployment-pipeline-design","deployment-patterns","docker-patterns","github-actions-templates"]}
+{"category":"deployment","task":"Host my static portfolio website on Vercel","accept":["vercel-deploy","deploy-to-vercel","netlify-deploy","deployment-pipeline-design","deployment-patterns","docker-patterns","github-actions-templates"]}
+{"category":"deployment","task":"Set up preview deployments for pull requests on Vercel","accept":["vercel-deploy","deploy-to-vercel","netlify-deploy","deployment-pipeline-design","deployment-patterns","docker-patterns","github-actions-templates"]}
+{"category":"deployment","task":"Configure custom domain and HTTPS for my web app","accept":["vercel-deploy","deploy-to-vercel","netlify-deploy","deployment-pipeline-design","deployment-patterns","docker-patterns","github-actions-templates"]}
+{"category":"deployment","task":"Deploy my React frontend with environment variables","accept":["vercel-deploy","deploy-to-vercel","netlify-deploy","deployment-pipeline-design","deployment-patterns","docker-patterns","github-actions-templates"]}
+{"category":"deployment","task":"Automate website deployment on every push to main","accept":["vercel-deploy","deploy-to-vercel","netlify-deploy","deployment-pipeline-design","deployment-patterns","docker-patterns","github-actions-templates"]}
+{"category":"deployment","task":"Deploy a full-stack web app to production","accept":["vercel-deploy","deploy-to-vercel","netlify-deploy","deployment-pipeline-design","deployment-patterns","docker-patterns","github-actions-templates"]}
+{"category":"deployment","task":"Set up zero-downtime deployment for our web service","accept":["vercel-deploy","deploy-to-vercel","netlify-deploy","deployment-pipeline-design","deployment-patterns","docker-patterns","github-actions-templates"]}
+{"category":"deployment","task":"Publish our landing page to a live URL","accept":["vercel-deploy","deploy-to-vercel","netlify-deploy","deployment-pipeline-design","deployment-patterns","docker-patterns","github-actions-templates"]}
+{"category":"deployment","task":"Configure production build and deploy on Vercel","accept":["vercel-deploy","deploy-to-vercel","netlify-deploy","deployment-pipeline-design","deployment-patterns","docker-patterns","github-actions-templates"]}
+{"category":"deployment","task":"Host our documentation site with automated deploys","accept":["vercel-deploy","deploy-to-vercel","netlify-deploy","deployment-pipeline-design","deployment-patterns","docker-patterns","github-actions-templates"]}
+{"category":"deployment","task":"Deploy our ecommerce storefront to production","accept":["vercel-deploy","deploy-to-vercel","netlify-deploy","deployment-pipeline-design","deployment-patterns","docker-patterns","github-actions-templates"]}
+{"category":"performance","task":"My website loads too slowly","accept":["performance-optimization","performance-profiler","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"performance","task":"Optimize Core Web Vitals and Largest Contentful Paint","accept":["performance-optimization","performance-profiler","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"performance","task":"Speed up initial page load on our ecommerce site","accept":["performance-optimization","performance-profiler","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"performance","task":"Reduce JavaScript bundle size in our React app","accept":["performance-optimization","performance-profiler","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"performance","task":"Fix layout shift and slow rendering on our homepage","accept":["performance-optimization","performance-profiler","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"performance","task":"Optimize images and fonts for faster web performance","accept":["performance-optimization","performance-profiler","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"performance","task":"Improve Lighthouse performance score for our site","accept":["performance-optimization","performance-profiler","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"performance","task":"Speed up Time to First Byte on our Next.js pages","accept":["performance-optimization","performance-profiler","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"performance","task":"Eliminate render-blocking scripts on our landing page","accept":["performance-optimization","performance-profiler","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"performance","task":"Fix slow scrolling and re-renders in our dashboard","accept":["performance-optimization","performance-profiler","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"performance","task":"Cache static assets properly to speed up repeat visits","accept":["performance-optimization","performance-profiler","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"performance","task":"Profile and fix sluggish UI interactions on our site","accept":["performance-optimization","performance-profiler","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"performance","task":"Make our web pages load under one second","accept":["performance-optimization","performance-profiler","nextjs-app-router-patterns","frontend-patterns"]}
+{"category":"seo","task":"Help customers find my business on Google","accept":["seo-audit","local-seo-manager","schema-markup"]}
+{"category":"seo","task":"My website is not appearing on Google","accept":["seo-audit","local-seo-manager","schema-markup"]}
+{"category":"seo","task":"Audit our website SEO and fix indexing issues","accept":["seo-audit","local-seo-manager","schema-markup"]}
+{"category":"seo","task":"Improve organic search rankings for our online store","accept":["seo-audit","local-seo-manager","schema-markup"]}
+{"category":"seo","task":"Add structured JSON-LD schema markup to our pages","accept":["seo-audit","local-seo-manager","schema-markup"]}
+{"category":"seo","task":"Fix canonical tags and sitemap.xml on our site","accept":["seo-audit","local-seo-manager","schema-markup"]}
+{"category":"seo","task":"Optimize meta titles and descriptions for search","accept":["seo-audit","local-seo-manager","schema-markup"]}
+{"category":"seo","task":"Diagnose why Google dropped our blog pages","accept":["seo-audit","local-seo-manager","schema-markup"]}
+{"category":"seo","task":"Improve technical SEO for our Next.js site","accept":["seo-audit","local-seo-manager","schema-markup"]}
+{"category":"seo","task":"Check robots.txt and crawlability of our storefront","accept":["seo-audit","local-seo-manager","schema-markup"]}
+{"category":"seo","task":"Fix duplicate content issues hurting our SEO","accept":["seo-audit","local-seo-manager","schema-markup"]}
+{"category":"seo","task":"Optimize local SEO for our restaurant website","accept":["seo-audit","local-seo-manager","schema-markup"]}
+{"category":"seo","task":"Audit core SEO signals on our SaaS marketing site","accept":["seo-audit","local-seo-manager","schema-markup"]}
+{"category":"analytics","task":"Track visitor conversions on my website","accept":["analytics-tracking","analytics","product-analytics","campaign-analytics"]}
+{"category":"analytics","task":"Set up Google Analytics 4 events for checkout","accept":["analytics-tracking","analytics","product-analytics","campaign-analytics"]}
+{"category":"analytics","task":"Measure signup funnel drop-off on our web app","accept":["analytics-tracking","analytics","product-analytics","campaign-analytics"]}
+{"category":"analytics","task":"Add privacy-friendly pageview and event tracking","accept":["analytics-tracking","analytics","product-analytics","campaign-analytics"]}
+{"category":"analytics","task":"Track button clicks and form submissions on our site","accept":["analytics-tracking","analytics","product-analytics","campaign-analytics"]}
+{"category":"analytics","task":"Set up ecommerce purchase tracking in analytics","accept":["analytics-tracking","analytics","product-analytics","campaign-analytics"]}
+{"category":"analytics","task":"Monitor user retention and feature usage in our SaaS","accept":["analytics-tracking","analytics","product-analytics","campaign-analytics"]}
+{"category":"analytics","task":"Implement UTM campaign attribution on landing pages","accept":["analytics-tracking","analytics","product-analytics","campaign-analytics"]}
+{"category":"analytics","task":"Audit broken analytics events in our web funnel","accept":["analytics-tracking","analytics","product-analytics","campaign-analytics"]}
+{"category":"analytics","task":"Track scroll depth and CTA engagement on our homepage","accept":["analytics-tracking","analytics","product-analytics","campaign-analytics"]}
+{"category":"analytics","task":"Set up conversion goals for our lead generation form","accept":["analytics-tracking","analytics","product-analytics","campaign-analytics"]}
+{"category":"analytics","task":"Instrument product analytics for onboarding steps","accept":["analytics-tracking","analytics","product-analytics","campaign-analytics"]}
+{"category":"analytics","task":"Measure A/B test conversion rates on our pricing page","accept":["analytics-tracking","analytics","product-analytics","campaign-analytics"]}
+{"category":"testing","task":"Write end-to-end tests for my website checkout","accept":["e2e-testing-patterns","javascript-testing-patterns","react-testing","test-authoring"]}
+{"category":"testing","task":"Test our login and signup flows with Playwright","accept":["e2e-testing-patterns","javascript-testing-patterns","react-testing","test-authoring"]}
+{"category":"testing","task":"Add unit tests for our React UI components","accept":["e2e-testing-patterns","javascript-testing-patterns","react-testing","test-authoring"]}
+{"category":"testing","task":"Verify our web forms validate errors properly","accept":["e2e-testing-patterns","javascript-testing-patterns","react-testing","test-authoring"]}
+{"category":"testing","task":"Test responsive layout and navigation in a browser","accept":["e2e-testing-patterns","javascript-testing-patterns","react-testing","test-authoring"]}
+{"category":"testing","task":"Automate smoke tests for our deployed web app","accept":["e2e-testing-patterns","javascript-testing-patterns","react-testing","test-authoring"]}
+{"category":"testing","task":"Write integration tests for our Next.js API routes","accept":["e2e-testing-patterns","javascript-testing-patterns","react-testing","test-authoring"]}
+{"category":"testing","task":"Test shopping cart state changes with Vitest","accept":["e2e-testing-patterns","javascript-testing-patterns","react-testing","test-authoring"]}
+{"category":"testing","task":"Add regression tests for our pricing calculator","accept":["e2e-testing-patterns","javascript-testing-patterns","react-testing","test-authoring"]}
+{"category":"testing","task":"Mock backend API calls in our frontend tests","accept":["e2e-testing-patterns","javascript-testing-patterns","react-testing","test-authoring"]}
+{"category":"testing","task":"Test file upload and preview in our web app","accept":["e2e-testing-patterns","javascript-testing-patterns","react-testing","test-authoring"]}
+{"category":"testing","task":"Verify no broken links on our marketing website","accept":["e2e-testing-patterns","javascript-testing-patterns","react-testing","test-authoring"]}
+{"category":"testing","task":"Set up browser E2E testing in CI for our site","accept":["e2e-testing-patterns","javascript-testing-patterns","react-testing","test-authoring"]}
+{"category":"design-systems","task":"Create a consistent design system for our website","accept":["tailwind-design-system","design-system-patterns","frontend-design"]}
+{"category":"design-systems","task":"Set up Tailwind design tokens for colors and spacing","accept":["tailwind-design-system","design-system-patterns","frontend-design"]}
+{"category":"design-systems","task":"Build a reusable UI component library with dark mode","accept":["tailwind-design-system","design-system-patterns","frontend-design"]}
+{"category":"design-systems","task":"Standardize buttons, inputs, and cards across our app","accept":["tailwind-design-system","design-system-patterns","frontend-design"]}
+{"category":"design-systems","task":"Establish typography and color scale for our brand","accept":["tailwind-design-system","design-system-patterns","frontend-design"]}
+{"category":"design-systems","task":"Create accessible theme variables in Tailwind CSS","accept":["tailwind-design-system","design-system-patterns","frontend-design"]}
+{"category":"design-systems","task":"Unify inconsistent styling across our web pages","accept":["tailwind-design-system","design-system-patterns","frontend-design"]}
+{"category":"design-systems","task":"Design a multi-brand component token architecture","accept":["tailwind-design-system","design-system-patterns","frontend-design"]}
+{"category":"design-systems","task":"Build a shared UI kit for our product teams","accept":["tailwind-design-system","design-system-patterns","frontend-design"]}
+{"category":"design-systems","task":"Replace ad-hoc CSS with a clean Tailwind token system","accept":["tailwind-design-system","design-system-patterns","frontend-design"]}
+{"category":"design-systems","task":"Add dark and light theme support to our web app","accept":["tailwind-design-system","design-system-patterns","frontend-design"]}
+{"category":"design-systems","task":"Document spacing and component variants in our UI kit","accept":["tailwind-design-system","design-system-patterns","frontend-design"]}
+{"category":"design-systems","task":"Refactor messy stylesheets into a design system","accept":["tailwind-design-system","design-system-patterns","frontend-design"]}
+{"category":"redesign-review","task":"Improve my existing website","accept":["frontend-design","web-design-guidelines","page-cro","code-review"]}
+{"category":"redesign-review","task":"Make my current website look professional","accept":["frontend-design","web-design-guidelines","page-cro","code-review"]}
+{"category":"redesign-review","task":"My website looks outdated","accept":["frontend-design","web-design-guidelines","page-cro","code-review"]}
+{"category":"redesign-review","task":"I already have a website and only need a redesign","accept":["frontend-design","web-design-guidelines","page-cro","code-review"]}
+{"category":"redesign-review","task":"Review my website UI and suggest visual improvements","accept":["frontend-design","web-design-guidelines","page-cro","code-review"]}
+{"category":"redesign-review","task":"Polish the typography and spacing of our homepage","accept":["frontend-design","web-design-guidelines","page-cro","code-review"]}
+{"category":"redesign-review","task":"Improve the user experience of my checkout page","accept":["frontend-design","web-design-guidelines","page-cro","code-review"]}
+{"category":"redesign-review","task":"Make our SaaS dashboard look less cluttered","accept":["frontend-design","web-design-guidelines","page-cro","code-review"]}
+{"category":"redesign-review","task":"Refresh the visual hierarchy of our pricing page","accept":["frontend-design","web-design-guidelines","page-cro","code-review"]}
+{"category":"redesign-review","task":"Turn this design into a working website","accept":["frontend-design","web-design-guidelines","page-cro","code-review"]}
+{"category":"redesign-review","task":"Audit our web interface against modern UI guidelines","accept":["frontend-design","web-design-guidelines","page-cro","code-review"]}
+{"category":"redesign-review","task":"Redesign our onboarding flow to feel cleaner","accept":["frontend-design","web-design-guidelines","page-cro","code-review"]}
+{"category":"redesign-review","task":"Fix awkward alignment and visual polish on our site","accept":["frontend-design","web-design-guidelines","page-cro","code-review"]}
+{"category":"content-copy","task":"Write compelling headline and hero copy for my website","accept":["copy-editing","frontend-design","content-strategy"]}
+{"category":"content-copy","task":"Improve the landing page copy to explain our product clearly","accept":["copy-editing","frontend-design","content-strategy"]}
+{"category":"content-copy","task":"Write clear microcopy for our signup and checkout forms","accept":["copy-editing","frontend-design","content-strategy"]}
+{"category":"content-copy","task":"Draft product descriptions for our online store","accept":["copy-editing","frontend-design","content-strategy"]}
+{"category":"content-copy","task":"Rewrite our About Us page to sound more authentic","accept":["copy-editing","frontend-design","content-strategy"]}
+{"category":"content-copy","task":"Create value proposition messaging for our SaaS homepage","accept":["copy-editing","frontend-design","content-strategy"]}
+{"category":"content-copy","task":"Write conversion-focused CTA copy for our pricing page","accept":["copy-editing","frontend-design","content-strategy"]}
+{"category":"content-copy","task":"Draft FAQ copy for our booking website","accept":["copy-editing","frontend-design","content-strategy"]}
+{"category":"content-copy","task":"Improve onboarding empty-state copy in our web app","accept":["copy-editing","frontend-design","content-strategy"]}
+{"category":"content-copy","task":"Write clear error messages for our web forms","accept":["copy-editing","frontend-design","content-strategy"]}
+{"category":"content-copy","task":"Create launch announcement copy for our website","accept":["copy-editing","frontend-design","content-strategy"]}
+{"category":"content-copy","task":"Edit our homepage text to be concise and persuasive","accept":["copy-editing","frontend-design","content-strategy"]}
+{"category":"content-copy","task":"Write SEO-friendly landing page copy for our service","accept":["copy-editing","frontend-design","content-strategy"]}

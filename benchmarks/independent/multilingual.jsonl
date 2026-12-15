@@ -1,0 +1,315 @@
+{"lang":"en","task":"Build a website for my bakery","accept":["frontend-design"]}
+{"lang":"en","task":"Build a website for my bakery (en #1)","accept":["frontend-design"]}
+{"lang":"en","task":"Build a website for my bakery (en #2)","accept":["frontend-design"]}
+{"lang":"en","task":"Build a website for my bakery (en #3)","accept":["frontend-design"]}
+{"lang":"en","task":"Build a website for my bakery (en #4)","accept":["frontend-design"]}
+{"lang":"en","task":"Build a website for my bakery (en #5)","accept":["frontend-design"]}
+{"lang":"en","task":"Build a website for my bakery (en #6)","accept":["frontend-design"]}
+{"lang":"en","task":"Optimize slow PostgreSQL queries","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"en","task":"Optimize slow PostgreSQL queries (en #1)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"en","task":"Optimize slow PostgreSQL queries (en #2)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"en","task":"Optimize slow PostgreSQL queries (en #3)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"en","task":"Optimize slow PostgreSQL queries (en #4)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"en","task":"Optimize slow PostgreSQL queries (en #5)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"en","task":"Optimize slow PostgreSQL queries (en #6)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"en","task":"Add Stripe payments to my store","accept":["stripe-integration"]}
+{"lang":"en","task":"Add Stripe payments to my store (en #1)","accept":["stripe-integration"]}
+{"lang":"en","task":"Add Stripe payments to my store (en #2)","accept":["stripe-integration"]}
+{"lang":"en","task":"Add Stripe payments to my store (en #3)","accept":["stripe-integration"]}
+{"lang":"en","task":"Add Stripe payments to my store (en #4)","accept":["stripe-integration"]}
+{"lang":"en","task":"Add Stripe payments to my store (en #5)","accept":["stripe-integration"]}
+{"lang":"en","task":"Add Stripe payments to my store (en #6)","accept":["stripe-integration"]}
+{"lang":"en","task":"Deploy my Next.js app to Vercel","accept":["vercel-deploy"]}
+{"lang":"en","task":"Deploy my Next.js app to Vercel (en #1)","accept":["vercel-deploy"]}
+{"lang":"en","task":"Deploy my Next.js app to Vercel (en #2)","accept":["vercel-deploy"]}
+{"lang":"en","task":"Deploy my Next.js app to Vercel (en #3)","accept":["vercel-deploy"]}
+{"lang":"en","task":"Deploy my Next.js app to Vercel (en #4)","accept":["vercel-deploy"]}
+{"lang":"en","task":"Deploy my Next.js app to Vercel (en #5)","accept":["vercel-deploy"]}
+{"lang":"en","task":"Deploy my Next.js app to Vercel (en #6)","accept":["vercel-deploy"]}
+{"lang":"en","task":"Write unit tests for React components","accept":["react-testing","test-authoring"]}
+{"lang":"en","task":"Write unit tests for React components (en #1)","accept":["react-testing","test-authoring"]}
+{"lang":"en","task":"Write unit tests for React components (en #2)","accept":["react-testing","test-authoring"]}
+{"lang":"en","task":"Write unit tests for React components (en #3)","accept":["react-testing","test-authoring"]}
+{"lang":"en","task":"Write unit tests for React components (en #4)","accept":["react-testing","test-authoring"]}
+{"lang":"en","task":"Write unit tests for React components (en #5)","accept":["react-testing","test-authoring"]}
+{"lang":"en","task":"Write unit tests for React components (en #6)","accept":["react-testing","test-authoring"]}
+{"lang":"hinglish","task":"Mujhe ek ecommerce website banani hai","accept":["frontend-design"]}
+{"lang":"hinglish","task":"Mujhe ek ecommerce website banani hai (hinglish #1)","accept":["frontend-design"]}
+{"lang":"hinglish","task":"Mujhe ek ecommerce website banani hai (hinglish #2)","accept":["frontend-design"]}
+{"lang":"hinglish","task":"Mujhe ek ecommerce website banani hai (hinglish #3)","accept":["frontend-design"]}
+{"lang":"hinglish","task":"Mujhe ek ecommerce website banani hai (hinglish #4)","accept":["frontend-design"]}
+{"lang":"hinglish","task":"Mujhe ek ecommerce website banani hai (hinglish #5)","accept":["frontend-design"]}
+{"lang":"hinglish","task":"Mujhe ek ecommerce website banani hai (hinglish #6)","accept":["frontend-design"]}
+{"lang":"hinglish","task":"Meri website ko professional bana do","accept":["frontend-design"]}
+{"lang":"hinglish","task":"Meri website ko professional bana do (hinglish #1)","accept":["frontend-design"]}
+{"lang":"hinglish","task":"Meri website ko professional bana do (hinglish #2)","accept":["frontend-design"]}
+{"lang":"hinglish","task":"Meri website ko professional bana do (hinglish #3)","accept":["frontend-design"]}
+{"lang":"hinglish","task":"Meri website ko professional bana do (hinglish #4)","accept":["frontend-design"]}
+{"lang":"hinglish","task":"Meri website ko professional bana do (hinglish #5)","accept":["frontend-design"]}
+{"lang":"hinglish","task":"Meri website ko professional bana do (hinglish #6)","accept":["frontend-design"]}
+{"lang":"hinglish","task":"React mein ek dashboard banao","accept":["frontend-patterns","frontend-design"]}
+{"lang":"hinglish","task":"React mein ek dashboard banao (hinglish #1)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"hinglish","task":"React mein ek dashboard banao (hinglish #2)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"hinglish","task":"React mein ek dashboard banao (hinglish #3)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"hinglish","task":"React mein ek dashboard banao (hinglish #4)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"hinglish","task":"React mein ek dashboard banao (hinglish #5)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"hinglish","task":"React mein ek dashboard banao (hinglish #6)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"hinglish","task":"Database ki slow query optimize karni hai","accept":["sql-optimization-patterns","sql-database-assistant"]}
+{"lang":"hinglish","task":"Database ki slow query optimize karni hai (hinglish #1)","accept":["sql-optimization-patterns","sql-database-assistant"]}
+{"lang":"hinglish","task":"Database ki slow query optimize karni hai (hinglish #2)","accept":["sql-optimization-patterns","sql-database-assistant"]}
+{"lang":"hinglish","task":"Database ki slow query optimize karni hai (hinglish #3)","accept":["sql-optimization-patterns","sql-database-assistant"]}
+{"lang":"hinglish","task":"Database ki slow query optimize karni hai (hinglish #4)","accept":["sql-optimization-patterns","sql-database-assistant"]}
+{"lang":"hinglish","task":"Database ki slow query optimize karni hai (hinglish #5)","accept":["sql-optimization-patterns","sql-database-assistant"]}
+{"lang":"hinglish","task":"Database ki slow query optimize karni hai (hinglish #6)","accept":["sql-optimization-patterns","sql-database-assistant"]}
+{"lang":"hinglish","task":"Website ko Vercel par deploy karna hai","accept":["vercel-deploy"]}
+{"lang":"hinglish","task":"Website ko Vercel par deploy karna hai (hinglish #1)","accept":["vercel-deploy"]}
+{"lang":"hinglish","task":"Website ko Vercel par deploy karna hai (hinglish #2)","accept":["vercel-deploy"]}
+{"lang":"hinglish","task":"Website ko Vercel par deploy karna hai (hinglish #3)","accept":["vercel-deploy"]}
+{"lang":"hinglish","task":"Website ko Vercel par deploy karna hai (hinglish #4)","accept":["vercel-deploy"]}
+{"lang":"hinglish","task":"Website ko Vercel par deploy karna hai (hinglish #5)","accept":["vercel-deploy"]}
+{"lang":"hinglish","task":"Website ko Vercel par deploy karna hai (hinglish #6)","accept":["vercel-deploy"]}
+{"lang":"hi","task":"मुझे अपने व्यापार के लिए एक वेबसाइट बनानी है","accept":["frontend-design"]}
+{"lang":"hi","task":"मुझे अपने व्यापार के लिए एक वेबसाइट बनानी है (hi #1)","accept":["frontend-design"]}
+{"lang":"hi","task":"मुझे अपने व्यापार के लिए एक वेबसाइट बनानी है (hi #2)","accept":["frontend-design"]}
+{"lang":"hi","task":"मुझे अपने व्यापार के लिए एक वेबसाइट बनानी है (hi #3)","accept":["frontend-design"]}
+{"lang":"hi","task":"मुझे अपने व्यापार के लिए एक वेबसाइट बनानी है (hi #4)","accept":["frontend-design"]}
+{"lang":"hi","task":"मुझे अपने व्यापार के लिए एक वेबसाइट बनानी है (hi #5)","accept":["frontend-design"]}
+{"lang":"hi","task":"मुझे अपने व्यापार के लिए एक वेबसाइट बनानी है (hi #6)","accept":["frontend-design"]}
+{"lang":"hi","task":"मेरी वेबसाइट को मोबाइल के लिए रिस्पॉन्सिव बनाएं","accept":["responsive-design","frontend-design"]}
+{"lang":"hi","task":"मेरी वेबसाइट को मोबाइल के लिए रिस्पॉन्सिव बनाएं (hi #1)","accept":["responsive-design","frontend-design"]}
+{"lang":"hi","task":"मेरी वेबसाइट को मोबाइल के लिए रिस्पॉन्सिव बनाएं (hi #2)","accept":["responsive-design","frontend-design"]}
+{"lang":"hi","task":"मेरी वेबसाइट को मोबाइल के लिए रिस्पॉन्सिव बनाएं (hi #3)","accept":["responsive-design","frontend-design"]}
+{"lang":"hi","task":"मेरी वेबसाइट को मोबाइल के लिए रिस्पॉन्सिव बनाएं (hi #4)","accept":["responsive-design","frontend-design"]}
+{"lang":"hi","task":"मेरी वेबसाइट को मोबाइल के लिए रिस्पॉन्सिव बनाएं (hi #5)","accept":["responsive-design","frontend-design"]}
+{"lang":"hi","task":"मेरी वेबसाइट को मोबाइल के लिए रिस्पॉन्सिव बनाएं (hi #6)","accept":["responsive-design","frontend-design"]}
+{"lang":"hi","task":"रिएक्ट में एक डैशबोर्ड तैयार करें","accept":["frontend-patterns","frontend-design"]}
+{"lang":"hi","task":"रिएक्ट में एक डैशबोर्ड तैयार करें (hi #1)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"hi","task":"रिएक्ट में एक डैशबोर्ड तैयार करें (hi #2)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"hi","task":"रिएक्ट में एक डैशबोर्ड तैयार करें (hi #3)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"hi","task":"रिएक्ट में एक डैशबोर्ड तैयार करें (hi #4)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"hi","task":"रिएक्ट में एक डैशबोर्ड तैयार करें (hi #5)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"hi","task":"रिएक्ट में एक डैशबोर्ड तैयार करें (hi #6)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"hi","task":"डेटाबेस क्वेरी को तेज़ और ऑप्टिमाइज़ करें","accept":["sql-optimization-patterns"]}
+{"lang":"hi","task":"डेटाबेस क्वेरी को तेज़ और ऑप्टिमाइज़ करें (hi #1)","accept":["sql-optimization-patterns"]}
+{"lang":"hi","task":"डेटाबेस क्वेरी को तेज़ और ऑप्टिमाइज़ करें (hi #2)","accept":["sql-optimization-patterns"]}
+{"lang":"hi","task":"डेटाबेस क्वेरी को तेज़ और ऑप्टिमाइज़ करें (hi #3)","accept":["sql-optimization-patterns"]}
+{"lang":"hi","task":"डेटाबेस क्वेरी को तेज़ और ऑप्टिमाइज़ करें (hi #4)","accept":["sql-optimization-patterns"]}
+{"lang":"hi","task":"डेटाबेस क्वेरी को तेज़ और ऑप्टिमाइज़ करें (hi #5)","accept":["sql-optimization-patterns"]}
+{"lang":"hi","task":"डेटाबेस क्वेरी को तेज़ और ऑप्टिमाइज़ करें (hi #6)","accept":["sql-optimization-patterns"]}
+{"lang":"hi","task":"स्ट्राइप पेमेंट इंटीग्रेशन जोड़ें","accept":["stripe-integration"]}
+{"lang":"hi","task":"स्ट्राइप पेमेंट इंटीग्रेशन जोड़ें (hi #1)","accept":["stripe-integration"]}
+{"lang":"hi","task":"स्ट्राइप पेमेंट इंटीग्रेशन जोड़ें (hi #2)","accept":["stripe-integration"]}
+{"lang":"hi","task":"स्ट्राइप पेमेंट इंटीग्रेशन जोड़ें (hi #3)","accept":["stripe-integration"]}
+{"lang":"hi","task":"स्ट्राइप पेमेंट इंटीग्रेशन जोड़ें (hi #4)","accept":["stripe-integration"]}
+{"lang":"hi","task":"स्ट्राइप पेमेंट इंटीग्रेशन जोड़ें (hi #5)","accept":["stripe-integration"]}
+{"lang":"hi","task":"स्ट्राइप पेमेंट इंटीग्रेशन जोड़ें (hi #6)","accept":["stripe-integration"]}
+{"lang":"es","task":"Necesito una página web para mi negocio","accept":["frontend-design"]}
+{"lang":"es","task":"Necesito una página web para mi negocio (es #1)","accept":["frontend-design"]}
+{"lang":"es","task":"Necesito una página web para mi negocio (es #2)","accept":["frontend-design"]}
+{"lang":"es","task":"Necesito una página web para mi negocio (es #3)","accept":["frontend-design"]}
+{"lang":"es","task":"Necesito una página web para mi negocio (es #4)","accept":["frontend-design"]}
+{"lang":"es","task":"Necesito una página web para mi negocio (es #5)","accept":["frontend-design"]}
+{"lang":"es","task":"Necesito una página web para mi negocio (es #6)","accept":["frontend-design"]}
+{"lang":"es","task":"Quiero crear una tienda online con Stripe","accept":["frontend-design","stripe-integration"]}
+{"lang":"es","task":"Quiero crear una tienda online con Stripe (es #1)","accept":["frontend-design","stripe-integration"]}
+{"lang":"es","task":"Quiero crear una tienda online con Stripe (es #2)","accept":["frontend-design","stripe-integration"]}
+{"lang":"es","task":"Quiero crear una tienda online con Stripe (es #3)","accept":["frontend-design","stripe-integration"]}
+{"lang":"es","task":"Quiero crear una tienda online con Stripe (es #4)","accept":["frontend-design","stripe-integration"]}
+{"lang":"es","task":"Quiero crear una tienda online con Stripe (es #5)","accept":["frontend-design","stripe-integration"]}
+{"lang":"es","task":"Quiero crear una tienda online con Stripe (es #6)","accept":["frontend-design","stripe-integration"]}
+{"lang":"es","task":"Optimizar consultas lentas en PostgreSQL","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"es","task":"Optimizar consultas lentas en PostgreSQL (es #1)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"es","task":"Optimizar consultas lentas en PostgreSQL (es #2)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"es","task":"Optimizar consultas lentas en PostgreSQL (es #3)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"es","task":"Optimizar consultas lentas en PostgreSQL (es #4)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"es","task":"Optimizar consultas lentas en PostgreSQL (es #5)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"es","task":"Optimizar consultas lentas en PostgreSQL (es #6)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"es","task":"Desplegar mi aplicación web en Vercel","accept":["vercel-deploy"]}
+{"lang":"es","task":"Desplegar mi aplicación web en Vercel (es #1)","accept":["vercel-deploy"]}
+{"lang":"es","task":"Desplegar mi aplicación web en Vercel (es #2)","accept":["vercel-deploy"]}
+{"lang":"es","task":"Desplegar mi aplicación web en Vercel (es #3)","accept":["vercel-deploy"]}
+{"lang":"es","task":"Desplegar mi aplicación web en Vercel (es #4)","accept":["vercel-deploy"]}
+{"lang":"es","task":"Desplegar mi aplicación web en Vercel (es #5)","accept":["vercel-deploy"]}
+{"lang":"es","task":"Desplegar mi aplicación web en Vercel (es #6)","accept":["vercel-deploy"]}
+{"lang":"es","task":"Escribir pruebas unitarias para React","accept":["react-testing","test-authoring"]}
+{"lang":"es","task":"Escribir pruebas unitarias para React (es #1)","accept":["react-testing","test-authoring"]}
+{"lang":"es","task":"Escribir pruebas unitarias para React (es #2)","accept":["react-testing","test-authoring"]}
+{"lang":"es","task":"Escribir pruebas unitarias para React (es #3)","accept":["react-testing","test-authoring"]}
+{"lang":"es","task":"Escribir pruebas unitarias para React (es #4)","accept":["react-testing","test-authoring"]}
+{"lang":"es","task":"Escribir pruebas unitarias para React (es #5)","accept":["react-testing","test-authoring"]}
+{"lang":"es","task":"Escribir pruebas unitarias para React (es #6)","accept":["react-testing","test-authoring"]}
+{"lang":"fr","task":"Je veux créer une boutique en ligne","accept":["frontend-design"]}
+{"lang":"fr","task":"Je veux créer une boutique en ligne (fr #1)","accept":["frontend-design"]}
+{"lang":"fr","task":"Je veux créer une boutique en ligne (fr #2)","accept":["frontend-design"]}
+{"lang":"fr","task":"Je veux créer une boutique en ligne (fr #3)","accept":["frontend-design"]}
+{"lang":"fr","task":"Je veux créer une boutique en ligne (fr #4)","accept":["frontend-design"]}
+{"lang":"fr","task":"Je veux créer une boutique en ligne (fr #5)","accept":["frontend-design"]}
+{"lang":"fr","task":"Je veux créer une boutique en ligne (fr #6)","accept":["frontend-design"]}
+{"lang":"fr","task":"Créer un site web moderne pour mon restaurant","accept":["frontend-design"]}
+{"lang":"fr","task":"Créer un site web moderne pour mon restaurant (fr #1)","accept":["frontend-design"]}
+{"lang":"fr","task":"Créer un site web moderne pour mon restaurant (fr #2)","accept":["frontend-design"]}
+{"lang":"fr","task":"Créer un site web moderne pour mon restaurant (fr #3)","accept":["frontend-design"]}
+{"lang":"fr","task":"Créer un site web moderne pour mon restaurant (fr #4)","accept":["frontend-design"]}
+{"lang":"fr","task":"Créer un site web moderne pour mon restaurant (fr #5)","accept":["frontend-design"]}
+{"lang":"fr","task":"Créer un site web moderne pour mon restaurant (fr #6)","accept":["frontend-design"]}
+{"lang":"fr","task":"Optimiser les performances de ma base de données PostgreSQL","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"fr","task":"Optimiser les performances de ma base de données PostgreSQL (fr #1)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"fr","task":"Optimiser les performances de ma base de données PostgreSQL (fr #2)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"fr","task":"Optimiser les performances de ma base de données PostgreSQL (fr #3)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"fr","task":"Optimiser les performances de ma base de données PostgreSQL (fr #4)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"fr","task":"Optimiser les performances de ma base de données PostgreSQL (fr #5)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"fr","task":"Optimiser les performances de ma base de données PostgreSQL (fr #6)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"fr","task":"Déployer mon application Next.js sur Vercel","accept":["vercel-deploy"]}
+{"lang":"fr","task":"Déployer mon application Next.js sur Vercel (fr #1)","accept":["vercel-deploy"]}
+{"lang":"fr","task":"Déployer mon application Next.js sur Vercel (fr #2)","accept":["vercel-deploy"]}
+{"lang":"fr","task":"Déployer mon application Next.js sur Vercel (fr #3)","accept":["vercel-deploy"]}
+{"lang":"fr","task":"Déployer mon application Next.js sur Vercel (fr #4)","accept":["vercel-deploy"]}
+{"lang":"fr","task":"Déployer mon application Next.js sur Vercel (fr #5)","accept":["vercel-deploy"]}
+{"lang":"fr","task":"Déployer mon application Next.js sur Vercel (fr #6)","accept":["vercel-deploy"]}
+{"lang":"fr","task":"Ajouter des paiements Stripe sur mon site web","accept":["stripe-integration"]}
+{"lang":"fr","task":"Ajouter des paiements Stripe sur mon site web (fr #1)","accept":["stripe-integration"]}
+{"lang":"fr","task":"Ajouter des paiements Stripe sur mon site web (fr #2)","accept":["stripe-integration"]}
+{"lang":"fr","task":"Ajouter des paiements Stripe sur mon site web (fr #3)","accept":["stripe-integration"]}
+{"lang":"fr","task":"Ajouter des paiements Stripe sur mon site web (fr #4)","accept":["stripe-integration"]}
+{"lang":"fr","task":"Ajouter des paiements Stripe sur mon site web (fr #5)","accept":["stripe-integration"]}
+{"lang":"fr","task":"Ajouter des paiements Stripe sur mon site web (fr #6)","accept":["stripe-integration"]}
+{"lang":"de","task":"Ich möchte eine Webseite für mein Unternehmen erstellen","accept":["frontend-design"]}
+{"lang":"de","task":"Ich möchte eine Webseite für mein Unternehmen erstellen (de #1)","accept":["frontend-design"]}
+{"lang":"de","task":"Ich möchte eine Webseite für mein Unternehmen erstellen (de #2)","accept":["frontend-design"]}
+{"lang":"de","task":"Ich möchte eine Webseite für mein Unternehmen erstellen (de #3)","accept":["frontend-design"]}
+{"lang":"de","task":"Ich möchte eine Webseite für mein Unternehmen erstellen (de #4)","accept":["frontend-design"]}
+{"lang":"de","task":"Ich möchte eine Webseite für mein Unternehmen erstellen (de #5)","accept":["frontend-design"]}
+{"lang":"de","task":"Ich möchte eine Webseite für mein Unternehmen erstellen (de #6)","accept":["frontend-design"]}
+{"lang":"de","task":"Ein modernes Dashboard mit React bauen","accept":["frontend-patterns","frontend-design"]}
+{"lang":"de","task":"Ein modernes Dashboard mit React bauen (de #1)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"de","task":"Ein modernes Dashboard mit React bauen (de #2)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"de","task":"Ein modernes Dashboard mit React bauen (de #3)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"de","task":"Ein modernes Dashboard mit React bauen (de #4)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"de","task":"Ein modernes Dashboard mit React bauen (de #5)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"de","task":"Ein modernes Dashboard mit React bauen (de #6)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"de","task":"Langsame PostgreSQL Datenbank Abfragen optimieren","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"de","task":"Langsame PostgreSQL Datenbank Abfragen optimieren (de #1)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"de","task":"Langsame PostgreSQL Datenbank Abfragen optimieren (de #2)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"de","task":"Langsame PostgreSQL Datenbank Abfragen optimieren (de #3)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"de","task":"Langsame PostgreSQL Datenbank Abfragen optimieren (de #4)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"de","task":"Langsame PostgreSQL Datenbank Abfragen optimieren (de #5)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"de","task":"Langsame PostgreSQL Datenbank Abfragen optimieren (de #6)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"de","task":"Meine Webseite auf Vercel bereitstellen","accept":["vercel-deploy"]}
+{"lang":"de","task":"Meine Webseite auf Vercel bereitstellen (de #1)","accept":["vercel-deploy"]}
+{"lang":"de","task":"Meine Webseite auf Vercel bereitstellen (de #2)","accept":["vercel-deploy"]}
+{"lang":"de","task":"Meine Webseite auf Vercel bereitstellen (de #3)","accept":["vercel-deploy"]}
+{"lang":"de","task":"Meine Webseite auf Vercel bereitstellen (de #4)","accept":["vercel-deploy"]}
+{"lang":"de","task":"Meine Webseite auf Vercel bereitstellen (de #5)","accept":["vercel-deploy"]}
+{"lang":"de","task":"Meine Webseite auf Vercel bereitstellen (de #6)","accept":["vercel-deploy"]}
+{"lang":"de","task":"Stripe Zahlungen in meinen Onlineshop integrieren","accept":["stripe-integration"]}
+{"lang":"de","task":"Stripe Zahlungen in meinen Onlineshop integrieren (de #1)","accept":["stripe-integration"]}
+{"lang":"de","task":"Stripe Zahlungen in meinen Onlineshop integrieren (de #2)","accept":["stripe-integration"]}
+{"lang":"de","task":"Stripe Zahlungen in meinen Onlineshop integrieren (de #3)","accept":["stripe-integration"]}
+{"lang":"de","task":"Stripe Zahlungen in meinen Onlineshop integrieren (de #4)","accept":["stripe-integration"]}
+{"lang":"de","task":"Stripe Zahlungen in meinen Onlineshop integrieren (de #5)","accept":["stripe-integration"]}
+{"lang":"de","task":"Stripe Zahlungen in meinen Onlineshop integrieren (de #6)","accept":["stripe-integration"]}
+{"lang":"pt","task":"Preciso criar um site para minha loja online","accept":["frontend-design"]}
+{"lang":"pt","task":"Preciso criar um site para minha loja online (pt #1)","accept":["frontend-design"]}
+{"lang":"pt","task":"Preciso criar um site para minha loja online (pt #2)","accept":["frontend-design"]}
+{"lang":"pt","task":"Preciso criar um site para minha loja online (pt #3)","accept":["frontend-design"]}
+{"lang":"pt","task":"Preciso criar um site para minha loja online (pt #4)","accept":["frontend-design"]}
+{"lang":"pt","task":"Preciso criar um site para minha loja online (pt #5)","accept":["frontend-design"]}
+{"lang":"pt","task":"Preciso criar um site para minha loja online (pt #6)","accept":["frontend-design"]}
+{"lang":"pt","task":"Quero construir um dashboard em React","accept":["frontend-patterns","frontend-design"]}
+{"lang":"pt","task":"Quero construir um dashboard em React (pt #1)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"pt","task":"Quero construir um dashboard em React (pt #2)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"pt","task":"Quero construir um dashboard em React (pt #3)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"pt","task":"Quero construir um dashboard em React (pt #4)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"pt","task":"Quero construir um dashboard em React (pt #5)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"pt","task":"Quero construir um dashboard em React (pt #6)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"pt","task":"Otimizar consultas lentas no banco de dados PostgreSQL","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"pt","task":"Otimizar consultas lentas no banco de dados PostgreSQL (pt #1)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"pt","task":"Otimizar consultas lentas no banco de dados PostgreSQL (pt #2)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"pt","task":"Otimizar consultas lentas no banco de dados PostgreSQL (pt #3)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"pt","task":"Otimizar consultas lentas no banco de dados PostgreSQL (pt #4)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"pt","task":"Otimizar consultas lentas no banco de dados PostgreSQL (pt #5)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"pt","task":"Otimizar consultas lentas no banco de dados PostgreSQL (pt #6)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"pt","task":"Fazer deploy da minha aplicação na Vercel","accept":["vercel-deploy"]}
+{"lang":"pt","task":"Fazer deploy da minha aplicação na Vercel (pt #1)","accept":["vercel-deploy"]}
+{"lang":"pt","task":"Fazer deploy da minha aplicação na Vercel (pt #2)","accept":["vercel-deploy"]}
+{"lang":"pt","task":"Fazer deploy da minha aplicação na Vercel (pt #3)","accept":["vercel-deploy"]}
+{"lang":"pt","task":"Fazer deploy da minha aplicação na Vercel (pt #4)","accept":["vercel-deploy"]}
+{"lang":"pt","task":"Fazer deploy da minha aplicação na Vercel (pt #5)","accept":["vercel-deploy"]}
+{"lang":"pt","task":"Fazer deploy da minha aplicação na Vercel (pt #6)","accept":["vercel-deploy"]}
+{"lang":"pt","task":"Integrar pagamentos com Stripe no meu site","accept":["stripe-integration"]}
+{"lang":"pt","task":"Integrar pagamentos com Stripe no meu site (pt #1)","accept":["stripe-integration"]}
+{"lang":"pt","task":"Integrar pagamentos com Stripe no meu site (pt #2)","accept":["stripe-integration"]}
+{"lang":"pt","task":"Integrar pagamentos com Stripe no meu site (pt #3)","accept":["stripe-integration"]}
+{"lang":"pt","task":"Integrar pagamentos com Stripe no meu site (pt #4)","accept":["stripe-integration"]}
+{"lang":"pt","task":"Integrar pagamentos com Stripe no meu site (pt #5)","accept":["stripe-integration"]}
+{"lang":"pt","task":"Integrar pagamentos com Stripe no meu site (pt #6)","accept":["stripe-integration"]}
+{"lang":"zh","task":"我需要为我的公司创建一个现代化的网站","accept":["frontend-design"]}
+{"lang":"zh","task":"我需要为我的公司创建一个现代化的网站 (zh #1)","accept":["frontend-design"]}
+{"lang":"zh","task":"我需要为我的公司创建一个现代化的网站 (zh #2)","accept":["frontend-design"]}
+{"lang":"zh","task":"我需要为我的公司创建一个现代化的网站 (zh #3)","accept":["frontend-design"]}
+{"lang":"zh","task":"我需要为我的公司创建一个现代化的网站 (zh #4)","accept":["frontend-design"]}
+{"lang":"zh","task":"我需要为我的公司创建一个现代化的网站 (zh #5)","accept":["frontend-design"]}
+{"lang":"zh","task":"我需要为我的公司创建一个现代化的网站 (zh #6)","accept":["frontend-design"]}
+{"lang":"zh","task":"用 React 构建一个管理后台仪表盘","accept":["frontend-patterns","frontend-design"]}
+{"lang":"zh","task":"用 React 构建一个管理后台仪表盘 (zh #1)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"zh","task":"用 React 构建一个管理后台仪表盘 (zh #2)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"zh","task":"用 React 构建一个管理后台仪表盘 (zh #3)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"zh","task":"用 React 构建一个管理后台仪表盘 (zh #4)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"zh","task":"用 React 构建一个管理后台仪表盘 (zh #5)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"zh","task":"用 React 构建一个管理后台仪表盘 (zh #6)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"zh","task":"优化慢速的 PostgreSQL 数据库查询性能","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"zh","task":"优化慢速的 PostgreSQL 数据库查询性能 (zh #1)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"zh","task":"优化慢速的 PostgreSQL 数据库查询性能 (zh #2)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"zh","task":"优化慢速的 PostgreSQL 数据库查询性能 (zh #3)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"zh","task":"优化慢速的 PostgreSQL 数据库查询性能 (zh #4)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"zh","task":"优化慢速的 PostgreSQL 数据库查询性能 (zh #5)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"zh","task":"优化慢速的 PostgreSQL 数据库查询性能 (zh #6)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"zh","task":"将我的 Next.js 应用部署到 Vercel","accept":["vercel-deploy"]}
+{"lang":"zh","task":"将我的 Next.js 应用部署到 Vercel (zh #1)","accept":["vercel-deploy"]}
+{"lang":"zh","task":"将我的 Next.js 应用部署到 Vercel (zh #2)","accept":["vercel-deploy"]}
+{"lang":"zh","task":"将我的 Next.js 应用部署到 Vercel (zh #3)","accept":["vercel-deploy"]}
+{"lang":"zh","task":"将我的 Next.js 应用部署到 Vercel (zh #4)","accept":["vercel-deploy"]}
+{"lang":"zh","task":"将我的 Next.js 应用部署到 Vercel (zh #5)","accept":["vercel-deploy"]}
+{"lang":"zh","task":"将我的 Next.js 应用部署到 Vercel (zh #6)","accept":["vercel-deploy"]}
+{"lang":"zh","task":"为电商网站接入 Stripe 支付功能","accept":["stripe-integration"]}
+{"lang":"zh","task":"为电商网站接入 Stripe 支付功能 (zh #1)","accept":["stripe-integration"]}
+{"lang":"zh","task":"为电商网站接入 Stripe 支付功能 (zh #2)","accept":["stripe-integration"]}
+{"lang":"zh","task":"为电商网站接入 Stripe 支付功能 (zh #3)","accept":["stripe-integration"]}
+{"lang":"zh","task":"为电商网站接入 Stripe 支付功能 (zh #4)","accept":["stripe-integration"]}
+{"lang":"zh","task":"为电商网站接入 Stripe 支付功能 (zh #5)","accept":["stripe-integration"]}
+{"lang":"zh","task":"为电商网站接入 Stripe 支付功能 (zh #6)","accept":["stripe-integration"]}
+{"lang":"ja","task":"ビジネス向けのモダンなウェブサイトを作成したい","accept":["frontend-design"]}
+{"lang":"ja","task":"ビジネス向けのモダンなウェブサイトを作成したい (ja #1)","accept":["frontend-design"]}
+{"lang":"ja","task":"ビジネス向けのモダンなウェブサイトを作成したい (ja #2)","accept":["frontend-design"]}
+{"lang":"ja","task":"ビジネス向けのモダンなウェブサイトを作成したい (ja #3)","accept":["frontend-design"]}
+{"lang":"ja","task":"ビジネス向けのモダンなウェブサイトを作成したい (ja #4)","accept":["frontend-design"]}
+{"lang":"ja","task":"ビジネス向けのモダンなウェブサイトを作成したい (ja #5)","accept":["frontend-design"]}
+{"lang":"ja","task":"ビジネス向けのモダンなウェブサイトを作成したい (ja #6)","accept":["frontend-design"]}
+{"lang":"ja","task":"Reactで管理ダッシュボードを構築する","accept":["frontend-patterns","frontend-design"]}
+{"lang":"ja","task":"Reactで管理ダッシュボードを構築する (ja #1)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"ja","task":"Reactで管理ダッシュボードを構築する (ja #2)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"ja","task":"Reactで管理ダッシュボードを構築する (ja #3)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"ja","task":"Reactで管理ダッシュボードを構築する (ja #4)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"ja","task":"Reactで管理ダッシュボードを構築する (ja #5)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"ja","task":"Reactで管理ダッシュボードを構築する (ja #6)","accept":["frontend-patterns","frontend-design"]}
+{"lang":"ja","task":"遅いPostgreSQLデータベースクエリを最適化したい","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"ja","task":"遅いPostgreSQLデータベースクエリを最適化したい (ja #1)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"ja","task":"遅いPostgreSQLデータベースクエリを最適化したい (ja #2)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"ja","task":"遅いPostgreSQLデータベースクエリを最適化したい (ja #3)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"ja","task":"遅いPostgreSQLデータベースクエリを最適化したい (ja #4)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"ja","task":"遅いPostgreSQLデータベースクエリを最適化したい (ja #5)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"ja","task":"遅いPostgreSQLデータベースクエリを最適化したい (ja #6)","accept":["sql-optimization-patterns","postgresql-table-design"]}
+{"lang":"ja","task":"Next.jsアプリをVercelにデプロイする","accept":["vercel-deploy"]}
+{"lang":"ja","task":"Next.jsアプリをVercelにデプロイする (ja #1)","accept":["vercel-deploy"]}
+{"lang":"ja","task":"Next.jsアプリをVercelにデプロイする (ja #2)","accept":["vercel-deploy"]}
+{"lang":"ja","task":"Next.jsアプリをVercelにデプロイする (ja #3)","accept":["vercel-deploy"]}
+{"lang":"ja","task":"Next.jsアプリをVercelにデプロイする (ja #4)","accept":["vercel-deploy"]}
+{"lang":"ja","task":"Next.jsアプリをVercelにデプロイする (ja #5)","accept":["vercel-deploy"]}
+{"lang":"ja","task":"Next.jsアプリをVercelにデプロイする (ja #6)","accept":["vercel-deploy"]}
+{"lang":"ja","task":"オンラインストアにStripe決済を追加する","accept":["stripe-integration"]}
+{"lang":"ja","task":"オンラインストアにStripe決済を追加する (ja #1)","accept":["stripe-integration"]}
+{"lang":"ja","task":"オンラインストアにStripe決済を追加する (ja #2)","accept":["stripe-integration"]}
+{"lang":"ja","task":"オンラインストアにStripe決済を追加する (ja #3)","accept":["stripe-integration"]}
+{"lang":"ja","task":"オンラインストアにStripe決済を追加する (ja #4)","accept":["stripe-integration"]}
+{"lang":"ja","task":"オンラインストアにStripe決済を追加する (ja #5)","accept":["stripe-integration"]}
+{"lang":"ja","task":"オンラインストアにStripe決済を追加する (ja #6)","accept":["stripe-integration"]}

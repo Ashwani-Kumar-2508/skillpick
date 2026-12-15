@@ -1,4 +1,5 @@
-import { metrics, validateSets } from "./metrics";
+import { checkPrivateSet, checkTrainingOverlap } from "./independence";
+import { metrics, validateSets, checkRelevance } from "./metrics";
 import { profileFor } from "./diagnostic";
 import { readFileSync } from "node:fs";
 import { Store } from "../packages/core/src/store";
@@ -22,12 +23,18 @@ const { profile, tuning } = profileFor(
     ? process.argv
     : [...process.argv, "--adaptive"],
 );
-const budgets = process.argv.includes("--budgets");
-const g = lines("golden"),
-  n = lines("negatives");
+const publicCheck = process.argv.includes("--public-check");
+const release = process.argv.includes("--budgets");
+assert.ok(!(release && publicCheck), "Release budgets require private data");
+const budgets = release || publicCheck;
+const rows = publicCheck ? lines("routing") : undefined;
+const g = rows ? rows.filter((x) => x.id) : lines("golden"),
+  n = rows ? rows.filter((x) => !x.id) : lines("negatives");
 const start = performance.now();
 const store = new Store(resolve("catalog/build"), () => false);
 const { positives, negatives } = validateSets(store.visible(), g, n);
+checkTrainingOverlap([...positives, ...negatives]);
+if (!publicCheck) checkPrivateSet([...positives, ...negatives]);
 if (budgets) {
   assert.ok(
     positives.length >= 150 && negatives.length >= 50,
@@ -65,6 +72,7 @@ try {
     JSON.stringify(
       {
         engine: "hybrid",
+        dataset: publicCheck ? "public regression" : "private",
         profile,
         positives: positives.length,
         negatives: negatives.length,
@@ -80,10 +88,7 @@ try {
     ),
   );
   if (budgets) {
-    assert.ok(
-      precision !== null && precision > 0.9,
-      "precision must exceed 90%",
-    );
+    checkRelevance({ ...accuracy, precision });
     assert.ok(coldMs < 2500, "cold latency");
     assert.ok(maxTokens <= 300, "response size");
     assert.ok(peakMiB < 350, "search RSS");
