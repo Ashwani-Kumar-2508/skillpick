@@ -1,0 +1,136 @@
+{
+  "catalog": "dd8aeb8a8f66a91861a8d7ff629d99b501b531df2fafc6e3a3892c3da0721ac8",
+  "positives": {
+    "total": 1050,
+    "answered": 964,
+    "first": 814,
+    "three": 834,
+    "byName": 883,
+    "precisionAnswered": 84.44,
+    "hit1": 77.52,
+    "hit3": 79.43,
+    "byNameHit3": 84.1,
+    "family1": 82.38
+  },
+  "negatives": {
+    "total": 320,
+    "falseHits": 4,
+    "fpr": 1.25
+  },
+  "website": {
+    "total": 313,
+    "answered": 274,
+    "hit1": 56.23,
+    "hit3": 62.3,
+    "byCategory": {
+      "business": 85.7,
+      "portfolio": 100,
+      "ecommerce": 46.2,
+      "landing-pages": 100,
+      "saas": 15.4,
+      "dashboards": 76.9,
+      "blogs": 92.3,
+      "educational": 53.8,
+      "booking": 100,
+      "marketplaces": 69.2,
+      "documentation": 53.8,
+      "responsive": 76.9,
+      "accessibility": 61.5,
+      "authentication": 15.4,
+      "payments": 61.5,
+      "databases": 46.2,
+      "deployment": 69.2,
+      "performance": 38.5,
+      "seo": 84.6,
+      "analytics": 61.5,
+      "testing": 23.1,
+      "design-systems": 53.8,
+      "redesign-review": 76.9,
+      "content-copy": 30.8
+    }
+  },
+  "multiIntent": {
+    "totalPrompts": 361,
+    "totalGoals": 992,
+    "coveredGoals": 781,
+    "goalCoverage": 78.73,
+    "fullPromptCoverage": 48.48
+  },
+  "ambiguous": {
+    "total": 220,
+    "abstained": 123,
+    "abstentionRate": 55.91
+  },
+  "typos": {
+    "total": 210,
+    "hit1": 59.05,
+    "hit3": 64.29
+  },
+  "multilingual": {
+    "en": {
+      "total": 35,
+      "hit1": 91.4,
+      "hit3": 100,
+      "answered": 35
+    },
+    "hinglish": {
+      "total": 35,
+      "hit1": 80,
+      "hit3": 80,
+      "answered": 35
+    },
+    "hi": {
+      "total": 35,
+      "hit1": 100,
+      "hit3": 100,
+      "answered": 35
+    },
+    "es": {
+      "total": 35,
+      "hit1": 60,
+      "hit3": 60,
+      "answered": 28
+    },
+    "fr": {
+      "total": 35,
+      "hit1": 80,
+      "hit3": 80,
+      "answered": 28
+    },
+    "de": {
+      "total": 35,
+      "hit1": 54.3,
+      "hit3": 54.3,
+      "answered": 20
+    },
+    "pt": {
+      "total": 35,
+      "hit1": 60,
+      "hit3": 77.1,
+      "answered": 28
+    },
+    "zh": {
+      "total": 35,
+      "hit1": 80,
+      "hit3": 80,
+      "answered": 35
+    },
+    "ja": {
+      "total": 35,
+      "hit1": 60,
+      "hit3": 60,
+      "answered": 29
+    }
+  },
+  "resources": {
+    "coldMs": 1394,
+    "p95ms": 141,
+    "peakMiB": 395.8,
+    "maxTokens": 203
+  },
+  "safety": {
+    "invalidIds": 0,
+    "duplicateRecs": 0,
+    "disabledRecs": 0
+  }
+}

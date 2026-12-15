@@ -1,0 +1,1050 @@
+{"id":"garrytan/gstack/ios-clean","name":"ios-clean","family":"ios-clean","task":"Walk me through how to handle ios clean in our codebase"}
+{"id":"garrytan/gstack/ios-sync","name":"ios-sync","family":"ios-sync","task":"We need practical guidance on ios sync for a new service"}
+{"id":"anthropics/claude-plugins-official/configure-35489131b92d","name":"configure","family":"configure","task":"Our engineering team is tackling configure this sprint"}
+{"id":"anthropics/claude-plugins-official/data-consolidate","name":"data-consolidate","family":"data-consolidate","task":"Can you recommend best practices for data consolidate?"}
+{"id":"anthropics/claude-plugins-official/inspection-to-capa","name":"inspection-to-capa","family":"inspection-to-capa","task":"Walk me through how to handle inspection to capa in our codebase"}
+{"id":"anthropics/claude-plugins-official/plugin-settings","name":"plugin-settings","family":"plugin-settings","task":"We need practical guidance on plugin settings for a new service"}
+{"id":"wshobson/agents/grounded-vault","name":"grounded-vault","family":"grounded-vault","task":"Our engineering team is tackling grounded vault this sprint"}
+{"id":"wshobson/agents/protect-mcp-setup","name":"protect-mcp-setup","family":"protect-mcp-setup","task":"Can you recommend best practices for protect mcp setup?"}
+{"id":"alirezarezvani/claude-skills/grade-iterate","name":"grade-iterate","family":"grade-iterate","task":"Walk me through how to handle grade iterate in our codebase"}
+{"id":"alirezarezvani/claude-skills/red-green-proof","name":"red-green-proof","family":"red-green-proof","task":"We need practical guidance on red green proof for a new service"}
+{"id":"garrytan/gstack/setup-browser-cookies","name":"setup-browser-cookies","family":"setup-browser-cookies","task":"Our engineering team is tackling setup browser cookies this sprint"}
+{"id":"anthropics/claude-plugins-official/configure","name":"configure","family":"configure","task":"Can you recommend best practices for configure?"}
+{"id":"anthropics/claude-plugins-official/routines","name":"routines","family":"routines","task":"Walk me through how to handle routines in our codebase"}
+{"id":"anthropics/claude-plugins-official/daily-production-report","name":"daily-production-report","family":"daily-production-report","task":"We need practical guidance on daily production report for a new service"}
+{"id":"anthropics/claude-plugins-official/design-space-explore","name":"design-space-explore","family":"design-space-explore","task":"Our engineering team is tackling design space explore this sprint"}
+{"id":"anthropics/claude-plugins-official/root-cause-capa","name":"root-cause-capa","family":"root-cause-capa","task":"Can you recommend best practices for root cause capa?"}
+{"id":"anthropics/claude-plugins-official/playground","name":"playground","family":"playground","task":"Walk me through how to handle playground in our codebase"}
+{"id":"anthropics/claude-plugins-official/session-report","name":"session-report","family":"session-report","task":"We need practical guidance on session report for a new service"}
+{"id":"wshobson/agents/temporal-python-testing","name":"temporal-python-testing","family":"temporal-python-testing","task":"Our engineering team is tackling temporal python testing this sprint"}
+{"id":"wshobson/agents/brand-landingpage","name":"brand-landingpage","family":"brand-landingpage","task":"Can you recommend best practices for brand landingpage?"}
+{"id":"wshobson/agents/github-actions-templates","name":"github-actions-templates","family":"github-actions-templates","task":"Walk me through how to handle github actions templates in our codebase"}
+{"id":"wshobson/agents/spark-environment-setup","name":"spark-environment-setup","family":"spark-environment-setup","task":"We need practical guidance on spark environment setup for a new service"}
+{"id":"wshobson/agents/changelog-automation","name":"changelog-automation","family":"changelog-automation","task":"Our engineering team is tackling changelog automation this sprint"}
+{"id":"wshobson/agents/connectivity-triage","name":"connectivity-triage","family":"connectivity-triage","task":"Can you recommend best practices for connectivity triage?"}
+{"id":"wshobson/agents/checkpoint-promotion","name":"checkpoint-promotion","family":"checkpoint-promotion","task":"Walk me through how to handle checkpoint promotion in our codebase"}
+{"id":"wshobson/agents/preference-optimization","name":"preference-optimization","family":"preference-optimization","task":"We need practical guidance on preference optimization for a new service"}
+{"id":"wshobson/agents/vision-sft","name":"vision-sft","family":"vision-sft","task":"Our engineering team is tackling vision sft this sprint"}
+{"id":"wshobson/agents/shot-sheet-qc","name":"shot-sheet-qc","family":"shot-sheet-qc","task":"Can you recommend best practices for shot sheet qc?"}
+{"id":"wshobson/agents/python-resilience","name":"python-resilience","family":"python-resilience","task":"Walk me through how to handle python resilience in our codebase"}
+{"id":"wshobson/agents/scan","name":"scan","family":"scan","task":"We need practical guidance on scan for a new service"}
+{"id":"wshobson/agents/session-guard","name":"session-guard","family":"session-guard","task":"Our engineering team is tackling session guard this sprint"}
+{"id":"alirezarezvani/claude-skills/wrap-up","name":"wrap-up","family":"wrap-up","task":"Can you recommend best practices for wrap up?"}
+{"id":"alirezarezvani/claude-skills/commercial-policy","name":"commercial-policy","family":"commercial-policy","task":"Walk me through how to handle commercial policy in our codebase"}
+{"id":"alirezarezvani/claude-skills/pw","name":"pw","family":"pw","task":"We need practical guidance on pw for a new service"}
+{"id":"alirezarezvani/claude-skills/mobile-release","name":"mobile-release","family":"mobile-release","task":"Our engineering team is tackling mobile release this sprint"}
+{"id":"alirezarezvani/claude-skills/security-guidance","name":"security-guidance","family":"security-guidance","task":"Can you recommend best practices for security guidance?"}
+{"id":"alirezarezvani/claude-skills/game-universe-studio","name":"game-universe-studio","family":"game-universe-studio","task":"Walk me through how to handle game universe studio in our codebase"}
+{"id":"alirezarezvani/claude-skills/mcp-server-builder","name":"mcp-server-builder","family":"mcp-server-builder","task":"We need practical guidance on mcp server builder for a new service"}
+{"id":"alirezarezvani/claude-skills/workflow-builder","name":"workflow-builder","family":"workflow-builder","task":"Our engineering team is tackling workflow builder this sprint"}
+{"id":"alirezarezvani/claude-skills/design-system","name":"design-system","family":"design-system","task":"Can you recommend best practices for design system?"}
+{"id":"alirezarezvani/claude-skills/md-review","name":"md-review","family":"md-review","task":"Walk me through how to handle md review in our codebase"}
+{"id":"alirezarezvani/claude-skills/cinematic-shot-prompting","name":"cinematic-shot-prompting","family":"cinematic-shot-prompting","task":"We need practical guidance on cinematic shot prompting for a new service"}
+{"id":"garrytan/gstack/health","name":"health","family":"health","task":"Our engineering team is tackling health this sprint"}
+{"id":"garrytan/gstack/skillify","name":"skillify","family":"skillify","task":"Can you recommend best practices for skillify?"}
+{"id":"garrytan/gstack/sync-gbrain","name":"sync-gbrain","family":"sync-gbrain","task":"Walk me through how to handle sync gbrain in our codebase"}
+{"id":"garrytan/gstack/ubicloud","name":"ubicloud","family":"ubicloud","task":"We need practical guidance on ubicloud for a new service"}
+{"id":"addyosmani/agent-skills/spec-driven-development","name":"spec-driven-development","family":"spec-driven-development","task":"Our engineering team is tackling spec driven development this sprint"}
+{"id":"anthropics/claude-plugins-official/maturity","name":"maturity","family":"maturity","task":"Walk me through how to handle maturity in our codebase"}
+{"id":"anthropics/claude-plugins-official/customer-inquiry-intake","name":"customer-inquiry-intake","family":"customer-inquiry-intake","task":"We need practical guidance on customer inquiry intake for a new service"}
+{"id":"anthropics/claude-plugins-official/morning-plant-pulse","name":"morning-plant-pulse","family":"morning-plant-pulse","task":"Our engineering team is tackling morning plant pulse this sprint"}
+{"id":"anthropics/claude-plugins-official/ncr-writeup","name":"ncr-writeup","family":"ncr-writeup","task":"Can you recommend best practices for ncr writeup?"}
+{"id":"anthropics/claude-plugins-official/quote-build","name":"quote-build","family":"quote-build","task":"Walk me through how to handle quote build in our codebase"}
+{"id":"anthropics/claude-plugins-official/rfq-to-quote","name":"rfq-to-quote","family":"rfq-to-quote","task":"We need practical guidance on rfq to quote for a new service"}
+{"id":"anthropics/claude-plugins-official/supplier-escape-to-alternate-source","name":"supplier-escape-to-alternate-source","family":"supplier-escape-to-alternate-source","task":"Our engineering team is tackling supplier escape to alternate source this sprint"}
+{"id":"anthropics/claude-plugins-official/supplier-quote-request","name":"supplier-quote-request","family":"supplier-quote-request","task":"Can you recommend best practices for supplier quote request?"}
+{"id":"anthropics/claude-plugins-official/hosted","name":"hosted","family":"hosted","task":"Walk me through how to handle hosted in our codebase"}
+{"id":"anthropics/claude-plugins-official/command-development","name":"command-development","family":"command-development","task":"We need practical guidance on command development for a new service"}
+{"id":"wshobson/agents/parallel-feature-development","name":"parallel-feature-development","family":"parallel-feature-development","task":"Our engineering team is tackling parallel feature development this sprint"}
+{"id":"wshobson/agents/team-communication-protocols","name":"team-communication-protocols","family":"team-communication-protocols","task":"Can you recommend best practices for team communication protocols?"}
+{"id":"wshobson/agents/block-no-verify-hook","name":"block-no-verify-hook","family":"block-no-verify-hook","task":"Walk me through how to handle block no verify hook in our codebase"}
+{"id":"wshobson/agents/istio-traffic-management","name":"istio-traffic-management","family":"istio-traffic-management","task":"We need practical guidance on istio traffic management for a new service"}
+{"id":"wshobson/agents/social-evidence-research","name":"social-evidence-research","family":"social-evidence-research","task":"Our engineering team is tackling social evidence research this sprint"}
+{"id":"wshobson/agents/spark-memory-thermal-ops","name":"spark-memory-thermal-ops","family":"spark-memory-thermal-ops","task":"Can you recommend best practices for spark memory thermal ops?"}
+{"id":"wshobson/agents/spark-training-gotchas","name":"spark-training-gotchas","family":"spark-training-gotchas","task":"Walk me through how to handle spark training gotchas in our codebase"}
+{"id":"wshobson/agents/react-modernization","name":"react-modernization","family":"react-modernization","task":"We need practical guidance on react modernization for a new service"}
+{"id":"wshobson/agents/hermes-tweet","name":"hermes-tweet","family":"hermes-tweet","task":"Our engineering team is tackling hermes tweet this sprint"}
+{"id":"wshobson/agents/gitops-workflow","name":"gitops-workflow","family":"gitops-workflow","task":"Can you recommend best practices for gitops workflow?"}
+{"id":"wshobson/agents/k8s-security-policies","name":"k8s-security-policies","family":"k8s-security-policies","task":"Walk me through how to handle k8s security policies in our codebase"}
+{"id":"wshobson/agents/quantized-export","name":"quantized-export","family":"quantized-export","task":"We need practical guidance on quantized export for a new service"}
+{"id":"wshobson/agents/trace-to-training-data","name":"trace-to-training-data","family":"trace-to-training-data","task":"Our engineering team is tackling trace to training data this sprint"}
+{"id":"wshobson/agents/evaluation-methodology","name":"evaluation-methodology","family":"evaluation-methodology","task":"Can you recommend best practices for evaluation methodology?"}
+{"id":"wshobson/agents/python-background-jobs","name":"python-background-jobs","family":"python-background-jobs","task":"Walk me through how to handle python background jobs in our codebase"}
+{"id":"wshobson/agents/python-packaging","name":"python-packaging","family":"python-packaging","task":"We need practical guidance on python packaging for a new service"}
+{"id":"wshobson/agents/review-agent-setup","name":"review-agent-setup","family":"review-agent-setup","task":"Our engineering team is tackling review agent setup this sprint"}
+{"id":"wshobson/agents/bats-testing-patterns","name":"bats-testing-patterns","family":"bats-testing-patterns","task":"Can you recommend best practices for bats testing patterns?"}
+{"id":"wshobson/agents/signed-audit-trails-recipe","name":"signed-audit-trails-recipe","family":"signed-audit-trails-recipe","task":"Walk me through how to handle signed audit trails recipe in our codebase"}
+{"id":"wshobson/agents/superself","name":"superself","family":"superself","task":"We need practical guidance on superself for a new service"}
+{"id":"wshobson/agents/bazel-build-optimization","name":"bazel-build-optimization","family":"bazel-build-optimization","task":"Our engineering team is tackling bazel build optimization this sprint"}
+{"id":"alirezarezvani/claude-skills/capacity-planner","name":"capacity-planner","family":"capacity-planner","task":"Can you recommend best practices for capacity planner?"}
+{"id":"alirezarezvani/claude-skills/agent-protocol","name":"agent-protocol","family":"agent-protocol","task":"Walk me through how to handle agent protocol in our codebase"}
+{"id":"alirezarezvani/claude-skills/c-level-skills","name":"c-level-skills","family":"c-level-skills","task":"We need practical guidance on c level skills for a new service"}
+{"id":"alirezarezvani/claude-skills/promote","name":"promote","family":"promote","task":"Our engineering team is tackling promote this sprint"}
+{"id":"alirezarezvani/claude-skills/setup","name":"setup","family":"setup","task":"Can you recommend best practices for setup?"}
+{"id":"alirezarezvani/claude-skills/api-test-suite-builder","name":"api-test-suite-builder","family":"api-test-suite-builder","task":"Walk me through how to handle api test suite builder in our codebase"}
+{"id":"alirezarezvani/claude-skills/full-page-screenshot","name":"full-page-screenshot","family":"full-page-screenshot","task":"We need practical guidance on full page screenshot for a new service"}
+{"id":"alirezarezvani/claude-skills/tc-tracker","name":"tc-tracker","family":"tc-tracker","task":"Our engineering team is tackling tc tracker this sprint"}
+{"id":"alirezarezvani/claude-skills/md-slides","name":"md-slides","family":"md-slides","task":"Can you recommend best practices for md slides?"}
+{"id":"google/elephant-goldfish-model/egm-review-loop","name":"egm-review-loop","family":"egm-review-loop","task":"Walk me through how to handle egm review loop in our codebase"}
+{"id":"garrytan/gstack/eval-plan","name":"eval-plan","family":"eval-plan","task":"We need practical guidance on eval plan for a new service"}
+{"id":"garrytan/gstack/open-gstack-browser","name":"open-gstack-browser","family":"open-gstack-browser","task":"Our engineering team is tackling open gstack browser this sprint"}
+{"id":"garrytan/gstack/gstack-openclaw-retro","name":"gstack-openclaw-retro","family":"gstack-openclaw-retro","task":"Can you recommend best practices for gstack openclaw retro?"}
+{"id":"alirezarezvani/claude-skills/hub-run","name":"hub-run","family":"hub-run","task":"Walk me through how to handle hub run in our codebase"}
+{"id":"addyosmani/agent-skills/accessibility-engineering","name":"accessibility-engineering","family":"accessibility-engineering","task":"We need practical guidance on accessibility engineering for a new service"}
+{"id":"addyosmani/agent-skills/code-review-and-quality","name":"code-review-and-quality","family":"code-review","task":"Our engineering team is tackling code review and quality this sprint"}
+{"id":"addyosmani/agent-skills/git-workflow-and-versioning","name":"git-workflow-and-versioning","family":"git-workflow-and-versioning","task":"Can you recommend best practices for git workflow and versioning?"}
+{"id":"openai/skills/figma-create-design-system-rules","name":"figma-create-design-system-rules","family":"figma-create-design-system-rules","task":"Walk me through how to handle figma create design system rules in our codebase"}
+{"id":"anthropics/claude-plugins-official/access-486202d85a49","name":"access","family":"access","task":"We need practical guidance on access for a new service"}
+{"id":"anthropics/claude-plugins-official/claude-automation-recommender","name":"claude-automation-recommender","family":"claude-automation-recommender","task":"Our engineering team is tackling claude automation recommender this sprint"}
+{"id":"anthropics/claude-plugins-official/breakdown-diagnosis","name":"breakdown-diagnosis","family":"breakdown-diagnosis","task":"Can you recommend best practices for breakdown diagnosis?"}
+{"id":"anthropics/claude-plugins-official/onboarding","name":"onboarding","family":"onboarding","task":"Walk me through how to handle onboarding in our codebase"}
+{"id":"anthropics/claude-plugins-official/trade-study-report","name":"trade-study-report","family":"trade-study-report","task":"We need practical guidance on trade study report for a new service"}
+{"id":"anthropics/claude-plugins-official/claude-md-improver","name":"claude-md-improver","family":"claude-md-improver","task":"Our engineering team is tackling claude md improver this sprint"}
+{"id":"anthropics/claude-plugins-official/skill-development","name":"skill-development","family":"skill-development","task":"Can you recommend best practices for skill development?"}
+{"id":"anthropics/claude-plugins-official/project-artifact","name":"project-artifact","family":"project-artifact","task":"Walk me through how to handle project artifact in our codebase"}
+{"id":"wshobson/agents/screen-reader-testing","name":"screen-reader-testing","family":"screen-reader-testing","task":"We need practical guidance on screen reader testing for a new service"}
+{"id":"wshobson/agents/task-coordination-strategies","name":"task-coordination-strategies","family":"task-coordination-strategies","task":"Our engineering team is tackling task coordination strategies this sprint"}
+{"id":"wshobson/agents/before-you-build","name":"before-you-build","family":"before-you-build","task":"Can you recommend best practices for before you build?"}
+{"id":"wshobson/agents/architecture-decision-records","name":"architecture-decision-records","family":"architecture-decision-records","task":"Walk me through how to handle architecture decision records in our codebase"}
+{"id":"wshobson/agents/angular-migration","name":"angular-migration","family":"angular-migration","task":"We need practical guidance on angular migration for a new service"}
+{"id":"wshobson/agents/tailwind-design-system","name":"tailwind-design-system","family":"tailwind-design-system","task":"Our engineering team is tackling tailwind design system this sprint"}
+{"id":"wshobson/agents/hybrid-search-implementation","name":"hybrid-search-implementation","family":"hybrid-search-implementation","task":"Can you recommend best practices for hybrid search implementation?"}
+{"id":"wshobson/agents/eval-harness-first","name":"eval-harness-first","family":"eval-harness-first","task":"Walk me through how to handle eval harness first in our codebase"}
+{"id":"wshobson/agents/grpo-rlvr-training","name":"grpo-rlvr-training","family":"grpo-rlvr-training","task":"We need practical guidance on grpo rlvr training for a new service"}
+{"id":"wshobson/agents/lora-qlora-recipes","name":"lora-qlora-recipes","family":"lora-qlora-recipes","task":"Our engineering team is tackling lora qlora recipes this sprint"}
+{"id":"wshobson/agents/recsys-pipeline-architect","name":"recsys-pipeline-architect","family":"recsys-pipeline-architect","task":"Can you recommend best practices for recsys pipeline architect?"}
+{"id":"wshobson/agents/pptx-reference-deck-analysis","name":"pptx-reference-deck-analysis","family":"pptx-reference-deck-analysis","task":"Walk me through how to handle pptx reference deck analysis in our codebase"}
+{"id":"wshobson/agents/python-code-style","name":"python-code-style","family":"python-code-style","task":"We need practical guidance on python code style for a new service"}
+{"id":"wshobson/agents/python-resource-management","name":"python-resource-management","family":"python-resource-management","task":"Our engineering team is tackling python resource management this sprint"}
+{"id":"wshobson/agents/social-publishing","name":"social-publishing","family":"social-publishing","task":"Can you recommend best practices for social publishing?"}
+{"id":"alirezarezvani/claude-skills/stage-launch","name":"stage-launch","family":"stage-launch","task":"Walk me through how to handle stage launch in our codebase"}
+{"id":"alirezarezvani/claude-skills/arquiteto-de-empresa","name":"arquiteto-de-empresa","family":"arquiteto-de-empresa","task":"We need practical guidance on arquiteto de empresa for a new service"}
+{"id":"alirezarezvani/claude-skills/chief-data-officer-advisor","name":"chief-data-officer-advisor","family":"chief-data-officer-advisor","task":"Our engineering team is tackling chief data officer advisor this sprint"}
+{"id":"alirezarezvani/claude-skills/context-engine","name":"context-engine","family":"context-engine","task":"Can you recommend best practices for context engine?"}
+{"id":"alirezarezvani/claude-skills/strategic-alignment","name":"strategic-alignment","family":"strategic-alignment","task":"Walk me through how to handle strategic alignment in our codebase"}
+{"id":"alirezarezvani/claude-skills/c-level-agents","name":"c-level-agents","family":"c-level-agents","task":"We need practical guidance on c level agents for a new service"}
+{"id":"alirezarezvani/claude-skills/cross-eval","name":"cross-eval","family":"cross-eval","task":"Our engineering team is tackling cross eval this sprint"}
+{"id":"alirezarezvani/claude-skills/channel-economics","name":"channel-economics","family":"channel-economics","task":"Can you recommend best practices for channel economics?"}
+{"id":"alirezarezvani/claude-skills/commercial-forecaster","name":"commercial-forecaster","family":"commercial-forecaster","task":"Walk me through how to handle commercial forecaster in our codebase"}
+{"id":"alirezarezvani/claude-skills/fix","name":"fix","family":"fix","task":"We need practical guidance on fix for a new service"}
+{"id":"alirezarezvani/claude-skills/generate","name":"generate","family":"generate","task":"Our engineering team is tackling generate this sprint"}
+{"id":"alirezarezvani/claude-skills/memory-status","name":"memory-status","family":"memory-status","task":"Can you recommend best practices for memory status?"}
+{"id":"alirezarezvani/claude-skills/self-improving-agent","name":"self-improving-agent","family":"self-improving-agent","task":"Walk me through how to handle self improving agent in our codebase"}
+{"id":"alirezarezvani/claude-skills/boost-asio-pro","name":"boost-asio-pro","family":"boost-asio-pro","task":"We need practical guidance on boost asio pro for a new service"}
+{"id":"alirezarezvani/claude-skills/cloud-finops","name":"cloud-finops","family":"cloud-finops","task":"Our engineering team is tackling cloud finops this sprint"}
+{"id":"alirezarezvani/claude-skills/hivemind","name":"hivemind","family":"hivemind","task":"Can you recommend best practices for hivemind?"}
+{"id":"alirezarezvani/claude-skills/ci-cd-pipeline-builder","name":"ci-cd-pipeline-builder","family":"ci-cd-pipeline-builder","task":"Walk me through how to handle ci cd pipeline builder in our codebase"}
+{"id":"alirezarezvani/claude-skills/month-end-close","name":"month-end-close","family":"month-end-close","task":"We need practical guidance on month end close for a new service"}
+{"id":"alirezarezvani/claude-skills/saas-metrics-coach","name":"saas-metrics-coach","family":"saas-metrics-coach","task":"Our engineering team is tackling saas metrics coach this sprint"}
+{"id":"alirezarezvani/claude-skills/loop-library","name":"loop-library","family":"loop-library","task":"Can you recommend best practices for loop library?"}
+{"id":"alirezarezvani/claude-skills/competitor-alternatives","name":"competitor-alternatives","family":"competitor-alternatives","task":"Walk me through how to handle competitor alternatives in our codebase"}
+{"id":"alirezarezvani/claude-skills/video-conform","name":"video-conform","family":"video-conform","task":"We need practical guidance on video conform for a new service"}
+{"id":"garrytan/gstack/ios-design-review","name":"ios-design-review","family":"ios-design-review","task":"Our engineering team is tackling ios design review this sprint"}
+{"id":"garrytan/gstack/port","name":"port","family":"port","task":"Can you recommend best practices for port?"}
+{"id":"garrytan/gstack/runaway-stopper","name":"runaway-stopper","family":"runaway-stopper","task":"Walk me through how to handle runaway stopper in our codebase"}
+{"id":"addyosmani/agent-skills/ci-cd-and-automation","name":"ci-cd-and-automation","family":"ci-cd-and-automation","task":"We need practical guidance on ci cd and automation for a new service"}
+{"id":"addyosmani/agent-skills/constraint-driven-development","name":"constraint-driven-development","family":"constraint-driven-development","task":"Our engineering team is tackling constraint driven development this sprint"}
+{"id":"addyosmani/agent-skills/interview-me","name":"interview-me","family":"interview-me","task":"Can you recommend best practices for interview me?"}
+{"id":"addyosmani/agent-skills/shipping-and-launch","name":"shipping-and-launch","family":"shipping-and-launch","task":"Walk me through how to handle shipping and launch in our codebase"}
+{"id":"openai/skills/figma-generate-design","name":"figma-generate-design","family":"figma-generate-design","task":"We need practical guidance on figma generate design for a new service"}
+{"id":"openai/skills/hatch-pet","name":"hatch-pet","family":"hatch-pet","task":"Our engineering team is tackling hatch pet this sprint"}
+{"id":"openai/skills/skill-installer","name":"skill-installer","family":"skill-installer","task":"Can you recommend best practices for skill installer?"}
+{"id":"anthropics/claude-plugins-official/access","name":"access","family":"access","task":"Walk me through how to handle access in our codebase"}
+{"id":"anthropics/claude-plugins-official/breakdown-to-next-report","name":"breakdown-to-next-report","family":"breakdown-to-next-report","task":"Our engineering team is tackling breakdown to next report this sprint"}
+{"id":"anthropics/claude-plugins-official/custom-connector","name":"custom-connector","family":"custom-connector","task":"Can you recommend best practices for custom connector?"}
+{"id":"anthropics/claude-plugins-official/example-skill","name":"example-skill","family":"example-skill","task":"Walk me through how to handle example skill in our codebase"}
+{"id":"anthropics/claude-plugins-official/solo","name":"solo","family":"solo","task":"We need practical guidance on solo for a new service"}
+{"id":"wshobson/agents/team-composition-patterns","name":"team-composition-patterns","family":"team-composition-patterns","task":"Our engineering team is tackling team composition patterns this sprint"}
+{"id":"wshobson/agents/saga-orchestration","name":"saga-orchestration","family":"saga-orchestration","task":"Can you recommend best practices for saga orchestration?"}
+{"id":"wshobson/agents/workflow-orchestration-patterns","name":"workflow-orchestration-patterns","family":"workflow-orchestration-patterns","task":"Walk me through how to handle workflow orchestration patterns in our codebase"}
+{"id":"wshobson/agents/deployment-pipeline-design","name":"deployment-pipeline-design","family":"deployment-pipeline-design","task":"We need practical guidance on deployment pipeline design for a new service"}
+{"id":"wshobson/agents/secrets-management","name":"secrets-management","family":"secrets-management","task":"Our engineering team is tackling secrets management this sprint"}
+{"id":"wshobson/agents/multi-cloud-architecture","name":"multi-cloud-architecture","family":"multi-cloud-architecture","task":"Can you recommend best practices for multi cloud architecture?"}
+{"id":"wshobson/agents/terraform-module-library","name":"terraform-module-library","family":"terraform-module-library","task":"Walk me through how to handle terraform module library in our codebase"}
+{"id":"wshobson/agents/postgresql-table-design","name":"postgresql-table-design","family":"postgresql-table-design","task":"We need practical guidance on postgresql table design for a new service"}
+{"id":"wshobson/agents/nx-workspace-patterns","name":"nx-workspace-patterns","family":"nx-workspace-patterns","task":"Our engineering team is tackling nx workspace patterns this sprint"}
+{"id":"wshobson/agents/dotnet-backend-patterns","name":"dotnet-backend-patterns","family":"dotnet-backend-patterns","task":"Can you recommend best practices for dotnet backend patterns?"}
+{"id":"wshobson/agents/employment-contract-templates","name":"employment-contract-templates","family":"employment-contract-templates","task":"Walk me through how to handle employment contract templates in our codebase"}
+{"id":"wshobson/agents/incident-runbook-templates","name":"incident-runbook-templates","family":"incident-runbook-templates","task":"We need practical guidance on incident runbook templates for a new service"}
+{"id":"wshobson/agents/on-call-handoff-patterns","name":"on-call-handoff-patterns","family":"on-call-handoff-patterns","task":"Our engineering team is tackling on call handoff patterns this sprint"}
+{"id":"wshobson/agents/postmortem-writing","name":"postmortem-writing","family":"writing","task":"Can you recommend best practices for postmortem writing?"}
+{"id":"wshobson/agents/javascript-testing-patterns","name":"javascript-testing-patterns","family":"javascript-testing-patterns","task":"Walk me through how to handle javascript testing patterns in our codebase"}
+{"id":"wshobson/agents/langchain-architecture","name":"langchain-architecture","family":"langchain-architecture","task":"We need practical guidance on langchain architecture for a new service"}
+{"id":"wshobson/agents/finetuning-method-selection","name":"finetuning-method-selection","family":"finetuning-method-selection","task":"Our engineering team is tackling finetuning method selection this sprint"}
+{"id":"wshobson/agents/distributed-tracing","name":"distributed-tracing","family":"distributed-tracing","task":"Can you recommend best practices for distributed tracing?"}
+{"id":"wshobson/agents/grafana-dashboards","name":"grafana-dashboards","family":"grafana-dashboards","task":"Walk me through how to handle grafana dashboards in our codebase"}
+{"id":"wshobson/agents/paypal-integration","name":"paypal-integration","family":"paypal-integration","task":"We need practical guidance on paypal integration for a new service"}
+{"id":"wshobson/agents/stripe-integration","name":"stripe-integration","family":"stripe-integration","task":"Our engineering team is tackling stripe integration this sprint"}
+{"id":"wshobson/agents/async-python-patterns","name":"async-python-patterns","family":"async-python-patterns","task":"Can you recommend best practices for async python patterns?"}
+{"id":"wshobson/agents/python-anti-patterns","name":"python-anti-patterns","family":"python-anti-patterns","task":"Walk me through how to handle python anti patterns in our codebase"}
+{"id":"wshobson/agents/python-design-patterns","name":"python-design-patterns","family":"python-design-patterns","task":"We need practical guidance on python design patterns for a new service"}
+{"id":"wshobson/agents/python-error-handling","name":"python-error-handling","family":"python-error-handling","task":"Our engineering team is tackling python error handling this sprint"}
+{"id":"wshobson/agents/python-project-structure","name":"python-project-structure","family":"python-project-structure","task":"Can you recommend best practices for python project structure?"}
+{"id":"wshobson/agents/python-type-safety","name":"python-type-safety","family":"python-type-safety","task":"Walk me through how to handle python type safety in our codebase"}
+{"id":"wshobson/agents/mobile-android-design","name":"mobile-android-design","family":"mobile-android-design","task":"We need practical guidance on mobile android design for a new service"}
+{"id":"wshobson/agents/openapi-spec-generation","name":"openapi-spec-generation","family":"openapi-spec-generation","task":"Our engineering team is tackling openapi spec generation this sprint"}
+{"id":"alirezarezvani/claude-skills/interview","name":"interview","family":"interview","task":"Can you recommend best practices for interview?"}
+{"id":"alirezarezvani/claude-skills/customer-success-manager","name":"customer-success-manager","family":"customer-success-manager","task":"Walk me through how to handle customer success manager in our codebase"}
+{"id":"alirezarezvani/claude-skills/knowledge-ops","name":"knowledge-ops","family":"knowledge-ops","task":"We need practical guidance on knowledge ops for a new service"}
+{"id":"alirezarezvani/claude-skills/chief-customer-officer-advisor","name":"chief-customer-officer-advisor","family":"chief-customer-officer-advisor","task":"Our engineering team is tackling chief customer officer advisor this sprint"}
+{"id":"alirezarezvani/claude-skills/board-prep","name":"board-prep","family":"board-prep","task":"Can you recommend best practices for board prep?"}
+{"id":"alirezarezvani/claude-skills/board-deck-builder","name":"board-deck-builder","family":"board-deck-builder","task":"Walk me through how to handle board deck builder in our codebase"}
+{"id":"alirezarezvani/claude-skills/board-meeting","name":"board-meeting","family":"board-meeting","task":"We need practical guidance on board meeting for a new service"}
+{"id":"alirezarezvani/claude-skills/decision-logger","name":"decision-logger","family":"decision-logger","task":"Our engineering team is tackling decision logger this sprint"}
+{"id":"alirezarezvani/claude-skills/browserstack","name":"browserstack","family":"browserstack","task":"Can you recommend best practices for browserstack?"}
+{"id":"alirezarezvani/claude-skills/email-template-builder","name":"email-template-builder","family":"email-template-builder","task":"Walk me through how to handle email template builder in our codebase"}
+{"id":"alirezarezvani/claude-skills/senior-qa","name":"senior-qa","family":"senior-qa","task":"We need practical guidance on senior qa for a new service"}
+{"id":"alirezarezvani/claude-skills/agent-memory","name":"agent-memory","family":"agent-memory","task":"Our engineering team is tackling agent memory this sprint"}
+{"id":"alirezarezvani/claude-skills/agent-regression-evals","name":"agent-regression-evals","family":"agent-regression-evals","task":"Can you recommend best practices for agent regression evals?"}
+{"id":"alirezarezvani/claude-skills/agent-run-forensics","name":"agent-run-forensics","family":"agent-run-forensics","task":"Walk me through how to handle agent run forensics in our codebase"}
+{"id":"alirezarezvani/claude-skills/agenthub","name":"agenthub","family":"agenthub","task":"We need practical guidance on agenthub for a new service"}
+{"id":"alirezarezvani/claude-skills/collab-proof","name":"collab-proof","family":"collab-proof","task":"Our engineering team is tackling collab proof this sprint"}
+{"id":"alirezarezvani/claude-skills/figure-view","name":"figure-view","family":"figure-view","task":"Can you recommend best practices for figure view?"}
+{"id":"alirezarezvani/claude-skills/grill-with-docs","name":"grill-with-docs","family":"grill-with-docs","task":"Walk me through how to handle grill with docs in our codebase"}
+{"id":"alirezarezvani/claude-skills/kubernetes-operator","name":"kubernetes-operator","family":"kubernetes-operator","task":"We need practical guidance on kubernetes operator for a new service"}
+{"id":"alirezarezvani/claude-skills/changelog-generator","name":"changelog-generator","family":"changelog-generator","task":"Our engineering team is tackling changelog generator this sprint"}
+{"id":"alirezarezvani/claude-skills/md-document","name":"md-document","family":"md-document","task":"Can you recommend best practices for md document?"}
+{"id":"alirezarezvani/claude-skills/ai-decision-authority","name":"ai-decision-authority","family":"ai-decision-authority","task":"Walk me through how to handle ai decision authority in our codebase"}
+{"id":"alirezarezvani/claude-skills/form-cro","name":"form-cro","family":"form-cro","task":"We need practical guidance on form cro for a new service"}
+{"id":"alirezarezvani/claude-skills/schema-markup","name":"schema-markup","family":"schema-markup","task":"Our engineering team is tackling schema markup this sprint"}
+{"id":"alirezarezvani/claude-skills/design-qa","name":"design-qa","family":"design-qa","task":"Can you recommend best practices for design qa?"}
+{"id":"alirezarezvani/claude-skills/landing-page-generator","name":"landing-page-generator","family":"landing-page-generator","task":"Walk me through how to handle landing page generator in our codebase"}
+{"id":"google/elephant-goldfish-model/egm-draft","name":"egm-draft","family":"egm-draft","task":"We need practical guidance on egm draft for a new service"}
+{"id":"google/elephant-goldfish-model/egm-review","name":"egm-review","family":"egm-review","task":"Our engineering team is tackling egm review this sprint"}
+{"id":"garrytan/gstack/gstack-openclaw-ceo-review","name":"gstack-openclaw-ceo-review","family":"gstack-openclaw-ceo-review","task":"Can you recommend best practices for gstack openclaw ceo review?"}
+{"id":"garrytan/gstack/gstack-plan","name":"gstack-plan","family":"gstack-plan","task":"Walk me through how to handle gstack plan in our codebase"}
+{"id":"garrytan/gstack/write-skill","name":"write-skill","family":"write-skill","task":"We need practical guidance on write skill for a new service"}
+{"id":"wshobson/agents/nodejs-backend-patterns","name":"nodejs-backend-patterns","family":"nodejs-backend-patterns","task":"Our engineering team is tackling nodejs backend patterns this sprint"}
+{"id":"addyosmani/agent-skills/api-and-interface-design","name":"api-and-interface-design","family":"api-and-interface-design","task":"Can you recommend best practices for api and interface design?"}
+{"id":"addyosmani/agent-skills/debugging-and-error-recovery","name":"debugging-and-error-recovery","family":"systematic-debug","task":"Walk me through how to handle debugging and error recovery in our codebase"}
+{"id":"addyosmani/agent-skills/incremental-implementation","name":"incremental-implementation","family":"incremental-implementation","task":"We need practical guidance on incremental implementation for a new service"}
+{"id":"addyosmani/agent-skills/planning-and-task-breakdown","name":"planning-and-task-breakdown","family":"brainstorm","task":"Our engineering team is tackling planning and task breakdown this sprint"}
+{"id":"alirezarezvani/claude-skills/migrate","name":"migrate","family":"migrate","task":"Can you recommend best practices for migrate?"}
+{"id":"garrytan/gstack/context-restore","name":"context-restore","family":"context-restore","task":"Walk me through how to handle context restore in our codebase"}
+{"id":"huggingface/skills/hf-cloud-python-env-setup","name":"hf-cloud-python-env-setup","family":"hf-cloud-python-env-setup","task":"We need practical guidance on hf cloud python env setup for a new service"}
+{"id":"huggingface/skills/hf-cloud-sagemaker-iam-preflight","name":"hf-cloud-sagemaker-iam-preflight","family":"hf-cloud-sagemaker-iam-preflight","task":"Our engineering team is tackling hf cloud sagemaker iam preflight this sprint"}
+{"id":"openai/skills/gh-fix-ci","name":"gh-fix-ci","family":"gh-fix-ci","task":"Can you recommend best practices for gh fix ci?"}
+{"id":"openai/skills/yeet","name":"yeet","family":"yeet","task":"Walk me through how to handle yeet in our codebase"}
+{"id":"openai/skills/plugin-creator","name":"plugin-creator","family":"plugin-creator","task":"We need practical guidance on plugin creator for a new service"}
+{"id":"anthropics/claude-plugins-official/cardputer-buddy","name":"cardputer-buddy","family":"cardputer-buddy","task":"Our engineering team is tackling cardputer buddy this sprint"}
+{"id":"garrytan/gstack/landing-report","name":"landing-report","family":"landing-report","task":"Can you recommend best practices for landing report?"}
+{"id":"wshobson/agents/multi-reviewer-patterns","name":"multi-reviewer-patterns","family":"multi-reviewer-patterns","task":"Walk me through how to handle multi reviewer patterns in our codebase"}
+{"id":"wshobson/agents/nft-standards","name":"nft-standards","family":"nft-standards","task":"We need practical guidance on nft standards for a new service"}
+{"id":"wshobson/agents/hybrid-cloud-networking","name":"hybrid-cloud-networking","family":"hybrid-cloud-networking","task":"Our engineering team is tackling hybrid cloud networking this sprint"}
+{"id":"wshobson/agents/linkerd-patterns","name":"linkerd-patterns","family":"linkerd-patterns","task":"Can you recommend best practices for linkerd patterns?"}
+{"id":"wshobson/agents/airflow-dag-patterns","name":"airflow-dag-patterns","family":"airflow-dag-patterns","task":"Walk me through how to handle airflow dag patterns in our codebase"}
+{"id":"wshobson/agents/code-review-excellence","name":"code-review-excellence","family":"code-review","task":"We need practical guidance on code review excellence for a new service"}
+{"id":"wshobson/agents/git-advanced-workflows","name":"git-advanced-workflows","family":"git-advanced-workflows","task":"Our engineering team is tackling git advanced workflows this sprint"}
+{"id":"wshobson/agents/turborepo-caching","name":"turborepo-caching","family":"turborepo-caching","task":"Can you recommend best practices for turborepo caching?"}
+{"id":"wshobson/agents/dependency-upgrade","name":"dependency-upgrade","family":"dependency-upgrade","task":"Walk me through how to handle dependency upgrade in our codebase"}
+{"id":"wshobson/agents/nextjs-app-router-patterns","name":"nextjs-app-router-patterns","family":"nextjs-app-router-patterns","task":"We need practical guidance on nextjs app router patterns for a new service"}
+{"id":"wshobson/agents/react-native-architecture","name":"react-native-architecture","family":"react-native-architecture","task":"Our engineering team is tackling react native architecture this sprint"}
+{"id":"wshobson/agents/react-state-management","name":"react-state-management","family":"react-state-management","task":"Can you recommend best practices for react state management?"}
+{"id":"wshobson/agents/godot-gdscript-patterns","name":"godot-gdscript-patterns","family":"godot-gdscript-patterns","task":"Walk me through how to handle godot gdscript patterns in our codebase"}
+{"id":"wshobson/agents/unity-ecs-patterns","name":"unity-ecs-patterns","family":"unity-ecs-patterns","task":"We need practical guidance on unity ecs patterns for a new service"}
+{"id":"wshobson/agents/modern-javascript-patterns","name":"modern-javascript-patterns","family":"modern-javascript-patterns","task":"Our engineering team is tackling modern javascript patterns this sprint"}
+{"id":"wshobson/agents/embedding-strategies","name":"embedding-strategies","family":"embedding-strategies","task":"Can you recommend best practices for embedding strategies?"}
+{"id":"wshobson/agents/rag-implementation","name":"rag-implementation","family":"rag-implementation","task":"Walk me through how to handle rag implementation in our codebase"}
+{"id":"wshobson/agents/dataset-curation","name":"dataset-curation","family":"dataset-curation","task":"We need practical guidance on dataset curation for a new service"}
+{"id":"wshobson/agents/ml-pipeline-workflow","name":"ml-pipeline-workflow","family":"ml-pipeline-workflow","task":"Our engineering team is tackling ml pipeline workflow this sprint"}
+{"id":"wshobson/agents/python-configuration","name":"python-configuration","family":"python-configuration","task":"Can you recommend best practices for python configuration?"}
+{"id":"wshobson/agents/python-observability","name":"python-observability","family":"python-observability","task":"Walk me through how to handle python observability in our codebase"}
+{"id":"wshobson/agents/python-performance-optimization","name":"python-performance-optimization","family":"python-performance-optimization","task":"We need practical guidance on python performance optimization for a new service"}
+{"id":"wshobson/agents/sast-configuration","name":"sast-configuration","family":"sast-configuration","task":"Our engineering team is tackling sast configuration this sprint"}
+{"id":"wshobson/agents/threat-mitigation-mapping","name":"threat-mitigation-mapping","family":"threat-mitigation-mapping","task":"Can you recommend best practices for threat mitigation mapping?"}
+{"id":"wshobson/agents/startup-financial-modeling","name":"startup-financial-modeling","family":"startup-financial-modeling","task":"Walk me through how to handle startup financial modeling in our codebase"}
+{"id":"wshobson/agents/rust-async-patterns","name":"rust-async-patterns","family":"rust-async-patterns","task":"We need practical guidance on rust async patterns for a new service"}
+{"id":"wshobson/agents/interaction-design","name":"interaction-design","family":"interaction-design","task":"Our engineering team is tackling interaction design this sprint"}
+{"id":"alirezarezvani/claude-skills/revenue-operations","name":"revenue-operations","family":"revenue-operations","task":"Can you recommend best practices for revenue operations?"}
+{"id":"alirezarezvani/claude-skills/executive-mentor","name":"executive-mentor","family":"executive-mentor","task":"Walk me through how to handle executive mentor in our codebase"}
+{"id":"alirezarezvani/claude-skills/chief-of-staff","name":"chief-of-staff","family":"chief-of-staff","task":"We need practical guidance on chief of staff for a new service"}
+{"id":"alirezarezvani/claude-skills/cs-onboard","name":"cs-onboard","family":"cs-onboard","task":"Our engineering team is tackling cs onboard this sprint"}
+{"id":"alirezarezvani/claude-skills/org-health-diagnostic","name":"org-health-diagnostic","family":"org-health-diagnostic","task":"Can you recommend best practices for org health diagnostic?"}
+{"id":"alirezarezvani/claude-skills/office-hours","name":"office-hours","family":"office-hours","task":"Walk me through how to handle office hours in our codebase"}
+{"id":"alirezarezvani/claude-skills/a11y-audit","name":"a11y-audit","family":"a11y-audit","task":"We need practical guidance on a11y audit for a new service"}
+{"id":"alirezarezvani/claude-skills/pw-init","name":"pw-init","family":"pw-init","task":"Our engineering team is tackling pw init this sprint"}
+{"id":"alirezarezvani/claude-skills/stripe-integration-expert","name":"stripe-integration-expert","family":"stripe-integration-expert","task":"Can you recommend best practices for stripe integration expert?"}
+{"id":"alirezarezvani/claude-skills/tdd-guide","name":"tdd-guide","family":"test-driven","task":"Walk me through how to handle tdd guide in our codebase"}
+{"id":"alirezarezvani/claude-skills/snowflake-development","name":"snowflake-development","family":"snowflake-development","task":"We need practical guidance on snowflake development for a new service"}
+{"id":"alirezarezvani/claude-skills/caveman","name":"caveman","family":"caveman","task":"Our engineering team is tackling caveman this sprint"}
+{"id":"alirezarezvani/claude-skills/code-tour","name":"code-tour","family":"code-tour","task":"Can you recommend best practices for code tour?"}
+{"id":"alirezarezvani/claude-skills/readme-polish","name":"readme-polish","family":"readme-polish","task":"Walk me through how to handle readme polish in our codebase"}
+{"id":"alirezarezvani/claude-skills/codebase-onboarding","name":"codebase-onboarding","family":"codebase-onboarding","task":"We need practical guidance on codebase onboarding for a new service"}
+{"id":"alirezarezvani/claude-skills/database-schema-designer","name":"database-schema-designer","family":"database-schema-designer","task":"Our engineering team is tackling database schema designer this sprint"}
+{"id":"alirezarezvani/claude-skills/git-worktree-manager","name":"git-worktree-manager","family":"git-worktree-manager","task":"Can you recommend best practices for git worktree manager?"}
+{"id":"alirezarezvani/claude-skills/interview-system-designer","name":"interview-system-designer","family":"interview-system-designer","task":"Walk me through how to handle interview system designer in our codebase"}
+{"id":"alirezarezvani/claude-skills/monorepo-navigator","name":"monorepo-navigator","family":"monorepo-navigator","task":"We need practical guidance on monorepo navigator for a new service"}
+{"id":"alirezarezvani/claude-skills/performance-profiler","name":"performance-profiler","family":"performance-profiler","task":"Our engineering team is tackling performance profiler this sprint"}
+{"id":"alirezarezvani/claude-skills/rag-architect","name":"rag-architect","family":"rag-architect","task":"Can you recommend best practices for rag architect?"}
+{"id":"alirezarezvani/claude-skills/spec-driven-workflow","name":"spec-driven-workflow","family":"spec-driven-workflow","task":"Walk me through how to handle spec driven workflow in our codebase"}
+{"id":"alirezarezvani/claude-skills/universal-scraping-architect","name":"universal-scraping-architect","family":"universal-scraping-architect","task":"We need practical guidance on universal scraping architect for a new service"}
+{"id":"alirezarezvani/claude-skills/launch-strategy","name":"launch-strategy","family":"launch-strategy","task":"Our engineering team is tackling launch strategy this sprint"}
+{"id":"alirezarezvani/claude-skills/prompt-engineer-toolkit","name":"prompt-engineer-toolkit","family":"prompt-engineer-toolkit","task":"Can you recommend best practices for prompt engineer toolkit?"}
+{"id":"alirezarezvani/claude-skills/source-audit","name":"source-audit","family":"source-audit","task":"Walk me through how to handle source audit in our codebase"}
+{"id":"alirezarezvani/claude-skills/weekly-review","name":"weekly-review","family":"weekly-review","task":"We need practical guidance on weekly review for a new service"}
+{"id":"alirezarezvani/claude-skills/video-animatic","name":"video-animatic","family":"video-animatic","task":"Our engineering team is tackling video animatic this sprint"}
+{"id":"google/elephant-goldfish-model/egm-drift-report","name":"egm-drift-report","family":"egm-drift-report","task":"Can you recommend best practices for egm drift report?"}
+{"id":"google/elephant-goldfish-model/egm-lite","name":"egm-lite","family":"egm-lite","task":"Walk me through how to handle egm lite in our codebase"}
+{"id":"google/elephant-goldfish-model/egm-resolve","name":"egm-resolve","family":"egm-resolve","task":"We need practical guidance on egm resolve for a new service"}
+{"id":"garrytan/gstack/deslop-shared-libs","name":"deslop-shared-libs","family":"deslop-shared-libs","task":"Our engineering team is tackling deslop shared libs this sprint"}
+{"id":"garrytan/gstack/guard","name":"guard","family":"guard","task":"Can you recommend best practices for guard?"}
+{"id":"garrytan/gstack/make-pdf","name":"make-pdf","family":"make-pdf","task":"Walk me through how to handle make pdf in our codebase"}
+{"id":"garrytan/gstack/gstack-review","name":"gstack-review","family":"gstack-review","task":"We need practical guidance on gstack review for a new service"}
+{"id":"garrytan/gstack/test-audit","name":"test-audit","family":"test-audit","task":"Our engineering team is tackling test audit this sprint"}
+{"id":"alirezarezvani/claude-skills/execute","name":"execute","family":"execute","task":"Can you recommend best practices for execute?"}
+{"id":"addyosmani/agent-skills/idea-refine","name":"idea-refine","family":"idea-refine","task":"Walk me through how to handle idea refine in our codebase"}
+{"id":"addyosmani/agent-skills/test-driven-development","name":"test-driven-development","family":"test-driven","task":"We need practical guidance on test driven development for a new service"}
+{"id":"wshobson/agents/context-driven-development","name":"context-driven-development","family":"context-driven-development","task":"Our engineering team is tackling context driven development this sprint"}
+{"id":"huggingface/skills/hf-space-static","name":"hf-space-static","family":"hf-space-static","task":"Can you recommend best practices for hf space static?"}
+{"id":"huggingface/skills/hf-cloud-aws-context-discovery","name":"hf-cloud-aws-context-discovery","family":"hf-cloud-aws-context-discovery","task":"Walk me through how to handle hf cloud aws context discovery in our codebase"}
+{"id":"openai/skills/netlify-deploy","name":"netlify-deploy","family":"netlify-deploy","task":"We need practical guidance on netlify deploy for a new service"}
+{"id":"openai/skills/security-ownership-map","name":"security-ownership-map","family":"security-ownership-map","task":"Our engineering team is tackling security ownership map this sprint"}
+{"id":"anthropics/claude-plugins-official/threat-model","name":"threat-model","family":"threat-model","task":"Can you recommend best practices for threat model?"}
+{"id":"wshobson/agents/parallel-debugging","name":"parallel-debugging","family":"systematic-debug","task":"Walk me through how to handle parallel debugging in our codebase"}
+{"id":"wshobson/agents/api-design-principles","name":"api-design-principles","family":"api-design-principles","task":"We need practical guidance on api design principles for a new service"}
+{"id":"wshobson/agents/architecture-patterns","name":"architecture-patterns","family":"architecture-patterns","task":"Our engineering team is tackling architecture patterns this sprint"}
+{"id":"wshobson/agents/cqrs-implementation","name":"cqrs-implementation","family":"cqrs-implementation","task":"Can you recommend best practices for cqrs implementation?"}
+{"id":"wshobson/agents/projection-patterns","name":"projection-patterns","family":"projection-patterns","task":"Walk me through how to handle projection patterns in our codebase"}
+{"id":"wshobson/agents/mtls-configuration","name":"mtls-configuration","family":"mtls-configuration","task":"We need practical guidance on mtls configuration for a new service"}
+{"id":"wshobson/agents/data-quality-frameworks","name":"data-quality-frameworks","family":"data-quality-frameworks","task":"Our engineering team is tackling data quality frameworks this sprint"}
+{"id":"wshobson/agents/e2e-testing-patterns","name":"e2e-testing-patterns","family":"e2e-testing-patterns","task":"Can you recommend best practices for e2e testing patterns?"}
+{"id":"wshobson/agents/monorepo-management","name":"monorepo-management","family":"monorepo-management","task":"Walk me through how to handle monorepo management in our codebase"}
+{"id":"wshobson/agents/hads","name":"hads","family":"hads","task":"We need practical guidance on hads for a new service"}
+{"id":"wshobson/agents/llm-evaluation","name":"llm-evaluation","family":"llm-evaluation","task":"Our engineering team is tackling llm evaluation this sprint"}
+{"id":"wshobson/agents/vector-index-tuning","name":"vector-index-tuning","family":"vector-index-tuning","task":"Can you recommend best practices for vector index tuning?"}
+{"id":"wshobson/agents/slo-implementation","name":"slo-implementation","family":"slo-implementation","task":"Walk me through how to handle slo implementation in our codebase"}
+{"id":"wshobson/agents/pci-compliance","name":"pci-compliance","family":"pci-compliance","task":"We need practical guidance on pci compliance for a new service"}
+{"id":"wshobson/agents/python-testing-patterns","name":"python-testing-patterns","family":"python-testing-patterns","task":"Our engineering team is tackling python testing patterns this sprint"}
+{"id":"wshobson/agents/ai-debt-detector","name":"ai-debt-detector","family":"ai-debt-detector","task":"Can you recommend best practices for ai debt detector?"}
+{"id":"wshobson/agents/competitive-landscape","name":"competitive-landscape","family":"competitive-landscape","task":"Walk me through how to handle competitive landscape in our codebase"}
+{"id":"wshobson/agents/market-sizing-analysis","name":"market-sizing-analysis","family":"market-sizing-analysis","task":"We need practical guidance on market sizing analysis for a new service"}
+{"id":"wshobson/agents/startup-metrics-framework","name":"startup-metrics-framework","family":"startup-metrics-framework","task":"Our engineering team is tackling startup metrics framework this sprint"}
+{"id":"wshobson/agents/team-composition-analysis","name":"team-composition-analysis","family":"team-composition-analysis","task":"Can you recommend best practices for team composition analysis?"}
+{"id":"wshobson/agents/go-concurrency-patterns","name":"go-concurrency-patterns","family":"go-concurrency-patterns","task":"Walk me through how to handle go concurrency patterns in our codebase"}
+{"id":"wshobson/agents/memory-safety-patterns","name":"memory-safety-patterns","family":"memory-safety-patterns","task":"We need practical guidance on memory safety patterns for a new service"}
+{"id":"wshobson/agents/design-system-patterns","name":"design-system-patterns","family":"design-system-patterns","task":"Our engineering team is tackling design system patterns this sprint"}
+{"id":"wshobson/agents/react-native-design","name":"react-native-design","family":"react-native-design","task":"Can you recommend best practices for react native design?"}
+{"id":"wshobson/agents/visual-design-foundations","name":"visual-design-foundations","family":"visual-design-foundations","task":"Walk me through how to handle visual design foundations in our codebase"}
+{"id":"alirezarezvani/claude-skills/contract-and-proposal-writer","name":"contract-and-proposal-writer","family":"contract-and-proposal-writer","task":"We need practical guidance on contract and proposal writer for a new service"}
+{"id":"alirezarezvani/claude-skills/general-counsel-advisor","name":"general-counsel-advisor","family":"general-counsel-advisor","task":"Our engineering team is tackling general counsel advisor this sprint"}
+{"id":"alirezarezvani/claude-skills/company-os","name":"company-os","family":"company-os","task":"Can you recommend best practices for company os?"}
+{"id":"alirezarezvani/claude-skills/internal-narrative","name":"internal-narrative","family":"internal-narrative","task":"Walk me through how to handle internal narrative in our codebase"}
+{"id":"alirezarezvani/claude-skills/post-mortem","name":"post-mortem","family":"post-mortem","task":"We need practical guidance on post mortem for a new service"}
+{"id":"alirezarezvani/claude-skills/testrail","name":"testrail","family":"testrail","task":"Our engineering team is tackling testrail this sprint"}
+{"id":"alirezarezvani/claude-skills/extract","name":"extract","family":"extract","task":"Can you recommend best practices for extract?"}
+{"id":"alirezarezvani/claude-skills/memory-review","name":"memory-review","family":"memory-review","task":"Walk me through how to handle memory review in our codebase"}
+{"id":"alirezarezvani/claude-skills/gcp-cloud-architect","name":"gcp-cloud-architect","family":"gcp-cloud-architect","task":"We need practical guidance on gcp cloud architect for a new service"}
+{"id":"alirezarezvani/claude-skills/handoff","name":"handoff","family":"handoff","task":"Our engineering team is tackling handoff this sprint"}
+{"id":"alirezarezvani/claude-skills/human-gate","name":"human-gate","family":"human-gate","task":"Can you recommend best practices for human gate?"}
+{"id":"alirezarezvani/claude-skills/karpathy-coder","name":"karpathy-coder","family":"karpathy-coder","task":"Walk me through how to handle karpathy coder in our codebase"}
+{"id":"alirezarezvani/claude-skills/llm-cost-optimizer","name":"llm-cost-optimizer","family":"llm-cost-optimizer","task":"We need practical guidance on llm cost optimizer for a new service"}
+{"id":"alirezarezvani/claude-skills/llm-wiki","name":"llm-wiki","family":"llm-wiki","task":"Our engineering team is tackling llm wiki this sprint"}
+{"id":"alirezarezvani/claude-skills/agent-workflow-designer","name":"agent-workflow-designer","family":"agent-workflow-designer","task":"Can you recommend best practices for agent workflow designer?"}
+{"id":"alirezarezvani/claude-skills/pr-review-expert","name":"pr-review-expert","family":"pr-review-expert","task":"Walk me through how to handle pr review expert in our codebase"}
+{"id":"alirezarezvani/claude-skills/self-eval","name":"self-eval","family":"self-eval","task":"We need practical guidance on self eval for a new service"}
+{"id":"alirezarezvani/claude-skills/strict-api","name":"strict-api","family":"strict-api","task":"Our engineering team is tackling strict api this sprint"}
+{"id":"alirezarezvani/claude-skills/write-a-skill","name":"write-a-skill","family":"write-a-skill","task":"Can you recommend best practices for write a skill?"}
+{"id":"alirezarezvani/claude-skills/brand-guidelines","name":"brand-guidelines","family":"brand-guidelines","task":"Walk me through how to handle brand guidelines in our codebase"}
+{"id":"alirezarezvani/claude-skills/campaign-analytics","name":"campaign-analytics","family":"campaign-analytics","task":"We need practical guidance on campaign analytics for a new service"}
+{"id":"alirezarezvani/claude-skills/email-sequence","name":"email-sequence","family":"email-sequence","task":"Our engineering team is tackling email sequence this sprint"}
+{"id":"alirezarezvani/claude-skills/free-tool-strategy","name":"free-tool-strategy","family":"free-tool-strategy","task":"Can you recommend best practices for free tool strategy?"}
+{"id":"alirezarezvani/claude-skills/spec-to-repo","name":"spec-to-repo","family":"spec-to-repo","task":"Walk me through how to handle spec to repo in our codebase"}
+{"id":"alirezarezvani/claude-skills/swedish-mentor","name":"swedish-mentor","family":"swedish-mentor","task":"We need practical guidance on swedish mentor for a new service"}
+{"id":"alirezarezvani/claude-skills/pm-skills","name":"pm-skills","family":"pm-skills","task":"Our engineering team is tackling pm skills this sprint"}
+{"id":"alirezarezvani/claude-skills/access-lifecycle","name":"access-lifecycle","family":"access-lifecycle","task":"Can you recommend best practices for access lifecycle?"}
+{"id":"alirezarezvani/claude-skills/notebooklm","name":"notebooklm","family":"notebooklm","task":"Walk me through how to handle notebooklm in our codebase"}
+{"id":"alirezarezvani/claude-skills/video-beat-board","name":"video-beat-board","family":"video-beat-board","task":"We need practical guidance on video beat board for a new service"}
+{"id":"garrytan/gstack/benchmark-models","name":"benchmark-models","family":"benchmark-models","task":"Our engineering team is tackling benchmark models this sprint"}
+{"id":"garrytan/gstack/diagram","name":"diagram","family":"diagram","task":"Can you recommend best practices for diagram?"}
+{"id":"garrytan/gstack/gstack-openclaw-office-hours","name":"gstack-openclaw-office-hours","family":"gstack-openclaw-office-hours","task":"Walk me through how to handle gstack openclaw office hours in our codebase"}
+{"id":"huggingface/skills/hf-mem","name":"hf-mem","family":"hf-mem","task":"We need practical guidance on hf mem for a new service"}
+{"id":"alirezarezvani/claude-skills/decide","name":"decide","family":"decide","task":"Our engineering team is tackling decide this sprint"}
+{"id":"addyosmani/agent-skills/documentation-and-adrs","name":"documentation-and-adrs","family":"documentation-and-adrs","task":"Can you recommend best practices for documentation and adrs?"}
+{"id":"addyosmani/agent-skills/using-agent-skills","name":"using-agent-skills","family":"using-agent-skills","task":"Walk me through how to handle using agent skills in our codebase"}
+{"id":"huggingface/skills/hf-cloud-serving-image-selection","name":"hf-cloud-serving-image-selection","family":"hf-cloud-serving-image-selection","task":"We need practical guidance on hf cloud serving image selection for a new service"}
+{"id":"alirezarezvani/claude-skills/fda-qsr-audit-prep","name":"fda-qsr-audit-prep","family":"fda-qsr-audit-prep","task":"Our engineering team is tackling fda qsr audit prep this sprint"}
+{"id":"wshobson/agents/pptx-quality-gates","name":"pptx-quality-gates","family":"pptx-quality-gates","task":"Can you recommend best practices for pptx quality gates?"}
+{"id":"openai/skills/notion-spec-to-implementation","name":"notion-spec-to-implementation","family":"notion-spec-to-implementation","task":"Walk me through how to handle notion spec to implementation in our codebase"}
+{"id":"openai/skills/winui-app","name":"winui-app","family":"winui-app","task":"We need practical guidance on winui app for a new service"}
+{"id":"anthropics/claude-plugins-official/hackathon","name":"hackathon","family":"hackathon","task":"Our engineering team is tackling hackathon this sprint"}
+{"id":"anthropics/claude-plugins-official/patterns","name":"patterns","family":"patterns","task":"Can you recommend best practices for patterns?"}
+{"id":"wshobson/agents/avoid-ai-writing","name":"avoid-ai-writing","family":"writing","task":"Walk me through how to handle avoid ai writing in our codebase"}
+{"id":"wshobson/agents/microservices-patterns","name":"microservices-patterns","family":"microservices-patterns","task":"We need practical guidance on microservices patterns for a new service"}
+{"id":"wshobson/agents/defi-protocol-templates","name":"defi-protocol-templates","family":"defi-protocol-templates","task":"Our engineering team is tackling defi protocol templates this sprint"}
+{"id":"wshobson/agents/solidity-security","name":"solidity-security","family":"solidity-security","task":"Can you recommend best practices for solidity security?"}
+{"id":"wshobson/agents/kpi-dashboard-design","name":"kpi-dashboard-design","family":"kpi-dashboard-design","task":"Walk me through how to handle kpi dashboard design in our codebase"}
+{"id":"wshobson/agents/service-mesh-observability","name":"service-mesh-observability","family":"service-mesh-observability","task":"We need practical guidance on service mesh observability for a new service"}
+{"id":"wshobson/agents/spark-optimization","name":"spark-optimization","family":"spark-optimization","task":"Our engineering team is tackling spark optimization this sprint"}
+{"id":"wshobson/agents/database-migration","name":"database-migration","family":"database-migration","task":"Can you recommend best practices for database migration?"}
+{"id":"wshobson/agents/typescript-advanced-types","name":"typescript-advanced-types","family":"typescript-advanced-types","task":"Walk me through how to handle typescript advanced types in our codebase"}
+{"id":"wshobson/agents/similarity-search-patterns","name":"similarity-search-patterns","family":"similarity-search-patterns","task":"We need practical guidance on similarity search patterns for a new service"}
+{"id":"wshobson/agents/protocol-reverse-engineering","name":"protocol-reverse-engineering","family":"protocol-reverse-engineering","task":"Our engineering team is tackling protocol reverse engineering this sprint"}
+{"id":"wshobson/agents/visual-edit-precision","name":"visual-edit-precision","family":"visual-edit-precision","task":"Can you recommend best practices for visual edit precision?"}
+{"id":"wshobson/agents/web-component-design","name":"web-component-design","family":"web-component-design","task":"Walk me through how to handle web component design in our codebase"}
+{"id":"wshobson/agents/risk-metrics-calculation","name":"risk-metrics-calculation","family":"risk-metrics-calculation","task":"We need practical guidance on risk metrics calculation for a new service"}
+{"id":"wshobson/agents/bash-defensive-patterns","name":"bash-defensive-patterns","family":"bash-defensive-patterns","task":"Our engineering team is tackling bash defensive patterns this sprint"}
+{"id":"alirezarezvani/claude-skills/hard-call","name":"hard-call","family":"hard-call","task":"Can you recommend best practices for hard call?"}
+{"id":"alirezarezvani/claude-skills/competitive-intel","name":"competitive-intel","family":"competitive-intel","task":"Walk me through how to handle competitive intel in our codebase"}
+{"id":"alirezarezvani/claude-skills/culture-architect","name":"culture-architect","family":"culture-architect","task":"We need practical guidance on culture architect for a new service"}
+{"id":"alirezarezvani/claude-skills/vpe-advisor","name":"vpe-advisor","family":"vpe-advisor","task":"Our engineering team is tackling vpe advisor this sprint"}
+{"id":"alirezarezvani/claude-skills/boardroom","name":"boardroom","family":"boardroom","task":"Can you recommend best practices for boardroom?"}
+{"id":"alirezarezvani/claude-skills/founder-mode","name":"founder-mode","family":"founder-mode","task":"Walk me through how to handle founder mode in our codebase"}
+{"id":"alirezarezvani/claude-skills/gc-review","name":"gc-review","family":"gc-review","task":"We need practical guidance on gc review for a new service"}
+{"id":"alirezarezvani/claude-skills/vpe-review","name":"vpe-review","family":"vpe-review","task":"Our engineering team is tackling vpe review this sprint"}
+{"id":"alirezarezvani/claude-skills/coverage","name":"coverage","family":"coverage","task":"Can you recommend best practices for coverage?"}
+{"id":"alirezarezvani/claude-skills/aws-solution-architect","name":"aws-solution-architect","family":"aws-solution-architect","task":"Walk me through how to handle aws solution architect in our codebase"}
+{"id":"alirezarezvani/claude-skills/epic-design","name":"epic-design","family":"epic-design","task":"We need practical guidance on epic design for a new service"}
+{"id":"alirezarezvani/claude-skills/named-persona-adversarial-review","name":"named-persona-adversarial-review","family":"named-persona-adversarial-review","task":"Our engineering team is tackling named persona adversarial review this sprint"}
+{"id":"alirezarezvani/claude-skills/senior-devops","name":"senior-devops","family":"senior-devops","task":"Can you recommend best practices for senior devops?"}
+{"id":"alirezarezvani/claude-skills/claude-coach","name":"claude-coach","family":"claude-coach","task":"Walk me through how to handle claude coach in our codebase"}
+{"id":"alirezarezvani/claude-skills/demo-video","name":"demo-video","family":"demo-video","task":"We need practical guidance on demo video for a new service"}
+{"id":"alirezarezvani/claude-skills/helm-chart-builder","name":"helm-chart-builder","family":"helm-chart-builder","task":"Our engineering team is tackling helm chart builder this sprint"}
+{"id":"alirezarezvani/claude-skills/minimalist","name":"minimalist","family":"minimalist","task":"Can you recommend best practices for minimalist?"}
+{"id":"alirezarezvani/claude-skills/prompt-governance","name":"prompt-governance","family":"prompt-governance","task":"Walk me through how to handle prompt governance in our codebase"}
+{"id":"alirezarezvani/claude-skills/engineering-advanced-skills","name":"engineering-advanced-skills","family":"engineering-advanced-skills","task":"We need practical guidance on engineering advanced skills for a new service"}
+{"id":"alirezarezvani/claude-skills/slo-architect","name":"slo-architect","family":"slo-architect","task":"Our engineering team is tackling slo architect this sprint"}
+{"id":"alirezarezvani/claude-skills/ab-test-setup","name":"ab-test-setup","family":"ab-test-setup","task":"Can you recommend best practices for ab test setup?"}
+{"id":"alirezarezvani/claude-skills/aeo","name":"aeo","family":"aeo","task":"Walk me through how to handle aeo in our codebase"}
+{"id":"alirezarezvani/claude-skills/analytics-tracking","name":"analytics-tracking","family":"analytics-tracking","task":"We need practical guidance on analytics tracking for a new service"}
+{"id":"alirezarezvani/claude-skills/churn-prevention","name":"churn-prevention","family":"churn-prevention","task":"Our engineering team is tackling churn prevention this sprint"}
+{"id":"alirezarezvani/claude-skills/page-cro","name":"page-cro","family":"page-cro","task":"Can you recommend best practices for page cro?"}
+{"id":"alirezarezvani/claude-skills/code-to-prd","name":"code-to-prd","family":"code-to-prd","task":"Walk me through how to handle code to prd in our codebase"}
+{"id":"alirezarezvani/claude-skills/agent-decision-receipts","name":"agent-decision-receipts","family":"agent-decision-receipts","task":"We need practical guidance on agent decision receipts for a new service"}
+{"id":"alirezarezvani/claude-skills/meta-research","name":"meta-research","family":"meta-research","task":"Our engineering team is tackling meta research this sprint"}
+{"id":"wshobson/agents/responsive-design","name":"responsive-design","family":"responsive-design","task":"Can you recommend best practices for responsive design?"}
+{"id":"google/elephant-goldfish-model/egm-in-chat","name":"egm-in-chat","family":"egm-in-chat","task":"Walk me through how to handle egm in chat in our codebase"}
+{"id":"google/elephant-goldfish-model/egm-brainstorm","name":"egm-brainstorm","family":"brainstorm","task":"We need practical guidance on egm brainstorm for a new service"}
+{"id":"garrytan/gstack/design-review","name":"design-review","family":"design-review","task":"Our engineering team is tackling design review this sprint"}
+{"id":"garrytan/gstack/digital-twin","name":"digital-twin","family":"digital-twin","task":"Can you recommend best practices for digital twin?"}
+{"id":"garrytan/gstack/qa-only","name":"qa-only","family":"qa-only","task":"Walk me through how to handle qa only in our codebase"}
+{"id":"addyosmani/agent-skills/context-engineering","name":"context-engineering","family":"context-engineering","task":"We need practical guidance on context engineering for a new service"}
+{"id":"addyosmani/agent-skills/performance-optimization","name":"performance-optimization","family":"performance-optimization","task":"Our engineering team is tackling performance optimization this sprint"}
+{"id":"alirezarezvani/claude-skills/ciso-review","name":"ciso-review","family":"ciso-review","task":"Can you recommend best practices for ciso review?"}
+{"id":"huggingface/skills/hf-share-trace-0effb49f7ffa","name":"hf-share-trace","family":"hf-share-trace","task":"Walk me through how to handle hf share trace in our codebase"}
+{"id":"alirezarezvani/claude-skills/compliance-readiness","name":"compliance-readiness","family":"compliance-readiness","task":"We need practical guidance on compliance readiness for a new service"}
+{"id":"wshobson/agents/event-store-design","name":"event-store-design","family":"event-store-design","task":"Our engineering team is tackling event store design this sprint"}
+{"id":"wshobson/agents/cost-optimization","name":"cost-optimization","family":"cost-optimization","task":"Can you recommend best practices for cost optimization?"}
+{"id":"wshobson/agents/dbt-transformation-patterns","name":"dbt-transformation-patterns","family":"dbt-transformation-patterns","task":"Walk me through how to handle dbt transformation patterns in our codebase"}
+{"id":"wshobson/agents/debugging-strategies","name":"debugging-strategies","family":"systematic-debug","task":"We need practical guidance on debugging strategies for a new service"}
+{"id":"wshobson/agents/error-handling-patterns","name":"error-handling-patterns","family":"error-handling-patterns","task":"Our engineering team is tackling error handling patterns this sprint"}
+{"id":"wshobson/agents/sql-optimization-patterns","name":"sql-optimization-patterns","family":"sql-optimization-patterns","task":"Can you recommend best practices for sql optimization patterns?"}
+{"id":"wshobson/agents/file-conversion","name":"file-conversion","family":"file-conversion","task":"Walk me through how to handle file conversion in our codebase"}
+{"id":"wshobson/agents/gdpr-data-handling","name":"gdpr-data-handling","family":"gdpr-data-handling","task":"We need practical guidance on gdpr data handling for a new service"}
+{"id":"wshobson/agents/backtesting-frameworks","name":"backtesting-frameworks","family":"backtesting-frameworks","task":"Our engineering team is tackling backtesting frameworks this sprint"}
+{"id":"wshobson/agents/accessibility-compliance","name":"accessibility-compliance","family":"accessibility-compliance","task":"Can you recommend best practices for accessibility compliance?"}
+{"id":"alirezarezvani/claude-skills/challenge","name":"challenge","family":"challenge","task":"Walk me through how to handle challenge in our codebase"}
+{"id":"alirezarezvani/claude-skills/chro-advisor","name":"chro-advisor","family":"chro-advisor","task":"We need practical guidance on chro advisor for a new service"}
+{"id":"alirezarezvani/claude-skills/cro-advisor","name":"cro-advisor","family":"cro-advisor","task":"Our engineering team is tackling cro advisor this sprint"}
+{"id":"alirezarezvani/claude-skills/founder-coach","name":"founder-coach","family":"founder-coach","task":"Can you recommend best practices for founder coach?"}
+{"id":"alirezarezvani/claude-skills/scenario-war-room","name":"scenario-war-room","family":"scenario-war-room","task":"Walk me through how to handle scenario war room in our codebase"}
+{"id":"alirezarezvani/claude-skills/brief","name":"brief","family":"brief","task":"We need practical guidance on brief for a new service"}
+{"id":"alirezarezvani/claude-skills/caio-review","name":"caio-review","family":"caio-review","task":"Our engineering team is tackling caio review this sprint"}
+{"id":"alirezarezvani/claude-skills/cfo-review","name":"cfo-review","family":"cfo-review","task":"Can you recommend best practices for cfo review?"}
+{"id":"alirezarezvani/claude-skills/chaos-engineering","name":"chaos-engineering","family":"chaos-engineering","task":"Walk me through how to handle chaos engineering in our codebase"}
+{"id":"alirezarezvani/claude-skills/data-quality-auditor","name":"data-quality-auditor","family":"data-quality-auditor","task":"We need practical guidance on data quality auditor for a new service"}
+{"id":"alirezarezvani/claude-skills/feature-flags-architect","name":"feature-flags-architect","family":"feature-flags-architect","task":"Our engineering team is tackling feature flags architect this sprint"}
+{"id":"alirezarezvani/claude-skills/grill-me","name":"grill-me","family":"grill-me","task":"Can you recommend best practices for grill me?"}
+{"id":"alirezarezvani/claude-skills/focused-fix","name":"focused-fix","family":"focused-fix","task":"Walk me through how to handle focused fix in our codebase"}
+{"id":"alirezarezvani/claude-skills/migration-architect","name":"migration-architect","family":"migration-architect","task":"We need practical guidance on migration architect for a new service"}
+{"id":"alirezarezvani/claude-skills/runbook-generator","name":"runbook-generator","family":"runbook-generator","task":"Our engineering team is tackling runbook generator this sprint"}
+{"id":"alirezarezvani/claude-skills/statistical-analyst","name":"statistical-analyst","family":"statistical-analyst","task":"Can you recommend best practices for statistical analyst?"}
+{"id":"alirezarezvani/claude-skills/zero-hallucination-coder","name":"zero-hallucination-coder","family":"zero-hallucination-coder","task":"Walk me through how to handle zero hallucination coder in our codebase"}
+{"id":"alirezarezvani/claude-skills/business-name-fit","name":"business-name-fit","family":"business-name-fit","task":"We need practical guidance on business name fit for a new service"}
+{"id":"alirezarezvani/claude-skills/content-humanizer","name":"content-humanizer","family":"writing","task":"Our engineering team is tackling content humanizer this sprint"}
+{"id":"alirezarezvani/claude-skills/marketing-skills","name":"marketing-skills","family":"marketing-skills","task":"Can you recommend best practices for marketing skills?"}
+{"id":"alirezarezvani/claude-skills/popup-cro","name":"popup-cro","family":"popup-cro","task":"Walk me through how to handle popup cro in our codebase"}
+{"id":"alirezarezvani/claude-skills/agile-product-owner","name":"agile-product-owner","family":"agile-product-owner","task":"We need practical guidance on agile product owner for a new service"}
+{"id":"alirezarezvani/claude-skills/apple-hig-expert","name":"apple-hig-expert","family":"apple-hig-expert","task":"Our engineering team is tackling apple hig expert this sprint"}
+{"id":"alirezarezvani/claude-skills/product-analytics","name":"product-analytics","family":"product-analytics","task":"Can you recommend best practices for product analytics?"}
+{"id":"alirezarezvani/claude-skills/saas-scaffolder","name":"saas-scaffolder","family":"saas-scaffolder","task":"Walk me through how to handle saas scaffolder in our codebase"}
+{"id":"alirezarezvani/claude-skills/ui-design-system","name":"ui-design-system","family":"ui-design-system","task":"We need practical guidance on ui design system for a new service"}
+{"id":"alirezarezvani/claude-skills/capture","name":"capture","family":"capture","task":"Our engineering team is tackling capture this sprint"}
+{"id":"alirezarezvani/claude-skills/meetings","name":"meetings","family":"meetings","task":"Can you recommend best practices for meetings?"}
+{"id":"alirezarezvani/claude-skills/reflect","name":"reflect","family":"reflect","task":"Walk me through how to handle reflect in our codebase"}
+{"id":"alirezarezvani/claude-skills/atlassian-templates","name":"atlassian-templates","family":"atlassian-templates","task":"We need practical guidance on atlassian templates for a new service"}
+{"id":"alirezarezvani/claude-skills/mdr-745-specialist","name":"mdr-745-specialist","family":"mdr-745-specialist","task":"Our engineering team is tackling mdr 745 specialist this sprint"}
+{"id":"alirezarezvani/claude-skills/deepread","name":"deepread","family":"deepread","task":"Can you recommend best practices for deepread?"}
+{"id":"alirezarezvani/claude-skills/grants","name":"grants","family":"grants","task":"Walk me through how to handle grants in our codebase"}
+{"id":"alirezarezvani/claude-skills/video-director","name":"video-director","family":"video-director","task":"We need practical guidance on video director for a new service"}
+{"id":"garrytan/gstack/captain","name":"captain","family":"captain","task":"Our engineering team is tackling captain this sprint"}
+{"id":"garrytan/gstack/design-motion","name":"design-motion","family":"design-motion","task":"Can you recommend best practices for design motion?"}
+{"id":"garrytan/gstack/document-generate","name":"document-generate","family":"document-generate","task":"Walk me through how to handle document generate in our codebase"}
+{"id":"garrytan/gstack/modernize","name":"modernize","family":"modernize","task":"We need practical guidance on modernize for a new service"}
+{"id":"garrytan/gstack/qa","name":"qa","family":"qa","task":"Our engineering team is tackling qa this sprint"}
+{"id":"wshobson/agents/billing-automation","name":"billing-automation","family":"billing-automation","task":"Can you recommend best practices for billing automation?"}
+{"id":"wshobson/agents/pptx-visual-assets","name":"pptx-visual-assets","family":"pptx-visual-assets","task":"Walk me through how to handle pptx visual assets in our codebase"}
+{"id":"addyosmani/agent-skills/code-simplification","name":"code-simplification","family":"code-simplification","task":"We need practical guidance on code simplification for a new service"}
+{"id":"addyosmani/agent-skills/deprecation-and-migration","name":"deprecation-and-migration","family":"deprecation-and-migration","task":"Our engineering team is tackling deprecation and migration this sprint"}
+{"id":"garrytan/gstack/context-save","name":"context-save","family":"context-save","task":"Can you recommend best practices for context save?"}
+{"id":"alirezarezvani/claude-skills/cto-review","name":"cto-review","family":"cto-review","task":"Walk me through how to handle cto review in our codebase"}
+{"id":"alirezarezvani/claude-skills/ar-resume","name":"ar-resume","family":"ar-resume","task":"We need practical guidance on ar resume for a new service"}
+{"id":"alirezarezvani/claude-skills/pw-review","name":"pw-review","family":"pw-review","task":"Our engineering team is tackling pw review this sprint"}
+{"id":"wshobson/agents/prometheus-configuration","name":"prometheus-configuration","family":"prometheus-configuration","task":"Can you recommend best practices for prometheus configuration?"}
+{"id":"huggingface/skills/hf-cloud-sagemaker-deployment-planner","name":"hf-cloud-sagemaker-deployment-planner","family":"hf-cloud-sagemaker-deployment-planner","task":"We need practical guidance on hf cloud sagemaker deployment planner for a new service"}
+{"id":"garrytan/gstack/ios-qa","name":"ios-qa","family":"ios-qa","task":"Our engineering team is tackling ios qa this sprint"}
+{"id":"openai/skills/chatgpt-apps","name":"chatgpt-apps","family":"chatgpt-apps","task":"Can you recommend best practices for chatgpt apps?"}
+{"id":"openai/skills/cli-creator","name":"cli-creator","family":"cli-creator","task":"Walk me through how to handle cli creator in our codebase"}
+{"id":"openai/skills/define-goal","name":"define-goal","family":"define-goal","task":"We need practical guidance on define goal for a new service"}
+{"id":"openai/skills/figma-create-new-file","name":"figma-create-new-file","family":"figma-create-new-file","task":"Our engineering team is tackling figma create new file this sprint"}
+{"id":"openai/skills/notion-knowledge-capture","name":"notion-knowledge-capture","family":"notion-knowledge-capture","task":"Can you recommend best practices for notion knowledge capture?"}
+{"id":"openai/skills/notion-meeting-intelligence","name":"notion-meeting-intelligence","family":"notion-meeting-intelligence","task":"Walk me through how to handle notion meeting intelligence in our codebase"}
+{"id":"openai/skills/transcribe","name":"transcribe","family":"transcribe","task":"We need practical guidance on transcribe for a new service"}
+{"id":"openai/skills/vercel-deploy","name":"vercel-deploy","family":"vercel-deploy","task":"Our engineering team is tackling vercel deploy this sprint"}
+{"id":"openai/skills/skill-creator","name":"skill-creator","family":"skill-creator","task":"Can you recommend best practices for skill creator?"}
+{"id":"wshobson/agents/track-management","name":"track-management","family":"track-management","task":"Walk me through how to handle track management in our codebase"}
+{"id":"anthropics/claude-plugins-official/climb","name":"climb","family":"climb","task":"We need practical guidance on climb for a new service"}
+{"id":"anthropics/claude-plugins-official/office-hours","name":"office-hours","family":"office-hours","task":"Our engineering team is tackling office hours this sprint"}
+{"id":"alirezarezvani/claude-skills/business-growth-skills","name":"business-growth-skills","family":"business-growth-skills","task":"Can you recommend best practices for business growth skills?"}
+{"id":"affaan-m/ECC/product-capability","name":"product-capability","family":"product-capability","task":"Walk me through how to handle product capability in our codebase"}
+{"id":"affaan-m/ECC/module-regression","name":"module-regression","family":"module-regression","task":"We need practical guidance on module regression for a new service"}
+{"id":"affaan-m/ECC/competitive-report-structure","name":"competitive-report-structure","family":"competitive-report-structure","task":"Our engineering team is tackling competitive report structure this sprint"}
+{"id":"affaan-m/ECC/ecc-contribution-review","name":"ecc-contribution-review","family":"ecc-contribution-review","task":"Can you recommend best practices for ecc contribution review?"}
+{"id":"affaan-m/ECC/module-governance","name":"module-governance","family":"module-governance","task":"Walk me through how to handle module governance in our codebase"}
+{"id":"affaan-m/ECC/agent-introspection-debugging","name":"agent-introspection-debugging","family":"systematic-debug","task":"We need practical guidance on agent introspection debugging for a new service"}
+{"id":"affaan-m/ECC/agent-sort","name":"agent-sort","family":"agent-sort","task":"Our engineering team is tackling agent sort this sprint"}
+{"id":"affaan-m/ECC/docs-governance","name":"docs-governance","family":"docs-governance","task":"Can you recommend best practices for docs governance?"}
+{"id":"affaan-m/ECC/investor-materials","name":"investor-materials","family":"investor-materials","task":"Walk me through how to handle investor materials in our codebase"}
+{"id":"affaan-m/ECC/mcp-dependency-review-74ca9fc52b9c","name":"mcp-dependency-review","family":"mcp-dependency-review","task":"We need practical guidance on mcp dependency review for a new service"}
+{"id":"affaan-m/ECC/brand-discovery","name":"brand-discovery","family":"brand-discovery","task":"Our engineering team is tackling brand discovery this sprint"}
+{"id":"affaan-m/ECC/dmux-workflows","name":"dmux-workflows","family":"dmux-workflows","task":"Can you recommend best practices for dmux workflows?"}
+{"id":"affaan-m/ECC/frontend-slides","name":"frontend-slides","family":"frontend-slides","task":"Walk me through how to handle frontend slides in our codebase"}
+{"id":"affaan-m/ECC/plan-canvas","name":"plan-canvas","family":"plan-canvas","task":"Our engineering team is tackling plan canvas this sprint"}
+{"id":"affaan-m/ECC/ui-canvas","name":"ui-canvas","family":"ui-canvas","task":"Can you recommend best practices for ui canvas?"}
+{"id":"affaan-m/ECC/unified-memory","name":"unified-memory","family":"unified-memory","task":"Walk me through how to handle unified memory in our codebase"}
+{"id":"affaan-m/ECC/content-engine-c7c0c62e4403","name":"content-engine","family":"content-engine","task":"We need practical guidance on content engine for a new service"}
+{"id":"affaan-m/ECC/swift-protocol-di-testing","name":"swift-protocol-di-testing","family":"swift-protocol-di-testing","task":"Our engineering team is tackling swift protocol di testing this sprint"}
+{"id":"affaan-m/ECC/brand-voice","name":"brand-voice","family":"brand-voice","task":"Can you recommend best practices for brand voice?"}
+{"id":"affaan-m/ECC/competitive-platform-analysis","name":"competitive-platform-analysis","family":"competitive-platform-analysis","task":"Walk me through how to handle competitive platform analysis in our codebase"}
+{"id":"affaan-m/ECC/crosspost","name":"crosspost","family":"crosspost","task":"We need practical guidance on crosspost for a new service"}
+{"id":"affaan-m/ECC/documentation-lookup","name":"documentation-lookup","family":"documentation-lookup","task":"Our engineering team is tackling documentation lookup this sprint"}
+{"id":"affaan-m/ECC/investor-outreach","name":"investor-outreach","family":"investor-outreach","task":"Can you recommend best practices for investor outreach?"}
+{"id":"affaan-m/ECC/mle-workflow","name":"mle-workflow","family":"mle-workflow","task":"Walk me through how to handle mle workflow in our codebase"}
+{"id":"affaan-m/ECC/test-collaboration","name":"test-collaboration","family":"test-collaboration","task":"We need practical guidance on test collaboration for a new service"}
+{"id":"affaan-m/ECC/content-hash-cache-pattern","name":"content-hash-cache-pattern","family":"content-hash-cache-pattern","task":"Our engineering team is tackling content hash cache pattern this sprint"}
+{"id":"affaan-m/ECC/swift-actor-persistence","name":"swift-actor-persistence","family":"swift-actor-persistence","task":"Can you recommend best practices for swift actor persistence?"}
+{"id":"affaan-m/ECC/change-impact","name":"change-impact","family":"change-impact","task":"Walk me through how to handle change impact in our codebase"}
+{"id":"affaan-m/ECC/coding-standards","name":"coding-standards","family":"coding-standards","task":"We need practical guidance on coding standards for a new service"}
+{"id":"affaan-m/ECC/context-and-decisions","name":"context-and-decisions","family":"context-and-decisions","task":"Our engineering team is tackling context and decisions this sprint"}
+{"id":"affaan-m/ECC/eval-harness","name":"eval-harness","family":"eval-harness","task":"Can you recommend best practices for eval harness?"}
+{"id":"affaan-m/ECC/java-coding-standards","name":"java-coding-standards","family":"java-coding-standards","task":"Walk me through how to handle java coding standards in our codebase"}
+{"id":"affaan-m/ECC/springboot-patterns","name":"springboot-patterns","family":"springboot-patterns","task":"We need practical guidance on springboot patterns for a new service"}
+{"id":"affaan-m/ECC/backend-patterns","name":"backend-patterns","family":"backend-patterns","task":"Our engineering team is tackling backend patterns this sprint"}
+{"id":"affaan-m/ECC/agentic-engineering","name":"agentic-engineering","family":"agentic-engineering","task":"Walk me through how to handle agentic engineering in our codebase"}
+{"id":"affaan-m/ECC/autonomous-loops","name":"autonomous-loops","family":"autonomous-loops","task":"We need practical guidance on autonomous loops for a new service"}
+{"id":"affaan-m/ECC/cpp-coding-standards","name":"cpp-coding-standards","family":"cpp-coding-standards","task":"Our engineering team is tackling cpp coding standards this sprint"}
+{"id":"affaan-m/ECC/cpp-testing","name":"cpp-testing","family":"cpp-testing","task":"Can you recommend best practices for cpp testing?"}
+{"id":"affaan-m/ECC/fastapi-patterns","name":"fastapi-patterns","family":"fastapi-patterns","task":"Walk me through how to handle fastapi patterns in our codebase"}
+{"id":"affaan-m/ECC/nestjs-patterns","name":"nestjs-patterns","family":"nestjs-patterns","task":"We need practical guidance on nestjs patterns for a new service"}
+{"id":"affaan-m/ECC/react-testing","name":"react-testing","family":"react-testing","task":"Our engineering team is tackling react testing this sprint"}
+{"id":"affaan-m/ECC/tdd-workflow","name":"tdd-workflow","family":"test-driven","task":"Can you recommend best practices for tdd workflow?"}
+{"id":"affaan-m/ECC/quarkus-security","name":"quarkus-security","family":"quarkus-security","task":"Walk me through how to handle quarkus security in our codebase"}
+{"id":"affaan-m/ECC/django-verification","name":"django-verification","family":"django-verification","task":"We need practical guidance on django verification for a new service"}
+{"id":"affaan-m/ECC/inventory-demand-planning","name":"inventory-demand-planning","family":"brainstorm","task":"Our engineering team is tackling inventory demand planning this sprint"}
+{"id":"affaan-m/ECC/laravel-verification-78e0f6e13a29","name":"laravel-verification","family":"laravel-verification","task":"Can you recommend best practices for laravel verification?"}
+{"id":"affaan-m/ECC/bun-runtime","name":"bun-runtime","family":"bun-runtime","task":"Walk me through how to handle bun runtime in our codebase"}
+{"id":"affaan-m/ECC/deep-research","name":"deep-research","family":"deep-research","task":"We need practical guidance on deep research for a new service"}
+{"id":"affaan-m/ECC/frontend-patterns","name":"frontend-patterns","family":"frontend-patterns","task":"Our engineering team is tackling frontend patterns this sprint"}
+{"id":"affaan-m/ECC/security-review","name":"security-review","family":"security-(review","task":"Can you recommend best practices for security review?"}
+{"id":"affaan-m/ECC/strategic-compact","name":"strategic-compact","family":"strategic-compact","task":"Walk me through how to handle strategic compact in our codebase"}
+{"id":"affaan-m/ECC/verification-loop","name":"verification-loop","family":"verification-loop","task":"We need practical guidance on verification loop for a new service"}
+{"id":"affaan-m/ECC/x-api","name":"x-api","family":"x-api","task":"Our engineering team is tackling x api this sprint"}
+{"id":"affaan-m/ECC/mcp-server-patterns-5251dfc375dd","name":"mcp-server-patterns","family":"mcp-server-patterns","task":"Can you recommend best practices for mcp server patterns?"}
+{"id":"affaan-m/ECC/backend-patterns-11f93d07a4f6","name":"backend-patterns","family":"backend-patterns","task":"Walk me through how to handle backend patterns in our codebase"}
+{"id":"affaan-m/ECC/database-migrations","name":"database-migrations","family":"database-migrations","task":"We need practical guidance on database migrations for a new service"}
+{"id":"affaan-m/ECC/deployment-patterns","name":"deployment-patterns","family":"deployment-patterns","task":"Our engineering team is tackling deployment patterns this sprint"}
+{"id":"affaan-m/ECC/django-security","name":"django-security","family":"django-security","task":"Can you recommend best practices for django security?"}
+{"id":"affaan-m/ECC/golang-testing","name":"golang-testing","family":"golang-testing","task":"Walk me through how to handle golang testing in our codebase"}
+{"id":"affaan-m/ECC/jpa-patterns","name":"jpa-patterns","family":"jpa-patterns","task":"We need practical guidance on jpa patterns for a new service"}
+{"id":"affaan-m/ECC/kotlin-patterns","name":"kotlin-patterns","family":"kotlin-patterns","task":"Our engineering team is tackling kotlin patterns this sprint"}
+{"id":"affaan-m/ECC/python-patterns","name":"python-patterns","family":"python-patterns","task":"Can you recommend best practices for python patterns?"}
+{"id":"affaan-m/ECC/react-patterns","name":"react-patterns","family":"react-patterns","task":"Walk me through how to handle react patterns in our codebase"}
+{"id":"affaan-m/ECC/rust-patterns","name":"rust-patterns","family":"rust-patterns","task":"We need practical guidance on rust patterns for a new service"}
+{"id":"affaan-m/ECC/python-patterns-4c6c99debe22","name":"python-patterns","family":"python-patterns","task":"Our engineering team is tackling python patterns this sprint"}
+{"id":"affaan-m/ECC/django-tdd","name":"django-tdd","family":"test-driven","task":"Can you recommend best practices for django tdd?"}
+{"id":"affaan-m/ECC/vite-patterns","name":"vite-patterns","family":"vite-patterns","task":"Walk me through how to handle vite patterns in our codebase"}
+{"id":"affaan-m/ECC/quarkus-verification-44d5c294da47","name":"quarkus-verification","family":"quarkus-verification","task":"We need practical guidance on quarkus verification for a new service"}
+{"id":"affaan-m/ECC/springboot-verification-26e2ab6f2600","name":"springboot-verification","family":"springboot-verification","task":"Our engineering team is tackling springboot verification this sprint"}
+{"id":"affaan-m/ECC/opensource-pipeline-f8789e0603b8","name":"opensource-pipeline","family":"opensource-pipeline","task":"Can you recommend best practices for opensource pipeline?"}
+{"id":"affaan-m/ECC/article-writing","name":"article-writing","family":"writing","task":"Walk me through how to handle article writing in our codebase"}
+{"id":"affaan-m/ECC/e2e-testing","name":"e2e-testing","family":"e2e-testing","task":"Our engineering team is tackling e2e testing this sprint"}
+{"id":"affaan-m/ECC/exa-search","name":"exa-search","family":"exa-search","task":"Can you recommend best practices for exa search?"}
+{"id":"affaan-m/ECC/fal-ai-media","name":"fal-ai-media","family":"fal-ai-media","task":"Walk me through how to handle fal ai media in our codebase"}
+{"id":"affaan-m/ECC/market-research","name":"market-research","family":"market-research","task":"We need practical guidance on market research for a new service"}
+{"id":"affaan-m/ECC/mcp-server-patterns","name":"mcp-server-patterns","family":"mcp-server-patterns","task":"Our engineering team is tackling mcp server patterns this sprint"}
+{"id":"affaan-m/ECC/video-editing","name":"video-editing","family":"video-editing","task":"Can you recommend best practices for video editing?"}
+{"id":"affaan-m/ECC/bun-runtime-c52c4f5eef81","name":"bun-runtime","family":"bun-runtime","task":"We need practical guidance on bun runtime for a new service"}
+{"id":"affaan-m/ECC/investor-materials-92a9239d4496","name":"investor-materials","family":"investor-materials","task":"We need practical guidance on investor materials for a new service"}
+{"id":"affaan-m/ECC/market-research-3fe2c63b7172","name":"market-research","family":"market-research","task":"Our engineering team is tackling market research this sprint"}
+{"id":"affaan-m/ECC/unified-memory-049451289daf","name":"unified-memory","family":"unified-memory","task":"Can you recommend best practices for unified memory?"}
+{"id":"affaan-m/ECC/deep-research-d6e564325caf","name":"deep-research","family":"deep-research","task":"Walk me through how to handle deep research in our codebase"}
+{"id":"affaan-m/ECC/django-patterns","name":"django-patterns","family":"django-patterns","task":"We need practical guidance on django patterns for a new service"}
+{"id":"affaan-m/ECC/docker-patterns","name":"docker-patterns","family":"docker-patterns","task":"Our engineering team is tackling docker patterns this sprint"}
+{"id":"affaan-m/ECC/e2e-testing-9dee226ca61d","name":"e2e-testing","family":"e2e-testing","task":"Can you recommend best practices for e2e testing?"}
+{"id":"affaan-m/ECC/golang-patterns","name":"golang-patterns","family":"golang-patterns","task":"Walk me through how to handle golang patterns in our codebase"}
+{"id":"affaan-m/ECC/kotlin-testing","name":"kotlin-testing","family":"kotlin-testing","task":"We need practical guidance on kotlin testing for a new service"}
+{"id":"affaan-m/ECC/mle-workflow-4a2b14a8006e","name":"mle-workflow","family":"mle-workflow","task":"Our engineering team is tackling mle workflow this sprint"}
+{"id":"affaan-m/ECC/postgres-patterns","name":"postgres-patterns","family":"postgres-patterns","task":"Can you recommend best practices for postgres patterns?"}
+{"id":"affaan-m/ECC/python-testing","name":"python-testing","family":"python-testing","task":"Walk me through how to handle python testing in our codebase"}
+{"id":"affaan-m/ECC/pytorch-patterns","name":"pytorch-patterns","family":"pytorch-patterns","task":"We need practical guidance on pytorch patterns for a new service"}
+{"id":"affaan-m/ECC/rust-testing","name":"rust-testing","family":"rust-testing","task":"Our engineering team is tackling rust testing this sprint"}
+{"id":"affaan-m/ECC/search-first","name":"search-first","family":"search-first","task":"Can you recommend best practices for search first?"}
+{"id":"affaan-m/ECC/security-review-a2d0e74bddb2","name":"security-review","family":"security-(review","task":"Walk me through how to handle security review in our codebase"}
+{"id":"affaan-m/ECC/strategic-compact-f9da89acd0bd","name":"strategic-compact","family":"strategic-compact","task":"We need practical guidance on strategic compact for a new service"}
+{"id":"affaan-m/ECC/coding-standards-377b844746c1","name":"coding-standards","family":"coding-standards","task":"Can you recommend best practices for coding standards?"}
+{"id":"affaan-m/ECC/continuous-learning-v2","name":"continuous-learning-v2","family":"continuous-learning-v2","task":"Walk me through how to handle continuous learning v2 in our codebase"}
+{"id":"affaan-m/ECC/django-patterns-3e9a9fd204c8","name":"django-patterns","family":"django-patterns","task":"Can you recommend best practices for django patterns?"}
+{"id":"affaan-m/ECC/docker-patterns-18985967fc57","name":"docker-patterns","family":"docker-patterns","task":"Walk me through how to handle docker patterns in our codebase"}
+{"id":"affaan-m/ECC/e2e-testing-6d3b61a26d10","name":"e2e-testing","family":"e2e-testing","task":"We need practical guidance on e2e testing for a new service"}
+{"id":"affaan-m/ECC/eval-harness-ff750c7dc88b","name":"eval-harness","family":"eval-harness","task":"Our engineering team is tackling eval harness this sprint"}
+{"id":"affaan-m/ECC/frontend-patterns-5f23e930c7ad","name":"frontend-patterns","family":"frontend-patterns","task":"Can you recommend best practices for frontend patterns?"}
+{"id":"affaan-m/ECC/golang-testing-2f4ceac9647d","name":"golang-testing","family":"golang-testing","task":"We need practical guidance on golang testing for a new service"}
+{"id":"affaan-m/ECC/jpa-patterns-0c0e35a027f4","name":"jpa-patterns","family":"jpa-patterns","task":"Our engineering team is tackling jpa patterns this sprint"}
+{"id":"affaan-m/ECC/kotlin-patterns-dfddfc77fb0b","name":"kotlin-patterns","family":"kotlin-patterns","task":"Can you recommend best practices for kotlin patterns?"}
+{"id":"affaan-m/ECC/kotlin-testing-4b89e861ddce","name":"kotlin-testing","family":"kotlin-testing","task":"Walk me through how to handle kotlin testing in our codebase"}
+{"id":"affaan-m/ECC/laravel-patterns","name":"laravel-patterns","family":"laravel-patterns","task":"We need practical guidance on laravel patterns for a new service"}
+{"id":"affaan-m/ECC/laravel-tdd","name":"laravel-tdd","family":"test-driven","task":"Our engineering team is tackling laravel tdd this sprint"}
+{"id":"affaan-m/ECC/nextjs-turbopack-6e7f87be320a","name":"nextjs-turbopack","family":"nextjs-turbopack","task":"Walk me through how to handle nextjs turbopack in our codebase"}
+{"id":"affaan-m/ECC/postgres-patterns-291cfdd8e170","name":"postgres-patterns","family":"postgres-patterns","task":"We need practical guidance on postgres patterns for a new service"}
+{"id":"affaan-m/ECC/python-testing-24c59c0b6348","name":"python-testing","family":"python-testing","task":"Our engineering team is tackling python testing this sprint"}
+{"id":"affaan-m/ECC/quarkus-patterns","name":"quarkus-patterns","family":"quarkus-patterns","task":"Can you recommend best practices for quarkus patterns?"}
+{"id":"affaan-m/ECC/quarkus-tdd","name":"quarkus-tdd","family":"test-driven","task":"Walk me through how to handle quarkus tdd in our codebase"}
+{"id":"affaan-m/ECC/rust-patterns-732af42f2eed","name":"rust-patterns","family":"rust-patterns","task":"Our engineering team is tackling rust patterns this sprint"}
+{"id":"affaan-m/ECC/rust-testing-f49b67bdb46c","name":"rust-testing","family":"rust-testing","task":"Can you recommend best practices for rust testing?"}
+{"id":"affaan-m/ECC/springboot-security","name":"springboot-security","family":"springboot-security","task":"Our engineering team is tackling springboot security this sprint"}
+{"id":"affaan-m/ECC/springboot-tdd","name":"springboot-tdd","family":"test-driven","task":"Can you recommend best practices for springboot tdd?"}
+{"id":"affaan-m/ECC/springboot-verification","name":"springboot-verification","family":"springboot-verification","task":"Walk me through how to handle springboot verification in our codebase"}
+{"id":"affaan-m/ECC/tdd-workflow-05c63e23128e","name":"tdd-workflow","family":"test-driven","task":"We need practical guidance on tdd workflow for a new service"}
+{"id":"affaan-m/ECC/accessibility","name":"accessibility","family":"accessibility","task":"Our engineering team is tackling accessibility this sprint"}
+{"id":"affaan-m/ECC/agent-architecture-audit","name":"agent-architecture-audit","family":"agent-architecture-audit","task":"Can you recommend best practices for agent architecture audit?"}
+{"id":"affaan-m/ECC/agent-payment-x402","name":"agent-payment-x402","family":"agent-payment-x402","task":"Walk me through how to handle agent payment x402 in our codebase"}
+{"id":"affaan-m/ECC/agent-sort-ebb1c265c65a","name":"agent-sort","family":"agent-sort","task":"We need practical guidance on agent sort for a new service"}
+{"id":"affaan-m/ECC/agentic-os","name":"agentic-os","family":"agentic-os","task":"Our engineering team is tackling agentic os this sprint"}
+{"id":"affaan-m/ECC/angular-developer","name":"angular-developer","family":"angular-developer","task":"Can you recommend best practices for angular developer?"}
+{"id":"vercel-labs/agent-browser/poppy","name":"poppy","family":"poppy","task":"Walk me through how to handle poppy in our codebase"}
+{"id":"google/skills/google-cloud-recipe-onboarding","name":"google-cloud-recipe-onboarding","family":"google-cloud-recipe-onboarding","task":"We need practical guidance on google cloud recipe onboarding for a new service"}
+{"id":"google/skills/cloud-monitoring-notification-channels-configuration","name":"cloud-monitoring-notification-channels-configuration","family":"cloud-monitoring-notification-channels-configuration","task":"Our engineering team is tackling cloud monitoring notification channels configuration this sprint"}
+{"id":"google/skills/gke-ai-troubleshooting-tpu-vbar-oom","name":"gke-ai-troubleshooting-tpu-vbar-oom","family":"gke-ai-troubleshooting-tpu-vbar-oom","task":"Can you recommend best practices for gke ai troubleshooting tpu vbar oom?"}
+{"id":"vercel-labs/agent-browser/derive-client","name":"derive-client","family":"derive-client","task":"Walk me through how to handle derive client in our codebase"}
+{"id":"vercel-labs/agent-browser/webmcp-gen","name":"webmcp-gen","family":"webmcp-gen","task":"We need practical guidance on webmcp gen for a new service"}
+{"id":"google/skills/data-manager-api-setup","name":"data-manager-api-setup","family":"data-manager-api-setup","task":"Our engineering team is tackling data manager api setup this sprint"}
+{"id":"google/skills/google-mobile-ads-android-migrate-to-next-gen","name":"google-mobile-ads-android-migrate-to-next-gen","family":"google-mobile-ads-android-migrate-to-next-gen","task":"Can you recommend best practices for google mobile ads android migrate to next gen?"}
+{"id":"google/skills/cloud-operator-admin-setup","name":"cloud-operator-admin-setup","family":"cloud-operator-admin-setup","task":"Walk me through how to handle cloud operator admin setup in our codebase"}
+{"id":"google/skills/cloud-operator-share-context","name":"cloud-operator-share-context","family":"cloud-operator-share-context","task":"We need practical guidance on cloud operator share context for a new service"}
+{"id":"google/skills/gke-ai-troubleshooting-tpu-reservation-stockout","name":"gke-ai-troubleshooting-tpu-reservation-stockout","family":"gke-ai-troubleshooting-tpu-reservation-stockout","task":"Our engineering team is tackling gke ai troubleshooting tpu reservation stockout this sprint"}
+{"id":"google/skills/gke-node-notready","name":"gke-node-notready","family":"gke-node-notready","task":"Can you recommend best practices for gke node notready?"}
+{"id":"google/skills/gke-statefulset-without-probes","name":"gke-statefulset-without-probes","family":"gke-statefulset-without-probes","task":"Walk me through how to handle gke statefulset without probes in our codebase"}
+{"id":"vercel-labs/agent-browser/vercel","name":"vercel","family":"vercel","task":"We need practical guidance on vercel for a new service"}
+{"id":"vercel-labs/agent-skills/vercel-cli-with-tokens","name":"vercel-cli-with-tokens","family":"vercel-cli-with-tokens","task":"Our engineering team is tackling vercel cli with tokens this sprint"}
+{"id":"google/skills/data-manager-api-event-ingestion","name":"data-manager-api-event-ingestion","family":"data-manager-api-event-ingestion","task":"Can you recommend best practices for data manager api event ingestion?"}
+{"id":"google/skills/google-ads-api-account-diagnostics","name":"google-ads-api-account-diagnostics","family":"google-ads-api-account-diagnostics","task":"Walk me through how to handle google ads api account diagnostics in our codebase"}
+{"id":"google/skills/google-mobile-ads-validate","name":"google-mobile-ads-validate","family":"google-mobile-ads-validate","task":"We need practical guidance on google mobile ads validate for a new service"}
+{"id":"google/skills/bigquery-migration-data-exporter","name":"bigquery-migration-data-exporter","family":"bigquery-migration-data-exporter","task":"Our engineering team is tackling bigquery migration data exporter this sprint"}
+{"id":"google/skills/cloud-operator-setup","name":"cloud-operator-setup","family":"cloud-operator-setup","task":"Can you recommend best practices for cloud operator setup?"}
+{"id":"google/skills/compute-host-events-troubleshooting","name":"compute-host-events-troubleshooting","family":"compute-host-events-troubleshooting","task":"Walk me through how to handle compute host events troubleshooting in our codebase"}
+{"id":"google/skills/dbt-sf-to-bq-translator","name":"dbt-sf-to-bq-translator","family":"dbt-sf-to-bq-translator","task":"We need practical guidance on dbt sf to bq translator for a new service"}
+{"id":"google/skills/earth-engine-basics","name":"earth-engine-basics","family":"earth-engine-basics","task":"Our engineering team is tackling earth engine basics this sprint"}
+{"id":"google/skills/gke-ai-troubleshooting-tpu-partition-overlap","name":"gke-ai-troubleshooting-tpu-partition-overlap","family":"gke-ai-troubleshooting-tpu-partition-overlap","task":"Can you recommend best practices for gke ai troubleshooting tpu partition overlap?"}
+{"id":"google/skills/gke-capacity-triage","name":"gke-capacity-triage","family":"gke-capacity-triage","task":"Walk me through how to handle gke capacity triage in our codebase"}
+{"id":"google/skills/gke-workload-identity","name":"gke-workload-identity","family":"gke-workload-identity","task":"We need practical guidance on gke workload identity for a new service"}
+{"id":"shadcn-ui/ui/migrate-radix-to-base","name":"migrate-radix-to-base","family":"migrate-radix-to-base","task":"Our engineering team is tackling migrate radix to base this sprint"}
+{"id":"google/skills/data-manager-api-troubleshooting","name":"data-manager-api-troubleshooting","family":"data-manager-api-troubleshooting","task":"Can you recommend best practices for data manager api troubleshooting?"}
+{"id":"google/skills/agent-platform-agent-registry","name":"agent-platform-agent-registry","family":"agent-platform-agent-registry","task":"Walk me through how to handle agent platform agent registry in our codebase"}
+{"id":"google/skills/api-gateway-openapi-spec-authoring","name":"api-gateway-openapi-spec-authoring","family":"api-gateway-openapi-spec-authoring","task":"We need practical guidance on api gateway openapi spec authoring for a new service"}
+{"id":"google/skills/assuredworkloads-environment-assessor","name":"assuredworkloads-environment-assessor","family":"assuredworkloads-environment-assessor","task":"Our engineering team is tackling assuredworkloads environment assessor this sprint"}
+{"id":"google/skills/cloud-logging-finops","name":"cloud-logging-finops","family":"cloud-logging-finops","task":"Can you recommend best practices for cloud logging finops?"}
+{"id":"google/skills/compute-resource-availability-troubleshooting","name":"compute-resource-availability-troubleshooting","family":"compute-resource-availability-troubleshooting","task":"Walk me through how to handle compute resource availability troubleshooting in our codebase"}
+{"id":"google/skills/gke-ai-troubleshooting-node-unresponsive-timeout","name":"gke-ai-troubleshooting-node-unresponsive-timeout","family":"gke-ai-troubleshooting-node-unresponsive-timeout","task":"We need practical guidance on gke ai troubleshooting node unresponsive timeout for a new service"}
+{"id":"google/skills/gke-alert-configuration","name":"gke-alert-configuration","family":"gke-alert-configuration","task":"Our engineering team is tackling gke alert configuration this sprint"}
+{"id":"google/skills/gke-observability","name":"gke-observability","family":"gke-observability","task":"Can you recommend best practices for gke observability?"}
+{"id":"google/skills/gke-storage-troubleshooting","name":"gke-storage-troubleshooting","family":"gke-storage-troubleshooting","task":"Walk me through how to handle gke storage troubleshooting in our codebase"}
+{"id":"vercel-labs/agent-browser/modern-web-guidance","name":"modern-web-guidance","family":"modern-web-guidance","task":"We need practical guidance on modern web guidance for a new service"}
+{"id":"anthropics/skills/algorithmic-art","name":"algorithmic-art","family":"algorithmic-art","task":"Our engineering team is tackling algorithmic art this sprint"}
+{"id":"google/skills/google-publisher-tag-migrate-to-setconfig","name":"google-publisher-tag-migrate-to-setconfig","family":"google-publisher-tag-migrate-to-setconfig","task":"Can you recommend best practices for google publisher tag migrate to setconfig?"}
+{"id":"google/skills/ios-app-growth-developer","name":"ios-app-growth-developer","family":"ios-app-growth-developer","task":"Walk me through how to handle ios app growth developer in our codebase"}
+{"id":"google/skills/agent-platform-access-audit","name":"agent-platform-access-audit","family":"agent-platform-access-audit","task":"We need practical guidance on agent platform access audit for a new service"}
+{"id":"google/skills/agent-platform-autorater-customization","name":"agent-platform-autorater-customization","family":"agent-platform-autorater-customization","task":"Our engineering team is tackling agent platform autorater customization this sprint"}
+{"id":"google/skills/agent-platform-eval-flywheel","name":"agent-platform-eval-flywheel","family":"agent-platform-eval-flywheel","task":"Can you recommend best practices for agent platform eval flywheel?"}
+{"id":"google/skills/agent-platform-skill-registry","name":"agent-platform-skill-registry","family":"agent-platform-skill-registry","task":"Walk me through how to handle agent platform skill registry in our codebase"}
+{"id":"google/skills/assured-workloads-basics","name":"assured-workloads-basics","family":"assured-workloads-basics","task":"We need practical guidance on assured workloads basics for a new service"}
+{"id":"google/skills/cloud-armor-crs-rule-upgrader","name":"cloud-armor-crs-rule-upgrader","family":"cloud-armor-crs-rule-upgrader","task":"Our engineering team is tackling cloud armor crs rule upgrader this sprint"}
+{"id":"google/skills/cloud-monitoring-chart-generation","name":"cloud-monitoring-chart-generation","family":"cloud-monitoring-chart-generation","task":"Can you recommend best practices for cloud monitoring chart generation?"}
+{"id":"google/skills/cloud-run-alert-configuration","name":"cloud-run-alert-configuration","family":"cloud-run-alert-configuration","task":"Walk me through how to handle cloud run alert configuration in our codebase"}
+{"id":"google/skills/compute-on-demand-reservations","name":"compute-on-demand-reservations","family":"compute-on-demand-reservations","task":"We need practical guidance on compute on demand reservations for a new service"}
+{"id":"google/skills/compute-spot-capacity-advice","name":"compute-spot-capacity-advice","family":"compute-spot-capacity-advice","task":"Our engineering team is tackling compute spot capacity advice this sprint"}
+{"id":"google/skills/gemini-agents-api","name":"gemini-agents-api","family":"gemini-agents-api","task":"Can you recommend best practices for gemini agents api?"}
+{"id":"google/skills/gke-ai-troubleshooting-tpu-slice-mig-stuck-updating","name":"gke-ai-troubleshooting-tpu-slice-mig-stuck-updating","family":"gke-ai-troubleshooting-tpu-slice-mig-stuck-updating","task":"Walk me through how to handle gke ai troubleshooting tpu slice mig stuck updating in our codebase"}
+{"id":"google/skills/gke-ai-troubleshooting-tpu-vm-repair-stuck","name":"gke-ai-troubleshooting-tpu-vm-repair-stuck","family":"gke-ai-troubleshooting-tpu-vm-repair-stuck","task":"We need practical guidance on gke ai troubleshooting tpu vm repair stuck for a new service"}
+{"id":"google/skills/gke-custom-golden-image-discovery","name":"gke-custom-golden-image-discovery","family":"gke-custom-golden-image-discovery","task":"Our engineering team is tackling gke custom golden image discovery this sprint"}
+{"id":"google/skills/gke-golden-path","name":"gke-golden-path","family":"gke-golden-path","task":"Can you recommend best practices for gke golden path?"}
+{"id":"google/skills/gke-platform-security","name":"gke-platform-security","family":"gke-platform-security","task":"Walk me through how to handle gke platform security in our codebase"}
+{"id":"google/skills/gke-upgrades","name":"gke-upgrades","family":"gke-upgrades","task":"We need practical guidance on gke upgrades for a new service"}
+{"id":"google/skills/finding-google-skills","name":"finding-google-skills","family":"finding-google-skills","task":"Our engineering team is tackling finding google skills this sprint"}
+{"id":"google/skills/data-manager-api-audience-ingestion","name":"data-manager-api-audience-ingestion","family":"data-manager-api-audience-ingestion","task":"Can you recommend best practices for data manager api audience ingestion?"}
+{"id":"google/skills/agent-platform-alert-configuration","name":"agent-platform-alert-configuration","family":"agent-platform-alert-configuration","task":"Walk me through how to handle agent platform alert configuration in our codebase"}
+{"id":"google/skills/agent-platform-prompt-management","name":"agent-platform-prompt-management","family":"agent-platform-prompt-management","task":"We need practical guidance on agent platform prompt management for a new service"}
+{"id":"google/skills/application-design-center-design-deploy","name":"application-design-center-design-deploy","family":"application-design-center-design-deploy","task":"Our engineering team is tackling application design center design deploy this sprint"}
+{"id":"google/skills/assuredworkloads-frameworks-navigator","name":"assuredworkloads-frameworks-navigator","family":"assuredworkloads-frameworks-navigator","task":"Can you recommend best practices for assuredworkloads frameworks navigator?"}
+{"id":"google/skills/compute-mig-autoscaling-troubleshooting","name":"compute-mig-autoscaling-troubleshooting","family":"compute-mig-autoscaling-troubleshooting","task":"Walk me through how to handle compute mig autoscaling troubleshooting in our codebase"}
+{"id":"google/skills/gke-ai-troubleshooting-handle-disruption-gpu-tpu","name":"gke-ai-troubleshooting-handle-disruption-gpu-tpu","family":"gke-ai-troubleshooting-handle-disruption-gpu-tpu","task":"We need practical guidance on gke ai troubleshooting handle disruption gpu tpu for a new service"}
+{"id":"google/skills/gke-ai-troubleshooting-tpu-mxla-hang","name":"gke-ai-troubleshooting-tpu-mxla-hang","family":"gke-ai-troubleshooting-tpu-mxla-hang","task":"Our engineering team is tackling gke ai troubleshooting tpu mxla hang this sprint"}
+{"id":"google/skills/gke-backup-dr","name":"gke-backup-dr","family":"gke-backup-dr","task":"Can you recommend best practices for gke backup dr?"}
+{"id":"google/skills/gke-cluster-creation","name":"gke-cluster-creation","family":"gke-cluster-creation","task":"Walk me through how to handle gke cluster creation in our codebase"}
+{"id":"vercel-labs/agent-browser/agentcore","name":"agentcore","family":"agentcore","task":"We need practical guidance on agentcore for a new service"}
+{"id":"vercel-labs/agent-browser/dogfood","name":"dogfood","family":"dogfood","task":"Our engineering team is tackling dogfood this sprint"}
+{"id":"vercel-labs/agent-skills/web-design-guidelines","name":"web-design-guidelines","family":"web-design-guidelines","task":"Can you recommend best practices for web design guidelines?"}
+{"id":"anthropics/skills/theme-factory","name":"theme-factory","family":"theme-factory","task":"Walk me through how to handle theme factory in our codebase"}
+{"id":"google/skills/retrieving-developer-knowledge","name":"retrieving-developer-knowledge","family":"retrieving-developer-knowledge","task":"We need practical guidance on retrieving developer knowledge for a new service"}
+{"id":"google/skills/google-analytics-admin-api-basics","name":"google-analytics-admin-api-basics","family":"google-analytics-admin-api-basics","task":"Our engineering team is tackling google analytics admin api basics this sprint"}
+{"id":"google/skills/agent-platform-endpoint-management","name":"agent-platform-endpoint-management","family":"agent-platform-endpoint-management","task":"Can you recommend best practices for agent platform endpoint management?"}
+{"id":"google/skills/api-gateway-mcp-server","name":"api-gateway-mcp-server","family":"api-gateway-mcp-server","task":"Walk me through how to handle api gateway mcp server in our codebase"}
+{"id":"google/skills/application-integration-troubleshooting","name":"application-integration-troubleshooting","family":"application-integration-troubleshooting","task":"We need practical guidance on application integration troubleshooting for a new service"}
+{"id":"google/skills/bigquery-migration-data-loader","name":"bigquery-migration-data-loader","family":"bigquery-migration-data-loader","task":"Our engineering team is tackling bigquery migration data loader this sprint"}
+{"id":"google/skills/bigquery-migration-sql-translator","name":"bigquery-migration-sql-translator","family":"bigquery-migration-sql-translator","task":"Can you recommend best practices for bigquery migration sql translator?"}
+{"id":"google/skills/cloud-monitoring-list-time-series-request","name":"cloud-monitoring-list-time-series-request","family":"cloud-monitoring-list-time-series-request","task":"Walk me through how to handle cloud monitoring list time series request in our codebase"}
+{"id":"google/skills/developer-device-platform-device-run","name":"developer-device-platform-device-run","family":"developer-device-platform-device-run","task":"We need practical guidance on developer device platform device run for a new service"}
+{"id":"google/skills/gemini-live-api","name":"gemini-live-api","family":"gemini-live-api","task":"Our engineering team is tackling gemini live api this sprint"}
+{"id":"google/skills/gke-ai-troubleshooting-jobset-interruption","name":"gke-ai-troubleshooting-jobset-interruption","family":"gke-ai-troubleshooting-jobset-interruption","task":"Can you recommend best practices for gke ai troubleshooting jobset interruption?"}
+{"id":"google/skills/gke-ai-troubleshooting-tpu-dynamic-slices-monitoring","name":"gke-ai-troubleshooting-tpu-dynamic-slices-monitoring","family":"gke-ai-troubleshooting-tpu-dynamic-slices-monitoring","task":"Walk me through how to handle gke ai troubleshooting tpu dynamic slices monitoring in our codebase"}
+{"id":"google/skills/gke-basics","name":"gke-basics","family":"gke-basics","task":"We need practical guidance on gke basics for a new service"}
+{"id":"google/skills/gke-cluster-autoscaler","name":"gke-cluster-autoscaler","family":"gke-cluster-autoscaler","task":"Our engineering team is tackling gke cluster autoscaler this sprint"}
+{"id":"google/skills/gke-cost-analysis","name":"gke-cost-analysis","family":"gke-cost-analysis","task":"Can you recommend best practices for gke cost analysis?"}
+{"id":"google/skills/gke-multitenancy","name":"gke-multitenancy","family":"gke-multitenancy","task":"Walk me through how to handle gke multitenancy in our codebase"}
+{"id":"google/skills/gke-networking","name":"gke-networking","family":"gke-networking","task":"We need practical guidance on gke networking for a new service"}
+{"id":"google/skills/gke-service-networking","name":"gke-service-networking","family":"gke-service-networking","task":"Our engineering team is tackling gke service networking this sprint"}
+{"id":"vercel-labs/agent-browser/technical-writer","name":"technical-writer","family":"technical-writer","task":"Can you recommend best practices for technical writer?"}
+{"id":"vercel-labs/agent-skills/deploy-to-vercel","name":"deploy-to-vercel","family":"deploy-to-vercel","task":"Walk me through how to handle deploy to vercel in our codebase"}
+{"id":"anthropics/skills/academy-guide","name":"academy-guide","family":"academy-guide","task":"We need practical guidance on academy guide for a new service"}
+{"id":"anthropics/skills/pptx","name":"pptx","family":"pptx","task":"Our engineering team is tackling pptx this sprint"}
+{"id":"google/skills/agent-platform-deploy","name":"agent-platform-deploy","family":"agent-platform-deploy","task":"Can you recommend best practices for agent platform deploy?"}
+{"id":"google/skills/agent-platform-inference","name":"agent-platform-inference","family":"agent-platform-inference","task":"Walk me through how to handle agent platform inference in our codebase"}
+{"id":"google/skills/agent-platform-migrate-from-ai-studio","name":"agent-platform-migrate-from-ai-studio","family":"agent-platform-migrate-from-ai-studio","task":"We need practical guidance on agent platform migrate from ai studio for a new service"}
+{"id":"google/skills/agent-platform-rag-engine-management","name":"agent-platform-rag-engine-management","family":"agent-platform-rag-engine-management","task":"Our engineering team is tackling agent platform rag engine management this sprint"}
+{"id":"google/skills/agent-platform-tuning-management","name":"agent-platform-tuning-management","family":"agent-platform-tuning-management","task":"Can you recommend best practices for agent platform tuning management?"}
+{"id":"google/skills/api-gateway-backend-security-and-rate-limiting","name":"api-gateway-backend-security-and-rate-limiting","family":"api-gateway-backend-security-and-rate-limiting","task":"Walk me through how to handle api gateway backend security and rate limiting in our codebase"}
+{"id":"google/skills/bigquery-bigframes","name":"bigquery-bigframes","family":"bigquery-bigframes","task":"We need practical guidance on bigquery bigframes for a new service"}
+{"id":"google/skills/cloud-build-basics","name":"cloud-build-basics","family":"cloud-build-basics","task":"Our engineering team is tackling cloud build basics this sprint"}
+{"id":"google/skills/cloud-databases-onboarding","name":"cloud-databases-onboarding","family":"cloud-databases-onboarding","task":"Can you recommend best practices for cloud databases onboarding?"}
+{"id":"google/skills/cloud-monitoring-promql-query","name":"cloud-monitoring-promql-query","family":"cloud-monitoring-promql-query","task":"Walk me through how to handle cloud monitoring promql query in our codebase"}
+{"id":"google/skills/compute-log-troubleshooting","name":"compute-log-troubleshooting","family":"compute-log-troubleshooting","task":"We need practical guidance on compute log troubleshooting for a new service"}
+{"id":"google/skills/developer-device-platform-basics","name":"developer-device-platform-basics","family":"developer-device-platform-basics","task":"Our engineering team is tackling developer device platform basics this sprint"}
+{"id":"google/skills/gemini-api","name":"gemini-api","family":"gemini-api","task":"Can you recommend best practices for gemini api?"}
+{"id":"google/skills/gke-ai-troubleshooting-tpu-metrics-monitoring","name":"gke-ai-troubleshooting-tpu-metrics-monitoring","family":"gke-ai-troubleshooting-tpu-metrics-monitoring","task":"Walk me through how to handle gke ai troubleshooting tpu metrics monitoring in our codebase"}
+{"id":"google/skills/gke-ai-troubleshooting-tpu-performance-degradation","name":"gke-ai-troubleshooting-tpu-performance-degradation","family":"gke-ai-troubleshooting-tpu-performance-degradation","task":"We need practical guidance on gke ai troubleshooting tpu performance degradation for a new service"}
+{"id":"google/skills/gke-app-onboarding","name":"gke-app-onboarding","family":"gke-app-onboarding","task":"Our engineering team is tackling gke app onboarding this sprint"}
+{"id":"google/skills/gke-batch-hpc","name":"gke-batch-hpc","family":"gke-batch-hpc","task":"Can you recommend best practices for gke batch hpc?"}
+{"id":"google/skills/gke-productionize","name":"gke-productionize","family":"gke-productionize","task":"Walk me through how to handle gke productionize in our codebase"}
+{"id":"shadcn-ui/ui/shadcn","name":"shadcn","family":"shadcn","task":"We need practical guidance on shadcn for a new service"}
+{"id":"anthropics/skills/brand-guidelines","name":"brand-guidelines","family":"brand-guidelines","task":"Our engineering team is tackling brand guidelines this sprint"}
+{"id":"anthropics/skills/canvas-design","name":"canvas-design","family":"canvas-design","task":"Can you recommend best practices for canvas design?"}
+{"id":"anthropics/skills/discernment-nudge","name":"discernment-nudge","family":"discernment-nudge","task":"Walk me through how to handle discernment nudge in our codebase"}
+{"id":"anthropics/skills/doc-coauthoring","name":"doc-coauthoring","family":"doc-coauthoring","task":"We need practical guidance on doc coauthoring for a new service"}
+{"id":"anthropics/skills/docx","name":"docx","family":"docx","task":"Our engineering team is tackling docx this sprint"}
+{"id":"anthropics/skills/frontend-design","name":"frontend-design","family":"frontend-design","task":"Can you recommend best practices for frontend design?"}
+{"id":"dotnet/aspnetcore/update-npm-dependencies","name":"update-npm-dependencies","family":"update-npm-dependencies","task":"Walk me through how to handle update npm dependencies in our codebase"}
+{"id":"dotnet/aspnetcore/pr-attention-queue","name":"pr-attention-queue","family":"pr-attention-queue","task":"We need practical guidance on pr attention queue for a new service"}
+{"id":"antfu/skills/antfu-review","name":"antfu-review","family":"antfu-review","task":"Our engineering team is tackling antfu review this sprint"}
+{"id":"angular/angular/reference-signal-forms","name":"reference-signal-forms","family":"reference-signal-forms","task":"Can you recommend best practices for reference signal forms?"}
+{"id":"dotnet/aspnetcore/api-review","name":"api-review","family":"api-review","task":"Walk me through how to handle api review in our codebase"}
+{"id":"dotnet/skills/check-bin-obj-clash","name":"check-bin-obj-clash","family":"check-bin-obj-clash","task":"We need practical guidance on check bin obj clash for a new service"}
+{"id":"dotnet/skills/migrate-dotnet10-to-dotnet11","name":"migrate-dotnet10-to-dotnet11","family":"migrate-dotnet10-to-dotnet11","task":"Our engineering team is tackling migrate dotnet10 to dotnet11 this sprint"}
+{"id":"dotnet/aspnetcore/create-kbe","name":"create-kbe","family":"create-kbe","task":"Can you recommend best practices for create kbe?"}
+{"id":"dotnet/aspnetcore/port-components-platform-api","name":"port-components-platform-api","family":"port-components-platform-api","task":"Walk me through how to handle port components platform api in our codebase"}
+{"id":"dotnet/aspnetcore/support-hot-reload","name":"support-hot-reload","family":"support-hot-reload","task":"We need practical guidance on support hot reload for a new service"}
+{"id":"dotnet/aspnetcore/validate-blazor-feature","name":"validate-blazor-feature","family":"validate-blazor-feature","task":"Our engineering team is tackling validate blazor feature this sprint"}
+{"id":"dotnet/skills/improve-skill-quality","name":"improve-skill-quality","family":"improve-skill-quality","task":"Can you recommend best practices for improve skill quality?"}
+{"id":"dotnet/skills/directory-build-organization","name":"directory-build-organization","family":"directory-build-organization","task":"Walk me through how to handle directory build organization in our codebase"}
+{"id":"dotnet/skills/migrate-mstest-v1v2-to-v3","name":"migrate-mstest-v1v2-to-v3","family":"migrate-mstest-v1v2-to-v3","task":"We need practical guidance on migrate mstest v1v2 to v3 for a new service"}
+{"id":"dotnet/skills/migrate-nunit-to-mstest","name":"migrate-nunit-to-mstest","family":"migrate-nunit-to-mstest","task":"Our engineering team is tackling migrate nunit to mstest this sprint"}
+{"id":"dotnet/skills/dotnet-aot-compat","name":"dotnet-aot-compat","family":"dotnet-aot-compat","task":"Can you recommend best practices for dotnet aot compat?"}
+{"id":"dotnet/skills/dotnet-breaking-changes","name":"dotnet-breaking-changes","family":"dotnet-breaking-changes","task":"Walk me through how to handle dotnet breaking changes in our codebase"}
+{"id":"dotnet/skills/csharp-scripts","name":"csharp-scripts","family":"csharp-scripts","task":"We need practical guidance on csharp scripts for a new service"}
+{"id":"dotnet/skills/vectorization","name":"vectorization","family":"vectorization","task":"Our engineering team is tackling vectorization this sprint"}
+{"id":"dotnet/skills/copy-to-output-directory","name":"copy-to-output-directory","family":"copy-to-output-directory","task":"Can you recommend best practices for copy to output directory?"}
+{"id":"dotnet/skills/including-generated-files","name":"including-generated-files","family":"including-generated-files","task":"Walk me through how to handle including generated files in our codebase"}
+{"id":"dotnet/skills/incremental-build","name":"incremental-build","family":"incremental-build","task":"We need practical guidance on incremental build for a new service"}
+{"id":"dotnet/skills/resolve-project-references","name":"resolve-project-references","family":"resolve-project-references","task":"Our engineering team is tackling resolve project references this sprint"}
+{"id":"dotnet/skills/migrate-dotnet9-to-dotnet10","name":"migrate-dotnet9-to-dotnet10","family":"migrate-dotnet9-to-dotnet10","task":"Can you recommend best practices for migrate dotnet9 to dotnet10?"}
+{"id":"dotnet/skills/migrate-nullable-references","name":"migrate-nullable-references","family":"migrate-nullable-references","task":"Walk me through how to handle migrate nullable references in our codebase"}
+{"id":"dotnet/skills/csharp-expert","name":"csharp-expert","family":"csharp-expert","task":"We need practical guidance on csharp expert for a new service"}
+{"id":"antfu/skills/antfu-issue-triage","name":"antfu-issue-triage","family":"antfu-issue-triage","task":"Our engineering team is tackling antfu issue triage this sprint"}
+{"id":"antfu/skills/antfu-upgrade-deps","name":"antfu-upgrade-deps","family":"antfu-upgrade-deps","task":"Can you recommend best practices for antfu upgrade deps?"}
+{"id":"vuejs-ai/skills/create-adaptable-composable","name":"create-adaptable-composable","family":"create-adaptable-composable","task":"Walk me through how to handle create adaptable composable in our codebase"}
+{"id":"reactjs/react.dev/docs-components","name":"docs-components","family":"docs-components","task":"We need practical guidance on docs components for a new service"}
+{"id":"dotnet/aspnetcore/review-public-api","name":"review-public-api","family":"review-public-api","task":"Our engineering team is tackling review public api this sprint"}
+{"id":"dotnet/skills/convert-blazor-server-to-webapp","name":"convert-blazor-server-to-webapp","family":"convert-blazor-server-to-webapp","task":"Can you recommend best practices for convert blazor server to webapp?"}
+{"id":"dotnet/skills/android-tombstone-symbolication","name":"android-tombstone-symbolication","family":"android-tombstone-symbolication","task":"Walk me through how to handle android tombstone symbolication in our codebase"}
+{"id":"dotnet/skills/exp-test-maintainability","name":"exp-test-maintainability","family":"exp-test-maintainability","task":"We need practical guidance on exp test maintainability for a new service"}
+{"id":"dotnet/skills/binlog-generation","name":"binlog-generation","family":"binlog-generation","task":"Our engineering team is tackling binlog generation this sprint"}
+{"id":"dotnet/skills/build-perf-baseline","name":"build-perf-baseline","family":"build-perf-baseline","task":"Can you recommend best practices for build perf baseline?"}
+{"id":"dotnet/skills/find-repeated-work-within-one-build","name":"find-repeated-work-within-one-build","family":"find-repeated-work-within-one-build","task":"Walk me through how to handle find repeated work within one build in our codebase"}
+{"id":"dotnet/skills/msbuild-modernization","name":"msbuild-modernization","family":"msbuild-modernization","task":"We need practical guidance on msbuild modernization for a new service"}
+{"id":"dotnet/skills/migrate-mstest-v3-to-v4","name":"migrate-mstest-v3-to-v4","family":"migrate-mstest-v3-to-v4","task":"Our engineering team is tackling migrate mstest v3 to v4 this sprint"}
+{"id":"dotnet/skills/test-evidence","name":"test-evidence","family":"test-evidence","task":"Can you recommend best practices for test evidence?"}
+{"id":"dotnet/skills/thread-abort-migration","name":"thread-abort-migration","family":"thread-abort-migration","task":"Walk me through how to handle thread abort migration in our codebase"}
+{"id":"dotnet/skills/system-text-json-net11","name":"system-text-json-net11","family":"system-text-json-net11","task":"We need practical guidance on system text json net11 for a new service"}
+{"id":"laravel/boost/deploying-to-cloud","name":"deploying-to-cloud","family":"deploying-to-cloud","task":"Our engineering team is tackling deploying to cloud this sprint"}
+{"id":"angular/angular/reference-compiler-cli","name":"reference-compiler-cli","family":"reference-compiler-cli","task":"Can you recommend best practices for reference compiler cli?"}
+{"id":"reactjs/react.dev/docs-rsc-sandpack","name":"docs-rsc-sandpack","family":"docs-rsc-sandpack","task":"Walk me through how to handle docs rsc sandpack in our codebase"}
+{"id":"reactjs/react.dev/write","name":"write","family":"write","task":"We need practical guidance on write for a new service"}
+{"id":"dotnet/skills/create-custom-agent","name":"create-custom-agent","family":"create-custom-agent","task":"Our engineering team is tackling create custom agent this sprint"}
+{"id":"dotnet/skills/create-skill-test","name":"create-skill-test","family":"create-skill-test","task":"Can you recommend best practices for create skill test?"}
+{"id":"dotnet/skills/configure-auth","name":"configure-auth","family":"configure-auth","task":"Walk me through how to handle configure auth in our codebase"}
+{"id":"dotnet/skills/apple-crash-symbolication","name":"apple-crash-symbolication","family":"apple-crash-symbolication","task":"We need practical guidance on apple crash symbolication for a new service"}
+{"id":"dotnet/skills/exp-mock-usage-analysis","name":"exp-mock-usage-analysis","family":"exp-mock-usage-analysis","task":"Our engineering team is tackling exp mock usage analysis this sprint"}
+{"id":"dotnet/skills/binlog-failure-analysis","name":"binlog-failure-analysis","family":"binlog-failure-analysis","task":"Can you recommend best practices for binlog failure analysis?"}
+{"id":"dotnet/skills/eliminate-redundant-restores","name":"eliminate-redundant-restores","family":"eliminate-redundant-restores","task":"Walk me through how to handle eliminate redundant restores in our codebase"}
+{"id":"dotnet/skills/eval-performance","name":"eval-performance","family":"eval-performance","task":"We need practical guidance on eval performance for a new service"}
+{"id":"dotnet/skills/extension-points","name":"extension-points","family":"extension-points","task":"Our engineering team is tackling extension points this sprint"}
+{"id":"dotnet/skills/convert-to-cpm","name":"convert-to-cpm","family":"convert-to-cpm","task":"Can you recommend best practices for convert to cpm?"}
+{"id":"dotnet/skills/migrate-xunit-to-xunit-v3","name":"migrate-xunit-to-xunit-v3","family":"migrate-xunit-to-xunit-v3","task":"Walk me through how to handle migrate xunit to xunit v3 in our codebase"}
+{"id":"dotnet/skills/test-review","name":"test-review","family":"test-review","task":"We need practical guidance on test review for a new service"}
+{"id":"dotnet/skills/process-api-net11","name":"process-api-net11","family":"process-api-net11","task":"Our engineering team is tackling process api net11 this sprint"}
+{"id":"antfu/skills/antfu-dispatcher","name":"antfu-dispatcher","family":"antfu-dispatcher","task":"Can you recommend best practices for antfu dispatcher?"}
+{"id":"antfu/skills/antfu-query","name":"antfu-query","family":"antfu-query","task":"Walk me through how to handle antfu query in our codebase"}
+{"id":"antfu/skills/antfu-simplify","name":"antfu-simplify","family":"antfu-simplify","task":"We need practical guidance on antfu simplify for a new service"}
+{"id":"angular/angular/reference-core","name":"reference-core","family":"reference-core","task":"Our engineering team is tackling reference core this sprint"}
+{"id":"denoland/skills/deno-frontend","name":"deno-frontend","family":"deno-frontend","task":"Can you recommend best practices for deno frontend?"}
+{"id":"dotnet/skills/authoring-github-workflows","name":"authoring-github-workflows","family":"authoring-github-workflows","task":"Walk me through how to handle authoring github workflows in our codebase"}
+{"id":"dotnet/skills/agentic-workflows","name":"agentic-workflows","family":"agentic-workflows","task":"We need practical guidance on agentic workflows for a new service"}
+{"id":"dotnet/skills/technology-selection","name":"technology-selection","family":"technology-selection","task":"Our engineering team is tackling technology selection this sprint"}
+{"id":"dotnet/skills/use-igniteui-blazor","name":"use-igniteui-blazor","family":"use-igniteui-blazor","task":"Can you recommend best practices for use igniteui blazor?"}
+{"id":"dotnet/skills/maui-safe-area","name":"maui-safe-area","family":"maui-safe-area","task":"Walk me through how to handle maui safe area in our codebase"}
+{"id":"dotnet/skills/build-parallelism","name":"build-parallelism","family":"build-parallelism","task":"We need practical guidance on build parallelism for a new service"}
+{"id":"dotnet/skills/build-perf-diagnostics","name":"build-perf-diagnostics","family":"build-perf-diagnostics","task":"Our engineering team is tackling build perf diagnostics this sprint"}
+{"id":"dotnet/skills/item-management","name":"item-management","family":"item-management","task":"Can you recommend best practices for item management?"}
+{"id":"dotnet/skills/target-authoring","name":"target-authoring","family":"target-authoring","task":"Walk me through how to handle target authoring in our codebase"}
+{"id":"dotnet/skills/template-instantiation","name":"template-instantiation","family":"template-instantiation","task":"We need practical guidance on template instantiation for a new service"}
+{"id":"dotnet/skills/template-smart-defaults","name":"template-smart-defaults","family":"template-smart-defaults","task":"Our engineering team is tackling template smart defaults this sprint"}
+{"id":"dotnet/skills/migrate-vstest-to-mtp","name":"migrate-vstest-to-mtp","family":"migrate-vstest-to-mtp","task":"Can you recommend best practices for migrate vstest to mtp?"}
+{"id":"dotnet/skills/migrate-xunit-to-mstest","name":"migrate-xunit-to-mstest","family":"migrate-xunit-to-mstest","task":"Walk me through how to handle migrate xunit to mstest in our codebase"}
+{"id":"dotnet/skills/dotnet-test-runner","name":"dotnet-test-runner","family":"dotnet-test-runner","task":"We need practical guidance on dotnet test runner for a new service"}
+{"id":"antfu/skills/antfu","name":"antfu","family":"antfu","task":"Our engineering team is tackling antfu this sprint"}
+{"id":"angular/angular/adev-writing-guide","name":"adev-writing-guide","family":"writing","task":"Can you recommend best practices for adev writing guide?"}
+{"id":"prisma/skills/prisma-upgrade-v7","name":"prisma-upgrade-v7","family":"prisma-upgrade-v7","task":"Walk me through how to handle prisma upgrade v7 in our codebase"}
+{"id":"reactjs/react.dev/docs-writer-reference","name":"docs-writer-reference","family":"docs-writer-reference","task":"We need practical guidance on docs writer reference for a new service"}
+{"id":"dotnet/skills/create-skill","name":"create-skill","family":"create-skill","task":"Our engineering team is tackling create skill this sprint"}
+{"id":"dotnet/skills/dotnet-pinvoke","name":"dotnet-pinvoke","family":"dotnet-pinvoke","task":"Can you recommend best practices for dotnet pinvoke?"}
+{"id":"dotnet/skills/nuget-trusted-publishing","name":"nuget-trusted-publishing","family":"nuget-trusted-publishing","task":"Walk me through how to handle nuget trusted publishing in our codebase"}
+{"id":"dotnet/skills/create-datadriven-aspnetcore","name":"create-datadriven-aspnetcore","family":"create-datadriven-aspnetcore","task":"We need practical guidance on create datadriven aspnetcore for a new service"}
+{"id":"dotnet/skills/analyzing-dotnet-performance","name":"analyzing-dotnet-performance","family":"analyzing-dotnet-performance","task":"Our engineering team is tackling analyzing dotnet performance this sprint"}
+{"id":"dotnet/skills/maui-app-lifecycle","name":"maui-app-lifecycle","family":"maui-app-lifecycle","task":"Can you recommend best practices for maui app lifecycle?"}
+{"id":"dotnet/skills/maui-collectionview","name":"maui-collectionview","family":"maui-collectionview","task":"Walk me through how to handle maui collectionview in our codebase"}
+{"id":"dotnet/skills/maui-data-binding","name":"maui-data-binding","family":"maui-data-binding","task":"We need practical guidance on maui data binding for a new service"}
+{"id":"dotnet/skills/msbuild-antipatterns","name":"msbuild-antipatterns","family":"msbuild-antipatterns","task":"Our engineering team is tackling msbuild antipatterns this sprint"}
+{"id":"dotnet/aspnetcore/agentic-workflows","name":"agentic-workflows","family":"agentic-workflows","task":"Can you recommend best practices for agentic workflows?"}
+{"id":"dotnet/skills/dotnet-webapi","name":"dotnet-webapi","family":"dotnet-webapi","task":"Walk me through how to handle dotnet webapi in our codebase"}
+{"id":"dotnet/skills/collect-user-input","name":"collect-user-input","family":"collect-user-input","task":"We need practical guidance on collect user input for a new service"}
+{"id":"dotnet/skills/create-blazor-project","name":"create-blazor-project","family":"create-blazor-project","task":"Our engineering team is tackling create blazor project this sprint"}
+{"id":"dotnet/skills/support-prerendering","name":"support-prerendering","family":"support-prerendering","task":"Can you recommend best practices for support prerendering?"}
+{"id":"dotnet/skills/dump-collect","name":"dump-collect","family":"dump-collect","task":"Walk me through how to handle dump collect in our codebase"}
+{"id":"dotnet/skills/template-comparison","name":"template-comparison","family":"template-comparison","task":"We need practical guidance on template comparison for a new service"}
+{"id":"dotnet/skills/template-validation","name":"template-validation","family":"template-validation","task":"Our engineering team is tackling template validation this sprint"}
+{"id":"antfu/skills/nuxt","name":"nuxt","family":"nuxt","task":"Can you recommend best practices for nuxt?"}
+{"id":"antfu/skills/vue","name":"vue","family":"vue","task":"Walk me through how to handle vue in our codebase"}
+{"id":"laravel/boost/tailwindcss-development","name":"tailwindcss-development","family":"tailwindcss-development","task":"We need practical guidance on tailwindcss development for a new service"}
+{"id":"angular/angular/angular-developer","name":"angular-developer","family":"angular-developer","task":"Our engineering team is tackling angular developer this sprint"}
+{"id":"angular/angular/angular-new-app","name":"angular-new-app","family":"angular-new-app","task":"Can you recommend best practices for angular new app?"}
+{"id":"prisma/skills/prisma-mongodb-upgrade","name":"prisma-mongodb-upgrade","family":"prisma-mongodb-upgrade","task":"Walk me through how to handle prisma mongodb upgrade in our codebase"}
+{"id":"prisma/skills/prisma-postgres-setup","name":"prisma-postgres-setup","family":"prisma-postgres-setup","task":"We need practical guidance on prisma postgres setup for a new service"}
+{"id":"vuejs-ai/skills/vue-best-practices","name":"vue-best-practices","family":"vue-best-practices","task":"Our engineering team is tackling vue best practices this sprint"}
+{"id":"dotnet/skills/author-component","name":"author-component","family":"author-component","task":"Can you recommend best practices for author component?"}
+{"id":"dotnet/skills/fetch-and-send-data","name":"fetch-and-send-data","family":"fetch-and-send-data","task":"Walk me through how to handle fetch and send data in our codebase"}
+{"id":"dotnet/skills/property-patterns","name":"property-patterns","family":"property-patterns","task":"We need practical guidance on property patterns for a new service"}
+{"id":"dotnet/skills/template-authoring","name":"template-authoring","family":"template-authoring","task":"Our engineering team is tackling template authoring this sprint"}
+{"id":"dotnet/skills/test-authoring","name":"test-authoring","family":"test-authoring","task":"Can you recommend best practices for test authoring?"}
+{"id":"dotnet/skills/csharp-refactoring","name":"csharp-refactoring","family":"csharp-refactoring","task":"Walk me through how to handle csharp refactoring in our codebase"}
+{"id":"dotnet/skills/msbuild","name":"msbuild","family":"msbuild","task":"We need practical guidance on msbuild for a new service"}
+{"id":"antfu/skills/unocss","name":"unocss","family":"unocss","task":"Our engineering team is tackling unocss this sprint"}
+{"id":"reactjs/react.dev/docs-writer-blog","name":"docs-writer-blog","family":"docs-writer-blog","task":"Can you recommend best practices for docs writer blog?"}
+{"id":"vuejs-ai/skills/vue-options-api-best-practices","name":"vue-options-api-best-practices","family":"vue-options-api-best-practices","task":"Walk me through how to handle vue options api best practices in our codebase"}
+{"id":"prisma/skills/prisma-driver-adapter-implementation","name":"prisma-driver-adapter-implementation","family":"prisma-driver-adapter-implementation","task":"We need practical guidance on prisma driver adapter implementation for a new service"}
+{"id":"prisma/skills/prisma-orm-setup","name":"prisma-orm-setup","family":"prisma-orm-setup","task":"Our engineering team is tackling prisma orm setup this sprint"}
+{"id":"prisma/skills/prisma-postgres-upgrade","name":"prisma-postgres-upgrade","family":"prisma-postgres-upgrade","task":"Can you recommend best practices for prisma postgres upgrade?"}
+{"id":"mattpocock/skills/migrate-to-shoehorn","name":"migrate-to-shoehorn","family":"migrate-to-shoehorn","task":"Walk me through how to handle migrate to shoehorn in our codebase"}
+{"id":"mattpocock/skills/setup-pre-commit","name":"setup-pre-commit","family":"setup-pre-commit","task":"We need practical guidance on setup pre commit for a new service"}
+{"id":"obra/superpowers/using-git-worktrees","name":"using-git-worktrees","family":"using-git-worktrees","task":"Our engineering team is tackling using git worktrees this sprint"}
+{"id":"mattpocock/skills/setup-matt-pocock-skills","name":"setup-matt-pocock-skills","family":"setup-matt-pocock-skills","task":"Can you recommend best practices for setup matt pocock skills?"}
+{"id":"DietrichGebert/ponytail/ponytail-task-to-pr-6da96d477c80","name":"ponytail-task-to-pr","family":"ponytail-task-to-pr","task":"Walk me through how to handle ponytail task to pr in our codebase"}
+{"id":"obra/superpowers/verification-before-completion","name":"verification-before-completion","family":"verification-before-completion","task":"We need practical guidance on verification before completion for a new service"}
+{"id":"mattpocock/skills/to-tickets","name":"to-tickets","family":"to-tickets","task":"Our engineering team is tackling to tickets this sprint"}
+{"id":"mattpocock/skills/git-guardrails-claude-code","name":"git-guardrails-claude-code","family":"git-guardrails-claude-code","task":"Can you recommend best practices for git guardrails claude code?"}
+{"id":"DietrichGebert/ponytail/ponytail-review-69a9d8ab505b","name":"ponytail-review","family":"ponytail-review","task":"Walk me through how to handle ponytail review in our codebase"}
+{"id":"obra/superpowers/diagnosing-superpowers","name":"diagnosing-superpowers","family":"diagnosing-superpowers","task":"We need practical guidance on diagnosing superpowers for a new service"}
+{"id":"obra/superpowers/executing-plans","name":"executing-plans","family":"executing-plans","task":"Our engineering team is tackling executing plans this sprint"}
+{"id":"obra/superpowers/receiving-code-review","name":"receiving-code-review","family":"code-review","task":"Can you recommend best practices for receiving code review?"}
+{"id":"tt-a1i/archify/simplify-codebase","name":"simplify-codebase","family":"simplify-codebase","task":"Walk me through how to handle simplify codebase in our codebase"}
+{"id":"mattpocock/skills/improve-codebase-architecture","name":"improve-codebase-architecture","family":"improve-codebase-architecture","task":"We need practical guidance on improve codebase architecture for a new service"}
+{"id":"mattpocock/skills/to-spec","name":"to-spec","family":"to-spec","task":"Our engineering team is tackling to spec this sprint"}
+{"id":"mattpocock/skills/wayfinder","name":"wayfinder","family":"wayfinder","task":"Can you recommend best practices for wayfinder?"}
+{"id":"mattpocock/skills/perfect-docs","name":"perfect-docs","family":"perfect-docs","task":"Walk me through how to handle perfect docs in our codebase"}
+{"id":"mattpocock/skills/setup-ts-deep-modules","name":"setup-ts-deep-modules","family":"setup-ts-deep-modules","task":"We need practical guidance on setup ts deep modules for a new service"}
+{"id":"tt-a1i/archify/archify-pr","name":"archify-pr","family":"archify-pr","task":"Our engineering team is tackling archify pr this sprint"}
+{"id":"ayghri/i-have-adhd/i-have-adhd","name":"i-have-adhd","family":"i-have-adhd","task":"Can you recommend best practices for i have adhd?"}
+{"id":"mattpocock/skills/code-review","name":"code-review","family":"code-review","task":"Walk me through how to handle code review in our codebase"}
+{"id":"DietrichGebert/ponytail/ponytail-audit-0d2f67855434","name":"ponytail-audit","family":"ponytail-audit","task":"We need practical guidance on ponytail audit for a new service"}
+{"id":"tt-a1i/archify/archify-tuning","name":"archify-tuning","family":"archify-tuning","task":"Our engineering team is tackling archify tuning this sprint"}
+{"id":"mattpocock/skills/claude-handoff","name":"claude-handoff","family":"claude-handoff","task":"Can you recommend best practices for claude handoff?"}
+{"id":"DietrichGebert/ponytail/ponytail-help-6d8337128315","name":"ponytail-help","family":"ponytail-help","task":"We need practical guidance on ponytail help for a new service"}
+{"id":"DietrichGebert/ponytail/ponytail-gain","name":"ponytail-gain","family":"ponytail-gain","task":"Our engineering team is tackling ponytail gain this sprint"}
+{"id":"DietrichGebert/ponytail/ponytail-gain-ad9decf3912a","name":"ponytail-gain","family":"ponytail-gain","task":"Can you recommend best practices for ponytail gain?"}
+{"id":"cathrynlavery/diagram-design/diagram-design","name":"diagram-design","family":"diagram-design","task":"Walk me through how to handle diagram design in our codebase"}
+{"id":"tt-a1i/archify/archify-review","name":"archify-review","family":"archify-review","task":"Our engineering team is tackling archify review this sprint"}
+{"id":"nextlevelbuilder/ui-ux-pro-max-skill/slides","name":"slides","family":"slides","task":"Can you recommend best practices for slides?"}
+{"id":"mattpocock/skills/codebase-design","name":"codebase-design","family":"codebase-design","task":"Walk me through how to handle codebase design in our codebase"}
+{"id":"mattpocock/skills/prototype","name":"prototype","family":"prototype","task":"We need practical guidance on prototype for a new service"}
+{"id":"mattpocock/skills/chief-of-staff","name":"chief-of-staff","family":"chief-of-staff","task":"Our engineering team is tackling chief of staff this sprint"}
+{"id":"mattpocock/skills/scaffold-exercises","name":"scaffold-exercises","family":"scaffold-exercises","task":"Can you recommend best practices for scaffold exercises?"}
+{"id":"DietrichGebert/ponytail/ponytail","name":"ponytail","family":"ponytail","task":"Walk me through how to handle ponytail in our codebase"}
+{"id":"DietrichGebert/ponytail/ponytail-review","name":"ponytail-review","family":"ponytail-review","task":"Our engineering team is tackling ponytail review this sprint"}
+{"id":"obra/superpowers/requesting-code-review","name":"requesting-code-review","family":"code-review","task":"Can you recommend best practices for requesting code review?"}
+{"id":"mattpocock/skills/loop-me","name":"loop-me","family":"loop-me","task":"Walk me through how to handle loop me in our codebase"}
+{"id":"DietrichGebert/ponytail/ponytail-debt","name":"ponytail-debt","family":"ponytail-debt","task":"We need practical guidance on ponytail debt for a new service"}
+{"id":"nextlevelbuilder/ui-ux-pro-max-skill/banner-design","name":"banner-design","family":"banner-design","task":"Our engineering team is tackling banner design this sprint"}
+{"id":"nextlevelbuilder/ui-ux-pro-max-skill/ui-styling","name":"ui-styling","family":"ui-styling","task":"Can you recommend best practices for ui styling?"}
+{"id":"mattpocock/skills/triage","name":"triage","family":"triage","task":"Walk me through how to handle triage in our codebase"}
+{"id":"mattpocock/skills/wizard","name":"wizard","family":"wizard","task":"We need practical guidance on wizard for a new service"}
+{"id":"DietrichGebert/ponytail/ponytail-bff0420d5308","name":"ponytail","family":"ponytail","task":"Our engineering team is tackling ponytail this sprint"}
+{"id":"mattpocock/skills/grilling","name":"grilling","family":"grilling","task":"Can you recommend best practices for grilling?"}
+{"id":"obra/superpowers/dispatching-parallel-agents","name":"dispatching-parallel-agents","family":"dispatching-parallel-agents","task":"Walk me through how to handle dispatching parallel agents in our codebase"}
+{"id":"tt-a1i/archify/test-value","name":"test-value","family":"test-value","task":"We need practical guidance on test value for a new service"}
+{"id":"DietrichGebert/ponytail/ponytail-debt-4239beda66e5","name":"ponytail-debt","family":"ponytail-debt","task":"Our engineering team is tackling ponytail debt this sprint"}
+{"id":"mattpocock/skills/software-factory","name":"software-factory","family":"software-factory","task":"Can you recommend best practices for software factory?"}
+{"id":"nextlevelbuilder/ui-ux-pro-max-skill/brand","name":"brand","family":"brand","task":"Walk me through how to handle brand in our codebase"}
+{"id":"nextlevelbuilder/ui-ux-pro-max-skill/design","name":"design","family":"design","task":"We need practical guidance on design for a new service"}
+{"id":"nextlevelbuilder/ui-ux-pro-max-skill/ui-styling-edf89e39b945","name":"ui-styling","family":"ui-styling","task":"Our engineering team is tackling ui styling this sprint"}
+{"id":"mattpocock/skills/domain-modeling","name":"domain-modeling","family":"domain-modeling","task":"Can you recommend best practices for domain modeling?"}
+{"id":"mattpocock/skills/tdd","name":"tdd","family":"test-driven","task":"Walk me through how to handle tdd in our codebase"}
+{"id":"ayghri/i-have-adhd/i-have-adhd-3f3e8981b9db","name":"i-have-adhd","family":"i-have-adhd","task":"We need practical guidance on i have adhd for a new service"}
+{"id":"obra/superpowers/subagent-driven-development","name":"subagent-driven-development","family":"subagent-driven-development","task":"Our engineering team is tackling subagent driven development this sprint"}
+{"id":"mattpocock/skills/research","name":"research","family":"research","task":"Can you recommend best practices for research?"}
+{"id":"mattpocock/skills/diagnosing-bugs","name":"diagnosing-bugs","family":"diagnosing-bugs","task":"Walk me through how to handle diagnosing bugs in our codebase"}
+{"id":"mattpocock/skills/ask-matt","name":"ask-matt","family":"ask-matt","task":"We need practical guidance on ask matt for a new service"}
+{"id":"mattpocock/skills/writing-for-agents","name":"writing-for-agents","family":"writing","task":"Our engineering team is tackling writing for agents this sprint"}
+{"id":"K-Dense-AI/scientific-agent-skills/13c-metabolic-flux","name":"13c-metabolic-flux","family":"13c-metabolic-flux","task":"Can you recommend best practices for 13c metabolic flux?"}
+{"id":"K-Dense-AI/scientific-agent-skills/liteparse","name":"liteparse","family":"liteparse","task":"Walk me through how to handle liteparse in our codebase"}
+{"id":"K-Dense-AI/scientific-agent-skills/ncats-arax","name":"ncats-arax","family":"ncats-arax","task":"We need practical guidance on ncats arax for a new service"}
+{"id":"K-Dense-AI/scientific-agent-skills/nwb-conversion","name":"nwb-conversion","family":"nwb-conversion","task":"Our engineering team is tackling nwb conversion this sprint"}
+{"id":"K-Dense-AI/scientific-agent-skills/analytical-method-validation","name":"analytical-method-validation","family":"analytical-method-validation","task":"Can you recommend best practices for analytical method validation?"}
+{"id":"K-Dense-AI/scientific-agent-skills/genomic-coordinates","name":"genomic-coordinates","family":"genomic-coordinates","task":"Walk me through how to handle genomic coordinates in our codebase"}
+{"id":"K-Dense-AI/scientific-agent-skills/glycoengineering","name":"glycoengineering","family":"glycoengineering","task":"We need practical guidance on glycoengineering for a new service"}
+{"id":"K-Dense-AI/scientific-agent-skills/iso-standards-readiness","name":"iso-standards-readiness","family":"iso-standards-readiness","task":"Our engineering team is tackling iso standards readiness this sprint"}
+{"id":"K-Dense-AI/scientific-agent-skills/nmrglue","name":"nmrglue","family":"nmrglue","task":"Can you recommend best practices for nmrglue?"}
+{"id":"K-Dense-AI/scientific-agent-skills/ontology-term-resolution","name":"ontology-term-resolution","family":"ontology-term-resolution","task":"Walk me through how to handle ontology term resolution in our codebase"}
+{"id":"K-Dense-AI/scientific-agent-skills/pacsomatic","name":"pacsomatic","family":"pacsomatic","task":"We need practical guidance on pacsomatic for a new service"}
+{"id":"K-Dense-AI/scientific-agent-skills/genomic-intelligence","name":"genomic-intelligence","family":"genomic-intelligence","task":"Our engineering team is tackling genomic intelligence this sprint"}
+{"id":"K-Dense-AI/scientific-agent-skills/mageck","name":"mageck","family":"mageck","task":"Can you recommend best practices for mageck?"}
+{"id":"K-Dense-AI/scientific-agent-skills/pathway-enrichment","name":"pathway-enrichment","family":"pathway-enrichment","task":"Walk me through how to handle pathway enrichment in our codebase"}
+{"id":"K-Dense-AI/scientific-agent-skills/adaptyv","name":"adaptyv","family":"adaptyv","task":"We need practical guidance on adaptyv for a new service"}
+{"id":"K-Dense-AI/scientific-agent-skills/bulk-rnaseq","name":"bulk-rnaseq","family":"bulk-rnaseq","task":"Our engineering team is tackling bulk rnaseq this sprint"}
+{"id":"K-Dense-AI/scientific-agent-skills/deepspot-m","name":"deepspot-m","family":"deepspot-m","task":"Can you recommend best practices for deepspot m?"}
+{"id":"K-Dense-AI/scientific-agent-skills/lamindb","name":"lamindb","family":"lamindb","task":"Walk me through how to handle lamindb in our codebase"}
+{"id":"K-Dense-AI/scientific-agent-skills/medchem","name":"medchem","family":"medchem","task":"We need practical guidance on medchem for a new service"}
+{"id":"K-Dense-AI/scientific-agent-skills/nextflow","name":"nextflow","family":"nextflow","task":"Our engineering team is tackling nextflow this sprint"}
+{"id":"K-Dense-AI/scientific-agent-skills/arboreto","name":"arboreto","family":"arboreto","task":"Can you recommend best practices for arboreto?"}
+{"id":"K-Dense-AI/scientific-agent-skills/autoskill","name":"autoskill","family":"autoskill","task":"Walk me through how to handle autoskill in our codebase"}
+{"id":"K-Dense-AI/scientific-agent-skills/cellxgene-census","name":"cellxgene-census","family":"cellxgene-census","task":"We need practical guidance on cellxgene census for a new service"}
+{"id":"K-Dense-AI/scientific-agent-skills/datalad","name":"datalad","family":"datalad","task":"Our engineering team is tackling datalad this sprint"}
+{"id":"K-Dense-AI/scientific-agent-skills/deepchem","name":"deepchem","family":"deepchem","task":"Can you recommend best practices for deepchem?"}
+{"id":"K-Dense-AI/scientific-agent-skills/flowkit","name":"flowkit","family":"flowkit","task":"Walk me through how to handle flowkit in our codebase"}
+{"id":"K-Dense-AI/scientific-agent-skills/get-available-resources","name":"get-available-resources","family":"get-available-resources","task":"We need practical guidance on get available resources for a new service"}
+{"id":"K-Dense-AI/scientific-agent-skills/marine-carbonate-chemistry","name":"marine-carbonate-chemistry","family":"marine-carbonate-chemistry","task":"Our engineering team is tackling marine carbonate chemistry this sprint"}
+{"id":"K-Dense-AI/scientific-agent-skills/openpiv","name":"openpiv","family":"openpiv","task":"Can you recommend best practices for openpiv?"}
+{"id":"K-Dense-AI/scientific-agent-skills/opentrons-integration","name":"opentrons-integration","family":"opentrons-integration","task":"Walk me through how to handle opentrons integration in our codebase"}
+{"id":"K-Dense-AI/scientific-agent-skills/pennylane","name":"pennylane","family":"pennylane","task":"We need practical guidance on pennylane for a new service"}
+{"id":"K-Dense-AI/scientific-agent-skills/bioservices","name":"bioservices","family":"bioservices","task":"Our engineering team is tackling bioservices this sprint"}
+{"id":"K-Dense-AI/scientific-agent-skills/clinical-decision-support","name":"clinical-decision-support","family":"clinical-decision-support","task":"Can you recommend best practices for clinical decision support?"}
+{"id":"K-Dense-AI/scientific-agent-skills/depmap","name":"depmap","family":"depmap","task":"Walk me through how to handle depmap in our codebase"}
+{"id":"K-Dense-AI/scientific-agent-skills/diffdock","name":"diffdock","family":"diffdock","task":"We need practical guidance on diffdock for a new service"}
+{"id":"K-Dense-AI/scientific-agent-skills/markdown-mermaid-writing","name":"markdown-mermaid-writing","family":"writing","task":"Our engineering team is tackling markdown mermaid writing this sprint"}
+{"id":"K-Dense-AI/scientific-agent-skills/molecular-dynamics","name":"molecular-dynamics","family":"molecular-dynamics","task":"Can you recommend best practices for molecular dynamics?"}
+{"id":"K-Dense-AI/scientific-agent-skills/neuropixels-analysis","name":"neuropixels-analysis","family":"neuropixels-analysis","task":"Walk me through how to handle neuropixels analysis in our codebase"}
+{"id":"K-Dense-AI/scientific-agent-skills/anndata","name":"anndata","family":"anndata","task":"We need practical guidance on anndata for a new service"}
+{"id":"K-Dense-AI/scientific-agent-skills/cantera","name":"cantera","family":"cantera","task":"Our engineering team is tackling cantera this sprint"}
+{"id":"K-Dense-AI/scientific-agent-skills/cellprofiler","name":"cellprofiler","family":"cellprofiler","task":"Can you recommend best practices for cellprofiler?"}
+{"id":"K-Dense-AI/scientific-agent-skills/consciousness-council","name":"consciousness-council","family":"consciousness-council","task":"Walk me through how to handle consciousness council in our codebase"}
+{"id":"K-Dense-AI/scientific-agent-skills/dask","name":"dask","family":"dask","task":"We need practical guidance on dask for a new service"}
+{"id":"K-Dense-AI/scientific-agent-skills/dhdna-profiler","name":"dhdna-profiler","family":"dhdna-profiler","task":"Our engineering team is tackling dhdna profiler this sprint"}
+{"id":"K-Dense-AI/scientific-agent-skills/esm","name":"esm","family":"esm","task":"Can you recommend best practices for esm?"}
+{"id":"K-Dense-AI/scientific-agent-skills/etetoolkit","name":"etetoolkit","family":"etetoolkit","task":"Walk me through how to handle etetoolkit in our codebase"}
+{"id":"K-Dense-AI/scientific-agent-skills/labarchive-integration","name":"labarchive-integration","family":"labarchive-integration","task":"We need practical guidance on labarchive integration for a new service"}
+{"id":"K-Dense-AI/scientific-agent-skills/latchbio-integration","name":"latchbio-integration","family":"latchbio-integration","task":"Our engineering team is tackling latchbio integration this sprint"}
+{"id":"K-Dense-AI/scientific-agent-skills/market-research-reports","name":"market-research-reports","family":"market-research-reports","task":"Can you recommend best practices for market research reports?"}
+{"id":"K-Dense-AI/scientific-agent-skills/molfeat","name":"molfeat","family":"molfeat","task":"Walk me through how to handle molfeat in our codebase"}
+{"id":"K-Dense-AI/scientific-agent-skills/neurokit2","name":"neurokit2","family":"neurokit2","task":"We need practical guidance on neurokit2 for a new service"}
+{"id":"K-Dense-AI/scientific-agent-skills/aeon","name":"aeon","family":"aeon","task":"Our engineering team is tackling aeon this sprint"}
+{"id":"K-Dense-AI/scientific-agent-skills/astropy","name":"astropy","family":"astropy","task":"Can you recommend best practices for astropy?"}
+{"id":"K-Dense-AI/scientific-agent-skills/bgpt-paper-search","name":"bgpt-paper-search","family":"bgpt-paper-search","task":"Walk me through how to handle bgpt paper search in our codebase"}
+{"id":"K-Dense-AI/scientific-agent-skills/cirq","name":"cirq","family":"cirq","task":"We need practical guidance on cirq for a new service"}
+{"id":"K-Dense-AI/scientific-agent-skills/deeptools","name":"deeptools","family":"deeptools","task":"Our engineering team is tackling deeptools this sprint"}
+{"id":"K-Dense-AI/scientific-agent-skills/exploratory-data-analysis","name":"exploratory-data-analysis","family":"exploratory-data-analysis","task":"Can you recommend best practices for exploratory data analysis?"}
+{"id":"K-Dense-AI/scientific-agent-skills/ginkgo-cloud-lab","name":"ginkgo-cloud-lab","family":"ginkgo-cloud-lab","task":"Walk me through how to handle ginkgo cloud lab in our codebase"}
+{"id":"K-Dense-AI/scientific-agent-skills/histolab","name":"histolab","family":"histolab","task":"We need practical guidance on histolab for a new service"}
+{"id":"K-Dense-AI/scientific-agent-skills/hugging-science","name":"hugging-science","family":"hugging-science","task":"Our engineering team is tackling hugging science this sprint"}
+{"id":"sergebulaev/linkedin-skills/linkedin-hook-extractor","name":"linkedin-hook-extractor","family":"linkedin-hook-extractor","task":"Can you recommend best practices for linkedin hook extractor?"}
+{"id":"coreyhaines31/marketingskills/conversion-tracking","name":"conversion-tracking","family":"conversion-tracking","task":"Walk me through how to handle conversion tracking in our codebase"}
+{"id":"JimLiu/baoyu-skills/baoyu-podcast-summary","name":"baoyu-podcast-summary","family":"baoyu-podcast-summary","task":"We need practical guidance on baoyu podcast summary for a new service"}
+{"id":"coreyhaines31/marketingskills/schema","name":"schema","family":"schema","task":"Our engineering team is tackling schema this sprint"}
+{"id":"JimLiu/baoyu-skills/baoyu-danger-gemini-web","name":"baoyu-danger-gemini-web","family":"baoyu-danger-gemini-web","task":"Can you recommend best practices for baoyu danger gemini web?"}
+{"id":"coreyhaines31/marketingskills/attribution","name":"attribution","family":"attribution","task":"Walk me through how to handle attribution in our codebase"}
+{"id":"coreyhaines31/marketingskills/marketing-council","name":"marketing-council","family":"marketing-council","task":"We need practical guidance on marketing council for a new service"}
+{"id":"sergebulaev/linkedin-skills/linkedin-comment-drafter","name":"linkedin-comment-drafter","family":"linkedin-comment-drafter","task":"Our engineering team is tackling linkedin comment drafter this sprint"}
+{"id":"sergebulaev/linkedin-skills/linkedin-content-planner","name":"linkedin-content-planner","family":"linkedin-content-planner","task":"Can you recommend best practices for linkedin content planner?"}
+{"id":"JimLiu/baoyu-skills/baoyu-slide-deck","name":"baoyu-slide-deck","family":"baoyu-slide-deck","task":"Walk me through how to handle baoyu slide deck in our codebase"}
+{"id":"coreyhaines31/marketingskills/ad-creative","name":"ad-creative","family":"ad-creative","task":"We need practical guidance on ad creative for a new service"}
+{"id":"coreyhaines31/marketingskills/aso","name":"aso","family":"aso","task":"Our engineering team is tackling aso this sprint"}
+{"id":"coreyhaines31/marketingskills/co-marketing","name":"co-marketing","family":"co-marketing","task":"Can you recommend best practices for co marketing?"}
+{"id":"coreyhaines31/marketingskills/prospecting","name":"prospecting","family":"prospecting","task":"Walk me through how to handle prospecting in our codebase"}
+{"id":"coreyhaines31/marketingskills/site-architecture","name":"site-architecture","family":"site-architecture","task":"We need practical guidance on site architecture for a new service"}
+{"id":"obsidianmd/obsidian-skills/knap","name":"knap","family":"knap","task":"Our engineering team is tackling knap this sprint"}
+{"id":"JimLiu/baoyu-skills/baoyu-cover-image","name":"baoyu-cover-image","family":"baoyu-cover-image","task":"Can you recommend best practices for baoyu cover image?"}
+{"id":"JimLiu/baoyu-skills/baoyu-markdown-to-html","name":"baoyu-markdown-to-html","family":"baoyu-markdown-to-html","task":"Walk me through how to handle baoyu markdown to html in our codebase"}
+{"id":"coreyhaines31/marketingskills/competitors","name":"competitors","family":"competitors","task":"We need practical guidance on competitors for a new service"}
+{"id":"coreyhaines31/marketingskills/copy-editing","name":"copy-editing","family":"copy-editing","task":"Our engineering team is tackling copy editing this sprint"}
+{"id":"coreyhaines31/marketingskills/link-building","name":"link-building","family":"link-building","task":"Can you recommend best practices for link building?"}
+{"id":"coreyhaines31/marketingskills/marketing-plan","name":"marketing-plan","family":"marketing-plan","task":"Walk me through how to handle marketing plan in our codebase"}
+{"id":"coreyhaines31/marketingskills/onboarding","name":"onboarding","family":"onboarding","task":"We need practical guidance on onboarding for a new service"}
+{"id":"coreyhaines31/marketingskills/paywalls","name":"paywalls","family":"paywalls","task":"Our engineering team is tackling paywalls this sprint"}
+{"id":"coreyhaines31/marketingskills/popups","name":"popups","family":"popups","task":"Can you recommend best practices for popups?"}
+{"id":"coreyhaines31/marketingskills/seo-audit","name":"seo-audit","family":"seo-audit","task":"Walk me through how to handle seo audit in our codebase"}
+{"id":"obsidianmd/obsidian-skills/json-canvas","name":"json-canvas","family":"json-canvas","task":"We need practical guidance on json canvas for a new service"}
+{"id":"obsidianmd/obsidian-skills/obsidian-bases","name":"obsidian-bases","family":"obsidian-bases","task":"Our engineering team is tackling obsidian bases this sprint"}
+{"id":"obsidianmd/obsidian-skills/obsidian-headless","name":"obsidian-headless","family":"obsidian-headless","task":"Can you recommend best practices for obsidian headless?"}
+{"id":"sergebulaev/linkedin-skills/linkedin-employee-advocacy","name":"linkedin-employee-advocacy","family":"linkedin-employee-advocacy","task":"Walk me through how to handle linkedin employee advocacy in our codebase"}
+{"id":"sergebulaev/linkedin-skills/linkedin-interviewer","name":"linkedin-interviewer","family":"linkedin-interviewer","task":"We need practical guidance on linkedin interviewer for a new service"}
+{"id":"sergebulaev/linkedin-skills/linkedin-profile-optimizer","name":"linkedin-profile-optimizer","family":"linkedin-profile-optimizer","task":"Our engineering team is tackling linkedin profile optimizer this sprint"}
+{"id":"JimLiu/baoyu-skills/release-skills","name":"release-skills","family":"release-skills","task":"Can you recommend best practices for release skills?"}
+{"id":"JimLiu/baoyu-skills/baoyu-danger-x-to-markdown","name":"baoyu-danger-x-to-markdown","family":"baoyu-danger-x-to-markdown","task":"Walk me through how to handle baoyu danger x to markdown in our codebase"}
+{"id":"JimLiu/baoyu-skills/baoyu-diagram","name":"baoyu-diagram","family":"baoyu-diagram","task":"We need practical guidance on baoyu diagram for a new service"}
+{"id":"coreyhaines31/marketingskills/ab-testing","name":"ab-testing","family":"ab-testing","task":"Our engineering team is tackling ab testing this sprint"}
+{"id":"coreyhaines31/marketingskills/image","name":"image","family":"image","task":"Can you recommend best practices for image?"}
+{"id":"coreyhaines31/marketingskills/influencer-marketing","name":"influencer-marketing","family":"influencer-marketing","task":"Walk me through how to handle influencer marketing in our codebase"}
+{"id":"coreyhaines31/marketingskills/offers","name":"offers","family":"offers","task":"We need practical guidance on offers for a new service"}
+{"id":"coreyhaines31/marketingskills/product-marketing","name":"product-marketing","family":"product-marketing","task":"Our engineering team is tackling product marketing this sprint"}
+{"id":"coreyhaines31/marketingskills/public-relations","name":"public-relations","family":"public-relations","task":"Can you recommend best practices for public relations?"}
+{"id":"coreyhaines31/marketingskills/signup","name":"signup","family":"signup","task":"Walk me through how to handle signup in our codebase"}
+{"id":"coreyhaines31/marketingskills/sms","name":"sms","family":"sms","task":"We need practical guidance on sms for a new service"}
+{"id":"obsidianmd/obsidian-skills/obsidian-cli","name":"obsidian-cli","family":"obsidian-cli","task":"Our engineering team is tackling obsidian cli this sprint"}
+{"id":"sergebulaev/linkedin-skills/linkedin-post-writer","name":"linkedin-post-writer","family":"linkedin-post-writer","task":"Can you recommend best practices for linkedin post writer?"}
+{"id":"JimLiu/baoyu-skills/baoyu-article-illustrator","name":"baoyu-article-illustrator","family":"baoyu-article-illustrator","task":"Walk me through how to handle baoyu article illustrator in our codebase"}
+{"id":"JimLiu/baoyu-skills/baoyu-comic","name":"baoyu-comic","family":"baoyu-comic","task":"We need practical guidance on baoyu comic for a new service"}
+{"id":"JimLiu/baoyu-skills/baoyu-electron-extract","name":"baoyu-electron-extract","family":"baoyu-electron-extract","task":"Our engineering team is tackling baoyu electron extract this sprint"}
+{"id":"JimLiu/baoyu-skills/baoyu-format-markdown","name":"baoyu-format-markdown","family":"baoyu-format-markdown","task":"Can you recommend best practices for baoyu format markdown?"}
+{"id":"JimLiu/baoyu-skills/baoyu-infographic","name":"baoyu-infographic","family":"baoyu-infographic","task":"Walk me through how to handle baoyu infographic in our codebase"}
+{"id":"JimLiu/baoyu-skills/baoyu-post-to-wechat","name":"baoyu-post-to-wechat","family":"baoyu-post-to-wechat","task":"We need practical guidance on baoyu post to wechat for a new service"}
+{"id":"JimLiu/baoyu-skills/baoyu-post-to-x","name":"baoyu-post-to-x","family":"baoyu-post-to-x","task":"Our engineering team is tackling baoyu post to x this sprint"}
+{"id":"JimLiu/baoyu-skills/baoyu-translate","name":"baoyu-translate","family":"baoyu-translate","task":"Can you recommend best practices for baoyu translate?"}
+{"id":"JimLiu/baoyu-skills/baoyu-url-to-markdown","name":"baoyu-url-to-markdown","family":"baoyu-url-to-markdown","task":"Walk me through how to handle baoyu url to markdown in our codebase"}
+{"id":"JimLiu/baoyu-skills/baoyu-wechat-summary","name":"baoyu-wechat-summary","family":"baoyu-wechat-summary","task":"We need practical guidance on baoyu wechat summary for a new service"}
+{"id":"JimLiu/baoyu-skills/baoyu-youtube-transcript","name":"baoyu-youtube-transcript","family":"baoyu-youtube-transcript","task":"Our engineering team is tackling baoyu youtube transcript this sprint"}
+{"id":"coreyhaines31/marketingskills/analytics","name":"analytics","family":"analytics","task":"Can you recommend best practices for analytics?"}
+{"id":"coreyhaines31/marketingskills/community-marketing","name":"community-marketing","family":"community-marketing","task":"Walk me through how to handle community marketing in our codebase"}
+{"id":"coreyhaines31/marketingskills/content-strategy","name":"content-strategy","family":"content-strategy","task":"We need practical guidance on content strategy for a new service"}
+{"id":"coreyhaines31/marketingskills/cro","name":"cro","family":"cro","task":"Our engineering team is tackling cro this sprint"}
+{"id":"getsentry/skills/typing-exclusion-worker","name":"typing-exclusion-worker","family":"typing-exclusion-worker","task":"Can you recommend best practices for typing exclusion worker?"}
+{"id":"vercel/vercel-plugin/release","name":"release","family":"release","task":"Walk me through how to handle release in our codebase"}
+{"id":"getsentry/skills/sred-work-summary","name":"sred-work-summary","family":"sred-work-summary","task":"We need practical guidance on sred work summary for a new service"}
+{"id":"vercel/vercel-plugin/vercel-plugin-eval","name":"vercel-plugin-eval","family":"vercel-plugin-eval","task":"Our engineering team is tackling vercel plugin eval this sprint"}
+{"id":"getsentry/skills/pr-screenshots","name":"pr-screenshots","family":"pr-screenshots","task":"Can you recommend best practices for pr screenshots?"}
+{"id":"docker/skills/docker-sandboxes-network-credentials","name":"docker-sandboxes-network-credentials","family":"docker-sandboxes-network-credentials","task":"Walk me through how to handle docker sandboxes network credentials in our codebase"}
+{"id":"vercel/vercel-plugin/access-protected-vercel-deployment","name":"access-protected-vercel-deployment","family":"access-protected-vercel-deployment","task":"We need practical guidance on access protected vercel deployment for a new service"}
+{"id":"vercel/vercel-plugin/bootstrap","name":"bootstrap","family":"bootstrap","task":"Our engineering team is tackling bootstrap this sprint"}
