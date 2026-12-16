@@ -234,12 +234,12 @@ export class Router {
       /\b(?:build|create|make|design|develop|need|want)\b/.test(
         parts[0] ?? "",
       ) &&
-      /\b(?:website|site|storefront|web app|landing page|ecommerce)\b/.test(
+      /\b(?:website|site|storefront|online store|online shop|web app|landing page|ecommerce|saas)\b/.test(
         parts[0],
       )
     ) {
       const [primary, ...integrations] = parts[0].split(
-        /(?:, | with | and | including | plus )(?=(?:stripe|paypal|vercel|google analytics|seo(?: audit)?|postgres(?:ql)?|auth(?:entication)?|accessibility|testing)\b)/,
+        /(?:, | with | and | including | plus )(?=(?:stripe|paypal|payments?|billing|vercel|deploy(?:ment)?|google analytics|analytics|seo(?: audit)?|postgres(?:ql)?|database|auth(?:entication)?|login|oauth|accessibility|wcag|testing|tests|responsive|mobile)\b)/,
       );
       parts.splice(0, 1, primary, ...integrations);
     }
@@ -260,12 +260,13 @@ export class Router {
       for (const id of this.capabilities.search(q).excluded)
         context.blocked.push(id);
       const replies: Reply[] = [];
-      for (const goal of goals.slice(0, 3))
+      for (const goal of goals.slice(0, 5))
         replies.push(
           await this.search(goal, { ...context, intents: undefined }, enabled),
         );
       const results: Match[] = [];
       for (const part of replies) {
+        if (results.length >= 3) break;
         const choice = part.results.find((x) => {
           const s = this.byId.get(x.id)!;
           return results.every((y) => {
@@ -280,6 +281,26 @@ export class Router {
           });
         });
         if (choice) results.push({ ...choice, order: results.length + 1 });
+      }
+      if (results.length < 3 && parts.length > 1) {
+        const full = await this.search(q, context, enabled);
+        for (const x of full.results) {
+          if (results.length >= 3) break;
+          const s = this.byId.get(x.id)!;
+          if (
+            results.every((y) => {
+              const prior = this.byId.get(y.id)!;
+              return (
+                prior.family !== s.family &&
+                !prior.conflicts_with.includes(s.id) &&
+                !s.conflicts_with.includes(prior.id) &&
+                !prior.supersedes.includes(s.id) &&
+                !s.supersedes.includes(prior.id)
+              );
+            })
+          )
+            results.push({ ...x, order: results.length + 1 });
+        }
       }
       reply = results.length
         ? { results, engine: replies[0].engine }
@@ -433,7 +454,7 @@ export class Router {
       (evidence?.terms.size ?? 0) > 2 &&
       !distinctive &&
       !matches.some((x) => x.relevance === 1) &&
-      !evidence?.plainFallback
+      (!evidence?.plainFallback || !evidence.matches.length)
     )
       matches.length = 0;
     if (brief)
@@ -539,6 +560,7 @@ export class Router {
     // abstained or only found a weak passage. Preserve strong model hits.
     if (hybrid && matches.length && !scored.some((x) => x.score >= 0.65)) {
       const fallback = matches
+        .filter((m) => !ranked?.has(m.id) || ranked.get(m.id)! >= 0.45)
         .map((m) => {
           const s = this.byId.get(m.id)!;
           const words = new Set(options.tokenize(s.name + " " + s.description));
@@ -552,7 +574,12 @@ export class Router {
         .filter((x) => x.score >= this.threshold);
       if (fallback.length) scored.splice(0, scored.length, ...fallback);
     }
-    if (hybrid && distinctive && matches[0] === distinctive) {
+    if (
+      hybrid &&
+      distinctive &&
+      matches[0] === distinctive &&
+      (!ranked?.has(distinctive.id) || ranked.get(distinctive.id)! >= 0.45)
+    ) {
       const s = this.byId.get(distinctive.id)!;
       const item = scoreSkill(s, distinctive.relevance, distinctive.why, 0);
       const existing = scored.find((x) => x.s.id === distinctive.id);

@@ -3,7 +3,7 @@
 **Date:** 2026-12-15  
 **Branch:** `codex/production-ready-skillpick`  
 **Catalog Revision:** `dd8aeb8a8f66a91861a8d7ff629d99b501b531df2fafc6e3a3892c3da0721ac8` (1,200 total skills, 1,164 default-enabled, 36 research opt-in)  
-**Verdict:** **READY FOR LIMITED BETA** (Passes all 218 automated tests, 455 cross-agent routing checks, 7-agent MCP generalization gates, public budget gates, and package footprint checks; catalog-wide single-ID top-3 accuracy (`67.61%`) and newly authored 2,789-prompt independent suite (`79.43%` top-3 / `84.44%` precision) remain below the `85%`/`90%` production targets and are documented honestly below.)
+**Verdict:** **READY FOR LIMITED BETA** (Passes all 218 automated tests, 455 cross-agent routing checks, 7-agent MCP generalization gates, public budget gates, and package footprint checks; catalog-wide single-ID top-3 accuracy (`69.67%`) and newly authored 2,789-prompt independent suite (`80.29%` top-3 / `84.61%` precision) remain below the `85%`/`90%` production targets and are documented honestly below.)
 
 ---
 
@@ -11,25 +11,25 @@
 
 | Metric | Before | After | Target | Status |
 |---|---:|---:|---:|---|
-| Public routing precision (answered) | 92.6% | **91.84%** | >90% | PASS |
-| Public routing top-3 (`routing.jsonl`) | 94.0% | **94.0%** | >=90% | PASS |
-| Public routing FPR | 0.0% | **2.0%** | <=5% | PASS |
-| Cross-agent top-3 (`generalization.jsonl`, 7 hosts) | 92.0% | **96.0%** | >=90% | PASS |
-| Cross-agent precision (7 hosts) | 90.6% | **90.67%** | >90% | PASS |
-| Wording variation top-3 (1,800 variants) | 92.3% | **93.26%** | >=90% | PASS |
-| Breadth suite top-3 (hybrid / keyword) | 100% / 90% | **95% / 90%** | >=90% | PASS |
-| Catalog-wide top-3 exact ID (`catalog-holdout`) | 65.3% | **67.61%** | >=85% | BELOW TARGET |
-| Catalog-wide top-3 by name (`catalog-holdout`) | 67.7% | **70.36%** | >=85% | BELOW TARGET |
-| Independent positives top-3 (1,050) | N/A | **79.43%** (`84.10%` by name) | >=90% | BELOW TARGET |
-| Independent positives precision (answered) | N/A | **84.44%** | >90% | BELOW TARGET |
-| Independent negatives FPR (320) | N/A | **1.25%** | <=5% | PASS |
-| Website suite top-3 (313 across 24 categories) | N/A | **62.30%** | >=95% | BELOW TARGET |
-| Multi-intent goal coverage (361 prompts, 992 goals) | N/A | **78.73%** | >=90% | BELOW TARGET |
-| Warm search latency p95 (`public-check`) | 93 ms | **114 ms** | <300 ms | PASS |
-| Cold search latency (`public-check`) | 1,168 ms | **1,369 ms** | <2,500 ms | PASS |
-| Peak search memory (`public-check`) | 329.4 MiB | **310.7 MiB** | <350 MiB | PASS |
-| Peak search memory (2,789-query sustained run) | N/A | **395.8 MiB** | <350 MiB | ABOVE TARGET (sustained) |
-| MCP response size | <=130 tok | **<=203 tok** | <=300 tok | PASS |
+| Public routing precision (answered) | 92.6% | **93.20%** | >90% | PASS |
+| Public routing top-3 (`routing.jsonl`) | 94.0% | **96.67%** | >=90% | PASS |
+| Public routing FPR | 0.0% | **0.0%** | <=5% | PASS |
+| Cross-agent top-3 (`generalization.jsonl`, 7 hosts) | 92.0% | **97.33%** | >=90% | PASS |
+| Cross-agent precision (7 hosts) | 90.6% | **90.60%** | >90% | PASS |
+| Wording variation top-3 (1,800 variants) | 92.3% | **94.96%** | >=90% | PASS |
+| Breadth suite top-3 (hybrid / keyword) | 100% / 90% | **100% / 90%** | >=90% | PASS |
+| Catalog-wide top-3 exact ID (`catalog-holdout`) | 65.3% | **69.67%** | >=85% | BELOW TARGET |
+| Catalog-wide top-3 by name (`catalog-holdout`) | 67.7% | **72.68%** | >=85% | BELOW TARGET |
+| Independent positives top-3 (1,050) | N/A | **80.29%** (`85.05%` by name) | >=90% | BELOW TARGET |
+| Independent positives precision (answered) | N/A | **84.61%** | >90% | BELOW TARGET |
+| Independent negatives FPR (320) | N/A | **0.63%** | <=5% | PASS |
+| Website suite top-3 (313 across 24 categories) | N/A | **69.01%** | >=95% | BELOW TARGET |
+| Multi-intent goal coverage (361 prompts, 992 goals) | N/A | **81.35%** | >=90% | BELOW TARGET |
+| Warm search latency p95 (`public-check`) | 93 ms | **87 ms** | <300 ms | PASS |
+| Cold search latency (`public-check`) | 1,168 ms | **1,270 ms** | <2,500 ms | PASS |
+| Peak search memory (`public-check`) | 329.4 MiB | **336.9 MiB** | <350 MiB | PASS |
+| Peak search memory (2,789-query sustained run) | N/A | **395.9 MiB** | <350 MiB | ABOVE TARGET (sustained) |
+| MCP response size | <=130 tok | **<=207 tok** | <=300 tok | PASS |
 | Automated unit/integration tests | 209 | **218 (24 files)** | 100% passing | PASS |
 | Agent routing checks (7 hosts) | 455 | **455** | 100% passing | PASS |
 | Invalid / duplicate / disabled skill recs | 0 | **0 / 0 / 0** | 0 | PASS |
@@ -65,7 +65,8 @@ Using `scripts/analyze-failures.ts` (report saved at `benchmarks/reports/failure
    - Added `normalizeQuery()` with general Damerau-Levenshtein distance-1 typo correction for technical/domain terms (length >= 6), common abbreviations (`pg`, `reactjs`, `db`, `cicd`, `ui/ux`), and offline multilingual concept bridges (`en`, `hi`, `hinglish`, `es`, `fr`, `de`, `pt`, `zh`, `ja`).
    - Expanded `exclusions()` for `, not X`, `no X`, `never use X`, `do not deploy`, `only frontend`, and `tests are already written`.
    - Added smart long-prompt summarization (stripping hex addresses/hashes and preserving leading 200 + trailing 260 tokens for non-repetitive long prompts), migration source->destination handling, contradiction detection, and expanded multi-intent clause splitting.
-   - Extended `webBrief()` verb coverage (`turn`, `give ... look`).
+   - Extended `webBrief()` verb coverage (`turn`, `give ... look`, `make ... look`, `spruce up`).
+   - Prevented metadata/distinctive fallbacks in `packages/core/src/router.ts` from overriding explicit neural-reranker rejections (`ranked.get(id) < 0.45`), and added explicit ONNX tensor disposal in `packages/core/src/models.ts` plus reusable scratch buffers in `AdaptiveIndex`.
 
 ---
 
@@ -75,13 +76,13 @@ All 7 supported MCP hosts were tested via `dist/server.js` in isolated temporary
 
 | Agent | `check:routing` | `generalization.jsonl` First / Top-3 | Precision | FPR | Warm p95 |
 |---|---|---|---|---|---|
-| `claude-code` | 65/65 PASS | 136/150 (90.7%) / 144/150 (**96.0%**) | **90.67%** | **2.0%** | **97 ms** |
-| `codex` | 65/65 PASS | 136/150 (90.7%) / 144/150 (**96.0%**) | **90.67%** | **2.0%** | **97 ms** |
-| `antigravity` | 65/65 PASS | 136/150 (90.7%) / 144/150 (**96.0%**) | **90.67%** | **2.0%** | **98 ms** |
-| `gemini-cli` | 65/65 PASS | 136/150 (90.7%) / 144/150 (**96.0%**) | **90.67%** | **2.0%** | **101 ms** |
-| `opencode` | 65/65 PASS | 136/150 (90.7%) / 144/150 (**96.0%**) | **90.67%** | **2.0%** | **98 ms** |
-| `cursor` | 65/65 PASS | 136/150 (90.7%) / 144/150 (**96.0%**) | **90.67%** | **2.0%** | **102 ms** |
-| `copilot` | 65/65 PASS | 136/150 (90.7%) / 144/150 (**96.0%**) | **90.67%** | **2.0%** | **101 ms** |
+| `claude-code` | 65/65 PASS | 135/150 (90.0%) / 146/150 (**97.3%**) | **90.60%** | **0.0%** | **76 ms** |
+| `codex` | 65/65 PASS | 135/150 (90.0%) / 146/150 (**97.3%**) | **90.60%** | **0.0%** | **82 ms** |
+| `antigravity` | 65/65 PASS | 135/150 (90.0%) / 146/150 (**97.3%**) | **90.60%** | **0.0%** | **84 ms** |
+| `gemini-cli` | 65/65 PASS | 135/150 (90.0%) / 146/150 (**97.3%**) | **90.60%** | **0.0%** | **76 ms** |
+| `opencode` | 65/65 PASS | 135/150 (90.0%) / 146/150 (**97.3%**) | **90.60%** | **0.0%** | **79 ms** |
+| `cursor` | 65/65 PASS | 135/150 (90.0%) / 146/150 (**97.3%**) | **90.60%** | **0.0%** | **82 ms** |
+| `copilot` | 65/65 PASS | 135/150 (90.0%) / 146/150 (**97.3%**) | **90.60%** | **0.0%** | **75 ms** |
 
 *Limitation:* These tests verify MCP server startup, schema registration, tool invocation, Bash/non-Bash filtering, and ranking consistency across isolated host configurations. They do **not** launch live proprietary desktop/CLI LLM applications or measure how often an external LLM chooses to invoke `find_skills`.
 
@@ -104,10 +105,10 @@ All 7 supported MCP hosts were tested via `dist/server.js` in isolated temporary
 | Hinglish (`hinglish`) | 35 | 80.0% | **80.0%** | 35/35 |
 | French (`fr`) | 35 | 80.0% | **80.0%** | 28/35 |
 | Chinese (`zh`) | 35 | 80.0% | **80.0%** | 35/35 |
-| Portuguese (`pt`) | 35 | 60.0% | **77.1%** | 28/35 |
+| Portuguese (`pt`) | 35 | 60.0% | **60.0%** | 28/35 |
 | Spanish (`es`) | 35 | 60.0% | **60.0%** | 28/35 |
 | Japanese (`ja`) | 35 | 60.0% | **60.0%** | 29/35 |
-| German (`de`) | 35 | 54.3% | **54.3%** | 20/35 |
+| German (`de`) | 35 | 42.9% | **51.4%** | 28/35 |
 
 ---
 
@@ -137,8 +138,8 @@ node scripts/check-package.mjs --catalog
 
 ## 7. Known Limitations & Unresolved Blockers
 
-1. **Catalog-wide exact-ID top-3 (`67.61%` vs `85%` target):** `ms-marco-MiniLM-L-6-v2` (a general web-QA cross-encoder) and 1-per-family deduplication across 41 duplicate-name skills limit exact-ID top-3 accuracy on arbitrary specialized skills.
-2. **Website suite (`62.30%` vs `95%` target) & Multi-intent (`78.73%` vs `90%` target):** Certain specialized web categories (`saas` 15.4%, `authentication` 15.4%, `testing` 23.1%, `content-copy` 30.8%, `performance` 38.5%) have few or differently named skills in the 1,200-skill catalog or get outranked by generic `frontend-design`.
-3. **Sustained memory (`395.8 MiB` over 2,789 consecutive queries):** Single-run/200-query RSS is `310.7 MiB` (`< 350 MiB`), but sustained 2,789-query runs reach `395.8 MiB` due to ONNX/V8 heap growth.
+1. **Catalog-wide exact-ID top-3 (`69.67%` vs `85%` target):** `ms-marco-MiniLM-L-6-v2` (a general web-QA cross-encoder) and 1-per-family deduplication across 41 duplicate-name skills limit exact-ID top-3 accuracy on arbitrary specialized skills.
+2. **Website suite (`69.01%` vs `95%` target) & Multi-intent (`81.35%` vs `90%` target):** Certain specialized web categories (`authentication` 23.1%, `testing` 30.8%, `content-copy` 30.8%, `databases` 38.5%, `performance` 46.2%) have few or differently named skills in the 1,200-skill catalog or get outranked by generic `frontend-design`.
+3. **Sustained memory (`395.9 MiB` over 2,789 consecutive queries):** Single-run/200-query RSS is `336.9 MiB` (`< 350 MiB`), but sustained 2,789-query runs reach `395.9 MiB` due to ONNX/V8 heap growth.
 4. **Cross-OS & Live Agent Apps:** Verified on Windows (`win32` x64, Node 22.16.0); macOS/Linux/ARM64 rely on existing CI workflows, and live proprietary agent GUIs were not launched.
 5. **Private Release Gate:** `benchmarks/golden.jsonl` and `benchmarks/negatives.jsonl` are intentionally empty in git and require external release-operator secrets.

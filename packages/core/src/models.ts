@@ -38,18 +38,25 @@ export async function models(
       );
       const tokenizer = await t.AutoTokenizer.from_pretrained(names[1], opts);
       return {
-        embed: async (text) =>
-          (await embed(text, { pooling: "cls", normalize: true })).data,
+        embed: async (text) => {
+          const out = await embed(text, { pooling: "cls", normalize: true });
+          const data = new Float32Array(out.data);
+          out.dispose?.();
+          return data;
+        },
         rank: async (q, text) => {
-          const out = await rank(
-            tokenizer(q, {
-              text_pair: text,
-              truncation: true,
-              max_length: 512,
-              padding: true,
-            }),
-          );
-          return 1 / (1 + Math.exp(-out.logits.data[0]));
+          const inputs = tokenizer(q, {
+            text_pair: text,
+            truncation: true,
+            max_length: 512,
+            padding: true,
+          });
+          const out = await rank(inputs);
+          const logit = out.logits.data[0];
+          out.logits?.dispose?.();
+          for (const v of Object.values(inputs) as { dispose?: () => void }[])
+            v?.dispose?.();
+          return 1 / (1 + Math.exp(-logit));
         },
         close: async () => {
           await embed.dispose();

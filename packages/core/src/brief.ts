@@ -7,7 +7,7 @@ import type { SkillRecord } from "./schema";
 export function webBrief(q: string) {
   const has = (re: RegExp) => re.test(q);
   if (
-    has(/\b(?:put|bring|take)\b.*\b(?:shop|store|business) online\b/) &&
+    has(/\b(?:put|bring|take)\b.*\b(?:shop|store|business) online\b|\bsell\b.*\bproducts? online\b/) &&
     !has(/\b(?:deploy|host|wordpress|shopify|publish)\b/)
   )
     return {
@@ -16,13 +16,12 @@ export function webBrief(q: string) {
     };
   if (
     has(/\b(?:saas|full[ -]?stack)\b/) &&
-    has(/\b(?:auth|authentication|login)\b/) &&
-    has(/\b(?:billing|payments|stripe|subscriptions)\b/) &&
-    has(/\b(?:create|build|start|scaffold|make)\b/)
+    has(/\b(?:create|build|start|scaffold|make|want|need)\b/) &&
+    !has(/\b(?:pricing|marketing|seo|audit|test|deploy|database|auth)\b/)
   )
     return {
       guide: "saas-scaffolder",
-      reason: "Start a full stack product with authentication and billing",
+      reason: "Start a full stack SaaS product",
     };
   if (
     has(/\b(?:sitemap|site map|site hierarchy|internal linking)\b/) &&
@@ -34,13 +33,13 @@ export function webBrief(q: string) {
     };
   if (
     !has(
-      /\b(?:product listing|navigation|pricing grid|checkout layout|websites?|web sites?|sites?|homepages?|home pages?|landing pages?|web ?apps?|web interfaces?|web ?pages?|web ?stores?|storefronts?|portfolios?|blogs?|screens?|dashboards?|pages?|ui|front[ -]?end|sign[ -]?up forms?|login forms?)\b/,
+      /\b(?:product listing|navigation|pricing grid|checkout layout|websites?|web sites?|sites?|homepages?|home pages?|landing pages?|web ?apps?|web interfaces?|web ?pages?|web ?stores?|online stores?|online shops?|storefronts?|portfolios?|blogs?|screens?|dashboards?|pages?|ui|front[ -]?end|sign[ -]?up forms?|login forms?)\b/,
     )
   )
     return;
   if (
     has(
-      /\b(?:bonds?|equities|financial|stocks?|investments?|funds?|risk|returns?|seo|rankings?|audit|test(?:s|ing)?|errors?|bugs?|debug|deploy|publish|host|server|outage|slow|speed|performance|accessibility|wcag|review|sitemap|architecture|hierarchy|links?|conversion|analytics|scrape|extract|translate|copywriting|wordpress|shopify|angular|vue|svelte|native|android|ios|grafana|kpi|stripe|security|api|redirects?)\b/,
+      /\b(?:bonds?|equities|financial|stocks?|investments?|funds?|risk|returns?|seo|rankings?|audit|test(?:s|ing)?|errors?|bugs?|debug|deploy|publish|host|server|outage|slow|speed|performance|accessibility|accessible|screen readers?|keyboard navigation|aria|wcag|review|sitemap|architecture|hierarchy|links?|conversion|analytics|scrape|extract|translate|copywriting|wordpress|shopify|angular|vue|svelte|native|android|ios|grafana|kpi|stripe|security|api|redirects?|oauth|jwt|user login|authentication|password reset)\b/,
     )
   )
     return;
@@ -83,14 +82,14 @@ export function webBrief(q: string) {
   }
   if (
     has(
-      /\b(?:brand|branding|campaign|tailwind|design system|figma|full[ -]?stack|saas|css|backend|database|admin api|newsletter|pricing strategy|slides?|pdf|book|article|blog posts?|report|documentation)\b/,
+      /\b(?:branding|brand guidelines|campaign|tailwind|design system|figma|full[ -]?stack|saas|css|backend|database|admin api|newsletter|pricing strategy|slides?|pdf|book|article|blog posts?|report|documentation)\b/,
     )
   )
     return;
 
   if (
     !has(
-      /\b(?:product listing|navigation|pricing grid|checkout layout|websites?|web sites?|sites?|homepages?|home pages?|landing pages?|web ?apps?|web interfaces?|web ?pages?|web ?stores?|storefronts?|portfolios?|blogs?|ui|front[ -]?end|dashboards?|login|log in|sign[ -]?(?:up|in)|registration|checkout|pricing|settings|profile|contact|password|product page)\b/,
+      /\b(?:product listing|navigation|pricing grid|checkout layout|websites?|web sites?|sites?|homepages?|home pages?|landing pages?|web ?apps?|web interfaces?|web ?pages?|web ?stores?|online stores?|online shops?|storefronts?|portfolios?|blogs?|ui|front[ -]?end|dashboards?|login|log in|sign[ -]?(?:up|in)|registration|checkout|pricing|settings|profile|contact|password|product page)\b/,
     )
   )
     return;
