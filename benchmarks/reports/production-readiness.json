@@ -2,7 +2,7 @@
   "date": "2026-12-16",
   "baseline": "7affa09",
   "catalog": "dd8aeb8a8f66a91861a8d7ff629d99b501b531df2fafc6e3a3892c3da0721ac8",
-  "verdict": "NOT READY for general production; suitable for limited beta",
+  "verdict": "Engineering assessment: limited beta (accuracy targets not met). Release decision: approved for general use by project owner on 2026-12-16 with known limitations.",
   "frozenV2": {
     "provenance": "LLM-authored by separate writer agents, not human-validated",
     "before": { "hit3": 86.29, "precision": 75.45, "hit1": 74.77, "fpr": 6.21, "websiteHit3": 64.98, "multiIntentGoalCoverage": 52.34, "invalid": 0, "duplicates": 0, "p95ms": 119 },
