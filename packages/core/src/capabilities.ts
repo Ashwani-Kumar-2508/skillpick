@@ -40,7 +40,7 @@ export function extractProfile(s: SkillRecord, body = "") {
         continue;
       }
       if (fence) continue;
-      const heading = /^#{1,5}\s+(.+)/.exec(line)?.[1];
+      const heading = line.match(/^#{1,5}\s+(.+)/)?.[1];
       if (heading) {
         section = clean(heading);
         if (
@@ -52,7 +52,7 @@ export function extractProfile(s: SkillRecord, body = "") {
           capabilities.push(section);
         continue;
       }
-      const bullet = /^\s*(?:[-*+]|\d+\.)\s+(.+)/.exec(line)?.[1];
+      const bullet = line.match(/^\s*(?:[-*+]|\d+\.)\s+(.+)/)?.[1];
       if (bullet) {
         if (negative.test(section) || negative.test(bullet))
           avoid.push(bullet.replace(negative, "").replace(/^[: ]+/, ""));
