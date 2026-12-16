@@ -6,6 +6,12 @@ import { linked, priority } from "./tiers";
 import { options } from "./router";
 import { EvidenceIndex, informative, tokens } from "./evidence";
 import { CapabilityIndex, type CapabilityLookup } from "./capabilities";
+import {
+  promoteNamed,
+  rankCandidates,
+  type CandidateSignals,
+  type RankerWeights,
+} from "./ranker";
 
 export interface Chunk {
   id: string;
@@ -38,6 +44,10 @@ function cosineAt(a: Float32Array, b: Float32Array, offset: number) {
 export class AdaptiveIndex {
   readonly evidence: EvidenceIndex;
   readonly capabilities: CapabilityIndex;
+  // Optional learned ranker (dist/ranker.json) and a diagnostic hook that
+  // receives every candidate shortlist. Neither changes eligibility.
+  ranker?: RankerWeights;
+  trace?: (q: string, shortlist: ReturnType<AdaptiveIndex["collect"]>) => void;
   get profiles() {
     return this.capabilities.profiles;
   }
@@ -52,6 +62,12 @@ export class AdaptiveIndex {
   private consensusBuf: Float32Array;
   private capBuf: Float32Array;
   private passageBuf: Int32Array;
+  private headerBuf: Float32Array;
+  private firstBuf: Float32Array;
+  private bestBuf: Float32Array;
+  private nameBuf: Float32Array;
+  private exactBuf: Uint8Array;
+  private capWordsBuf: Uint8Array;
   private nameTokens: Map<string, string[]>;
   private namePhrases: Map<string, string>;
   private descTokens: Map<string, Set<string>>;
@@ -78,6 +94,12 @@ export class AdaptiveIndex {
     this.consensusBuf = new Float32Array(skills.length);
     this.capBuf = new Float32Array(skills.length);
     this.passageBuf = new Int32Array(skills.length);
+    this.headerBuf = new Float32Array(skills.length);
+    this.firstBuf = new Float32Array(skills.length);
+    this.bestBuf = new Float32Array(skills.length);
+    this.nameBuf = new Float32Array(skills.length);
+    this.exactBuf = new Uint8Array(skills.length);
+    this.capWordsBuf = new Uint8Array(skills.length);
     this.evidence = new EvidenceIndex(skills);
     this.capabilities = new CapabilityIndex(skills, chunks, cached);
     this.nameTokens = new Map(
@@ -101,13 +123,14 @@ export class AdaptiveIndex {
     );
   }
 
-  async rerank(
+  // Score every eligible skill with each retrieval signal. Shared by the
+  // runtime reranker and by the offline ranker training script.
+  private prepare(
     q: string,
     query: Float32Array,
     vectors: Float32Array,
     eligible: SkillRecord[],
-    model: Models,
-    capabilities = this.capabilities.search(q),
+    capabilities: ReturnType<CapabilityIndex["search"]>,
   ) {
     const learned = this.vocabulary?.search(q);
     const matches = this.matchesBuf;
@@ -203,8 +226,134 @@ export class AdaptiveIndex {
         intent + 0.2 * header + 0.6 * dense + 0.01 * support;
       this.capBuf[idx] = hit?.score ?? 0;
       this.passageBuf[idx] = passage;
+      this.headerBuf[idx] = header;
+      this.firstBuf[idx] = first;
+      this.bestBuf[idx] = best;
+      this.nameBuf[idx] = nameMatch;
+      this.exactBuf[idx] = multiExact ? 2 : singleExact ? 1 : 0;
+      this.capWordsBuf[idx] = hit?.words.length ?? 0;
       active.push(idx);
     }
+    return { learned, weights, total, active, exactMatched };
+  }
+
+  private top(
+    active: number[],
+    k: number,
+    cmp: (a: number, b: number) => number,
+  ) {
+    const out: number[] = [];
+    for (const idx of active) {
+      if (out.length < k) {
+        out.push(idx);
+        if (out.length === k) out.sort(cmp);
+      } else if (cmp(idx, out[k - 1]) < 0) {
+        out[k - 1] = idx;
+        out.sort(cmp);
+      }
+    }
+    if (out.length < k) out.sort(cmp);
+    return out;
+  }
+
+  // Candidate shortlist with every signal the learned ranker uses. Several
+  // independent views feed the pool so one weak signal cannot hide a skill.
+  candidates(
+    q: string,
+    query: Float32Array,
+    vectors: Float32Array,
+    eligible: SkillRecord[],
+    capabilities = this.capabilities.search(q),
+  ) {
+    const { active } = this.prepare(q, query, vectors, eligible, capabilities);
+    return this.collect(q, active, eligible);
+  }
+
+  collect(q: string, active: number[], eligible: SkillRecord[]) {
+    const by = (buf: ArrayLike<number>) => (a: number, b: number) =>
+      buf[b] - buf[a] || a - b;
+    const pool = new Set([
+      ...this.top(active, 30, by(this.scoreBuf)),
+      ...this.top(active, 12, by(this.intentBuf)),
+      ...this.top(active, 12, by(this.denseBuf)),
+      ...this.top(active, 10, by(this.supportBuf)),
+      ...this.top(active, 8, by(this.capBuf)),
+    ]);
+    const list = [...pool].map((idx) => ({
+      s: eligible[idx],
+      passage: this.passageBuf[idx],
+      signals: {
+        score: this.scoreBuf[idx],
+        header: this.headerBuf[idx],
+        dense: this.denseBuf[idx],
+        first: this.firstBuf[idx],
+        best: this.bestBuf[idx],
+        intent: this.intentBuf[idx],
+        support: this.supportBuf[idx],
+        capability: this.capBuf[idx],
+        capWords: this.capWordsBuf[idx],
+        name: this.nameBuf[idx],
+        exact: this.exactBuf[idx],
+        linked: linked(eligible[idx]),
+        nameSize: this.nameTokens.get(eligible[idx].id)?.length ?? 0,
+      } as CandidateSignals,
+    }));
+    return { list, terms: tokens(q).filter(informative).length };
+  }
+
+  async rerank(
+    q: string,
+    query: Float32Array,
+    vectors: Float32Array,
+    eligible: SkillRecord[],
+    model: Models,
+    capabilities = this.capabilities.search(q),
+  ) {
+    const prepared = this.prepare(q, query, vectors, eligible, capabilities);
+    // Snapshot the shortlist before any await: the scratch buffers are
+    // shared by every search on this index.
+    const shortlist =
+      this.ranker || this.trace
+        ? this.collect(q, prepared.active, eligible)
+        : undefined;
+    const cascade = await this.cascade(
+      q,
+      eligible,
+      model,
+      capabilities,
+      prepared,
+    );
+    if (!shortlist) return cascade;
+    // The learned ranker stacks on the rule-based cascade: its picks are
+    // model inputs, so the ranker learns when to trust or override them.
+    const picks: string[] = [];
+    const families = new Set<string>();
+    for (const [id] of [...cascade.entries()].sort((a, b) => b[1] - a[1])) {
+      const family = shortlist.list.find((x) => x.s.id === id)?.s.family ?? id;
+      if (families.has(family) || picks.length >= 3) continue;
+      families.add(family);
+      picks.push(id);
+    }
+    for (const c of shortlist.list) {
+      const at = picks.indexOf(c.s.id);
+      c.signals.cascade = at < 0 ? 0 : 1 / (1 + at);
+    }
+    this.trace?.(q, shortlist);
+    if (this.ranker && this.intents && this.vocabulary)
+      return this.fuse(this.ranker, shortlist, cascade, picks);
+    return cascade;
+  }
+
+  // The original hand-tuned reranker. Still the answer when no learned
+  // ranker is installed, and an input to the ranker when one is.
+  private async cascade(
+    q: string,
+    eligible: SkillRecord[],
+    model: Models,
+    capabilities: ReturnType<CapabilityIndex["search"]>,
+    { learned, weights, active, exactMatched }: ReturnType<AdaptiveIndex["prepare"]>,
+  ) {
+    const matches = this.matchesBuf;
     const cmpScore = (a: number, b: number) =>
       this.scoreBuf[b] - this.scoreBuf[a] ||
       priority(eligible[a]) - priority(eligible[b]) ||
@@ -650,6 +799,78 @@ export class AdaptiveIndex {
     if (result.size === 0) result.uncertain = true;
     return result;
   }
+  // Cascade-first fusion, chosen on validation data (see
+  // docs/PRODUCTION_READINESS.md): keep the cascade's first pick, which is
+  // already precise on named and keyword requests; let the ranker veto
+  // answers to requests no skill fits, fill the remaining slots with
+  // complementary picks. It never answers when the cascade abstains.
+  private fuse(
+    w: RankerWeights,
+    { list, terms: termCount }: ReturnType<AdaptiveIndex["collect"]>,
+    cascade: Map<string, number> & { uncertain?: boolean },
+    picks: string[],
+  ) {
+    const result: Map<string, number> & {
+      uncertain?: boolean;
+      learned?: boolean;
+    } = new Map();
+    const signals = list.map((x) => x.signals);
+    const order = list.length
+      ? promoteNamed(rankCandidates(w, signals, termCount), signals)
+      : [];
+    const top = order[0]?.[0] ?? 0;
+    if (top < w.suppress) {
+      // Confident that no skill applies: block every fallback too.
+      result.learned = true;
+      result.uncertain = true;
+      return result;
+    }
+    const families = new Set<string>();
+    let ceiling = 0.99;
+    // Only a cascade pick the router would display counts as an answer
+    // (router score 0.86 * relevance + quality >= 0.56 needs ~0.64).
+    if (picks.length && cascade.get(picks[0])! >= 0.64) {
+      const id = picks[0];
+      const value = cascade.get(id)!;
+      result.set(id, value);
+      families.add(list.find((x) => x.s.id === id)?.s.family ?? id);
+      ceiling = value;
+    } else {
+      // The ranker never answers alone: on validation that added ~0.5
+      // points of recall but answered lexically tempting unrelated
+      // requests ("a name for my pet rabbit"). Keep the cascade's own path.
+      return cascade;
+    }
+    // A cascade alternative whose name the request spells out ("best
+    // practices for configure") stays: the ranker was trained without name
+    // features, so it cannot see why that skill was kept.
+    for (const id of picks.slice(1)) {
+      const hit = list.find((x) => x.s.id === id);
+      if (!hit?.signals.exact || families.has(hit.s.family)) continue;
+      families.add(hit.s.family);
+      result.set(id, Math.min(cascade.get(id)!, ceiling - 0.01 * result.size));
+    }
+    for (const [p, i] of order) {
+      if (result.size >= 3 || (result.size && p < w.alternative)) break;
+      const { s } = list[i];
+      if (families.has(s.family)) continue;
+      families.add(s.family);
+      result.set(s.id, Math.min(0.68 + 0.31 * p, ceiling - 0.01 * result.size));
+    }
+    // Slots the ranker leaves empty keep the cascade's own alternatives, so
+    // fusion never offers fewer choices than the cascade did. Only reached
+    // once a first pick exists, so it cannot answer an unrelated request.
+    for (const id of picks.slice(1)) {
+      if (result.size >= 3) break;
+      const hit = list.find((x) => x.s.id === id);
+      const family = hit?.s.family ?? id;
+      if (result.has(id) || families.has(family)) continue;
+      families.add(family);
+      result.set(id, Math.min(cascade.get(id)!, ceiling - 0.01 * result.size));
+    }
+    return result;
+  }
+
   private opening(s: SkillRecord) {
     return (
       s.name +

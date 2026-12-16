@@ -1,0 +1,19 @@
+{
+  "version": "frozen-v2",
+  "status": "frozen",
+  "created": "2026-12-16",
+  "catalog": "dd8aeb8a8f66a91861a8d7ff629d99b501b531df2fafc6e3a3892c3da0721ac8",
+  "provenance": "Authored by separate LLM writer agents (not human-validated) that saw only skill id/name/description (positives, website) or nothing (negatives); they never saw router code, training data or other benchmarks. Skills sampled with scripts/sample-eval.ts. Website labels were assigned by the writer.",
+  "rules": "Do not tune against this set. Measure once per release candidate. If results here drive further changes, mark it retired-to-development and freeze a new version.",
+  "dropped_duplicates": 34,
+  "counts": {
+    "positives": 999,
+    "negatives": 290,
+    "website": 297
+  },
+  "sha256": {
+    "positives.jsonl": "0ab68b43abd006ab7ab734bd11a4b32a41f2eb76b2fb08d5d5bd6a5a27343374",
+    "negatives.jsonl": "e0abae2e6d02773cd6eefd0e016f18bfa0d8321e5637e77ddb38676b722779e4",
+    "website.jsonl": "404b25bb629ff2d74a8c01e8c96cb2b6e5705a5906a8db631aabfb39d0f8d374"
+  }
+}

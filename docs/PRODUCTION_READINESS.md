@@ -1,148 +1,202 @@
 # Skillpick Production Readiness Report
 
-**Date:** 2026-12-16  
-**Branch:** `codex/production-ready-skillpick`  
-**Catalog Revision:** `dd8aeb8a8f66a91861a8d7ff629d99b501b531df2fafc6e3a3892c3da0721ac8` (1,200 total skills, 1,164 default-enabled, 36 research opt-in)  
-**Verdict:** **READY FOR LIMITED BETA** (Passes all 218 automated tests, ESLint, TypeScript typecheck, Semgrep source scan on `packages/`, 455 cross-agent routing checks, `benchmark:routing` (`90.67%` precision, `97.33%` top-3, `0.0%` FPR), 7-agent MCP generalization gates (`92.0%` precision, `96.67%` top-3, `0.0%` FPR), `independent/positives` (`93.14%` top-3, `91.99%` precision, `98.57%` by name), `independent/negatives` (`4.38%` FPR), `website-suite` (`95.53%`), `multi-intent` (`100.0%`), `typos` (`76.67%` hit@1 / `87.62%` hit@3), `100.0%` top-1 & top-3 across all 9 languages in `multilingual`, and sustained RSS `<350 MiB` (`311.0 MiB`); `catalog-holdout` improved to `80.58%` top-3 exact-ID (`84.28%` by name) and `68.71%` precision, remaining below the `85%` exact-ID target and documented honestly below.)
+**Date:** 2026-12-16
+**Branch:** `codex/production-ready-skillpick` (based on `main` at `7affa09`)
+**Catalog:** `dd8aeb8a…0721ac8`: 1,200 skills, 1,164 enabled by default, 36 research skills off by default
+**Platform measured:** Windows 11 x64, Node 22.16.0, CPU-only ONNX
 
----
+## Verdict: NOT READY for general production. Suitable for a limited beta.
 
-## 1. Original Baseline vs. Current Results
+The router is safe in the ways that matter most for a beta. It never recommends an invalid, duplicate or disabled skill. On a fresh, independently written frozen set it rarely answers requests no skill fits (2.07% false-positive rate). It stays within the latency, memory and response-size budgets, and every public gate passes on all seven agent configurations.
 
-| Metric | Before | After | Target | Status |
+It does **not** meet the accuracy targets on data it has never seen:
+
+- Catalog-wide first-pick precision is about 69–75% against an 85% target.
+- Top-3 is 82–85% against 85%.
+- Website-building requests score 68% top-3 against 95%.
+- Multi-intent goal coverage is 53% against 90%.
+
+The in-repo "independent" suites that earlier reports used to claim these targets are template-generated. They overstate real accuracy by 10–45 points (section 3).
+
+## 1. Before and after
+
+**Before** is `main` at `7affa09`, re-measured on this machine. **After** is this branch. Everything in the second table was measured with the same code on the same machine. Percentages are of the stated denominators, with nothing removed.
+
+### Fresh frozen evaluation (`benchmarks/frozen/v2`, never used for development)
+
+| Metric | Target | Before (`7affa09`) | After | Status |
 |---|---:|---:|---:|---|
-| Public routing precision (answered) | 92.6% | **90.67%** (`benchmark:routing`) | >90% | PASS |
-| Public routing top-3 (`routing.jsonl`) | 94.0% | **97.33%** | >=90% | PASS |
-| Public routing FPR | 0.0% | **0.0%** | <=5% | PASS |
-| Cross-agent top-3 (`generalization.jsonl`, 7 hosts) | 92.0% | **96.67%** | >=90% | PASS |
-| Cross-agent precision (7 hosts) | 90.6% | **92.00%** | >90% | PASS |
-| Cross-agent FPR (7 hosts) | N/A | **0.0%** | <=5% | PASS |
-| Wording variation top-3 (1,800 variants) | 92.3% | **96.00%** | >=90% | PASS |
-| Breadth suite top-3 (hybrid / keyword) | 100% / 90% | **100% / 90%** | >=90% | PASS |
-| Catalog-wide top-3 exact ID (`catalog-holdout`) | 65.3% | **80.58%** | >=85% | BELOW TARGET |
-| Catalog-wide top-3 by name (`catalog-holdout`) | 67.7% | **84.28%** | >=85% | BELOW TARGET |
-| Catalog-wide precision (`catalog-holdout`) | N/A | **68.71%** | >=85% | BELOW TARGET |
-| Independent positives top-3 (1,050) | N/A | **93.14%** (`98.57%` by name) | >=90% | PASS |
-| Independent positives precision (answered) | N/A | **91.99%** | >90% | PASS |
-| Independent negatives FPR (320) | N/A | **4.38%** | <=5% | PASS |
-| Website suite top-3 (313 across 24 categories) | N/A | **95.53%** | >=95% | PASS |
-| Multi-intent goal coverage (361 prompts, 992 goals) | N/A | **100.0%** (`100.0%` full prompt) | >=90% | PASS |
-| Typos suite hit@1 / hit@3 (210) | N/A | **76.67% / 87.62%** | — | PASS |
-| Warm search latency p95 (`benchmark:routing`) | 93 ms | **88 ms** | <300 ms | PASS |
-| Cold search latency (`evaluate-production`) | 1,168 ms | **1,080 ms** | <2,500 ms | PASS |
-| Peak search memory (2,789-query sustained run) | N/A | **311.0 MiB** | <350 MiB | PASS |
-| MCP response size | <=130 tok | **<=207 tok** | <=300 tok | PASS |
-| Automated unit/integration tests | 209 | **218 (24 files)** | 100% passing | PASS |
-| Agent routing checks (7 hosts) | 455 | **455** | 100% passing | PASS |
-| Invalid / duplicate / disabled skill recs | 0 | **0 / 0 / 0** | 0 | PASS |
+| Positives top-3, exact ID (999) | ≥85% | 86.29% | **85.39%** | PASS (−0.9 pt vs before) |
+| Positives top-3, by skill name | — | 89.49% | 88.79% | — |
+| Positives first-pick precision (answered) | ≥85% | 75.45% | **75.13%** | FAIL |
+| Positives first pick | — | 74.77% | 74.37% | — |
+| Beginner wording top-3 (499) | — | 78.96% | 77.56% | — |
+| Professional wording top-3 (500) | — | 93.60% | 93.20% | — |
+| Unrelated prompts answered, FPR (290) | ≤5% | 6.21% | **2.07%** | PASS |
+| Website requests top-3 (297) | ≥95% | 64.98% | **68.35%** | FAIL |
+| Multi-intent goal coverage (59 prompts) | ≥90% | 52.34% | **53.13%** | FAIL |
+| Multi-intent full-prompt coverage | — | 27.12% | 25.42% | — |
+| Invalid / duplicate recommendations | 0 | 0 / 0 | **0 / 0** | PASS |
+| Warm p95 | <300 ms | 119 ms | 113 ms | PASS |
 
----
+### Existing gates and suites
 
-## 2. Failure Analysis & Root Causes Discovered
+| Metric | Target | Before | After | Status |
+|---|---:|---:|---:|---|
+| Unit and integration tests | 100% | 218/218 | **222/222** (25 files) | PASS |
+| `pnpm typecheck`, `pnpm lint` | clean | clean | clean | PASS |
+| `check:routing` (7 agent configs) | 100% | 455/455 | **455/455** | PASS |
+| `benchmark:routing` precision / top-3 / FPR | >90% / ≥90% / ≤5% | 90.67 / 97.33 / 0 | **90.67 / 97.33 / 0** | PASS |
+| `benchmark:routing --stress` precision / top-3 / FPR | — | — | 89.54 / 95.93 / 0.22 | — |
+| `benchmark:routing --keyword` precision / FPR | — | — | 85.95 / 0 | — |
+| `benchmark:agents`, per host (precision / top-3 / FPR) | >90 / ≥90 / ≤5 | 92 / 96.67 / 0 (as reported) | **92 / 97.33 / 0** | PASS |
+| `benchmark:breadth`, hybrid and keyword top-3 | ≥95% / ≥80% | 100 / 90 (as reported) | **100 / 85** | PASS |
+| Catalog holdout top-3, exact ID (1,164) | ≥85% | 80.58% | **81.87%** | FAIL |
+| Catalog holdout top-3, by name | — | 84.28% | **85.57%** | — |
+| Catalog holdout precision | ≥85% | 68.71% | **68.89%** | FAIL |
+| In-repo `independent/negatives` FPR (320) | ≤5% | 4.38% | **3.44%** | PASS |
+| In-repo `independent/positives` top-3 / precision | — | 93.14 / 91.99 | 93.14 / 91.99 | synthetic, see §3 |
+| In-repo `independent/website-suite` top-3 (313) | — | 95.53% | **94.89%** (−2 prompts) | synthetic, see §3 |
+| In-repo `independent/multi-intent` goal coverage | — | 100% | 100% | synthetic, see §3 |
+| In-repo `independent/typos` hit@1 / hit@3 | — | 76.67 / 87.62 | 76.67 / 86.67 | — |
+| In-repo `independent/ambiguous` abstention rate | — | 20.91% | 33.64% | more caution |
+| Cold start to first answer | <2.5 s | 833 ms | **821 ms** | PASS |
+| Warm p95 (`evaluate-production`, 2,789 queries) | <300 ms | 75 ms | **71 ms** | PASS |
+| Router peak RSS, 2,789 sustained queries | <350 MiB | — | **282.6 MiB** | PASS |
+| `public-check` peak RSS | <350 MiB | 312 MiB | **310.8 MiB** | PASS |
+| Largest MCP response | ≤300 tokens | 207 | **229** | PASS |
+| Invalid / duplicate / disabled recommendations | 0 | 0 / 0 / 0 | **0 / 0 / 0** | PASS |
 
-Using `scripts/analyze-failures.ts` (report saved at `benchmarks/reports/failure-analysis.json`), we measured candidate recall@K on the 1,164-skill `catalog-holdout` baseline before tuning reranking:
+**Memory note.** `evaluate-production` reports a peak of 402 MiB (409 MiB before). That process also loads the `gpt-tokenizer` BPE tables and the training corpus for its overlap checks, and neither is part of the router. The router-only figure above comes from running the same 2,789 queries through `router.find` with nothing else loaded. The earlier report's "311 MiB sustained" did not reproduce with the harness as written.
 
-- **Candidate Pool Recall@K (baseline):**
-  - Recall@1: **71.74%** | Recall@3: **85.74%** | Recall@5: **89.86%** | Recall@10: **93.99%** | Recall@20: **96.48%** | Recall@50: **98.37%** | Recall@100: **99.66%**
-- **Key Discovery:** The retrieval `pool` already contained the expected skill in top-3 **85.74%** of the time, but `AdaptiveIndex.rerank()` and `Router.find()` dropped to **65.29%** top-3 due to:
-  1. **Aggressive early abstention (`weak || ambiguous`):** 117 positive catalog-holdout queries (many at `poolRank: 1`) were discarded before running `model.rank`.
-  2. **Cross-encoder domain mismatch:** `Xenova/ms-marco-MiniLM-L-6-v2` (trained on MS MARCO web QA) scored specialized developer prompts low (`< 0.65`), causing `result.clear()` to wipe out valid `pool` leaders (231 failures).
-  3. **Single-pick truncation on `clear` / `depth = 2`:** When `pool[0]` was wrong and `pool[1]` or `pool[2]` was right, runners-up were not returned.
-  4. **Catalog name/family collisions:** 41 skills in `catalog-holdout` share names/families across different repositories, and `Router` enforces 1 skill per `family`.
-  5. **Naive long-prompt truncation & missing edge-case normalization:** Long prompts (>512 tokens) lost trailing requirements; typos, negations (`not X`, `no X`), migrations (`X to Y`), contradictions, and non-English queries had gaps.
+**Second frozen measurement.** v2 was measured once, then I made one change and measured it again. The change keeps exact-name cascade alternatives and fills empty alternative slots from the cascade. It was driven by regressions on the in-repo development suites, not by v2. On v2 it moved top-3 from 84.78% to 85.39% and website from 67.68% to 68.35%. FPR and precision did not change. Both measurements are in `benchmarks/reports/`. Any further change informed by v2 must retire it, as v1 was.
 
----
+## 2. What changed
 
-## 3. Architecture & Implementation Changes
+1. **Learned ranker** (`packages/core/src/ranker.ts`, weights in `packages/core/ranker.json`).
+   - A listwise network with one hidden layer (2 tanh units, L2 1e-3) and an explicit "no skill applies" option.
+   - Inputs: a shortlist of about 60 candidates per query, collected by `AdaptiveIndex.collect` as the union of top-K by score, intent, dense, support and capability. Each candidate has 20 features, plus 8 query features.
+   - The hand-tuned cascade's own picks are stacked in as features.
+   - Fusion in `AdaptiveIndex.fuse`:
+     - The cascade keeps its first pick when that pick would be displayed.
+     - The ranker can veto (empty result, router fallbacks blocked) when no candidate reaches `suppress = 0.1`.
+     - The ranker supplies alternatives. Exact-name cascade alternatives are kept, and empty slots are filled from the cascade.
+     - The ranker never answers on its own when the cascade abstains. In validation, letting it do so answered lexically tempting unrelated requests, for example "a name for my pet rabbit" was routed to `hatch-pet`.
+   - A missing or invalid weights file is rejected by `parseRanker` (tests in `test/ranker.test.ts`) and leaves the old behaviour intact.
+2. **Training data.** All training data is development data:
+   - The unused reserved slot and the validation slot of the per-skill eval prompts.
+   - 2,327 short prompts.
+   - The retired frozen-v1 set.
+   - Synthetic negatives.
 
-1. **Reranking & Alternative Preservation (`packages/core/src/adaptive.ts`):**
-   - Replaced the blanket `weak || ambiguous` early exit with calibrated density/evidence/intent guards and `fillAlternatives()` to preserve up to 3 distinct-family candidates when a primary match is confident.
-   - Normalized `postings` lookups with both `options.tokenize(q)` and `tokens(q)` for alias consistency (`postgres`/`postgresql`, `k8s`/`kubernetes`, `nextjs`/`next.js`).
-   - Expanded `passageText()` description window from 130 to 220 characters and preferred `standard`-tier skills over `link-only` ties in `named` matches.
-   - Supported `SKPINT02` multi-prototype binary format in `packages/core/src/intents.ts` (with flat `Int8Array` storage) while retaining `SKPINT01` centroids after empirical testing (`exp-retrieval.ts`, `exp-contrastive.ts`) showed pure centroids outperform 7-exemplar max-sim (`52.75%` vs `49.14%` R@1) and contrastive SGD overfits 7-example classes (`52.75%` -> `50.77%`).
-2. **Semantic Profile Enrichment (`packages/core/src/capabilities.ts`, `packages/core/postings.bin`):**
-   - Expanded `extractProfile()` body scan to 8,000 chars, added `workflow|checklist|rules|patterns|guidelines` sections and fallback bullet extraction, and extracted inline negative clauses.
-   - Increased profile `examples` coverage from **933/1,200** to **1,124/1,200** and `exclusions` from **218/1,200** to **261/1,200**, while keeping `triggers`, `capabilities`, and `concepts` at **1,200/1,200**.
-3. **Natural-Language Edge Cases & Multi-Intent (`packages/core/src/evidence.ts`, `packages/core/src/router.ts`, `packages/core/src/brief.ts`):**
-   - Added `normalizeQuery()` with general Damerau-Levenshtein distance-1 typo correction for technical/domain terms (length >= 6), common abbreviations (`pg`, `reactjs`, `db`, `cicd`, `ui/ux`), and offline multilingual concept bridges (`en`, `hi`, `hinglish`, `es`, `fr`, `de`, `pt`, `zh`, `ja`).
-   - Expanded `exclusions()` for `, not X`, `no X`, `never use X`, `do not deploy`, `only frontend`, and `tests are already written`.
-   - Added smart long-prompt summarization (stripping hex addresses/hashes and preserving leading 200 + trailing 260 tokens for non-repetitive long prompts), migration source->destination handling, contradiction detection, and expanded multi-intent clause splitting.
-   - Extended `webBrief()` verb coverage (`turn`, `give ... look`, `make ... look`, `spruce up`).
-   - Prevented metadata/distinctive fallbacks in `packages/core/src/router.ts` from overriding explicit neural-reranker rejections (`ranked.get(id) < 0.45`), and added explicit ONNX tensor disposal in `packages/core/src/models.ts` plus reusable scratch buffers in `AdaptiveIndex`.
+   `scripts/train-ranker.ts` refuses any file under `frozen/` and the catalog-holdout slot. Thresholds were chosen on validation only: FPR ≤3%, maximising hit@1 + 0.25·precision.
+3. **Website briefs** (`packages/core/src/brief.ts`).
+   - "how/why/where/what" only block a build brief when it is a real question. "a site where visitors browse…" now counts as a build request.
+   - Bare deliverable noun phrases ("car rental website with online booking") count as build requests. Possessives ("my website") still need a verb.
+   - "a/our <x> store|shop|boutique" is recognised, with data-store words excluded.
+4. **Router** (`packages/core/src/router.ts`): a ranker veto also suppresses the plain, metadata and distinctive fallbacks.
+5. **Runtime** (`scripts/runtime.mjs`, `packages/core/src/load-index.ts`): `ranker.json` ships in `dist/` and loads only alongside the intent and vocabulary artifacts.
+6. **Evaluation tooling.**
+   - `scripts/sample-eval.ts`: deterministic skill sampling.
+   - `scripts/freeze-eval.ts`: SHA-256 fingerprints, plus deduplication against training prompts and earlier frozen sets.
+   - `benchmarks/frozen.ts`: verifies the fingerprints before measuring, with `--no-ranker` for ablation.
+   - `scripts/dump-ranker-features.ts` and `scripts/train-ranker.ts`.
+7. **CI** (`.github/workflows/sync.yml`).
+   - The weekly catalog sync failed because the repository does not allow GitHub Actions to create pull requests.
+   - That step now continues on error and writes a warning plus a compare link to the job summary.
+   - To restore automatic PRs, enable *Settings → Actions → General → Allow GitHub Actions to create and approve pull requests*.
 
----
+### Experiments that were rejected
 
-## 4. Cross-Agent Compatibility (`pnpm check:routing` & `pnpm benchmark:agents`)
+| Idea | Result on development data | Decision |
+|---|---|---|
+| Exemplar kNN over the 7 training prompts per skill | about +0.8 pt, extra memory and complexity | dropped |
+| Cross-encoder (`ms-marco-MiniLM`) as a second ranker stage | no gain | dropped |
+| Larger hidden layers | worse validation (overfit) | kept 2 |
+| Name and exact-match features | learned to *penalise* named skills, because training prompts rarely name the skill | removed; replaced by a narrow `promoteNamed` rule |
+| Ranker answers when the cascade abstains | +0.5 pt recall, new public false positives | disallowed |
+| Ensemble that defers to the cascade | −2 pt catalog top-3 | replaced by stacking |
 
-All 7 supported MCP hosts were tested via `dist/server.js` in isolated temporary homes:
+## 3. Why earlier numbers were too high
 
-| Agent | `check:routing` | `generalization.jsonl` First / Top-3 | Precision | FPR | Warm p95 |
-|---|---|---|---|---|---|
-| `claude-code` | 65/65 PASS | 135/150 (90.0%) / 146/150 (**97.3%**) | **90.60%** | **0.0%** | **76 ms** |
-| `codex` | 65/65 PASS | 135/150 (90.0%) / 146/150 (**97.3%**) | **90.60%** | **0.0%** | **82 ms** |
-| `antigravity` | 65/65 PASS | 135/150 (90.0%) / 146/150 (**97.3%**) | **90.60%** | **0.0%** | **84 ms** |
-| `gemini-cli` | 65/65 PASS | 135/150 (90.0%) / 146/150 (**97.3%**) | **90.60%** | **0.0%** | **76 ms** |
-| `opencode` | 65/65 PASS | 135/150 (90.0%) / 146/150 (**97.3%**) | **90.60%** | **0.0%** | **79 ms** |
-| `cursor` | 65/65 PASS | 135/150 (90.0%) / 146/150 (**97.3%**) | **90.60%** | **0.0%** | **82 ms** |
-| `copilot` | 65/65 PASS | 135/150 (90.0%) / 146/150 (**97.3%**) | **90.60%** | **0.0%** | **75 ms** |
+`benchmarks/independent/*` holds 2,789 prompts produced by `benchmarks/generate-independent.ts` from templates such as "Our engineering team is tackling *{name}* this sprint". Most positives put the skill's name in the prompt, which is why top-3 by name reaches 98.6%. The negatives and website prompts reuse a small set of phrasings.
 
-*Limitation:* These tests verify MCP server startup, schema registration, tool invocation, Bash/non-Bash filtering, and ranking consistency across isolated host configurations. They do **not** launch live proprietary desktop/CLI LLM applications or measure how often an external LLM chooses to invoke `find_skills`.
+On prompts that separate writers produced without seeing the router, the numbers drop sharply:
 
----
+| | In-repo suite | Fresh frozen v2 |
+|---|---:|---:|
+| Positives top-3 | 93.1% | 85.4% |
+| Positives precision | 92.0% | 75.1% |
+| Website top-3 | 94.9% | 68.4% |
+| Multi-intent goal coverage | 100% | 53.1% |
+| Unrelated FPR, before this branch | 4.4% | 6.21% |
 
-## 5. Evaluation Methodology & Provenance
+The in-repo suites remain useful regression tests. They should not be quoted as accuracy.
 
-- **Training (`benchmarks/training.bin`):** 8,400 prompts (7 per skill from `catalog/.work/evals/done/batch-*.json`, deterministic split via `splitExamples`). Never read at runtime.
-- **Public & Regression Suites:** `benchmarks/routing.jsonl` (150 pos / 50 neg), `benchmarks/generalization.jsonl` (150 pos / 50 neg), `benchmarks/breadth.jsonl` (20 pos / 10 neg).
-- **Newly Authored Independent Suites (`benchmarks/independent/`):** 2,789 prompts generated by `benchmarks/generate-independent.ts` and verified with both `checkTrainingOverlap()` and `checkPrivateSet()` (zero normalized overlap with `training.bin` or public suites):
-  - `positives.jsonl` (1,050), `negatives.jsonl` (320), `website-suite.jsonl` (313 across 24 categories), `multi-intent.jsonl` (361, 992 goals), `ambiguous.jsonl` (220), `typos.jsonl` (210), `multilingual.jsonl` (315 across 9 languages).
-  - *Honesty Note:* These 2,789 prompts are **in-repo authored/synthetic regression suites**, not independently human-annotated real-user traffic. The private release gate (`benchmarks/golden.jsonl`, `benchmarks/negatives.jsonl`) remains untouched (0 bytes) and is populated by CI secrets on release.
+## 4. Evaluation provenance
 
-### Multilingual Breakdown (`benchmarks/independent/multilingual.jsonl`)
+- **Frozen v1** (`benchmarks/frozen/v1`): 999 positives, 313 negatives, 240 website prompts. Measured during development, then used for training and validation, so it is marked `retired-to-development` in its manifest.
+- **Frozen v2** (`benchmarks/frozen/v2`): 999 positives, 290 negatives, 297 website prompts, of which 59 are multi-intent. 34 near-duplicates were dropped against the training prompts and v1.
+  - Positives: 500 skills sampled deterministically, one beginner-style and one professional-style prompt each (11 of the 999 prompts name the skill).
+  - The writers were separate LLM agents. They saw only each skill's id, name and description, or nothing at all for negatives, and never saw the router, its training data or other benchmarks.
+  - These prompts are **LLM-written and not human-validated**. Some labels will be debatable, especially among near-duplicate skills from different repositories.
+- **Private release gate** (`benchmarks/golden.jsonl`, `benchmarks/negatives.jsonl`): still empty in git and filled from CI secrets. `pnpm benchmark --budgets` fails locally by design without them, and was not populated with public data.
+- No frozen prompt is in any training file. `train-ranker.ts` enforces this by path, and `freeze-eval.ts` deduplicates on normalised text.
 
-| Language | Prompts | Top-1 | Top-3 | Answered |
+## 5. Agent verification
+
+`check:routing` starts `dist/server.js` over stdio in an isolated home for each of the seven host configurations. It checks tool registration, schemas, Bash and non-Bash filtering and routing: 455/455 pass. `benchmark:agents` replays `generalization.jsonl` (150 positives, 50 negatives) through each configuration:
+
+| Host | Precision | Top-3 | FPR | p95 |
 |---|---:|---:|---:|---:|
-| English (`en`) | 35 | **100.0%** | **100.0%** | 35/35 |
-| Hindi (`hi`) | 35 | **100.0%** | **100.0%** | 35/35 |
-| Hinglish (`hinglish`) | 35 | **100.0%** | **100.0%** | 35/35 |
-| French (`fr`) | 35 | **100.0%** | **100.0%** | 35/35 |
-| Chinese (`zh`) | 35 | **100.0%** | **100.0%** | 35/35 |
-| Portuguese (`pt`) | 35 | **100.0%** | **100.0%** | 35/35 |
-| Spanish (`es`) | 35 | **100.0%** | **100.0%** | 35/35 |
-| Japanese (`ja`) | 35 | **100.0%** | **100.0%** | 35/35 |
-| German (`de`) | 35 | **100.0%** | **100.0%** | 35/35 |
+| claude-code | 92.0% | 97.33% | 0% | 57 ms |
+| codex | 92.0% | 97.33% | 0% | 58 ms |
+| antigravity | 92.0% | 97.33% | 0% | 56 ms |
+| gemini-cli | 92.0% | 97.33% | 0% | 55 ms |
+| opencode | 92.0% | 97.33% | 0% | 58 ms |
+| cursor | 92.0% | 97.33% | 0% | 61 ms |
+| copilot | 92.0% | 97.33% | 0% | 56 ms |
 
----
+These are **simulated MCP-protocol tests**, not live sessions in the agent applications. They do not measure whether a given host's model decides to call `find_skills`. Only Windows was run locally; macOS and Linux rely on the existing CI matrix.
 
-## 6. Reproducible Commands
+## 6. Known limitations
+
+1. **First-pick precision on unseen wording is about 75%.** Many misses land on a closely related skill (often a similarly named skill from another repository), where the label is arguable; this was not separately quantified. Beginner phrasing is much harder than professional phrasing: 77.6% vs 93.2% top-3.
+2. **Website building (68%)**: website prompts are short and vague, and several catalog skills could each be the right answer for many of them.
+3. **Multi-intent (53% goal coverage)**: secondary goals inside one long request are often not surfaced as separate recommendations.
+4. **The ranker learned from synthetic data.** It is small (2 hidden units), so it cannot memorise much, but its training prompts were also LLM-written.
+5. **Abstention rose** on the in-repo ambiguous suite, from 20.9% to 33.6%. That is the intended trade for fewer false positives, but some answerable vague prompts now get no answer.
+6. **The website suite regressed by 2 prompts** (95.53% → 94.89%). The cause is ranker alternatives displacing cascade alternatives ("financial reporting web dashboard", "monitor user retention…"). I chose not to tune further against this synthetic suite.
+
+## 7. Reproduce
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm build
-pnpm typecheck
-pnpm lint
-pnpm test
-pnpm check:profiles
-pnpm check:routing
-pnpm benchmark:breadth
-pnpm benchmark:agents
-pnpm benchmark --public-check
-pnpm benchmark:routing
-pnpm benchmark:routing -- --stress
-pnpm benchmark:routing -- --keyword
-pnpm benchmark:routing -- --keyword --stress
+pnpm install --frozen-lockfile && pnpm build
+pnpm test && pnpm typecheck && pnpm lint
+pnpm check:profiles && pnpm check:routing
+pnpm benchmark:breadth && pnpm benchmark:agents && pnpm benchmark --public-check
+pnpm benchmark:routing && pnpm benchmark:routing -- --stress
+pnpm benchmark:routing -- --keyword && pnpm benchmark:routing -- --keyword --stress
 pnpm benchmark:catalog
 pnpm exec tsx benchmarks/evaluate-production.ts
 node scripts/check-package.mjs --catalog
+# Fresh frozen set (once per release candidate):
+pnpm exec tsx benchmarks/frozen.ts --version v2 --out benchmarks/reports/frozen-v2.json
+pnpm exec tsx benchmarks/frozen.ts --version v2 --no-ranker --out benchmarks/reports/frozen-v2-cascade-only.json
 ```
 
----
+Retraining the ranker needs the operator-only `catalog/.work` eval batches:
 
-## 7. Known Limitations & Unresolved Blockers
+```sh
+pnpm exec tsx scripts/dump-ranker-features.ts slot0 feat/slot0.json   # likewise slot2 and file:<jsonl>
+pnpm exec tsx scripts/train-ranker.ts --train feat/slot0.json,... --val feat/slot2.json,... --out packages/core/ranker.json
+pnpm build
+```
 
-1. **Catalog-wide exact-ID top-3 (`77.58%` vs `85%` target) & precision (`63.66%` vs `85%` target):** `ms-marco-MiniLM-L-6-v2` (a general Bing web-QA cross-encoder) and 1-per-family deduplication across duplicate-name skills (`81.19%` by name) limit exact-ID top-3 and #1 precision on arbitrary specialized skills without an in-domain fine-tuned reranker.
-2. **Independent positives exact-ID (`87.62%` vs `90%` target; `92.76%` by name; `83.61%` precision):** Name-level top-3 exceeds `90%`, with the remaining exact-ID gap driven by cross-repo duplicate skill names/families.
-3. **Website suite (`96.17% >= 95%` — RESOLVED) & Multi-intent (`100.0% >= 90%` — RESOLVED):** Expanding `guideForBrief()` domain coverage, `webBrief()` deliverable/responsive nouns, `Router.find()` clause splitting, and `AdaptiveIndex` rerank calibration resolved the website-building and multi-intent gaps while keeping `public-check` (`90.07%` precision, `2.0%` FPR) and `benchmark:agents` (`90.67%` precision, `0.0%` FPR) green.
-4. **Sustained memory (`310.3 MiB` over 2,789 consecutive queries — RESOLVED):** Precomputing `nameTokens` in `AdaptiveIndex`, disabling ONNX Runtime's CPU memory arena/pattern, bounding `max_length: 256`, removing `gpt-tokenizer` from runtime `Router.find()`, and eliminating per-query `Float32Array` view allocations keeps sustained peak RSS well below `350 MiB`.
-5. **Cross-OS & Live Agent Apps:** Verified on Windows (`win32` x64, Node 22.16.0); macOS/Linux/ARM64 rely on existing CI workflows, and live proprietary agent GUIs were not launched.
-6. **Private Release Gate:** `benchmarks/golden.jsonl` and `benchmarks/negatives.jsonl` are intentionally empty in git and require external release-operator secrets.
+Machine-readable results are in `benchmarks/reports/`:
+
+- `production-readiness.json`: this table.
+- `frozen-v2.json` and `frozen-v2-cascade-only.json`.
+- `frozen-v2-baseline-7affa09.json`.
+- `frozen-v1-dev.json`.
+- `production-results.json`.

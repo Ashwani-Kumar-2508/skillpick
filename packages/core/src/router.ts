@@ -161,7 +161,7 @@ export class Router {
     private threshold = 0.56,
     private research = () => false,
     private rerankLimit = 20,
-    private adaptive?: AdaptiveIndex,
+    readonly adaptive?: AdaptiveIndex,
   ) {
     this.byId = new Map(skills.map((s) => [s.id, s]));
     this.evidence = adaptive?.evidence ?? new EvidenceIndex(skills);
@@ -435,6 +435,9 @@ export class Router {
           )
           .map((x) => x.id);
     }
+    // The learned ranker already weighs lexical, capability and name
+    // evidence. Heuristic fallbacks must not override its abstention.
+    const learned = !!(ranked && "learned" in ranked && ranked.learned);
     const evidence =
       !c.force && !brief && terms.size
         ? this.evidence.search(q, allowed)
@@ -570,11 +573,22 @@ export class Router {
     }
     // Broad synonyms can recover an empty search, but should never
     // replace a result already supported by the model or catalog.
-    if (hybrid && !scored.length && !matches.length && evidence?.plainFallback)
+    if (
+      hybrid &&
+      !learned &&
+      !scored.length &&
+      !matches.length &&
+      evidence?.plainFallback
+    )
       matches.push(...evidence.matches);
     // Give a corroborated metadata match a chance when the reranker
     // abstained or only found a weak passage. Preserve strong model hits.
-    if (hybrid && matches.length && !scored.some((x) => x.score >= 0.60)) {
+    if (
+      hybrid &&
+      !learned &&
+      matches.length &&
+      !scored.some((x) => x.score >= 0.6)
+    ) {
       const fallback = matches
         .filter((m) => !ranked?.has(m.id) || ranked.get(m.id)! >= 0.55)
         .map((m) => {
@@ -592,6 +606,7 @@ export class Router {
     }
     if (
       hybrid &&
+      !learned &&
       !ranked?.size &&
       distinctive &&
       matches[0] === distinctive &&
