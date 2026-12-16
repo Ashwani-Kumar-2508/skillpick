@@ -1,0 +1,19 @@
+{
+  "version": "frozen-v1",
+  "created": "2026-12-16",
+  "catalog": "dd8aeb8a8f66a91861a8d7ff629d99b501b531df2fafc6e3a3892c3da0721ac8",
+  "provenance": "Authored by separate LLM writer agents (not human-validated) that saw only skill id/name/description (positives, website) or nothing (negatives). Writers never saw router code, training data, or other benchmarks. Positives: 500 visible skills sampled by sha256('fresh-eval-v1/'+id), 2 prompts each (beginner + professional). Website prompts were labelled by the writer with acceptable skill ids. Negatives: 315 of 915 unrelated prompts selected by sha256('neg-split-v1/'+task); the other 600 are ranker train/validation data and are NOT in this directory.",
+  "rules": "Do not tune against this set. Measure once per release candidate. If results here drive further changes, retire this version into the development pool and author frozen-v2.",
+  "counts": {
+    "positives": 999,
+    "negatives": 313,
+    "website": 240
+  },
+  "sha256": {
+    "positives.jsonl": "720dac4ae1839ad2b2912480012e43b404c1be156840560b3b02f7ef77e9ff94",
+    "negatives.jsonl": "d7c90eb158558c61db16fe42cd97ae30d6e6c46668b8aed1f62b1045758aa049",
+    "website.jsonl": "5ff9fc3011e690c514f3282f4c86ae759576c9be679fe62f7dd0b8a0e41082f6"
+  },
+  "status": "retired-to-development",
+  "retired": "2026-12-16: measured once before and once after the learned ranker; website failures were then inspected to generalize brief detection, so v1 is development data. Final numbers come from frozen-v2."
+}

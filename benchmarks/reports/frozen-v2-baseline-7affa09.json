@@ -1,0 +1,42 @@
+{
+  "version": "frozen-v2",
+  "ranker": false,
+  "positives": {
+    "total": 999,
+    "answered": 990,
+    "hit1": 74.77,
+    "precision": 75.45,
+    "hit3": 86.29,
+    "hit3ByName": 89.49,
+    "byLevel": {
+      "beginner": {
+        "n": 499,
+        "hit1": 61.92,
+        "hit3": 78.96
+      },
+      "professional": {
+        "n": 500,
+        "hit1": 87.6,
+        "hit3": 93.6
+      }
+    }
+  },
+  "negatives": {
+    "total": 290,
+    "fpr": 6.21
+  },
+  "website": {
+    "total": 297,
+    "hit1": 54.21,
+    "hit3": 64.98,
+    "multiIntent": {
+      "prompts": 59,
+      "goalCoverage": 52.34,
+      "fullCoverage": 27.12
+    }
+  },
+  "invalid": 0,
+  "duplicates": 0,
+  "p95ms": 119,
+  "note": "Code at main 7affa09 (before this branch), which has no learned ranker; measured once for the before/after table."
+}

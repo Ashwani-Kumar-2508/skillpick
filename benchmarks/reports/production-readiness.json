@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-16",
+  "baseline": "7affa09",
+  "catalog": "dd8aeb8a8f66a91861a8d7ff629d99b501b531df2fafc6e3a3892c3da0721ac8",
+  "verdict": "NOT READY for general production; suitable for limited beta",
+  "frozenV2": {
+    "provenance": "LLM-authored by separate writer agents, not human-validated",
+    "before": { "hit3": 86.29, "precision": 75.45, "hit1": 74.77, "fpr": 6.21, "websiteHit3": 64.98, "multiIntentGoalCoverage": 52.34, "invalid": 0, "duplicates": 0, "p95ms": 119 },
+    "after": { "hit3": 85.39, "precision": 75.13, "hit1": 74.37, "fpr": 2.07, "websiteHit3": 68.35, "multiIntentGoalCoverage": 53.13, "invalid": 0, "duplicates": 0, "p95ms": 113 },
+    "targets": { "hit3": ">=85", "precision": ">=85", "fpr": "<=5", "websiteHit3": ">=95", "multiIntentGoalCoverage": ">=90" },
+    "measurements": 2
+  },
+  "catalogHoldout": {
+    "before": { "hit3": 80.58, "hit3ByName": 84.28, "precision": 68.71 },
+    "after": { "hit3": 81.87, "hit3ByName": 85.57, "precision": 68.89 }
+  },
+  "publicGates": {
+    "tests": "222/222",
+    "checkRouting": "455/455",
+    "benchmarkRouting": { "precision": 90.67, "hit3": 97.33, "fpr": 0, "p95ms": 62 },
+    "benchmarkAgents": { "hosts": 7, "precision": 92.0, "hit3": 97.33, "fpr": 0, "simulated": true },
+    "breadth": { "hybridHit3": 100, "keywordHit3": 85 }
+  },
+  "inRepoSyntheticSuites": {
+    "before": { "positivesHit3": 93.14, "positivesPrecision": 91.99, "negativesFpr": 4.38, "websiteHit3": 95.53, "multiIntent": 100, "typosHit3": 87.62, "ambiguousAbstention": 20.91 },
+    "after": { "positivesHit3": 93.14, "positivesPrecision": 91.99, "negativesFpr": 3.44, "websiteHit3": 94.89, "multiIntent": 100, "typosHit3": 86.67, "ambiguousAbstention": 33.64 }
+  },
+  "resources": {
+    "coldMs": 821,
+    "warmP95ms": 71,
+    "routerPeakRssMiB_2789Queries": 282.6,
+    "harnessPeakRssMiB_evaluateProduction": 402.2,
+    "publicCheckPeakMiB": 310.8,
+    "maxResponseTokens": 229
+  },
+  "safety": { "invalidIds": 0, "duplicateRecs": 0, "disabledRecs": 0 }
+}

@@ -1,0 +1,41 @@
+{
+  "version": "frozen-v1",
+  "ranker": true,
+  "positives": {
+    "total": 999,
+    "answered": 991,
+    "hit1": 77.18,
+    "precision": 77.8,
+    "hit3": 85.89,
+    "hit3ByName": 88.59,
+    "byLevel": {
+      "beginner": {
+        "n": 499,
+        "hit1": 67.74,
+        "hit3": 79.56
+      },
+      "professional": {
+        "n": 500,
+        "hit1": 86.6,
+        "hit3": 92.2
+      }
+    }
+  },
+  "negatives": {
+    "total": 313,
+    "fpr": 2.24
+  },
+  "website": {
+    "total": 240,
+    "hit1": 57.08,
+    "hit3": 70.83,
+    "multiIntent": {
+      "prompts": 40,
+      "goalCoverage": 55.93,
+      "fullCoverage": 17.5
+    }
+  },
+  "invalid": 0,
+  "duplicates": 0,
+  "p95ms": 101
+}

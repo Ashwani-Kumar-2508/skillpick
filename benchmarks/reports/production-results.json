@@ -1,4 +1,4 @@
-﻿{
+{
   "catalog": "dd8aeb8a8f66a91861a8d7ff629d99b501b531df2fafc6e3a3892c3da0721ac8",
   "positives": {
     "total": 1050,
@@ -14,21 +14,21 @@
   },
   "negatives": {
     "total": 320,
-    "falseHits": 14,
-    "fpr": 4.38
+    "falseHits": 11,
+    "fpr": 3.44
   },
   "website": {
     "total": 313,
-    "answered": 312,
-    "hit1": 87.22,
-    "hit3": 95.53,
+    "answered": 311,
+    "hit1": 86.9,
+    "hit3": 94.89,
     "byCategory": {
       "business": 100,
       "portfolio": 100,
       "ecommerce": 100,
       "landing-pages": 100,
       "saas": 100,
-      "dashboards": 100,
+      "dashboards": 92.3,
       "blogs": 92.3,
       "educational": 100,
       "booking": 100,
@@ -39,13 +39,13 @@
       "authentication": 100,
       "payments": 84.6,
       "databases": 92.3,
-      "deployment": 92.3,
+      "deployment": 84.6,
       "performance": 100,
-      "seo": 92.3,
-      "analytics": 100,
-      "testing": 76.9,
+      "seo": 100,
+      "analytics": 92.3,
+      "testing": 84.6,
       "design-systems": 100,
-      "redesign-review": 76.9,
+      "redesign-review": 69.2,
       "content-copy": 92.3
     }
   },
@@ -58,13 +58,13 @@
   },
   "ambiguous": {
     "total": 220,
-    "abstained": 46,
-    "abstentionRate": 20.91
+    "abstained": 74,
+    "abstentionRate": 33.64
   },
   "typos": {
     "total": 210,
     "hit1": 76.67,
-    "hit3": 87.62
+    "hit3": 86.67
   },
   "multilingual": {
     "en": {
@@ -123,10 +123,10 @@
     }
   },
   "resources": {
-    "coldMs": 1080,
-    "p95ms": 150,
-    "peakMiB": 311,
-    "maxTokens": 207
+    "coldMs": 821,
+    "p95ms": 71,
+    "peakMiB": 402.2,
+    "maxTokens": 229
   },
   "safety": {
     "invalidIds": 0,
