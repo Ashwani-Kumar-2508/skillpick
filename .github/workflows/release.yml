@@ -44,7 +44,9 @@ jobs:
           pnpm exec tsx scripts/release.ts check
           pnpm exec tsx scripts/check-preview.ts
           pnpm exec tsx scripts/model-check.ts --catalog
-          pnpm benchmark --public-check
+          # Limit allocator retention in the TypeScript runner. The benchmark
+          # still enforces the full process RSS limit including native models.
+          MALLOC_ARENA_MAX=2 MALLOC_TRIM_THRESHOLD_=131072 node --max-old-space-size=128 --max-semi-space-size=2 --import tsx benchmarks/run.ts --public-check
           pnpm check:routing
           pnpm benchmark:breadth
           pnpm benchmark:agents
