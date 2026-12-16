@@ -180,13 +180,12 @@ export class Router {
         .replace(/\b[0-9a-f]{24,}\b/g, " ")
         .replace(/\s+/g, " ")
         .trim();
-      const { encode, decode } = await import("gpt-tokenizer");
-      const ids = encode(cleaned);
+      const words = cleaned.split(/\s+/);
       q =
-        ids.length > 512
-          ? new Set(ids.slice(0, 200)).size >= 15
-            ? decode([...ids.slice(0, 200), ...ids.slice(-260)])
-            : decode(ids.slice(0, 512))
+        words.length > 460
+          ? new Set(words.slice(0, 200)).size >= 15
+            ? [...words.slice(0, 200), ...words.slice(-260)].join(" ")
+            : words.slice(0, 460).join(" ")
           : cleaned;
     }
     const enabled = this.research(),
@@ -560,7 +559,7 @@ export class Router {
     // abstained or only found a weak passage. Preserve strong model hits.
     if (hybrid && matches.length && !scored.some((x) => x.score >= 0.65)) {
       const fallback = matches
-        .filter((m) => !ranked?.has(m.id) || ranked.get(m.id)! >= 0.45)
+        .filter((m) => !ranked?.has(m.id) || ranked.get(m.id)! >= 0.55)
         .map((m) => {
           const s = this.byId.get(m.id)!;
           const words = new Set(options.tokenize(s.name + " " + s.description));
@@ -578,7 +577,7 @@ export class Router {
       hybrid &&
       distinctive &&
       matches[0] === distinctive &&
-      (!ranked?.has(distinctive.id) || ranked.get(distinctive.id)! >= 0.45)
+      (!ranked?.has(distinctive.id) || ranked.get(distinctive.id)! >= 0.55)
     ) {
       const s = this.byId.get(distinctive.id)!;
       const item = scoreSkill(s, distinctive.relevance, distinctive.why, 0);

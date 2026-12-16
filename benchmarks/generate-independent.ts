@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Store } from "../packages/core/src/store";
 import { checkPrivateSet, checkTrainingOverlap } from "./independence";

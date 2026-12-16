@@ -29,7 +29,11 @@ export async function models(
       const opts = {
         dtype: "q8",
         local_files_only: true,
-        session_options: { intraOpNumThreads: 2 },
+        session_options: {
+          intraOpNumThreads: 1,
+          enableCpuMemArena: false,
+          enableMemPattern: false,
+        },
       };
       embed = await t.pipeline("feature-extraction", names[0], opts);
       rank = await t.AutoModelForSequenceClassification.from_pretrained(
@@ -39,7 +43,12 @@ export async function models(
       const tokenizer = await t.AutoTokenizer.from_pretrained(names[1], opts);
       return {
         embed: async (text) => {
-          const out = await embed(text, { pooling: "cls", normalize: true });
+          const out = await embed(text, {
+            pooling: "cls",
+            normalize: true,
+            truncation: true,
+            max_length: 256,
+          });
           const data = new Float32Array(out.data);
           out.dispose?.();
           return data;
@@ -48,7 +57,7 @@ export async function models(
           const inputs = tokenizer(q, {
             text_pair: text,
             truncation: true,
-            max_length: 512,
+            max_length: 256,
             padding: true,
           });
           const out = await rank(inputs);

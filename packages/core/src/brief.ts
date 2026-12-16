@@ -16,8 +16,8 @@ export function webBrief(q: string) {
     };
   if (
     has(/\b(?:saas|full[ -]?stack)\b/) &&
-    has(/\b(?:create|build|start|scaffold|make|want|need)\b/) &&
-    !has(/\b(?:pricing|marketing|seo|audit|test|deploy|database|auth)\b/)
+    has(/(?<!pre-)\b(?:create|build|start|scaffold|make|want|need)\b/) &&
+    !has(/\b(?:pricing|marketing|seo|audit|test|deploy|database|auth|demand|monetization|validation|sanity check)\b/)
   )
     return {
       guide: "saas-scaffolder",
@@ -33,19 +33,19 @@ export function webBrief(q: string) {
     };
   if (
     !has(
-      /\b(?:product listing|navigation|pricing grid|checkout layout|websites?|web sites?|sites?|homepages?|home pages?|landing pages?|web ?apps?|web interfaces?|web ?pages?|web ?stores?|online stores?|online shops?|storefronts?|portfolios?|blogs?|screens?|dashboards?|pages?|ui|front[ -]?end|sign[ -]?up forms?|login forms?)\b/,
+      /\b(?:product listing|navigation|pricing grid|checkout layout|websites?|web sites?|sites?|homepages?|home pages?|landing pages?|web ?apps?|web interfaces?|web ?pages?|web ?stores?|online stores?|online shops?|online presence|storefronts?|portfolios?|blogs?|screens?|dashboards?|admin panels?|admin consoles?|learning platforms?|bootcamp portals?|web platforms?|marketplaces?|pages?|ui|front[ -]?end|sign[ -]?up forms?|login forms?)\b/,
     )
   )
     return;
   if (
     has(
-      /\b(?:bonds?|equities|financial|stocks?|investments?|funds?|risk|returns?|seo|rankings?|audit|test(?:s|ing)?|errors?|bugs?|debug|deploy|publish|host|server|outage|slow|speed|performance|accessibility|accessible|screen readers?|keyboard navigation|aria|wcag|review|sitemap|architecture|hierarchy|links?|conversion|analytics|scrape|extract|translate|copywriting|wordpress|shopify|angular|vue|svelte|native|android|ios|grafana|kpi|stripe|security|api|redirects?|oauth|jwt|user login|authentication|password reset)\b/,
+      /\b(?:bonds?|equities|financial|stocks?|investments?|funds?|risk|returns?|seo|rankings?|audit|test(?:s|ing)?|errors?|bugs?|debug|deploy|publish|host|server|outage|slow|speed|performance|accessibility|accessible|screen readers?|keyboard navigation|aria|wcag|review|sitemap|architecture|hierarchy|links?|conversion|analytics|scrape|extract|translate|copywriting|wordpress|shopify|angular|vue|svelte|native|android|ios|grafana|kpi|stripe|security|api|redirects?|oauth|jwt|user login|authentication|password reset|database|migrations?|sql|postgres)\b/,
     )
   )
     return;
   if (
     has(
-      /\b(?:responsive|breakpoints?|viewport|mobile[ -]friendly|small screens?|phones?|tablets?|mobile layout)\b/,
+      /\b(?:responsive|breakpoints?|viewport|mobile[ -]friendly|small screens?|screen sizes|phones?|tablets?|mobile layout|on mobile)\b/,
     )
   )
     return {
@@ -89,7 +89,7 @@ export function webBrief(q: string) {
 
   if (
     !has(
-      /\b(?:product listing|navigation|pricing grid|checkout layout|websites?|web sites?|sites?|homepages?|home pages?|landing pages?|web ?apps?|web interfaces?|web ?pages?|web ?stores?|online stores?|online shops?|storefronts?|portfolios?|blogs?|ui|front[ -]?end|dashboards?|login|log in|sign[ -]?(?:up|in)|registration|checkout|pricing|settings|profile|contact|password|product page)\b/,
+      /\b(?:product listing|navigation|pricing grid|checkout layout|websites?|web sites?|sites?|homepages?|home pages?|landing pages?|web ?apps?|web interfaces?|web ?pages?|web ?stores?|online stores?|online shops?|online presence|storefronts?|portfolios?|blogs?|ui|front[ -]?end|dashboards?|admin panels?|admin consoles?|learning platforms?|bootcamp portals?|web platforms?|marketplaces?|login|log in|sign[ -]?(?:up|in)|registration|checkout|pricing|settings|profile|contact|password|product page)\b/,
     )
   )
     return;

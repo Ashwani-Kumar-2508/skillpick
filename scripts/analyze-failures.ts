@@ -4,8 +4,7 @@ import { Store } from "../packages/core/src/store";
 import { splitExamples } from "../packages/core/src/intents";
 import { cosine, options } from "../packages/core/src/router";
 import { loadIndex } from "../packages/core/src/load-index";
-import { informative } from "../packages/core/src/evidence";
-import { priority, visible } from "../packages/core/src/tiers";
+import { priority } from "../packages/core/src/tiers";
 
 const root = resolve("catalog/build");
 const store = new Store(root, () => false);
@@ -38,7 +37,6 @@ const { router, model } = await store.router(resolve("dist"));
 if (!model) throw Error("Model required");
 
 const eligible = store.visible();
-const byId = new Map(eligible.map((s) => [s.id, s]));
 
 const recallAt = {
   dense: { 1: 0, 3: 0, 5: 0, 10: 0, 20: 0, 50: 0, 100: 0 },

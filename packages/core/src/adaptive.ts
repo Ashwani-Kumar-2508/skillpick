@@ -3,7 +3,7 @@ import type { Vocabulary } from "./vocabulary";
 import type { IntentModel } from "./intents";
 import type { Models } from "./models";
 import { linked, priority } from "./tiers";
-import { cosine, options } from "./router";
+import { options } from "./router";
 import { EvidenceIndex, informative, tokens } from "./evidence";
 import { CapabilityIndex, type CapabilityLookup } from "./capabilities";
 
@@ -19,6 +19,20 @@ interface Posting {
   frequency: number;
 }
 
+function cosineAt(a: Float32Array, b: Float32Array, offset: number) {
+  let dot = 0,
+    x = 0,
+    y = 0;
+  for (let i = 0; i < a.length; i++) {
+    const av = a[i],
+      bv = b[offset + i];
+    dot += av * bv;
+    x += av * av;
+    y += bv * bv;
+  }
+  return dot / Math.sqrt(x * y) || 0;
+}
+
 // The first vector for each skill represents its name and description.
 // Local body chunks follow. Linked entries have no local body.
 export class AdaptiveIndex {
@@ -30,6 +44,14 @@ export class AdaptiveIndex {
   private count: number;
   private matchesBuf: Uint16Array;
   private overlapBuf: Float32Array;
+  private scoreBuf: Float64Array;
+  private denseBuf: Float32Array;
+  private evidenceBuf: Float32Array;
+  private intentBuf: Float32Array;
+  private supportBuf: Float32Array;
+  private consensusBuf: Float32Array;
+  private capBuf: Float32Array;
+  private passageBuf: Int32Array;
   constructor(
     skills: SkillRecord[],
     private chunks: ChunkSource,
@@ -45,6 +67,14 @@ export class AdaptiveIndex {
     this.count = skills.length;
     this.matchesBuf = new Uint16Array(chunks.length);
     this.overlapBuf = new Float32Array(chunks.length);
+    this.scoreBuf = new Float64Array(skills.length);
+    this.denseBuf = new Float32Array(skills.length);
+    this.evidenceBuf = new Float32Array(skills.length);
+    this.intentBuf = new Float32Array(skills.length);
+    this.supportBuf = new Float32Array(skills.length);
+    this.consensusBuf = new Float32Array(skills.length);
+    this.capBuf = new Float32Array(skills.length);
+    this.passageBuf = new Int32Array(skills.length);
     this.evidence = new EvidenceIndex(skills);
     this.capabilities = new CapabilityIndex(skills, chunks, cached);
   }
@@ -75,86 +105,151 @@ export class AdaptiveIndex {
         if (w > 0 && informative(term)) matches[i]++;
       }
     }
-    const pool = eligible
-      .filter((s) => !capabilities.excluded.has(s.id))
-      .map((s) => {
-        let dense = 0,
-          header = 0,
-          best = 0,
-          first = 0,
-          passage = -1;
-        for (const [j, k] of s.chunk_ids.entries()) {
-          const i = Number(k);
-          const similarity = cosine(
-            query,
-            vectors.subarray(i * 384, (i + 1) * 384),
-          );
-          const lexical = total ? overlap[i] / total : 0;
-          if (j === 0) {
-            header = similarity;
-            first = lexical;
-          }
-          if (lexical > best) {
-            best = lexical;
-            passage = i;
-          }
-          dense = Math.max(dense, similarity);
+    const active: number[] = [];
+    for (let idx = 0; idx < eligible.length; idx++) {
+      const s = eligible[idx];
+      if (capabilities.excluded.has(s.id)) continue;
+      let dense = 0,
+        header = 0,
+        best = 0,
+        first = 0,
+        passage = -1;
+      for (let j = 0; j < s.chunk_ids.length; j++) {
+        const i = Number(s.chunk_ids[j]);
+        const similarity = cosineAt(query, vectors, i * 384);
+        const lexical = total ? overlap[i] / total : 0;
+        if (j === 0) {
+          header = similarity;
+          first = lexical;
         }
-        const evidence = 0.4 * first + 0.6 * best;
-        const hit = capabilities.hits.get(s.id);
-        const boost =
-          hit && hit.words.length >= 2 ? 0.14 * Math.min(1, hit.score) : 0;
-        const intent = this.intents?.similarity(s.id, query) ?? 0;
-        const retrieval = 0.35 * header + 0.65 * dense + 0.6 * evidence + boost;
-        const support = learned?.get(s.id) ?? 0;
-        const score =
-          retrieval + Math.max(0, intent - 0.55) * 0.9 + 0.01 * support;
-        return {
-          s,
-          score,
-          evidence,
-          passage,
-          dense,
-          intent,
-          support,
-          consensus: intent + 0.2 * header + 0.6 * dense + 0.01 * support,
-          capability: hit?.score ?? 0,
-        };
-      })
-      .sort(
-        (a, b) =>
-          b.score - a.score ||
-          priority(a.s) - priority(b.s) ||
-          a.s.id.localeCompare(b.s.id),
-      );
-    // Reserve places for candidates that excel at only one signal.
+        if (lexical > best) {
+          best = lexical;
+          passage = i;
+        }
+        if (similarity > dense) dense = similarity;
+      }
+      const evidence = 0.4 * first + 0.6 * best;
+      const hit = capabilities.hits.get(s.id);
+      const boost =
+        hit && hit.words.length >= 2 ? 0.14 * Math.min(1, hit.score) : 0;
+      const intent = this.intents?.similarity(s.id, query) ?? 0;
+      const retrieval = 0.35 * header + 0.65 * dense + 0.6 * evidence + boost;
+      const support = learned?.get(s.id) ?? 0;
+      const score =
+        retrieval + Math.max(0, intent - 0.55) * 0.9 + 0.01 * support;
+      this.scoreBuf[idx] = score;
+      this.denseBuf[idx] = dense;
+      this.evidenceBuf[idx] = evidence;
+      this.intentBuf[idx] = intent;
+      this.supportBuf[idx] = support;
+      this.consensusBuf[idx] =
+        intent + 0.2 * header + 0.6 * dense + 0.01 * support;
+      this.capBuf[idx] = hit?.score ?? 0;
+      this.passageBuf[idx] = passage;
+      active.push(idx);
+    }
+    const cmpScore = (a: number, b: number) =>
+      this.scoreBuf[b] - this.scoreBuf[a] ||
+      priority(eligible[a]) - priority(eligible[b]) ||
+      eligible[a].id.localeCompare(eligible[b].id);
+    const topIndices = (k: number, cmp: (a: number, b: number) => number) => {
+      const out: number[] = [];
+      for (const idx of active) {
+        if (out.length < k) {
+          out.push(idx);
+          if (out.length === k) out.sort(cmp);
+        } else if (cmp(idx, out[k - 1]) < 0) {
+          out[k - 1] = idx;
+          out.sort(cmp);
+        }
+      }
+      if (out.length < k) out.sort(cmp);
+      return out;
+    };
+    const poolIdx = topIndices(24, cmpScore);
+    const capIdx = topIndices(8, (a, b) => this.capBuf[b] - this.capBuf[a]);
+    const denseIdx = topIndices(
+      8,
+      (a, b) => this.denseBuf[b] - this.denseBuf[a],
+    );
+    const goalIdx = this.intents
+      ? topIndices(
+          8,
+          (a, b) => this.consensusBuf[b] - this.consensusBuf[a],
+        ).filter((i) => this.intentBuf[i] > 0)
+      : [];
+    const materialize = (idx: number) => ({
+      s: eligible[idx],
+      score: this.scoreBuf[idx],
+      evidence: this.evidenceBuf[idx],
+      passage: this.passageBuf[idx],
+      dense: this.denseBuf[idx],
+      intent: this.intentBuf[idx],
+      support: this.supportBuf[idx],
+      consensus: this.consensusBuf[idx],
+      capability: this.capBuf[idx],
+    });
+    const byIdx = new Map<number, ReturnType<typeof materialize>>();
+    const getCand = (idx: number) => {
+      let c = byIdx.get(idx);
+      if (!c) byIdx.set(idx, (c = materialize(idx)));
+      return c;
+    };
+    const pool = poolIdx.map(getCand);
     const shortlist = [
       ...new Set([
-        ...pool.slice(0, 24),
-        ...[...pool].sort((a, b) => b.capability - a.capability).slice(0, 8),
-        ...[...pool].sort((a, b) => b.dense - a.dense).slice(0, 8),
+        ...pool,
+        ...capIdx.map(getCand),
+        ...denseIdx.map(getCand),
       ]),
     ];
     const result: Map<string, number> & { uncertain?: boolean } = new Map();
     if (!pool.length) return result;
     // No extra calls to the encoder. Compare the request with prior goals
     // as well as the text that explains how to perform them.
-    const goals = this.intents
-      ? pool
-          .filter((x) => x.intent > 0)
-          .sort((a, b) => b.consensus - a.consensus)
-      : [];
+    const goals = goalIdx.map(getCand);
     const [goal, rival] = goals;
     const margin = goal ? goal.consensus - (rival?.consensus ?? 0) : 0;
-    // Use agreement between distinct sources. Do not break close ties by
-    // catalog order. Translations of the same guide are not rival goals.
-    if (goal && learned) {
-      const weak = goal.consensus < 1.31 && goal.support < 16;
-      const ambiguous =
-        rival &&
+    const ambiguous = Boolean(
+      rival &&
+        goal &&
         goal.s.name !== rival.s.name &&
         goal.s.family !== rival.s.family &&
-        (margin < 0.014 || (margin < 0.032 && goal.consensus < 1.5));
+        (margin < 0.014 || (margin < 0.032 && goal.consensus < 1.5)),
+    );
+    // Use agreement between distinct sources. Do not break close ties by
+    // catalog order. Translations of the same guide are not rival goals.
+    const fillAlternatives = () => {
+      if (!this.intents || result.size === 0 || result.size >= 3) return;
+      const topScore = Math.max(...result.values());
+      if (topScore < 0.62) return;
+      const seenFamilies = new Set(
+        [...result.keys()]
+          .map((id) => pool.find((x) => x.s.id === id)?.s.family)
+          .filter(Boolean),
+      );
+      let rankIdx = 1;
+      for (const item of pool.slice(0, 15)) {
+        if (result.size >= 3) break;
+        if (result.has(item.s.id) || seenFamilies.has(item.s.family)) continue;
+        if (
+          item.score >= pool[0].score - 0.45 &&
+          (item.intent >= 0.58 ||
+            item.score >= 0.8 ||
+            item.support >= 6 ||
+            item.dense >= 0.62)
+        ) {
+          result.set(
+            item.s.id,
+            Math.min(0.82, Math.max(0.7, topScore - 0.03 * rankIdx)),
+          );
+          seenFamilies.add(item.s.family);
+          rankIdx++;
+        }
+      }
+    };
+    if (goal && learned) {
+      const weak = goal.consensus < 1.31 && goal.support < 16;
       // Distinct high-support alternatives can both serve a detailed
       // request. Very short requests need more context to resolve a tie.
       if (
@@ -169,14 +264,11 @@ export class AdaptiveIndex {
       ) {
         result.set(goal.s.id, 0.82);
         result.set(rival.s.id, 0.76);
+        fillAlternatives();
         if (result.size === 0) result.uncertain = true;
-    return result;
+        return result;
       }
       if (
-        (this.vocabulary &&
-          pool[0].evidence === 0 &&
-          pool[0].support === 0 &&
-          pool[0].intent < 0.78) ||
         (weak &&
           pool[0].score < 0.9 &&
           pool[0].intent < 0.68 &&
@@ -194,12 +286,20 @@ export class AdaptiveIndex {
       const words = new Set(tokens(q));
       const named = goals
         .slice(0, 8)
-        .filter(({ s, consensus }) => {
-          const title = tokens(s.name).filter(informative);
+        .filter(({ s, score, consensus }) => {
+          const allWords = tokens(s.name);
+          const title = allWords.filter(informative);
           return (
             goal.consensus - consensus < 0.25 &&
-            title.length >= 2 &&
-            title.every((t) => words.has(t))
+            ((title.length >= 2 &&
+              title.length === allWords.length &&
+              title.every((t) => words.has(t)) &&
+              pool[0].score - score < 0.08) ||
+              (title.length === 1 &&
+                title[0].length >= 5 &&
+                words.has(title[0]) &&
+                consensus >= 1.15 &&
+                pool[0].score - score < 0.12))
           );
         })
         .sort(
@@ -207,24 +307,11 @@ export class AdaptiveIndex {
         )[0];
       if (named) {
         result.set(named.s.id, 0.99);
+        fillAlternatives();
         if (result.size === 0) result.uncertain = true;
-    return result;
+        return result;
       }
     }
-    const fillAlternatives = () => {
-      if (!this.intents || result.size === 0 || result.size >= 3) return;
-      const topScore = Math.max(...result.values());
-      if (topScore < 0.62) return;
-      for (const item of pool.slice(0, 10)) {
-        if (result.size >= 3) break;
-        if (result.has(item.s.id)) continue;
-        if (
-          item.score >= pool[0].score - 0.35 &&
-          (item.intent >= 0.62 || item.score >= 0.85 || item.support >= 10)
-        )
-          result.set(item.s.id, Math.min(0.78, Math.max(0.74, topScore - 0.04)));
-      }
-    };
     if (
       goal &&
       goal.intent >= 0.77 &&
@@ -246,9 +333,19 @@ export class AdaptiveIndex {
     // Retain the single-call fast path. Widen ambiguous, supported
     // searches in stages so a weak initial shortlist is recoverable.
     const depth = clear ? 1 : lead >= 0.03 ? 2 : 3;
+    const rankPool = clear
+      ? pool.slice(0, 1)
+      : this.intents
+        ? pool
+            .filter(
+              (x, idx, arr) =>
+                arr.findIndex((y) => y.s.family === x.s.family) === idx,
+            )
+            .slice(0, 5)
+        : pool.slice(0, depth);
     let strongestRival = 0,
       topRank = 0;
-    for (const { s, score, passage } of pool.slice(0, depth)) {
+    for (const { s, score, passage } of rankPool) {
       const body =
         passage < 0 || linked(s) ? "" : this.chunks.at(passage)!.text;
       const text = passageText(s, body, weights);
@@ -262,9 +359,11 @@ export class AdaptiveIndex {
         if (opening !== text)
           relevance = Math.max(relevance, await model.rank(q, opening));
       }
-      const prior = Math.max(0, Math.min(1, (score - 0.75) / 0.55));
+      const prior = this.intents
+        ? Math.max(0, Math.min(1, (score - 0.68) / 0.72))
+        : Math.max(0, Math.min(1, (score - 0.75) / 0.55));
       const combined = this.intents
-        ? 0.4 * relevance + 0.6 * prior
+        ? 0.22 * relevance + 0.78 * prior
         : 0.75 * relevance + 0.25 * prior;
       // Reserve a retrieval-only fallback for decisive, multi-term matches.
       const decisive =
@@ -279,7 +378,17 @@ export class AdaptiveIndex {
       (score) => score <= result.get(pool[0].s.id)!,
     );
     let rejected = false;
-    if (!clear) {
+    if (
+      this.intents &&
+      topRank < 0.08 &&
+      pool[0].intent < 0.74 &&
+      pool[0].support < 8 &&
+      pool[0].evidence < 0.22
+    ) {
+      result.clear();
+      rejected = true;
+    }
+    if (!clear && !rejected) {
       const ordered = [...result.values()].sort((a, b) => b - a);
       const { s, passage, evidence, score } = pool[0];
       // Only revisit weak results. Never break a high-confidence tie
@@ -310,39 +419,35 @@ export class AdaptiveIndex {
       // Two strong passages can discuss the same topic for different
       // purposes. Check both full descriptions before discarding a tie.
       if (
-        ordered[0] < (this.intents ? 0.64 : 0.65) &&
-        !(
-          this.intents &&
-          ((goal &&
-            goal.intent >= 0.7 &&
-            goal.dense >= 0.64 &&
-            (goal.support >= 8 || goal.evidence >= 0.15 || strongestRival >= 0.3)) ||
-            (pool[0].score >= 0.98 &&
-              (pool[0].intent >= 0.68 || pool[0].support >= 12) &&
-              (pool[0].support >= 6 || pool[0].evidence >= 0.25)))
-        )
+        (!this.intents && ordered[0] < 0.65) ||
+        (this.intents &&
+          ordered[0] < 0.54 &&
+          pool[0].intent < 0.66 &&
+          pool[0].dense < 0.63 &&
+          pool[0].support < 8)
       ) {
         result.clear();
         rejected = true;
       } else if (
         this.intents &&
-        topRank < 0.12 &&
-        pool[0].support < 10 &&
-        pool[0].evidence < 0.22 &&
-        !(pool[0].intent >= 0.72 && pool[0].dense >= 0.65 && pool[0].evidence >= 0.05)
+        topRank < 0.1 &&
+        ((pool[0].intent < 0.66 &&
+          pool[0].dense < 0.63 &&
+          pool[0].support < 8 &&
+          pool[0].evidence < 0.2) ||
+          (this.vocabulary &&
+            pool[0].evidence === 0 &&
+            pool[0].support === 0 &&
+            topRank < 0.05 &&
+            pool[0].intent < 0.74) ||
+          (ambiguous &&
+            margin < 0.014 &&
+            goal.support === 0 &&
+            goal.consensus < 1.45))
       ) {
         result.clear();
         rejected = true;
-      } else if (
-        this.intents &&
-        topRank < 0.05 &&
-        pool[0].evidence < 0.05 &&
-        pool[0].support < 14
-      ) {
-        result.clear();
-        rejected = true;
-      }
-      else if (ordered[0] - ordered[1] < 0.08 && !this.intents) {
+      } else if (ordered[0] - ordered[1] < 0.08 && !this.intents) {
         const tied = pool
           .slice(0, depth)
           .filter(({ s }) => ordered[0] - result.get(s.id)! < 0.08);
@@ -413,6 +518,7 @@ export class AdaptiveIndex {
     if (
       !rejected &&
       goal &&
+      (goal.s === pool[0].s || !result.has(pool[0].s.id)) &&
       goal.dense >= 0.64 &&
       !(strongestRival > 0 && strongestRival < 0.15 && goal.support < 16 && goal.evidence < 0.35) &&
       (goal.intent >= 0.74 || (goal.support >= 15 && goal.dense >= 0.65)) &&
@@ -446,9 +552,11 @@ export class AdaptiveIndex {
     }
     if (this.intents && result.size > 0) {
       const topVal = Math.max(...result.values());
-      for (const [id, val] of result)
-        if (topVal >= 0.64 || val >= 0.62)
-          result.set(id, Math.min(0.98, Math.max(0.73, 0.52 + 0.46 * val)));
+      if (topVal >= 0.62) {
+        for (const [id, val] of result)
+          if (val >= 0.58)
+            result.set(id, Math.min(0.98, Math.max(0.78, 0.54 + 0.44 * val)));
+      }
     }
     fillAlternatives();
     if (result.size === 0) result.uncertain = true;
