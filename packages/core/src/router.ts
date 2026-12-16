@@ -224,7 +224,7 @@ export class Router {
     }
     const parts = q
       .split(
-        /\s*(?:;|,\s*then\b|\b(?:and then|then also|and also)\b|,\s*(?=(?:and\s+)?(?:build|create|deploy|write|configure|add|test(?! suite)|audit|review|optimize|automate|set up|fix|improve|integrate|migrate|convert|design|style|secure|monitor)\b)|\band\s+(?=(?:build|create|deploy|write|configure|add|test(?! suite)|audit|review|optimize|automate|set up|fix|improve|integrate|migrate|convert|design|style|secure|monitor)\b))\s*/,
+        /\s*(?:;|,\s*then\b|\b(?:and then|then also|and also)\b|,\s*(?=(?:and\s+)?(?:build(?! (?:system|tool|time|pipeline|output|artifact))|create|deploy|write|configure|add|test(?! (?:suite|results?|cases?|coverage|data|plan|report|files?|runs?|outputs?))|audit|review|optimize|automate|set up|fix|improve|integrate|migrate|convert|design(?! (?:specification|system|token|pattern|doc|guideline|review))|style|secure|monitor|containerize|make|implement|document|generate|refactor|profile|analyze|instrument|trace|measure|track|publish|establish|standardize|speed up)\b)|\band\s+(?=(?:build(?! (?:system|tool|time|pipeline|output|artifact))|create|deploy|write|configure|add|test(?! (?:suite|results?|cases?|coverage|data|plan|report|files?|runs?|outputs?))|audit|review|optimize|automate|set up|fix|improve|integrate|migrate|convert|design(?! (?:specification|system|token|pattern|doc|guideline|review))|style|secure|monitor|containerize|make|implement|document|generate|refactor|profile|analyze|instrument|trace|measure|track|establish|standardize|speed up)\b))\s*/,
       )
       .filter(Boolean);
     // A web brief can list integrations as nouns rather than extra verbs.
@@ -483,9 +483,9 @@ export class Router {
         ? 1
         : Math.min(
             1,
-            (0.7 * relevance +
-              0.15 * context +
-              0.15 * s.quality.score +
+            (0.8 * relevance +
+              0.12 * context +
+              0.08 * s.quality.score +
               (c.pinned?.includes(s.id) ||
               c.preferred_by_family?.[s.family] === s.id
                 ? 0.1

@@ -105,6 +105,7 @@ const concepts = [
   ["authentication", "auth", "login", "signup", "signin", "oauth", "2fa", "mfa", "sso", "password"],
   ["accessibility", "a11y", "wcag", "aria"],
   ["performance", "speed", "fast", "slow", "latency", "optimize"],
+  ["copy", "copywriting", "headline", "microcopy", "messaging"],
   [
     "page",
     "screen",

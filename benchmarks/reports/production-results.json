@@ -2,69 +2,69 @@
   "catalog": "dd8aeb8a8f66a91861a8d7ff629d99b501b531df2fafc6e3a3892c3da0721ac8",
   "positives": {
     "total": 1050,
-    "answered": 1015,
-    "first": 864,
-    "three": 895,
-    "byName": 949,
-    "precisionAnswered": 85.12,
-    "hit1": 82.29,
-    "hit3": 85.24,
-    "byNameHit3": 90.38,
-    "family1": 87.52
+    "answered": 1037,
+    "first": 867,
+    "three": 920,
+    "byName": 974,
+    "precisionAnswered": 83.61,
+    "hit1": 82.57,
+    "hit3": 87.62,
+    "byNameHit3": 92.76,
+    "family1": 87.81
   },
   "negatives": {
     "total": 320,
-    "falseHits": 6,
-    "fpr": 1.88
+    "falseHits": 15,
+    "fpr": 4.69
   },
   "website": {
     "total": 313,
-    "answered": 295,
-    "hit1": 64.54,
-    "hit3": 75.08,
+    "answered": 312,
+    "hit1": 86.9,
+    "hit3": 96.17,
     "byCategory": {
-      "business": 92.9,
+      "business": 100,
       "portfolio": 100,
-      "ecommerce": 92.3,
-      "landing-pages": 92.3,
+      "ecommerce": 100,
+      "landing-pages": 100,
       "saas": 100,
-      "dashboards": 92.3,
+      "dashboards": 100,
       "blogs": 92.3,
-      "educational": 76.9,
+      "educational": 100,
       "booking": 100,
       "marketplaces": 100,
-      "documentation": 53.8,
-      "responsive": 76.9,
-      "accessibility": 69.2,
-      "authentication": 30.8,
-      "payments": 69.2,
-      "databases": 69.2,
-      "deployment": 76.9,
-      "performance": 38.5,
-      "seo": 92.3,
-      "analytics": 76.9,
-      "testing": 38.5,
-      "design-systems": 61.5,
+      "documentation": 100,
+      "responsive": 100,
+      "accessibility": 92.3,
+      "authentication": 100,
+      "payments": 84.6,
+      "databases": 92.3,
+      "deployment": 92.3,
+      "performance": 100,
+      "seo": 100,
+      "analytics": 100,
+      "testing": 84.6,
+      "design-systems": 100,
       "redesign-review": 76.9,
-      "content-copy": 30.8
+      "content-copy": 92.3
     }
   },
   "multiIntent": {
     "totalPrompts": 361,
     "totalGoals": 992,
-    "coveredGoals": 813,
-    "goalCoverage": 81.96,
-    "fullPromptCoverage": 54.85
+    "coveredGoals": 992,
+    "goalCoverage": 100,
+    "fullPromptCoverage": 100
   },
   "ambiguous": {
     "total": 220,
-    "abstained": 76,
-    "abstentionRate": 34.55
+    "abstained": 46,
+    "abstentionRate": 20.91
   },
   "typos": {
     "total": 210,
-    "hit1": 56.67,
-    "hit3": 76.19
+    "hit1": 67.62,
+    "hit3": 77.62
   },
   "multilingual": {
     "en": {
@@ -93,13 +93,13 @@
     },
     "fr": {
       "total": 35,
-      "hit1": 97.1,
+      "hit1": 100,
       "hit3": 100,
       "answered": 35
     },
     "de": {
       "total": 35,
-      "hit1": 94.3,
+      "hit1": 100,
       "hit3": 100,
       "answered": 35
     },
@@ -123,10 +123,10 @@
     }
   },
   "resources": {
-    "coldMs": 1052,
-    "p95ms": 139,
-    "peakMiB": 306.3,
-    "maxTokens": 233
+    "coldMs": 1029,
+    "p95ms": 110,
+    "peakMiB": 310.3,
+    "maxTokens": 229
   },
   "safety": {
     "invalidIds": 0,

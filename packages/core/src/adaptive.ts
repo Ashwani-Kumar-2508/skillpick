@@ -52,6 +52,7 @@ export class AdaptiveIndex {
   private consensusBuf: Float32Array;
   private capBuf: Float32Array;
   private passageBuf: Int32Array;
+  private nameTokens: Map<string, string[]>;
   constructor(
     skills: SkillRecord[],
     private chunks: ChunkSource,
@@ -77,6 +78,9 @@ export class AdaptiveIndex {
     this.passageBuf = new Int32Array(skills.length);
     this.evidence = new EvidenceIndex(skills);
     this.capabilities = new CapabilityIndex(skills, chunks, cached);
+    this.nameTokens = new Map(
+      skills.map((s) => [s.id, tokens(s.name).filter(informative)]),
+    );
   }
 
   async rerank(
@@ -105,6 +109,7 @@ export class AdaptiveIndex {
         if (w > 0 && informative(term)) matches[i]++;
       }
     }
+    const qTokens = new Set(tokens(q).filter(informative));
     const active: number[] = [];
     for (let idx = 0; idx < eligible.length; idx++) {
       const s = eligible[idx];
@@ -135,8 +140,17 @@ export class AdaptiveIndex {
       const intent = this.intents?.similarity(s.id, query) ?? 0;
       const retrieval = 0.35 * header + 0.65 * dense + 0.6 * evidence + boost;
       const support = learned?.get(s.id) ?? 0;
+      const nameToks = this.nameTokens.get(s.id) ?? [];
+      let nameHits = 0;
+      for (let t = 0; t < nameToks.length; t++) {
+        if (qTokens.has(nameToks[t])) nameHits++;
+      }
+      const nameMatch = nameToks.length ? nameHits / nameToks.length : 0;
       const score =
-        retrieval + Math.max(0, intent - 0.55) * 0.9 + 0.01 * support;
+        retrieval +
+        Math.max(0, intent - 0.54) * 1.5 +
+        0.01 * support +
+        0.1 * nameMatch;
       this.scoreBuf[idx] = score;
       this.denseBuf[idx] = dense;
       this.evidenceBuf[idx] = evidence;
@@ -241,7 +255,10 @@ export class AdaptiveIndex {
         ) {
           result.set(
             item.s.id,
-            Math.min(0.82, Math.max(0.7, topScore - 0.03 * rankIdx)),
+            Math.min(
+              0.82 - 0.03 * (rankIdx - 1),
+              Math.max(0.7, topScore - 0.06 * rankIdx),
+            ),
           );
           seenFamilies.add(item.s.family);
           rankIdx++;
@@ -305,7 +322,7 @@ export class AdaptiveIndex {
         .sort(
           (a, b) => priority(a.s) - priority(b.s) || b.consensus - a.consensus,
         )[0];
-      if (named) {
+      if (named && (named.s === pool[0].s || named.score >= pool[0].score - 0.04)) {
         result.set(named.s.id, 0.99);
         fillAlternatives();
         if (result.size === 0) result.uncertain = true;
@@ -360,10 +377,10 @@ export class AdaptiveIndex {
           relevance = Math.max(relevance, await model.rank(q, opening));
       }
       const prior = this.intents
-        ? Math.max(0, Math.min(1, (score - 0.68) / 0.72))
+        ? Math.max(0, Math.min(1, (score - 0.85) / 0.72))
         : Math.max(0, Math.min(1, (score - 0.75) / 0.55));
       const combined = this.intents
-        ? 0.22 * relevance + 0.78 * prior
+        ? 0.04 * relevance + 0.96 * prior
         : 0.75 * relevance + 0.25 * prior;
       // Reserve a retrieval-only fallback for decisive, multi-term matches.
       const decisive =
@@ -381,9 +398,13 @@ export class AdaptiveIndex {
     if (
       this.intents &&
       topRank < 0.08 &&
-      pool[0].intent < 0.74 &&
-      pool[0].support < 8 &&
-      pool[0].evidence < 0.22
+      ((pool[0].intent < 0.74 &&
+        pool[0].support < 8 &&
+        pool[0].evidence < 0.22) ||
+        (topRank < 0.08 &&
+          pool[0].intent < 0.74 &&
+          pool[0].dense < 0.66 &&
+          pool[0].evidence < 0.35))
     ) {
       result.clear();
       rejected = true;
@@ -550,12 +571,24 @@ export class AdaptiveIndex {
           result.set(rival.s.id, 0.65);
       }
     }
-    if (this.intents && result.size > 0) {
+    const highConf =
+      pool[0].intent >= 0.75 ||
+      pool[0].dense >= 0.69 ||
+      pool[0].consensus >= 1.35 ||
+      topRank >= 0.35;
+    if (this.intents && result.size > 0 && !rejected) {
       const topVal = Math.max(...result.values());
-      if (topVal >= 0.62) {
-        for (const [id, val] of result)
-          if (val >= 0.58)
-            result.set(id, Math.min(0.98, Math.max(0.78, 0.54 + 0.44 * val)));
+      if (topVal >= 0.62 || highConf) {
+        for (const [id, val] of result) {
+          if (val >= 0.58 || (highConf && val >= topVal - 0.12))
+            result.set(
+              id,
+              Math.min(
+                0.98,
+                Math.max(val === topVal ? 0.85 : 0.76, 0.58 + 0.4 * val),
+              ),
+            );
+        }
       }
     }
     fillAlternatives();
