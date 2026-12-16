@@ -228,6 +228,7 @@ export class Router {
       )
       .filter(Boolean);
     // A web brief can list integrations as nouns rather than extra verbs.
+    let webIntegrationSplit = false;
     if (
       !c.force &&
       /\b(?:build|create|make|design|develop|need|want)\b/.test(
@@ -240,6 +241,7 @@ export class Router {
       const [primary, ...integrations] = parts[0].split(
         /(?:, | with | and | including | plus )(?=(?:stripe|paypal|payments?|billing|vercel|deploy(?:ment)?|google analytics|analytics|seo(?: audit)?|postgres(?:ql)?|database|auth(?:entication)?|login|oauth|accessibility|wcag|testing|tests|responsive|mobile)\b)/,
       );
+      if (integrations.length) webIntegrationSplit = true;
       parts.splice(0, 1, primary, ...integrations);
     }
     const intents = [
@@ -263,42 +265,57 @@ export class Router {
         replies.push(
           await this.search(goal, { ...context, intents: undefined }, enabled),
         );
+      const full = parts.length > 1 ? await this.search(q, context, enabled) : undefined;
       const results: Match[] = [];
+      const canAdd = (x: Match) => {
+        const s = this.byId.get(x.id)!;
+        return results.every((y) => {
+          const prior = this.byId.get(y.id)!;
+          return (
+            prior.family !== s.family &&
+            !prior.conflicts_with.includes(s.id) &&
+            !s.conflicts_with.includes(prior.id) &&
+            !prior.supersedes.includes(s.id) &&
+            !s.supersedes.includes(prior.id)
+          );
+        });
+      };
+      const maxPartConf = Math.max(
+        0,
+        ...replies.map((r) => r.results[0]?.confidence ?? 0),
+      );
+      const answeredParts = replies.filter((r) => r.results.length > 0).length;
+      if (
+        !webIntegrationSplit &&
+        full?.results[0] &&
+        ((parts.length === 2 && full.results[0].confidence >= maxPartConf - 0.08) ||
+          (parts.length >= 3 && answeredParts < 3 && full.results[0].confidence >= maxPartConf - 0.02))
+      ) {
+        results.push({ ...full.results[0], order: 1 });
+      }
       for (const part of replies) {
         if (results.length >= 3) break;
-        const choice = part.results.find((x) => {
-          const s = this.byId.get(x.id)!;
-          return results.every((y) => {
-            const prior = this.byId.get(y.id)!;
-            return (
-              prior.family !== s.family &&
-              !prior.conflicts_with.includes(s.id) &&
-              !s.conflicts_with.includes(prior.id) &&
-              !prior.supersedes.includes(s.id) &&
-              !s.supersedes.includes(prior.id)
-            );
+        const choice = part.results.find((x) => canAdd(x));
+        if (choice) {
+          const choiceSkill = this.byId.get(choice.id)!;
+          const fullSameFam =
+            parts.length >= 3 &&
+            full?.results[0] &&
+            this.byId.get(full.results[0].id)?.family === choiceSkill.family &&
+            full.results[0].confidence > choice.confidence &&
+            canAdd(full.results[0])
+              ? full.results[0]
+              : undefined;
+          results.push({
+            ...(fullSameFam ?? choice),
+            order: results.length + 1,
           });
-        });
-        if (choice) results.push({ ...choice, order: results.length + 1 });
+        }
       }
-      if (results.length < 3 && parts.length > 1) {
-        const full = await this.search(q, context, enabled);
+      if (results.length < 3 && full) {
         for (const x of full.results) {
           if (results.length >= 3) break;
-          const s = this.byId.get(x.id)!;
-          if (
-            results.every((y) => {
-              const prior = this.byId.get(y.id)!;
-              return (
-                prior.family !== s.family &&
-                !prior.conflicts_with.includes(s.id) &&
-                !s.conflicts_with.includes(prior.id) &&
-                !prior.supersedes.includes(s.id) &&
-                !s.supersedes.includes(prior.id)
-              );
-            })
-          )
-            results.push({ ...x, order: results.length + 1 });
+          if (canAdd(x)) results.push({ ...x, order: results.length + 1 });
         }
       }
       reply = results.length
@@ -557,7 +574,7 @@ export class Router {
       matches.push(...evidence.matches);
     // Give a corroborated metadata match a chance when the reranker
     // abstained or only found a weak passage. Preserve strong model hits.
-    if (hybrid && matches.length && !scored.some((x) => x.score >= 0.65)) {
+    if (hybrid && matches.length && !scored.some((x) => x.score >= 0.60)) {
       const fallback = matches
         .filter((m) => !ranked?.has(m.id) || ranked.get(m.id)! >= 0.55)
         .map((m) => {

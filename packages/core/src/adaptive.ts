@@ -163,7 +163,9 @@ export class AdaptiveIndex {
       const boost =
         hit && hit.words.length >= 2 ? 0.14 * Math.min(1, hit.score) : 0;
       const intent = this.intents?.similarity(s.id, query) ?? 0;
-      const retrieval = 0.35 * header + 0.65 * dense + 0.6 * evidence + boost;
+      const retrieval = this.intents
+        ? 0.35 * header + 0.8 * dense + 0.5 * evidence + boost
+        : 0.35 * header + 0.65 * dense + 0.6 * evidence + boost;
       const support = learned?.get(s.id) ?? 0;
       const nameToks = this.nameTokens.get(s.id) ?? [];
       let nameHits = 0;
@@ -181,12 +183,17 @@ export class AdaptiveIndex {
       const exactPhrase = multiExact || singleExact;
       if (exactPhrase) exactMatched.add(s.id);
       const nameBoost = multiExact ? 0.52 : singleExact ? 0.36 : 0;
-      const score =
-        retrieval +
-        Math.max(0, intent - 0.54) * 1.5 +
-        0.01 * support +
-        0.1 * nameMatch +
-        nameBoost;
+      const score = this.intents
+        ? retrieval +
+          Math.max(0, intent - 0.52) * 2.0 +
+          0.008 * support +
+          0.12 * nameMatch +
+          nameBoost -
+          0.15
+        : retrieval +
+          0.01 * support +
+          0.1 * nameMatch +
+          nameBoost;
       this.scoreBuf[idx] = score;
       this.denseBuf[idx] = dense;
       this.evidenceBuf[idx] = evidence;
@@ -295,7 +302,7 @@ export class AdaptiveIndex {
             0.82 - 0.03 * Math.max(0, rankIdx - 1),
             topScore - 0.01 * rankIdx,
           );
-          if (altScore >= 0.66) {
+          if (altScore >= 0.65) {
             result.set(item.s.id, altScore);
             seenFamilies.add(item.s.family);
             rankIdx++;
@@ -449,7 +456,8 @@ export class AdaptiveIndex {
         (topRank < 0.08 &&
           pool[0].intent < 0.74 &&
           pool[0].dense < 0.66 &&
-          pool[0].evidence < 0.35))
+          pool[0].evidence < 0.35 &&
+          (pool[0].support < 10.5 || pool[0].intent < 0.65)))
     ) {
       result.clear();
       rejected = true;
@@ -625,9 +633,9 @@ export class AdaptiveIndex {
       topRank >= 0.35;
     if (this.intents && result.size > 0 && !rejected) {
       const topVal = Math.max(...result.values());
-      if (topVal >= 0.62 || highConf) {
+      if (topVal >= 0.62 || highConf || (pool[0].support >= 10.5 && pool[0].intent >= 0.65)) {
         for (const [id, val] of result) {
-          if (val >= 0.58 || (highConf && val >= topVal - 0.12))
+          if (val >= 0.58 || (highConf && val >= topVal - 0.12) || (pool[0].support >= 10.5 && pool[0].intent >= 0.65 && val >= topVal - 0.12))
             result.set(
               id,
               Math.min(

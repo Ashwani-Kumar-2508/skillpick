@@ -3,7 +3,7 @@
 **Date:** 2026-12-16  
 **Branch:** `codex/production-ready-skillpick`  
 **Catalog Revision:** `dd8aeb8a8f66a91861a8d7ff629d99b501b531df2fafc6e3a3892c3da0721ac8` (1,200 total skills, 1,164 default-enabled, 36 research opt-in)  
-**Verdict:** **READY FOR LIMITED BETA** (Passes all 218 automated tests, ESLint, TypeScript typecheck, Semgrep source scan on `packages/`, 455 cross-agent routing checks, 7-agent MCP generalization gates (`92.0%` precision, `96.67%` top-3, `0.0%` FPR), `independent/positives` (`93.05%` top-3, `92.09%` precision, `98.57%` by name), `independent/negatives` (`4.69%` FPR), `website-suite` (`95.85%`), `multi-intent` (`100.0%`), `typos` (`77.62%` hit@1 / `88.10%` hit@3), `100.0%` top-1 & top-3 across all 9 languages in `multilingual`, and sustained RSS `<350 MiB` (`311.5 MiB`); `catalog-holdout` improved to `78.01%` top-3 exact-ID (`81.70%` by name) and `66.22%` precision, remaining below the `85%` exact-ID target and documented honestly below.)
+**Verdict:** **READY FOR LIMITED BETA** (Passes all 218 automated tests, ESLint, TypeScript typecheck, Semgrep source scan on `packages/`, 455 cross-agent routing checks, `benchmark:routing` (`90.67%` precision, `97.33%` top-3, `0.0%` FPR), 7-agent MCP generalization gates (`92.0%` precision, `96.67%` top-3, `0.0%` FPR), `independent/positives` (`93.14%` top-3, `91.99%` precision, `98.57%` by name), `independent/negatives` (`4.38%` FPR), `website-suite` (`95.53%`), `multi-intent` (`100.0%`), `typos` (`76.67%` hit@1 / `87.62%` hit@3), `100.0%` top-1 & top-3 across all 9 languages in `multilingual`, and sustained RSS `<350 MiB` (`311.0 MiB`); `catalog-holdout` improved to `80.58%` top-3 exact-ID (`84.28%` by name) and `68.71%` precision, remaining below the `85%` exact-ID target and documented honestly below.)
 
 ---
 
@@ -11,26 +11,26 @@
 
 | Metric | Before | After | Target | Status |
 |---|---:|---:|---:|---|
-| Public routing precision (answered) | 92.6% | **88.67%** (`benchmark:routing`) | >90% | BELOW TARGET (routing.jsonl) |
-| Public routing top-3 (`routing.jsonl`) | 94.0% | **96.67%** | >=90% | PASS |
-| Public routing FPR | 0.0% | **2.0%** | <=5% | PASS |
+| Public routing precision (answered) | 92.6% | **90.67%** (`benchmark:routing`) | >90% | PASS |
+| Public routing top-3 (`routing.jsonl`) | 94.0% | **97.33%** | >=90% | PASS |
+| Public routing FPR | 0.0% | **0.0%** | <=5% | PASS |
 | Cross-agent top-3 (`generalization.jsonl`, 7 hosts) | 92.0% | **96.67%** | >=90% | PASS |
 | Cross-agent precision (7 hosts) | 90.6% | **92.00%** | >90% | PASS |
 | Cross-agent FPR (7 hosts) | N/A | **0.0%** | <=5% | PASS |
 | Wording variation top-3 (1,800 variants) | 92.3% | **96.00%** | >=90% | PASS |
 | Breadth suite top-3 (hybrid / keyword) | 100% / 90% | **100% / 90%** | >=90% | PASS |
-| Catalog-wide top-3 exact ID (`catalog-holdout`) | 65.3% | **78.01%** | >=85% | BELOW TARGET |
-| Catalog-wide top-3 by name (`catalog-holdout`) | 67.7% | **81.70%** | >=85% | BELOW TARGET |
-| Catalog-wide precision (`catalog-holdout`) | N/A | **66.22%** | >=85% | BELOW TARGET |
-| Independent positives top-3 (1,050) | N/A | **93.05%** (`98.57%` by name) | >=90% | PASS |
-| Independent positives precision (answered) | N/A | **92.09%** | >90% | PASS |
-| Independent negatives FPR (320) | N/A | **4.69%** | <=5% | PASS |
-| Website suite top-3 (313 across 24 categories) | N/A | **95.85%** | >=95% | PASS |
+| Catalog-wide top-3 exact ID (`catalog-holdout`) | 65.3% | **80.58%** | >=85% | BELOW TARGET |
+| Catalog-wide top-3 by name (`catalog-holdout`) | 67.7% | **84.28%** | >=85% | BELOW TARGET |
+| Catalog-wide precision (`catalog-holdout`) | N/A | **68.71%** | >=85% | BELOW TARGET |
+| Independent positives top-3 (1,050) | N/A | **93.14%** (`98.57%` by name) | >=90% | PASS |
+| Independent positives precision (answered) | N/A | **91.99%** | >90% | PASS |
+| Independent negatives FPR (320) | N/A | **4.38%** | <=5% | PASS |
+| Website suite top-3 (313 across 24 categories) | N/A | **95.53%** | >=95% | PASS |
 | Multi-intent goal coverage (361 prompts, 992 goals) | N/A | **100.0%** (`100.0%` full prompt) | >=90% | PASS |
-| Typos suite hit@1 / hit@3 (210) | N/A | **77.62% / 88.10%** | — | PASS |
-| Warm search latency p95 (`benchmark:routing`) | 93 ms | **135 ms** | <300 ms | PASS |
-| Cold search latency (`evaluate-production`) | 1,168 ms | **1,250 ms** | <2,500 ms | PASS |
-| Peak search memory (2,789-query sustained run) | N/A | **311.5 MiB** | <350 MiB | PASS |
+| Typos suite hit@1 / hit@3 (210) | N/A | **76.67% / 87.62%** | — | PASS |
+| Warm search latency p95 (`benchmark:routing`) | 93 ms | **88 ms** | <300 ms | PASS |
+| Cold search latency (`evaluate-production`) | 1,168 ms | **1,080 ms** | <2,500 ms | PASS |
+| Peak search memory (2,789-query sustained run) | N/A | **311.0 MiB** | <350 MiB | PASS |
 | MCP response size | <=130 tok | **<=207 tok** | <=300 tok | PASS |
 | Automated unit/integration tests | 209 | **218 (24 files)** | 100% passing | PASS |
 | Agent routing checks (7 hosts) | 455 | **455** | 100% passing | PASS |

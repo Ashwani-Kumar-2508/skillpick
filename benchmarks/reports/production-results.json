@@ -1,27 +1,27 @@
-{
+﻿{
   "catalog": "dd8aeb8a8f66a91861a8d7ff629d99b501b531df2fafc6e3a3892c3da0721ac8",
   "positives": {
     "total": 1050,
     "answered": 1049,
-    "first": 966,
-    "three": 977,
+    "first": 965,
+    "three": 978,
     "byName": 1035,
-    "precisionAnswered": 92.09,
-    "hit1": 92,
-    "hit3": 93.05,
+    "precisionAnswered": 91.99,
+    "hit1": 91.9,
+    "hit3": 93.14,
     "byNameHit3": 98.57,
-    "family1": 97.33
+    "family1": 97.14
   },
   "negatives": {
     "total": 320,
-    "falseHits": 15,
-    "fpr": 4.69
+    "falseHits": 14,
+    "fpr": 4.38
   },
   "website": {
     "total": 313,
     "answered": 312,
-    "hit1": 86.9,
-    "hit3": 95.85,
+    "hit1": 87.22,
+    "hit3": 95.53,
     "byCategory": {
       "business": 100,
       "portfolio": 100,
@@ -41,7 +41,7 @@
       "databases": 92.3,
       "deployment": 92.3,
       "performance": 100,
-      "seo": 100,
+      "seo": 92.3,
       "analytics": 100,
       "testing": 76.9,
       "design-systems": 100,
@@ -58,13 +58,13 @@
   },
   "ambiguous": {
     "total": 220,
-    "abstained": 49,
-    "abstentionRate": 22.27
+    "abstained": 46,
+    "abstentionRate": 20.91
   },
   "typos": {
     "total": 210,
-    "hit1": 77.62,
-    "hit3": 88.1
+    "hit1": 76.67,
+    "hit3": 87.62
   },
   "multilingual": {
     "en": {
@@ -123,9 +123,9 @@
     }
   },
   "resources": {
-    "coldMs": 1250,
-    "p95ms": 115,
-    "peakMiB": 311.5,
+    "coldMs": 1080,
+    "p95ms": 150,
+    "peakMiB": 311,
     "maxTokens": 207
   },
   "safety": {

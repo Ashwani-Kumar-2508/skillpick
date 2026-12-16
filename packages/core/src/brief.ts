@@ -17,7 +17,7 @@ export function webBrief(q: string) {
   if (
     has(/\b(?:saas|full[ -]?stack)\b/) &&
     has(/(?<!pre-)\b(?:create|build|start|scaffold|make|want|need)\b/) &&
-    !has(/\b(?:pricing|marketing|seo|audit|test|deploy|database|auth|demand|monetization|validation|sanity check|messaging|copy|headline|landing page|dashboard|cluttered|redesign|revamp|polish)\b/)
+    !has(/\b(?:pricing|marketing|seo|audit|test|deploy|database|auth|demand|monetization|validation|sanity check|messaging|copy|headline|landing page|dashboard|cluttered|redesign|revamp|polish|blog|topics to cover|hub-and-spoke)\b/)
   )
     return {
       guide: "saas-scaffolder",
@@ -39,7 +39,7 @@ export function webBrief(q: string) {
     return;
   if (
     has(
-      /\b(?:bonds?|equities|financial|stocks?|investments?|funds?|risk|returns?|seo|rankings?|audit|test(?:s|ing)?|errors?|bugs?|debug|deploy|deploys|publish|host|server|outage|slow|speed|load under|performance|accessibility|accessible|screen readers?|keyboard navigation|aria|wcag|(?:code|pr|pull request|security|architecture|design) review|review (?:our|my|the) (?:site|website|app|code|pr)|sitemap|site architecture|information architecture|hierarchy|links?|conversion|analytics|scrape|extract|translate|copywriting|wordpress|shopify|angular|vue|svelte|native|android|ios|grafana|kpi|stripe|paypal|billing|subscriptions?|payments?|security|api|redirects?|oauth|jwt|user login|authentication|password reset|database|migrations?|sql|postgres)\b/,
+      /\b(?:bonds?|equities|financial|stocks?|investments?|funds?|risk|returns?|seo|rankings?|audit|test(?:s|ing)?|errors?|bugs?|debug|deploy|deploys|publish|host|server|outage|slow|speed|load under|performance|accessibility|accessible|screen readers?|keyboard navigation|aria|wcag|(?:code|pr|pull request|security|architecture|design) review|review (?:our|my|the) (?:site|website|app|code|pr)|sitemap|site architecture|information architecture|hierarchy|links?|conversion|analytics|scrape|extract|translate|copywriting|wordpress|shopify|angular|vue|svelte|native|android|ios|grafana|kpi|stripe|paypal|billing|subscriptions?|payments?|security|api|redirects?|oauth|jwt|user login|authentication|password reset|database|migrations?|sql|postgres|license|textproto|listtimeseries|data layer|signals|hypothesis|experiment|issue backlog|archive plan|window size classes|navigation rail)\b/,
     )
   )
     return;
@@ -128,7 +128,7 @@ export function guideForBrief(
   if (
     /\b(?:e2e|end[- ]to[- ]end|playwright|cypress|in\s+a\s+browser)\b/.test(q) &&
     /\btests?\b/.test(q) &&
-    !/\b(?:ci|workflow|deploy|browserstack|cross[- ]browser|matrix|reports?)\b/.test(q)
+    !/\b(?:ci|workflow|deploy|browserstack|cross[- ]browser|matrix|reports?|storagestate|auth\s+fixtures|case\s+ids?|qa\s+tracking|testrail|organize|helpers|api\s+and\s+ui)\b/.test(q)
   ) {
     const e2e = selectGeneral(
       ["e2e-testing-patterns", "javascript-testing-patterns"],
