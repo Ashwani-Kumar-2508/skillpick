@@ -12,7 +12,7 @@ A skill is a set of instructions for a specific job. For example, ask how to run
 
 ## 1. Install Skillpick
 
-**The public npm release is `1.0.0-preview.1`.** As of December 16, 2026, both `latest` and `preview` install this version. The newer ranking and multi-step search improvements are available [from source](#try-the-latest-router-from-source).
+**Skillpick is in public preview.** Use `@latest` to get the current [npm release](https://www.npmjs.com/package/@piyush01singh/skillpick). Version `1.0.0-preview.2` adds improved ranking and multi-step search. Check your installed version before trying the example below.
 
 You need [Node.js](https://nodejs.org/) 20 or newer and npm. Open PowerShell or a terminal and run:
 
@@ -23,7 +23,7 @@ skillpick update
 skillpick doctor
 ```
 
-The npm command installs the CLI. `skillpick update` downloads the [signed catalog](https://github.com/Piyush01singh/skillpick/releases/tag/v1.0.0-preview.1) from GitHub and two search models from Hugging Face. After a full download, `skillpick doctor` should report `"skills": 1200` and `"models": true`. An empty `agents` list is normal before connecting an assistant.
+The npm command installs the CLI. `skillpick update` downloads the matching [signed catalog](https://github.com/Piyush01singh/skillpick/releases) from GitHub and two search models from Hugging Face. After a full download, `skillpick doctor` should report `"skills": 1200` and `"models": true`. An empty `agents` list is normal before connecting an assistant.
 
 **Try a search right away.** This works even without a coding assistant.
 
@@ -84,20 +84,15 @@ To disconnect Antigravity and keep your downloads, run `skillpick uninstall --ag
 
 The catalog contains **1,200 skills**, including 36 research entries hidden by default. Search can miss useful guides. For a task with several goals, try asking about each goal separately. Review each suggestion before you load it.
 
-## Try the latest router from source
+## Find skills for a multi-step task
 
-Use Git and pnpm 10 to try the newer search engine alongside your global npm installation. The following commands run the local build directly and use the same signed preview catalog.
+With `1.0.0-preview.2` and Bash available, try a request that includes design, payments and deployment.
 
 ```sh
-git clone https://github.com/Piyush01singh/skillpick.git
-cd skillpick
-pnpm install --frozen-lockfile
-pnpm build
-node dist/cli.js update
-node dist/cli.js search "Make a website with Stripe payments and deploy it to Vercel"
+skillpick search "Make a website with Stripe payments and deploy it to Vercel"
 ```
 
-With Bash available, this example returned `frontend-design`, `stripe-integration` and `vercel-deploy` on the source build. The published preview returned only `vercel-cli-with-tokens`. Both builds currently print the same version. Use `node dist/cli.js` from the repository to run the source build.
+The expected guides are `frontend-design`, `stripe-integration` and `vercel-deploy`. The older `1.0.0-preview.1` can return just a deployment guide. If you still have that version, follow the upgrade steps above.
 
 The [evaluation report](https://github.com/Piyush01singh/skillpick/blob/main/docs/PRODUCTION_READINESS.md) covers the source build. In a test of 999 model-written requests, the expected skill appeared in the top three for 85.39% of requests. Website and multi-step tasks had lower scores. These results apply to the tested prompts and build.
 

@@ -26,6 +26,8 @@ jobs:
           gh release download "$GITHUB_REF_NAME" --pattern catalog-input.zip
           if [[ "$GITHUB_REF_NAME" == "v1.0.0-preview.1" ]]; then
             echo "dad5f4472e1f76fb984e8e518098ca90b7df2b58be591152ac7652a993ebbfa6  catalog-input.zip" | sha256sum -c -
+          elif [[ "$GITHUB_REF_NAME" == "v1.0.0-preview.2" ]]; then
+            echo "eb297b5e2b8ecdefe1149f99f8c281a8587e9cd2e2dfa5630d34f91771a5f0a6  catalog-input.zip" | sha256sum -c -
           fi
           unzip -oq catalog-input.zip -d catalog/build
           pnpm exec tsx scripts/release.ts prepare
@@ -36,8 +38,21 @@ jobs:
           pnpm exec tsx scripts/release.ts check
           node scripts/measure.mjs
           pnpm exec tsx scripts/performance.ts
+      - name: Check approved preview against public and frozen evaluations
+        if: github.ref_name == 'v1.0.0-preview.2'
+        run: |
+          pnpm exec tsx scripts/release.ts check
+          pnpm exec tsx scripts/check-preview.ts
+          pnpm exec tsx scripts/model-check.ts --catalog
+          pnpm benchmark --public-check
+          pnpm check:routing
+          pnpm benchmark:breadth
+          pnpm benchmark:agents
+          pnpm exec tsx benchmarks/frozen.ts --version v2 --out "$RUNNER_TEMP/frozen.json"
+          node -e 'const r = require(process.argv[1]); require("node:assert")(r.ranker && r.positives.total === 999 && r.positives.hit3 >= 85 && r.negatives.fpr <= 5 && !r.invalid && !r.duplicates)' "$RUNNER_TEMP/frozen.json"
+          cat "$RUNNER_TEMP/frozen.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Check independent accuracy and resource budgets
-        if: github.ref_name != 'v1.0.0-preview.1'
+        if: github.ref_name != 'v1.0.0-preview.1' && github.ref_name != 'v1.0.0-preview.2'
         env:
           GOLDEN_JSONL: ${{ secrets.GOLDEN_JSONL }}
           NEGATIVES_JSONL: ${{ secrets.NEGATIVES_JSONL }}
@@ -54,8 +69,8 @@ jobs:
           cosign verify-blob --bundle catalog/build/manifest.sig --certificate-identity "https://github.com/$GITHUB_REPOSITORY/.github/workflows/release.yml@$GITHUB_REF" --certificate-oidc-issuer https://token.actions.githubusercontent.com catalog/build/manifest.json
           pnpm exec tsx scripts/release.ts bundle
           node scripts/check-package.mjs
-      - name: Sign and verify the bootstrap npm tarball
-        if: github.ref_name == 'v1.0.0-preview.1'
+      - name: Sign and verify the preview npm tarball
+        if: github.ref_name == 'v1.0.0-preview.1' || github.ref_name == 'v1.0.0-preview.2'
         run: |
           npm pack --silent
           mv ./*.tgz skillpick-preview.tgz
@@ -65,15 +80,18 @@ jobs:
           gh release upload "$GITHUB_REF_NAME" skillpick-preview.tgz skillpick-preview.sig --clobber
         env:
           GH_TOKEN: ${{ github.token }}
-      - if: github.ref_name != 'v1.0.0-preview.1'
+      - if: github.ref_name != 'v1.0.0-preview.1' && github.ref_name != 'v1.0.0-preview.2'
         run: npm publish --access public --provenance
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release upload "$GITHUB_REF_NAME" offline.zip index.zip catalog/build/{manifest.json,manifest.sig,REPORT.md} --clobber
           gh release delete-asset "$GITHUB_REF_NAME" catalog-input.zip -y
-          if [[ "$GITHUB_REF_NAME" == "v1.0.0-preview.1" ]]; then
+          if [[ "$GITHUB_REF_NAME" == "v1.0.0-preview.1" || "$GITHUB_REF_NAME" == "v1.0.0-preview.2" ]]; then
             gh release edit "$GITHUB_REF_NAME" --prerelease --draft=false
           else
             gh release edit "$GITHUB_REF_NAME" --draft=false
           fi
+      - name: Publish preview after its signed catalog is available
+        if: github.ref_name == 'v1.0.0-preview.2'
+        run: npm publish ./skillpick-preview.tgz --access public --provenance --tag latest

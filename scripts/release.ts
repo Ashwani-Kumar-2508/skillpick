@@ -11,7 +11,7 @@ const git = execFileSync("git", ["rev-parse", "HEAD"], {
   encoding: "utf8",
 }).trim();
 const mode = process.argv[2];
-const preview = pkg.version === "1.0.0-preview.1";
+const preview = pkg.version.includes("-preview.");
 const manifest = JSON.parse(read(join(root, "manifest.json")));
 if (
   (manifest.version !== pkg.version &&
@@ -82,7 +82,7 @@ if (mode === "preview-input" && preview) {
   input["manifest.json"] = Buffer.from(
     JSON.stringify({ version: pkg.version, schema: 1, files: entries }),
   );
-  atomic("catalog-input.zip", Buffer.from(zipSync(input)));
+  atomic(process.argv[3] ?? "catalog-input.zip", Buffer.from(zipSync(input)));
   console.log("Prepared preview input", entries.length, "files");
 } else if (mode === "prepare") {
   if (preview && Object.keys(files).some((name) => name.startsWith("models/")))

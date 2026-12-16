@@ -1,6 +1,6 @@
 {
   "name": "@piyush01singh/skillpick",
-  "version": "1.0.0-preview.1",
+  "version": "1.0.0-preview.2",
   "description": "Local skill search and routing for coding agents via CLI and MCP",
   "keywords": [
     "mcp",
