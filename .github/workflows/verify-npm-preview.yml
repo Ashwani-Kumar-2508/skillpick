@@ -1,0 +1,21 @@
+name: Verify public npm install
+on:
+  push:
+    branches: [codex/verify-npm-preview]
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm view @piyush01singh/skillpick dist-tags --json
+          npm install -g @piyush01singh/skillpick@latest
+          test "$(skillpick --version)" = 1.0.0-preview.2
+          skillpick update
+          skillpick doctor
+          skillpick search "Make a website with Stripe payments and deploy it to Vercel" --json | tee results.json
+          jq -e '.engine=="hybrid" and [.results[].name]==["frontend-design","stripe-integration","vercel-deploy"]' results.json
