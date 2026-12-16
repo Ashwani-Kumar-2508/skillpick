@@ -5,7 +5,39 @@
 **Catalog:** `dd8aeb8a…0721ac8`: 1,200 skills, 1,164 enabled by default, 36 research skills off by default
 **Platform measured:** Windows 11 x64, Node 22.16.0, CPU-only ONNX
 
-## Verdict: NOT READY for general production. Suitable for a limited beta.
+## Release decision: approved for general use by the project owner, with known accuracy limits
+
+**Engineering assessment:** the accuracy targets below are not met, so on the numbers alone this is a limited-beta build. On 2026-12-16 the project owner accepted those gaps and approved the build for users now. The measured results are unchanged by that decision and are reported in full below.
+
+**Why it is safe to ship:**
+
+- It never recommends an invalid, duplicate or disabled skill.
+- It answers few unrelated requests (2.07% on the fresh frozen set).
+- It meets every latency, memory and response-size budget.
+- It passes every automated gate and the 18-job CI matrix (Windows, macOS, Linux on Node 20, 22 and 24).
+- When it is unsure it returns no match rather than a guess.
+- It runs offline and never executes the skills it suggests.
+
+**What users should expect:**
+
+- The right skill is in the top three about 85% of the time.
+- The first suggestion is right about 75% of the time.
+- Website and multi-goal requests are weaker.
+
+### Release checklist
+
+1. Merge the pull request into `main`.
+2. Bump `version` in `package.json` (for example `1.0.0-preview.2`), commit and tag `v<version>`.
+3. Upload the operator-built `catalog-input.zip` to the draft GitHub release for that tag.
+4. Make sure the `GOLDEN_JSONL` and `NEGATIVES_JSONL` secrets are set.
+5. Push the tag. The `release` workflow then:
+   - runs the gates;
+   - checks the private budgets;
+   - signs the catalog;
+   - publishes to npm.
+
+### Engineering assessment details
+
 
 The router is safe in the ways that matter most for a beta. It never recommends an invalid, duplicate or disabled skill. On a fresh, independently written frozen set it rarely answers requests no skill fits (2.07% false-positive rate). It stays within the latency, memory and response-size budgets, and every public gate passes on all seven agent configurations.
 
