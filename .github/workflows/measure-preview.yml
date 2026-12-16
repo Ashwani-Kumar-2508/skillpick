@@ -1,0 +1,32 @@
+name: Measure Linux preview
+on:
+  push:
+    branches: [codex/preview-memory]
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile && pnpm build
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v1.0.0-preview.2 --pattern catalog-input.zip
+          echo "eb297b5e2b8ecdefe1149f99f8c281a8587e9cd2e2dfa5630d34f91771a5f0a6  catalog-input.zip" | sha256sum -c -
+          unzip -oq catalog-input.zip -d catalog/build
+          pnpm exec tsx scripts/check-preview.ts
+      - run: |
+          export MALLOC_ARENA_MAX=2 MALLOC_TRIM_THRESHOLD_=131072
+          node --max-old-space-size=128 --max-semi-space-size=2 --import tsx benchmarks/run.ts --public-check
+        continue-on-error: true
+      - run: |
+          pnpm exec tsup benchmarks/run.ts --format esm --platform node --target node20 --out-dir .measured --no-config
+          MALLOC_ARENA_MAX=2 MALLOC_TRIM_THRESHOLD_=131072 node --max-old-space-size=128 --max-semi-space-size=2 .measured/run.js --public-check
+        continue-on-error: true
+      - run: node scripts/check-package.mjs --catalog
