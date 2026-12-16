@@ -6,6 +6,7 @@ import type { SkillRecord } from "./schema";
 import { sha } from "./router";
 import { Vocabulary } from "./vocabulary";
 import { IntentModel } from "./intents";
+import { parseRanker } from "./ranker";
 import { AdaptiveIndex, buildPostings, type Chunk } from "./adaptive";
 
 // The pipeline writes a compact array with id first. An unescaped
@@ -107,7 +108,7 @@ export async function loadIndex(
   const vocabulary = existsSync(terms)
     ? new Vocabulary(readFileSync(terms), skills)
     : undefined;
-  return new AdaptiveIndex(
+  const index = new AdaptiveIndex(
     skills,
     chunkSource(data.raw, data.starts),
     data.postings,
@@ -115,4 +116,9 @@ export async function loadIndex(
     vocabulary,
     "capabilities" in data.postings ? data.postings.capabilities : undefined,
   );
+  // A corrupt or incompatible ranker file is ignored, never trusted.
+  const rankerFile = join(runtime, "ranker.json");
+  if (intents && vocabulary && existsSync(rankerFile))
+    index.ranker = parseRanker(readFileSync(rankerFile, "utf8"));
+  return index;
 }

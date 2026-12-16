@@ -33,7 +33,7 @@ export function webBrief(q: string) {
     };
   if (
     !has(
-      /\b(?:product listing|navigation|pricing (?:grid|table)|checkout (?:layout|form)|websites?|web sites?|sites?|homepages?|home pages?|landing pages?|web ?apps?|web applications?|web interfaces?|web ?pages?|web ?stores?|online stores?|online shops?|online presence|storefronts?|portfolios?|blogs?|screens?|dashboards?|admin panels?|admin consoles?|learning platforms?|bootcamp portals?|web platforms?|portals?|resource hubs?|help centers?|knowledge bases?|marketplaces?|pages?|ui|front[ -]?end|(?:sign[ -]?up|login|contact|registration|feedback) forms?)\b/,
+      /\b(?:(?:a|an|my|our)\s+(?!(?:key[- ]value|data|vector|object|state|session|cache|redux|pinia|app|play|secret|token|blob|file)\b)[\w-]+\s+(?:store|shop|boutique)|product listing|navigation|pricing (?:grid|table)|checkout (?:layout|form)|websites?|web sites?|sites?|homepages?|home pages?|landing pages?|web ?apps?|web applications?|web interfaces?|web ?pages?|web ?stores?|online stores?|online shops?|online presence|storefronts?|portfolios?|blogs?|screens?|dashboards?|admin panels?|admin consoles?|learning platforms?|bootcamp portals?|web platforms?|portals?|resource hubs?|help centers?|knowledge bases?|marketplaces?|pages?|ui|front[ -]?end|(?:sign[ -]?up|login|contact|registration|feedback) forms?)\b/,
     )
   )
     return;
@@ -54,7 +54,10 @@ export function webBrief(q: string) {
     };
   if (
     has(
-      /\b(?:fix|broken|troubleshoot|migrate|optimi[sz]e|upgrade|how|why|where|what|summari[sz]e|write a blog post)\b/,
+      // Questions about the web, not requests to build. Only a leading or
+      // interrogative question word counts; "a site where visitors browse"
+      // is a relative clause in a build request.
+      /\b(?:fix|broken|troubleshoot|migrate|optimi[sz]e|upgrade|summari[sz]e|write a blog post)\b|^(?:how|why|where|what)\b|\b(?:how (?:do|does|can|to|should)|why (?:is|does|do|are)|what (?:is|are|does))\b/,
     )
   )
     return;
@@ -62,8 +65,11 @@ export function webBrief(q: string) {
     !has(
       /\b(?:build|built|create|creating|develop|design|redesign|restyle|revamp|polish|make|need|want|generate|implement|improve|style|refresh|craft|turn|put together|set up|looking for|launch|start|ensure)\b|\bgive\b.*\blook\b/,
     ) &&
+    // A bare deliverable noun phrase ("car rental website with online
+    // booking") is itself a creation request. A possessive ("my website")
+    // points at an existing site and needs an explicit verb.
     !has(
-      /^(?:a |an )?(?:website|homepage|portfolio site|web app|landing page)\b/,
+      /^(?:(?!my\b|our\b|the\b|this\b|your\b)[\w'&.-]+ ){0,5}(?:website|homepage|site|web ?app|landing page|portfolio|storefront|online store|blog|marketplace|portal|booking page)\b/,
     )
   )
     return;
@@ -89,7 +95,7 @@ export function webBrief(q: string) {
 
   if (
     !has(
-      /\b(?:product listing|navigation|pricing (?:grid|table)|checkout (?:layout|form)|websites?|web sites?|sites?|homepages?|home pages?|landing pages?|web ?apps?|web applications?|web interfaces?|web ?pages?|web ?stores?|online stores?|online shops?|online presence|storefronts?|portfolios?|blogs?|ui|front[ -]?end|dashboards?|admin panels?|admin consoles?|learning platforms?|bootcamp portals?|web platforms?|portals?|resource hubs?|help centers?|knowledge bases?|marketplaces?|login|log in|sign[ -]?(?:up|in)|registration|checkout|pricing|settings|profile|contact|password|product page)\b/,
+      /\b(?:(?:a|an|my|our)\s+(?!(?:key[- ]value|data|vector|object|state|session|cache|redux|pinia|app|play|secret|token|blob|file)\b)[\w-]+\s+(?:store|shop|boutique)|product listing|navigation|pricing (?:grid|table)|checkout (?:layout|form)|websites?|web sites?|sites?|homepages?|home pages?|landing pages?|web ?apps?|web applications?|web interfaces?|web ?pages?|web ?stores?|online stores?|online shops?|online presence|storefronts?|portfolios?|blogs?|ui|front[ -]?end|dashboards?|admin panels?|admin consoles?|learning platforms?|bootcamp portals?|web platforms?|portals?|resource hubs?|help centers?|knowledge bases?|marketplaces?|login|log in|sign[ -]?(?:up|in)|registration|checkout|pricing|settings|profile|contact|password|product page)\b/,
     )
   )
     return;

@@ -1,5 +1,5 @@
 import "./pack-runtime.mjs";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 // Text-only distribution of Transformers.js 3.8.1 (Apache-2.0).
 const src = readFileSync(
   "node_modules/@huggingface/transformers/dist/transformers.node.mjs",
@@ -8,6 +8,11 @@ const src = readFileSync(
 mkdirSync("dist", { recursive: true });
 for (const file of ["intents.bin", "vocabulary.bin", "postings.bin"])
   writeFileSync("dist/" + file, readFileSync("packages/core/" + file));
+// Learned ranker weights (scripts/train-ranker.ts). Optional: without them
+// the router keeps the hand-tuned reranker.
+for (const file of ["ranker.json"])
+  if (existsSync("packages/core/" + file))
+    writeFileSync("dist/" + file, readFileSync("packages/core/" + file));
 writeFileSync(
   "dist/TRANSFORMERS-LICENSE",
   readFileSync("node_modules/@huggingface/transformers/LICENSE"),
