@@ -12,14 +12,18 @@ A skill is a set of instructions for a specific job. For example, ask how to run
 
 ## 1. Install Skillpick
 
-You need [Node.js](https://nodejs.org/) 20 or newer and npm. Open PowerShell or a terminal and run these two commands. You can skip cloning this repository.
+**The public npm release is `1.0.0-preview.1`.** As of December 16, 2026, both `latest` and `preview` install this version. The newer ranking and multi-step search improvements are available [from source](#try-the-latest-router-from-source).
+
+You need [Node.js](https://nodejs.org/) 20 or newer and npm. Open PowerShell or a terminal and run:
 
 ```sh
-npm install -g @piyush01singh/skillpick@preview
+npm install -g @piyush01singh/skillpick@latest
+skillpick --version
 skillpick update
+skillpick doctor
 ```
 
-The first command installs Skillpick. The second downloads the [signed catalog](https://github.com/Piyush01singh/skillpick/releases/tag/v1.0.0-preview.1) from GitHub and two search models from Hugging Face.
+The npm command installs the CLI. `skillpick update` downloads the [signed catalog](https://github.com/Piyush01singh/skillpick/releases/tag/v1.0.0-preview.1) from GitHub and two search models from Hugging Face. After a full download, `skillpick doctor` should report `"skills": 1200` and `"models": true`. An empty `agents` list is normal before connecting an assistant.
 
 **Try a search right away.** This works even without a coding assistant.
 
@@ -57,6 +61,17 @@ If the choice looks good, try this follow-up.
 
 If your app shows tool calls, look for `find_skills` to see the search and `load_skill` to see which guide it opened. Some assistants call Skillpick automatically. If yours doesn't, start your request with **“Use Skillpick to…”**
 
+## Upgrade an existing installation
+
+Compare the registry version with your installed version.
+
+```sh
+npm view @piyush01singh/skillpick dist-tags
+skillpick --version
+```
+
+To upgrade the CLI, repeat the npm install command above. Run `skillpick update` to refresh the catalog and models for that CLI version. Then repeat your assistant's install command and restart it.
+
 ## Help and removal
 
 - **No tools in your assistant?** Run `skillpick doctor`, restart the app and check its MCP tools. MCP is how the app connects to Skillpick. See [setup for each assistant](https://github.com/Piyush01singh/skillpick/blob/main/docs/AGENTS.md).
@@ -67,9 +82,24 @@ To disconnect Antigravity and keep your downloads, run `skillpick uninstall --ag
 
 ## About the public preview
 
-The catalog contains **1,200 skills**, including 36 research entries hidden by default. Search can miss useful guides. The [routing evaluation](benchmarks/ROUTING.md) reports first-choice accuracy, missed matches and false positives separately. It uses authored tasks and synthetic wording changes. Live usage may differ.
+The catalog contains **1,200 skills**, including 36 research entries hidden by default. Search can miss useful guides. For a task with several goals, try asking about each goal separately. Review each suggestion before you load it.
 
-Try **Use Skillpick to make a website with Stripe payments and deploy it to Vercel**. With Bash available, the expected suggestions are `frontend-design`, `stripe-integration` and `vercel-deploy`. The router can search up to three separate goals in order and filters incompatible, blocked and conflicting guides. Use **/skills** followed by the request to see suggestions before loading. Agents can pass concise goals, shared technologies and an action in the optional MCP context. Re-run your agent's install command after upgrading the package to refresh its router instructions, then restart the agent.
+## Try the latest router from source
+
+Use Git and pnpm 10 to try the newer search engine alongside your global npm installation. The following commands run the local build directly and use the same signed preview catalog.
+
+```sh
+git clone https://github.com/Piyush01singh/skillpick.git
+cd skillpick
+pnpm install --frozen-lockfile
+pnpm build
+node dist/cli.js update
+node dist/cli.js search "Make a website with Stripe payments and deploy it to Vercel"
+```
+
+With Bash available, this example returned `frontend-design`, `stripe-integration` and `vercel-deploy` on the source build. The published preview returned only `vercel-cli-with-tokens`. Both builds currently print the same version. Use `node dist/cli.js` from the repository to run the source build.
+
+The [evaluation report](https://github.com/Piyush01singh/skillpick/blob/main/docs/PRODUCTION_READINESS.md) covers the source build. In a test of 999 model-written requests, the expected skill appeared in the top three for 85.39% of requests. Website and multi-step tasks had lower scores. These results apply to the tested prompts and build.
 
 If Skillpick helped you, give the repo a ⭐ **Star**. To hear about new versions, choose **Watch → Custom → Releases → Apply** on GitHub.
 
