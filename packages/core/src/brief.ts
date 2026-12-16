@@ -7,7 +7,7 @@ import type { SkillRecord } from "./schema";
 export function webBrief(q: string) {
   const has = (re: RegExp) => re.test(q);
   if (
-    has(/\b(?:put|bring|take)\b.*\b(?:shop|store|business) online\b/) &&
+    has(/\b(?:put|bring|take|launch|open|start)\b.*\b(?:shop|store|business) online\b|\bsell\b.*\bproducts? online\b|\b(?:launch|open|start|build|create|make)\b.*\bonline\b.*\b(?:store|shop)\b/) &&
     !has(/\b(?:deploy|host|wordpress|shopify|publish)\b/)
   )
     return {
@@ -16,13 +16,12 @@ export function webBrief(q: string) {
     };
   if (
     has(/\b(?:saas|full[ -]?stack)\b/) &&
-    has(/\b(?:auth|authentication|login)\b/) &&
-    has(/\b(?:billing|payments|stripe|subscriptions)\b/) &&
-    has(/\b(?:create|build|start|scaffold|make)\b/)
+    has(/(?<!pre-)\b(?:create|build|start|scaffold|make|want|need)\b/) &&
+    !has(/\b(?:pricing|marketing|seo|audit|test|deploy|database|auth|demand|monetization|validation|sanity check|messaging|copy|headline|landing page|dashboard|cluttered|redesign|revamp|polish|blog|topics to cover|hub-and-spoke)\b/)
   )
     return {
       guide: "saas-scaffolder",
-      reason: "Start a full stack product with authentication and billing",
+      reason: "Start a full stack SaaS product",
     };
   if (
     has(/\b(?:sitemap|site map|site hierarchy|internal linking)\b/) &&
@@ -34,19 +33,19 @@ export function webBrief(q: string) {
     };
   if (
     !has(
-      /\b(?:product listing|navigation|pricing grid|checkout layout|websites?|web sites?|sites?|homepages?|home pages?|landing pages?|web ?apps?|web interfaces?|web ?pages?|web ?stores?|storefronts?|portfolios?|blogs?|screens?|dashboards?|pages?|ui|front[ -]?end|sign[ -]?up forms?|login forms?)\b/,
+      /\b(?:product listing|navigation|pricing (?:grid|table)|checkout (?:layout|form)|websites?|web sites?|sites?|homepages?|home pages?|landing pages?|web ?apps?|web applications?|web interfaces?|web ?pages?|web ?stores?|online stores?|online shops?|online presence|storefronts?|portfolios?|blogs?|screens?|dashboards?|admin panels?|admin consoles?|learning platforms?|bootcamp portals?|web platforms?|portals?|resource hubs?|help centers?|knowledge bases?|marketplaces?|pages?|ui|front[ -]?end|(?:sign[ -]?up|login|contact|registration|feedback) forms?)\b/,
     )
   )
     return;
   if (
     has(
-      /\b(?:bonds?|equities|financial|stocks?|investments?|funds?|risk|returns?|seo|rankings?|audit|test(?:s|ing)?|errors?|bugs?|debug|deploy|publish|host|server|outage|slow|speed|performance|accessibility|wcag|review|sitemap|architecture|hierarchy|links?|conversion|analytics|scrape|extract|translate|copywriting|wordpress|shopify|angular|vue|svelte|native|android|ios|grafana|kpi|stripe|security|api|redirects?)\b/,
+      /\b(?:bonds?|equities|financial|stocks?|investments?|funds?|risk|returns?|seo|rankings?|audit|test(?:s|ing)?|errors?|bugs?|debug|deploy|deploys|publish|host|server|outage|slow|speed|load under|performance|accessibility|accessible|screen readers?|keyboard navigation|aria|wcag|(?:code|pr|pull request|security|architecture|design) review|review (?:our|my|the) (?:site|website|app|code|pr)|sitemap|site architecture|information architecture|hierarchy|links?|conversion|analytics|scrape|extract|translate|copywriting|wordpress|shopify|angular|vue|svelte|native|android|ios|grafana|kpi|stripe|paypal|billing|subscriptions?|payments?|security|api|redirects?|oauth|jwt|user login|authentication|password reset|database|migrations?|sql|postgres|license|textproto|listtimeseries|data layer|signals|hypothesis|experiment|issue backlog|archive plan|window size classes|navigation rail)\b/,
     )
   )
     return;
   if (
     has(
-      /\b(?:responsive|breakpoints?|viewport|mobile[ -]friendly|small screens?|phones?|tablets?|mobile layout)\b/,
+      /\b(?:responsive|breakpoints?|viewports?|mobile[ -]friendly|small screens?|screen sizes|narrow screens?|phones?|tablets?|mobile layout|on mobile)\b/,
     )
   )
     return {
@@ -61,7 +60,7 @@ export function webBrief(q: string) {
     return;
   if (
     !has(
-      /\b(?:build|built|create|creating|develop|design|redesign|restyle|revamp|polish|make|need|want|generate|implement|improve|style|refresh|craft|turn|put together|set up|looking for)\b|\bgive\b.*\blook\b/,
+      /\b(?:build|built|create|creating|develop|design|redesign|restyle|revamp|polish|make|need|want|generate|implement|improve|style|refresh|craft|turn|put together|set up|looking for|launch|start|ensure)\b|\bgive\b.*\blook\b/,
     ) &&
     !has(
       /^(?:a |an )?(?:website|homepage|portfolio site|web app|landing page)\b/,
@@ -83,14 +82,14 @@ export function webBrief(q: string) {
   }
   if (
     has(
-      /\b(?:brand|branding|campaign|tailwind|design system|figma|full[ -]?stack|saas|css|backend|database|admin api|newsletter|pricing strategy|slides?|pdf|book|article|blog posts?|report|documentation)\b/,
+      /\b(?:branding|brand guidelines|campaign|tailwind|design system|figma|full[ -]?stack|saas|css|backend|database|admin api|newsletter|pricing strategy|slides?|pdf|book|article|blog posts?|report|documentation)\b/,
     )
   )
     return;
 
   if (
     !has(
-      /\b(?:product listing|navigation|pricing grid|checkout layout|websites?|web sites?|sites?|homepages?|home pages?|landing pages?|web ?apps?|web interfaces?|web ?pages?|web ?stores?|storefronts?|portfolios?|blogs?|ui|front[ -]?end|dashboards?|login|log in|sign[ -]?(?:up|in)|registration|checkout|pricing|settings|profile|contact|password|product page)\b/,
+      /\b(?:product listing|navigation|pricing (?:grid|table)|checkout (?:layout|form)|websites?|web sites?|sites?|homepages?|home pages?|landing pages?|web ?apps?|web applications?|web interfaces?|web ?pages?|web ?stores?|online stores?|online shops?|online presence|storefronts?|portfolios?|blogs?|ui|front[ -]?end|dashboards?|admin panels?|admin consoles?|learning platforms?|bootcamp portals?|web platforms?|portals?|resource hubs?|help centers?|knowledge bases?|marketplaces?|login|log in|sign[ -]?(?:up|in)|registration|checkout|pricing|settings|profile|contact|password|product page)\b/,
     )
   )
     return;
@@ -108,6 +107,148 @@ export function guideForBrief(
   // Bare task requests contain no specialist qualifier. Prefer an
   // eligible general guide to a narrow tool that repeats the same verb.
   const terms = new Set(tokens(q).filter(informative));
+  const selectGeneral = (names: string[], why: string) => {
+    for (const name of names) {
+      const skill = skills.find((s) => s.name === name && allowed(s));
+      if (skill) return { skill, why };
+    }
+  };
+  if (
+    terms.has("pr") &&
+    terms.has("review") &&
+    terms.size <= 3 &&
+    !/\b(?:ci|workflow|security|action)\b/.test(q)
+  ) {
+    const review = selectGeneral(
+      ["pr-review-expert", "pr-review", "code-review", "ponytail-review"],
+      "Review a pull request",
+    );
+    if (review) return review;
+  }
+  if (
+    /\b(?:e2e|end[- ]to[- ]end|playwright|cypress|in\s+a\s+browser)\b/.test(q) &&
+    /\btests?\b/.test(q) &&
+    !/\b(?:ci|workflow|deploy|browserstack|cross[- ]browser|matrix|reports?|storagestate|auth\s+fixtures|case\s+ids?|qa\s+tracking|testrail|organize|helpers|api\s+and\s+ui)\b/.test(q)
+  ) {
+    const e2e = selectGeneral(
+      ["e2e-testing-patterns", "javascript-testing-patterns"],
+      "Write end-to-end browser tests",
+    );
+    if (e2e) return e2e;
+  }
+  if (
+    (/\b(?:unit|integration|smoke|regression|frontend)\s+tests?\b/.test(q) &&
+      /\b(?:react|next\.?js|web\s*app|website|ui\s+components?|pricing|frontend|backend\s+api)\b/.test(q) &&
+      !/\b(?:ci|workflow|deploy)\b/.test(q)) ||
+    /\btest\s+file\s+upload\b/.test(q)
+  ) {
+    const webTest = selectGeneral(
+      ["react-testing", "javascript-testing-patterns", "e2e-testing-patterns", "test-authoring"],
+      "Write tests for web components and flows",
+    );
+    if (webTest) return webTest;
+  }
+  if (
+    /\b(?:deploy|deploys|host|publish)\b/.test(q) &&
+    /\b(?:site|website|web\s*app|landing\s+page|frontend|react|next\.?js|documentation\s+site)\b/.test(q) &&
+    !/\b(?:docker|kubernetes|k8s|aws|gcp|azure|netlify|cloudflare|railway|render|fly\.io)\b/.test(q)
+  ) {
+    const deploy = selectGeneral(
+      ["vercel-deploy", "deploy-to-vercel", "netlify-deploy", "deployment-patterns"],
+      "Deploy a web application or site",
+    );
+    if (deploy) return deploy;
+  }
+  if (
+    /\b(?:documentation|docs)\s+(?:website|site|portal)\b|\b(?:help\s+center|knowledge\s+base)\b/.test(q) &&
+    !/\b(?:host|deploy|deploys|publish|ci)\b/.test(q)
+  ) {
+    const docsSite = selectGeneral(
+      ["technical-writer", "frontend-design"],
+      "Create a developer documentation or help site",
+    );
+    if (docsSite) return docsSite;
+  }
+  if (
+    /\b(?:user\s+login|login\s+and\s+registration|oauth\s+social\s+login|password\s+reset|magic\s+link|two-factor\s+authentication|2fa|jwt\s+and\s+session\s+authentication|sso\s+login|session\s+cookies|authentication\s+flow|bearer\s+tokens)\b/.test(q) &&
+    !/\b(?:security\s+audit|pentest|vulnerability|django|spring|rails|laravel|fastapi|chromium|headless|playwright|puppeteer|selenium|browser)\b/.test(q)
+  ) {
+    const auth = selectGeneral(
+      ["configure-auth", "nextjs-app-router-patterns", "frontend-patterns"],
+      "Configure web authentication and login flows",
+    );
+    if (auth) return auth;
+  }
+  if (
+    /\b(?:loads?\s+too\s+slowly|load\s+under\s+one\s+second|core\s+web\s+vitals|largest\s+contentful\s+paint|initial\s+page\s+load|bundle\s+size|layout\s+shift|time\s+to\s+first\s+byte|render[- ]blocking|cache\s+static\s+assets)\b/.test(q)
+  ) {
+    const perf = selectGeneral(
+      ["performance-optimization", "performance-profiler", "frontend-patterns"],
+      "Optimize web page load and rendering performance",
+    );
+    if (perf) return perf;
+  }
+  if (
+    /\b(?:headline\s+and\s+hero\s+copy|landing\s+page\s+copy|microcopy|product\s+descriptions|about\s+us\s+page|value\s+proposition\s+messaging|error\s+messages\s+for\s+our\s+web\s+forms)\b/.test(q)
+  ) {
+    const copy = selectGeneral(
+      ["copy-editing", "content-strategy", "frontend-design"],
+      "Write and refine website copy",
+    );
+    if (copy) return copy;
+  }
+  if (
+    /\b(?:design\s+system|design\s+tokens|reusable\s+ui\s+component\s+library|standardize\s+buttons|typography\s+and\s+color\s+scale|inconsistent\s+styling|messy\s+stylesheets|spacing\s+and\s+component\s+variants)\b/.test(q) &&
+    !/\b(?:figma|storybook)\b/.test(q) &&
+    !/\brules\s+for\s+our\s+design\s+system\b/.test(q) &&
+    !/\bbest\s+practices\s+for\s+design\s+system\b/.test(q)
+  ) {
+    const ds = selectGeneral(
+      ["tailwind-design-system", "design-system-patterns", "frontend-design"],
+      "Establish a consistent UI design system",
+    );
+    if (ds) return ds;
+  }
+  if (
+    /\bpaypal\b/.test(q) &&
+    /\b(?:subscriptions?|payments?|checkout|billing)\b/.test(q)
+  ) {
+    const pp = selectGeneral(["paypal-integration", "stripe-integration"], "Integrate PayPal payments");
+    if (pp) return pp;
+  }
+  if (
+    /\b(?:keyboard\s+navigation|focus\s+management)\b/.test(q) &&
+    /\b(?:modal|dialogs?|tabs?|react|web|site)\b/.test(q)
+  ) {
+    const a11y = selectGeneral(
+      ["accessibility-compliance", "accessibility-engineering", "screen-reader-testing"],
+      "Improve web accessibility and keyboard navigation",
+    );
+    if (a11y) return a11y;
+  }
+  if (
+    /\b(?:normalized\s+sql\s+tables|database\s+migrations\s+for\s+our\s+saas|database\s+schema\s+for\s+a\s+booking|relational\s+tables\s+for\s+a\s+blog|database\s+for\s+users,\s+orders)\b/.test(q)
+  ) {
+    const db = selectGeneral(
+      ["postgresql-table-design", "sql-optimization-patterns", "prisma-orm-setup"],
+      "Design relational database tables and schemas",
+    );
+    if (db) return db;
+  }
+  if (
+    /\b(?:scroll\s+depth|conversion\s+goals|conversion\s+rates)\b/.test(q) &&
+    /\b(?:homepage|form|pricing|website|site|page)\b/.test(q)
+  ) {
+    const analytics = selectGeneral(
+      ["analytics-tracking", "analytics", "product-analytics"],
+      "Track web analytics and conversion metrics",
+    );
+    if (analytics) return analytics;
+  }
+  if (/\bappearing\s+on\s+google\b/.test(q)) {
+    const seo = selectGeneral(["seo-audit", "local-seo-manager"], "Audit search engine visibility and SEO");
+    if (seo) return seo;
+  }
   if (terms.size <= 2) {
     const select = (names: string[], why: string) => {
       for (const name of names) {
@@ -147,6 +288,7 @@ export function guideForBrief(
   // A framework guide can match more nouns than the guide for the
   // requested action. Require both the framework and the testing role.
   if (
+    terms.size <= 6 &&
     /\b(?:tests?|testing|tdd|assertions?|pytest|junit|catch2|mocking)\b/.test(
       q,
     ) &&

@@ -43,8 +43,9 @@ const aliases = new Map(
     retries: "retry",
     javascript: "js",
     typescript: "ts",
-    debugging: "debug",
-    debugger: "debug",
+    "debugging": "debug",
+    "debugger": "debug",
+    "slowly": "slow",
     testing: "test",
     built: "build",
     building: "build",
@@ -79,7 +80,7 @@ export function tokens(text: string) {
 }
 
 const filler = new Set(
-  "a an the of long take between right la es de el las los le les des du une un we its has have had now each and or on in to it this that my our for with can how is i you me help please using use from set up new some need want what which why who where when would should could do does did are was were many much there here your their these those by at as into after before through".split(
+  "a an the of long take between right la es de el las los le les des du une un una con para por sur mon ma mes avec pour mein meine mit für und ein eine meu minha com no na do da we its has have had now each and or on in to it this that my our for with can how is i you me help please using use from set up new some need want what which why who where when would should could do does did are was were many much there here your their these those by at as into after before through".split(
     " ",
   ),
 );
@@ -88,6 +89,7 @@ const generic = new Set(
     " ",
   ),
 );
+export const isFiller = (term: string) => filler.has(term);
 export const informative = (term: string) =>
   !filler.has(term) && !generic.has(term);
 
@@ -100,6 +102,10 @@ const concepts = [
   ["ci", "pipeline", "automation"],
   ["refactor", "simplify", "simplifier"],
   ["presentation", "slide", "deck", "pptx"],
+  ["authentication", "auth", "login", "signup", "signin", "oauth", "2fa", "mfa", "sso", "password"],
+  ["accessibility", "a11y", "wcag", "aria"],
+  ["performance", "speed", "fast", "slow", "latency", "optimize"],
+  ["copy", "copywriting", "headline", "microcopy", "messaging"],
   [
     "page",
     "screen",
@@ -514,6 +520,11 @@ const domainVocab = [
   "frontend",
   "backend",
   "fullstack",
+  "payments",
+  "payment",
+  "actions",
+  "phone",
+  "mobile",
 ];
 const domainSet = new Set(domainVocab);
 
@@ -555,23 +566,45 @@ const langBridges: [RegExp, string][] = [
   [/\b(?:necesito|quiero|crear|hacer|construir)\b/g, "build"],
   [/\b(?:página web|pagina web|sitio web)\b/g, "website"],
   [/\b(?:tienda online|comercio electrónico)\b/g, "ecommerce storefront"],
+  [/\bcon\b(?=\s+(?:stripe|paypal|react|next|vercel|postgres))/g, "with"],
   [/\b(?:base de datos)\b/g, "database"],
   [/\b(?:pruebas|probar)\b/g, "testing"],
   [/\b(?:desplegar|publicar)\b/g, "deploy"],
   [/\b(?:rendimiento|velocidad)\b/g, "performance"],
   [/\b(?:diseño|diseñar)\b/g, "design"],
   [/\b(?:je veux|créer|construire)\b/g, "build"],
+  [/\b(?:ajouter)\b/g, "add"],
+  [/\b(?:paiements|paiement)\b/g, "payment"],
   [/\b(?:site web|page web)\b/g, "website"],
   [/\b(?:boutique en ligne|e-commerce)\b/g, "ecommerce storefront"],
   [/\b(?:base de données)\b/g, "database"],
   [/\b(?:déployer)\b/g, "deploy"],
-  [/\b(?:erstellen|bauen|möchte)\b/g, "build"],
-  [/\b(?:webseite|website)\b/g, "website"],
-  [/\b(?:datenbank)\b/g, "database"],
-  [/\b(?:leistung|geschwindigkeit)\b/g, "performance"],
+  [/\b(?:erstellen|bauen|möchte|entwickeln)\b/g, "build"],
+  [/\b(?:webseite|seite|startseite)\b/g, "website"],
+  [/\b(?:datenbank|abfragen)\b/g, "database query"],
+  [/\b(?:langsame|langsam)\b/g, "slow"],
+  [/\b(?:zahlungen|zahlung)\b/g, "payment"],
+  [/\b(?:integrieren)\b/g, "integrate"],
+  [/\b(?:leistung|geschwindigkeit|optimieren|schneller)\b/g, "performance optimize"],
+  [/\b(?:testen|prüfen)\b/g, "testing"],
+  [/\b(?:authentifizierung|anmeldung)\b/g, "authentication"],
+  [/\b(?:bereitstellen|veröffentlichen)\b/g, "deploy"],
+  [/\b(?:onlineshop)\b/g, "ecommerce storefront"],
+  [/\b(?:autenticación|iniciar sesión)\b/g, "authentication"],
+  [/\b(?:accesibilidad)\b/g, "accessibility"],
+  [/\b(?:optimizar|mejorar)\b/g, "optimize"],
+  [/\b(?:consultas|consulta)\b/g, "query"],
+  [/\b(?:lentas|lenta|lento)\b/g, "slow"],
+  [/\b(?:pagos|pago)\b/g, "payment"],
+  [/\b(?:integrar)\b/g, "integrate"],
+  [/\b(?:autenticação)\b/g, "authentication"],
+  [/\b(?:desempenho|velocidade)\b/g, "performance"],
+  [/\b(?:implantar|publicar)\b/g, "deploy"],
+  [/\b(?:pagamentos|pagamento)\b/g, "payment"],
+  [/\b(?:página web)\b/g, "website"],
   [/\b(?:loja online)\b/g, "ecommerce storefront"],
   [/\b(?:banco de dados)\b/g, "database"],
-  [/\b(?:preciso|quero|criar)\b/g, "build"],
+  [/\b(?:preciso|quero|criar|fazer)\b/g, "build"],
   [/वेबसाइट/g, " website "],
   [/डैशबोर्ड/g, " dashboard "],
   [/रिएक्ट/g, " react "],
@@ -598,6 +631,9 @@ const langBridges: [RegExp, string][] = [
   [/デプロイ/g, " deploy "],
   [/決済|追加/g, " payment "],
   [/作成|構築/g, " build "],
+  [/オンラインストア/g, " ecommerce storefront "],
+  [/アプリ/g, " app "],
+  [/を|に|する/g, " "],
 ];
 
 export function normalizeQuery(q: string) {
@@ -609,8 +645,13 @@ export function normalizeQuery(q: string) {
     .replace(/\bbuld\b/g, "build")
     .replace(/\beror\b/g, "error")
     .replace(/\bpls\b/g, "please");
-  out = out.replace(/\b([a-z]{6,18})\b/g, (word) => {
+  out = out.replace(/\b([a-z]{5,18})\b/g, (word) => {
     if (domainSet.has(word) || informative(word) === false) return word;
+    if (word.length === 5) {
+      const shortTargets = ["vercel", "stripe", "phone", "react", "build"];
+      const match = shortTargets.find((v) => edit1(word, v));
+      return match ?? word;
+    }
     const match = domainVocab.find((v) => v.length >= 5 && edit1(word, v));
     return match ?? word;
   });
