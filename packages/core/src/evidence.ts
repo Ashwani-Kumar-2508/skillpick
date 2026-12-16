@@ -520,6 +520,11 @@ const domainVocab = [
   "frontend",
   "backend",
   "fullstack",
+  "payments",
+  "payment",
+  "actions",
+  "phone",
+  "mobile",
 ];
 const domainSet = new Set(domainVocab);
 
@@ -640,8 +645,13 @@ export function normalizeQuery(q: string) {
     .replace(/\bbuld\b/g, "build")
     .replace(/\beror\b/g, "error")
     .replace(/\bpls\b/g, "please");
-  out = out.replace(/\b([a-z]{6,18})\b/g, (word) => {
+  out = out.replace(/\b([a-z]{5,18})\b/g, (word) => {
     if (domainSet.has(word) || informative(word) === false) return word;
+    if (word.length === 5) {
+      const shortTargets = ["vercel", "stripe", "phone", "react", "build"];
+      const match = shortTargets.find((v) => edit1(word, v));
+      return match ?? word;
+    }
     const match = domainVocab.find((v) => v.length >= 5 && edit1(word, v));
     return match ?? word;
   });

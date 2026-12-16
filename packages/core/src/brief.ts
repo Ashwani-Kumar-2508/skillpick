@@ -128,7 +128,7 @@ export function guideForBrief(
   if (
     /\b(?:e2e|end[- ]to[- ]end|playwright|cypress|in\s+a\s+browser)\b/.test(q) &&
     /\btests?\b/.test(q) &&
-    !/\b(?:ci|workflow|deploy)\b/.test(q)
+    !/\b(?:ci|workflow|deploy|browserstack|cross[- ]browser|matrix|reports?)\b/.test(q)
   ) {
     const e2e = selectGeneral(
       ["e2e-testing-patterns", "javascript-testing-patterns"],
@@ -151,7 +151,7 @@ export function guideForBrief(
   if (
     /\b(?:deploy|deploys|host|publish)\b/.test(q) &&
     /\b(?:site|website|web\s*app|landing\s+page|frontend|react|next\.?js|documentation\s+site)\b/.test(q) &&
-    !/\b(?:docker|kubernetes|k8s|aws|gcp|azure)\b/.test(q)
+    !/\b(?:docker|kubernetes|k8s|aws|gcp|azure|netlify|cloudflare|railway|render|fly\.io)\b/.test(q)
   ) {
     const deploy = selectGeneral(
       ["vercel-deploy", "deploy-to-vercel", "netlify-deploy", "deployment-patterns"],
@@ -171,7 +171,7 @@ export function guideForBrief(
   }
   if (
     /\b(?:user\s+login|login\s+and\s+registration|oauth\s+social\s+login|password\s+reset|magic\s+link|two-factor\s+authentication|2fa|jwt\s+and\s+session\s+authentication|sso\s+login|session\s+cookies|authentication\s+flow|bearer\s+tokens)\b/.test(q) &&
-    !/\b(?:security\s+audit|pentest|vulnerability|django|spring|rails|laravel|fastapi)\b/.test(q)
+    !/\b(?:security\s+audit|pentest|vulnerability|django|spring|rails|laravel|fastapi|chromium|headless|playwright|puppeteer|selenium|browser)\b/.test(q)
   ) {
     const auth = selectGeneral(
       ["configure-auth", "nextjs-app-router-patterns", "frontend-patterns"],
@@ -199,7 +199,9 @@ export function guideForBrief(
   }
   if (
     /\b(?:design\s+system|design\s+tokens|reusable\s+ui\s+component\s+library|standardize\s+buttons|typography\s+and\s+color\s+scale|inconsistent\s+styling|messy\s+stylesheets|spacing\s+and\s+component\s+variants)\b/.test(q) &&
-    !/\b(?:figma|storybook)\b/.test(q)
+    !/\b(?:figma|storybook)\b/.test(q) &&
+    !/\brules\s+for\s+our\s+design\s+system\b/.test(q) &&
+    !/\bbest\s+practices\s+for\s+design\s+system\b/.test(q)
   ) {
     const ds = selectGeneral(
       ["tailwind-design-system", "design-system-patterns", "frontend-design"],
@@ -286,6 +288,7 @@ export function guideForBrief(
   // A framework guide can match more nouns than the guide for the
   // requested action. Require both the framework and the testing role.
   if (
+    terms.size <= 6 &&
     /\b(?:tests?|testing|tdd|assertions?|pytest|junit|catch2|mocking)\b/.test(
       q,
     ) &&

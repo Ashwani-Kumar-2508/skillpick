@@ -2,15 +2,15 @@
   "catalog": "dd8aeb8a8f66a91861a8d7ff629d99b501b531df2fafc6e3a3892c3da0721ac8",
   "positives": {
     "total": 1050,
-    "answered": 1037,
-    "first": 867,
-    "three": 920,
-    "byName": 974,
-    "precisionAnswered": 83.61,
-    "hit1": 82.57,
-    "hit3": 87.62,
-    "byNameHit3": 92.76,
-    "family1": 87.81
+    "answered": 1049,
+    "first": 966,
+    "three": 977,
+    "byName": 1035,
+    "precisionAnswered": 92.09,
+    "hit1": 92,
+    "hit3": 93.05,
+    "byNameHit3": 98.57,
+    "family1": 97.33
   },
   "negatives": {
     "total": 320,
@@ -21,7 +21,7 @@
     "total": 313,
     "answered": 312,
     "hit1": 86.9,
-    "hit3": 96.17,
+    "hit3": 95.85,
     "byCategory": {
       "business": 100,
       "portfolio": 100,
@@ -43,7 +43,7 @@
       "performance": 100,
       "seo": 100,
       "analytics": 100,
-      "testing": 84.6,
+      "testing": 76.9,
       "design-systems": 100,
       "redesign-review": 76.9,
       "content-copy": 92.3
@@ -58,18 +58,18 @@
   },
   "ambiguous": {
     "total": 220,
-    "abstained": 46,
-    "abstentionRate": 20.91
+    "abstained": 49,
+    "abstentionRate": 22.27
   },
   "typos": {
     "total": 210,
-    "hit1": 67.62,
-    "hit3": 77.62
+    "hit1": 77.62,
+    "hit3": 88.1
   },
   "multilingual": {
     "en": {
       "total": 35,
-      "hit1": 91.4,
+      "hit1": 100,
       "hit3": 100,
       "answered": 35
     },
@@ -87,7 +87,7 @@
     },
     "es": {
       "total": 35,
-      "hit1": 80,
+      "hit1": 100,
       "hit3": 100,
       "answered": 35
     },
@@ -105,7 +105,7 @@
     },
     "pt": {
       "total": 35,
-      "hit1": 80,
+      "hit1": 100,
       "hit3": 100,
       "answered": 35
     },
@@ -123,10 +123,10 @@
     }
   },
   "resources": {
-    "coldMs": 1029,
-    "p95ms": 110,
-    "peakMiB": 310.3,
-    "maxTokens": 229
+    "coldMs": 1250,
+    "p95ms": 115,
+    "peakMiB": 311.5,
+    "maxTokens": 207
   },
   "safety": {
     "invalidIds": 0,

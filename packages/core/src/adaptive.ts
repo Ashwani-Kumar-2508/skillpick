@@ -53,6 +53,8 @@ export class AdaptiveIndex {
   private capBuf: Float32Array;
   private passageBuf: Int32Array;
   private nameTokens: Map<string, string[]>;
+  private namePhrases: Map<string, string>;
+  private descTokens: Map<string, Set<string>>;
   constructor(
     skills: SkillRecord[],
     private chunks: ChunkSource,
@@ -80,6 +82,22 @@ export class AdaptiveIndex {
     this.capabilities = new CapabilityIndex(skills, chunks, cached);
     this.nameTokens = new Map(
       skills.map((s) => [s.id, tokens(s.name).filter(informative)]),
+    );
+    this.namePhrases = new Map(
+      skills.map((s) => [
+        s.id,
+        s.name
+          .toLowerCase()
+          .replace(/[-_]+/g, " ")
+          .replace(/\s+/g, " ")
+          .trim(),
+      ]),
+    );
+    this.descTokens = new Map(
+      skills.map((s) => [
+        s.id,
+        new Set(tokens(s.name + " " + s.description).filter(informative)),
+      ]),
     );
   }
 
@@ -110,7 +128,14 @@ export class AdaptiveIndex {
       }
     }
     const qTokens = new Set(tokens(q).filter(informative));
+    const explicitNames = new Set<string>();
+    for (const m of q.matchAll(
+      /\b(?:on|for|about|handle|tackling)\s+([a-z0-9]{2,24})\b/g,
+    )) {
+      explicitNames.add(m[1]);
+    }
     const active: number[] = [];
+    const exactMatched = new Set<string>();
     for (let idx = 0; idx < eligible.length; idx++) {
       const s = eligible[idx];
       if (capabilities.excluded.has(s.id)) continue;
@@ -146,11 +171,22 @@ export class AdaptiveIndex {
         if (qTokens.has(nameToks[t])) nameHits++;
       }
       const nameMatch = nameToks.length ? nameHits / nameToks.length : 0;
+      const phrase = this.namePhrases.get(s.id) ?? "";
+      const multiExact =
+        phrase.length >= 6 && phrase.includes(" ") && q.includes(phrase);
+      const singleExact =
+        !phrase.includes(" ") &&
+        explicitNames.has(phrase) &&
+        (dense >= 0.54 || intent >= 0.58);
+      const exactPhrase = multiExact || singleExact;
+      if (exactPhrase) exactMatched.add(s.id);
+      const nameBoost = multiExact ? 0.52 : singleExact ? 0.36 : 0;
       const score =
         retrieval +
         Math.max(0, intent - 0.54) * 1.5 +
         0.01 * support +
-        0.1 * nameMatch;
+        0.1 * nameMatch +
+        nameBoost;
       this.scoreBuf[idx] = score;
       this.denseBuf[idx] = dense;
       this.evidenceBuf[idx] = evidence;
@@ -234,18 +270,20 @@ export class AdaptiveIndex {
     // Use agreement between distinct sources. Do not break close ties by
     // catalog order. Translations of the same guide are not rival goals.
     const fillAlternatives = () => {
-      if (!this.intents || result.size === 0 || result.size >= 3) return;
+      const viable = [...result.values()].filter((v) => v >= 0.64).length;
+      if (!this.intents || result.size === 0 || viable >= 3) return;
       const topScore = Math.max(...result.values());
       if (topScore < 0.62) return;
       const seenFamilies = new Set(
-        [...result.keys()]
-          .map((id) => pool.find((x) => x.s.id === id)?.s.family)
+        [...result.entries()]
+          .filter(([, v]) => v >= 0.64)
+          .map(([id]) => pool.find((x) => x.s.id === id)?.s.family)
           .filter(Boolean),
       );
-      let rankIdx = 1;
+      let rankIdx = viable;
       for (const item of pool.slice(0, 15)) {
-        if (result.size >= 3) break;
-        if (result.has(item.s.id) || seenFamilies.has(item.s.family)) continue;
+        if (viable + (rankIdx - viable) >= 3) break;
+        if ((result.get(item.s.id) ?? 0) >= 0.64 || seenFamilies.has(item.s.family)) continue;
         if (
           item.score >= pool[0].score - 0.45 &&
           (item.intent >= 0.58 ||
@@ -253,15 +291,15 @@ export class AdaptiveIndex {
             item.support >= 6 ||
             item.dense >= 0.62)
         ) {
-          result.set(
-            item.s.id,
-            Math.min(
-              0.82 - 0.03 * (rankIdx - 1),
-              Math.max(0.7, topScore - 0.06 * rankIdx),
-            ),
+          const altScore = Math.min(
+            0.82 - 0.03 * Math.max(0, rankIdx - 1),
+            topScore - 0.01 * rankIdx,
           );
-          seenFamilies.add(item.s.family);
-          rankIdx++;
+          if (altScore >= 0.66) {
+            result.set(item.s.id, altScore);
+            seenFamilies.add(item.s.family);
+            rankIdx++;
+          }
         }
       }
     };
@@ -272,6 +310,8 @@ export class AdaptiveIndex {
       if (
         ambiguous &&
         !weak &&
+        (pool[0].s === goal.s || pool[0].s === rival.s) &&
+        pool[0].score - (pool[1]?.score ?? 0) < 0.05 &&
         goal.consensus >= 1.5 &&
         goal.support >= 15 &&
         rival.support >= 15 &&
@@ -286,7 +326,8 @@ export class AdaptiveIndex {
         return result;
       }
       if (
-        (weak &&
+        !exactMatched.has(pool[0].s.id) &&
+        ((weak &&
           pool[0].score < 0.9 &&
           pool[0].intent < 0.68 &&
           pool[0].support < 12 &&
@@ -295,7 +336,7 @@ export class AdaptiveIndex {
           goal.consensus < 1.45 &&
           pool[0].dense < 0.64 &&
           goal.support < 10 &&
-          pool[0].score < 0.92)
+          pool[0].score < 0.92))
       ) {
         result.uncertain = true;
         return result;
@@ -377,19 +418,22 @@ export class AdaptiveIndex {
           relevance = Math.max(relevance, await model.rank(q, opening));
       }
       const prior = this.intents
-        ? Math.max(0, Math.min(1, (score - 0.85) / 0.72))
+        ? score <= 1.5
+          ? Math.max(0, (score - 0.85) / 0.72)
+          : 0.9027 + 0.095 * Math.tanh((score - 1.5) / 0.8)
         : Math.max(0, Math.min(1, (score - 0.75) / 0.55));
       const combined = this.intents
-        ? 0.04 * relevance + 0.96 * prior
+        ? 0.02 * relevance + 0.98 * prior
         : 0.75 * relevance + 0.25 * prior;
       // Reserve a retrieval-only fallback for decisive, multi-term matches.
       const decisive =
-        clear &&
-        (relevance >= 0.5 ||
-          (relevance >= 0.15 &&
-            (lead >= 0.1 ||
-              (lead >= 0.08 && score >= 0.9 && pool[0].evidence >= 0.35))));
-      result.set(s.id, decisive ? Math.max(0.62, combined) : combined);
+        (clear &&
+          (relevance >= 0.5 ||
+            (relevance >= 0.15 &&
+              (lead >= 0.1 ||
+                (lead >= 0.08 && score >= 0.9 && pool[0].evidence >= 0.35))))) ||
+        exactMatched.has(s.id);
+      result.set(s.id, decisive ? Math.max(0.68, combined) : combined);
     }
     const leaderWins = [...result.values()].every(
       (score) => score <= result.get(pool[0].s.id)!,
@@ -397,6 +441,7 @@ export class AdaptiveIndex {
     let rejected = false;
     if (
       this.intents &&
+      !exactMatched.has(pool[0].s.id) &&
       topRank < 0.08 &&
       ((pool[0].intent < 0.74 &&
         pool[0].support < 8 &&
@@ -431,7 +476,7 @@ export class AdaptiveIndex {
           const confidence = await model.rank(q, opening);
           if (confidence >= 0.5 && confidence >= ordered[0] + 0.08) {
             result.clear();
-            result.set(s.id, Math.max(0.62, confidence));
+            result.set(s.id, Math.max(0.68, confidence));
             if (result.size === 0) result.uncertain = true;
     return result;
           }
@@ -442,6 +487,7 @@ export class AdaptiveIndex {
       if (
         (!this.intents && ordered[0] < 0.65) ||
         (this.intents &&
+          !exactMatched.has(pool[0].s.id) &&
           ordered[0] < 0.54 &&
           pool[0].intent < 0.66 &&
           pool[0].dense < 0.63 &&
@@ -451,6 +497,7 @@ export class AdaptiveIndex {
         rejected = true;
       } else if (
         this.intents &&
+        !exactMatched.has(pool[0].s.id) &&
         topRank < 0.1 &&
         ((pool[0].intent < 0.66 &&
           pool[0].dense < 0.63 &&
@@ -500,7 +547,7 @@ export class AdaptiveIndex {
       (pool[0].support >= 8 || pool[0].evidence >= 0.25) &&
       this.evidence.confirms(q, pool[0].s.id, eligible)
     )
-      result.set(pool[0].s.id, 0.62);
+      result.set(pool[0].s.id, 0.68);
     if (
       !result.size &&
       !clear &&

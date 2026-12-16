@@ -483,9 +483,9 @@ export class Router {
         ? 1
         : Math.min(
             1,
-            (0.8 * relevance +
+            ((hybrid ? 0.86 : 0.8) * relevance +
               0.12 * context +
-              0.08 * s.quality.score +
+              (hybrid ? 0.02 : 0.08) * s.quality.score +
               (c.pinned?.includes(s.id) ||
               c.preferred_by_family?.[s.family] === s.id
                 ? 0.1
@@ -575,6 +575,7 @@ export class Router {
     }
     if (
       hybrid &&
+      !ranked?.size &&
       distinctive &&
       matches[0] === distinctive &&
       (!ranked?.has(distinctive.id) || ranked.get(distinctive.id)! >= 0.55)
