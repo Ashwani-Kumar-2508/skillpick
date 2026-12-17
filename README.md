@@ -3,6 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/%40piyush01singh%2Fskillpick)](https://www.npmjs.com/package/@piyush01singh/skillpick)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/Piyush01singh/skillpick/blob/main/LICENSE)
 [![Install with npm](https://img.shields.io/badge/install-npm-cb3837)](#1-install-skillpick)
+[![Skillpick on Glama](https://glama.ai/mcp/servers/Piyush01singh/skillpick/badges/score.svg)](https://glama.ai/mcp/servers/Piyush01singh/skillpick)
 
 **Describe a coding task and find up to three relevant guides from a catalog of 1,200 agent skills.** Search locally from the command line or connect the MCP server to Claude Code, Codex, Cursor, GitHub Copilot CLI, Gemini CLI, OpenCode or Antigravity.
 
