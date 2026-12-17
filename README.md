@@ -3,6 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/%40piyush01singh%2Fskillpick)](https://www.npmjs.com/package/@piyush01singh/skillpick)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/Piyush01singh/skillpick/blob/main/LICENSE)
 [![Install with npm](https://img.shields.io/badge/install-npm-cb3837)](#1-install-skillpick)
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-Skillpick-286b57)](https://registry.modelcontextprotocol.io/v0.1/servers?search=skillpick)
 [![Skillpick on Glama](https://glama.ai/mcp/servers/Piyush01singh/skillpick/badges/score.svg)](https://glama.ai/mcp/servers/Piyush01singh/skillpick)
 
 **Describe a coding task and find up to three relevant guides from a catalog of 1,200 agent skills.** Search locally from the command line or connect the MCP server to Claude Code, Codex, Cursor, GitHub Copilot CLI, Gemini CLI, OpenCode or Antigravity.
@@ -23,7 +24,7 @@ skillpick search "Make a website with Stripe payments and deploy it to Vercel"
 
 ## 1. Install Skillpick
 
-**Skillpick is in public preview.** Use `@latest` to get the current [npm release](https://www.npmjs.com/package/@piyush01singh/skillpick). Version `1.0.0-preview.2` adds improved ranking and multi-step search. Check your installed version before trying the example below.
+**Skillpick is in public preview.** Use `@latest` to get the current [npm release](https://www.npmjs.com/package/@piyush01singh/skillpick). Version `1.0.0-preview.3` adds MCP Registry support and keeps the multi-step search introduced in preview.2. Check your installed version before trying the example below.
 
 You need [Node.js](https://nodejs.org/) 20 or newer and npm. Open PowerShell or a terminal and run:
 
