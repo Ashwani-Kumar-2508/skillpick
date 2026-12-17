@@ -1,9 +1,15 @@
 {
   "name": "@piyush01singh/skillpick",
-  "version": "1.0.0-preview.2",
+  "version": "1.0.0-preview.3",
+  "mcpName": "io.github.Piyush01singh/skillpick",
   "description": "Local skill search and routing for coding agents via CLI and MCP",
   "keywords": [
     "mcp",
+    "mcp-server",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "cursor",
     "coding-agents",
     "skills",
     "local-search"

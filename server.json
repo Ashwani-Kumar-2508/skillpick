@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Piyush01singh/skillpick",
+  "title": "Skillpick",
+  "description": "Search and load coding skills locally. Run skillpick update before first use.",
+  "repository": {
+    "url": "https://github.com/Piyush01singh/skillpick",
+    "source": "github"
+  },
+  "version": "1.0.0-preview.3",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@piyush01singh/skillpick",
+      "version": "1.0.0-preview.3",
+      "runtimeHint": "npx",
+      "transport": { "type": "stdio" },
+      "packageArguments": [{ "type": "positional", "value": "serve" }]
+    }
+  ]
+}

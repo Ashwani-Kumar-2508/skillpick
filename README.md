@@ -1,8 +1,18 @@
 # Skillpick
 
-**Find the right guide for your coding task from a catalog of 1,200 skills.** Use plain English in your terminal or ask your AI coding assistant.
+[![npm version](https://img.shields.io/npm/v/%40piyush01singh%2Fskillpick)](https://www.npmjs.com/package/@piyush01singh/skillpick)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/Piyush01singh/skillpick/blob/main/LICENSE)
+[![Install with npm](https://img.shields.io/badge/install-npm-cb3837)](#1-install-skillpick)
 
-A skill is a set of instructions for a specific job. For example, ask how to run tests on every pull request and Skillpick can find a GitHub Actions guide. Your assistant can read the guide and apply it to your project.
+**Describe a coding task and find up to three relevant guides from a catalog of 1,200 agent skills.** Search locally from the command line or connect the MCP server to Claude Code, Codex, Cursor, GitHub Copilot CLI, Gemini CLI, OpenCode or Antigravity.
+
+![Skillpick ranks frontend-design, stripe-integration and vercel-deploy for a website with Stripe payments deployed to Vercel](https://raw.githubusercontent.com/Piyush01singh/skillpick/main/docs/assets/skillpick.gif)
+
+A skill is a set of instructions for a specific job. The animation summarizes a real search. After [installing Skillpick](#1-install-skillpick), try it yourself to see the full JSON results.
+
+```sh
+skillpick search "Make a website with Stripe payments and deploy it to Vercel"
+```
 
 ## Why use it?
 
@@ -60,6 +70,12 @@ If the choice looks good, try this follow-up.
 > Load that skill and use it to write a plan for my project. Show me the plan before making changes.
 
 If your app shows tool calls, look for `find_skills` to see the search and `load_skill` to see which guide it opened. Some assistants call Skillpick automatically. If yours doesn't, start your request with **“Use Skillpick to…”**
+
+### Other MCP clients and the Skills CLI
+
+After running `skillpick update`, configure a local stdio server with command `skillpick` and argument `serve`. The server uses the catalog in your user profile. Clients that launch the npm package directly can run `npx -y @piyush01singh/skillpick@latest serve` after setup.
+
+To inspect the optional router instructions with the [Skills CLI](https://skills.sh/docs), run `npx skills add Piyush01singh/skillpick --list`. The router requires Skillpick's MCP tools. The assistant installer above sets up both.
 
 ## Upgrade an existing installation
 
