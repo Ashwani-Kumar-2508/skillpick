@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/%40piyush01singh%2Fskillpick)](https://www.npmjs.com/package/@piyush01singh/skillpick)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/Piyush01singh/skillpick/blob/main/LICENSE)
-[![Install with npm](https://img.shields.io/badge/install-npm-cb3837)](#1-install-skillpick)
+[![npm weekly downloads](https://img.shields.io/npm/dw/%40piyush01singh%2Fskillpick)](https://www.npmjs.com/package/@piyush01singh/skillpick)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-Skillpick-286b57)](https://registry.modelcontextprotocol.io/v0.1/servers?search=skillpick)
 [![Skillpick on Glama](https://glama.ai/mcp/servers/Piyush01singh/skillpick/badges/score.svg)](https://glama.ai/mcp/servers/Piyush01singh/skillpick)
 
@@ -34,6 +34,15 @@ skillpick --version
 skillpick update
 skillpick doctor
 ```
+
+**First run** · Budget about 31 MB for the preview.3 catalog and 59 MB for model downloads, plus the CLI and disk space for unpacking. Search works without an assistant. For a temporary trial with Node 20+, run these commands from the same account:
+
+```sh
+npx -y @piyush01singh/skillpick@latest update
+npx -y @piyush01singh/skillpick@latest search "Test a login form with Playwright"
+```
+
+This leaves the catalog in your profile. Use the global installation for assistant connections so their server path stays available when npm clears its cache.
 
 The npm command installs the CLI. `skillpick update` downloads the matching [signed catalog](https://github.com/Piyush01singh/skillpick/releases) from GitHub and two search models from Hugging Face. After a full download, `skillpick doctor` should report `"skills": 1200` and `"models": true`. An empty `agents` list is normal before connecting an assistant.
 
@@ -78,6 +87,8 @@ If your app shows tool calls, look for `find_skills` to see the search and `load
 After running `skillpick update`, configure a local stdio server with command `skillpick` and argument `serve`. The server uses the catalog in your user profile. Clients that launch the npm package directly can run `npx -y @piyush01singh/skillpick@latest serve` after setup.
 
 To inspect the optional router instructions with the [Skills CLI](https://skills.sh/docs), run `npx skills add Piyush01singh/skillpick --list`. The router requires Skillpick's MCP tools. The assistant installer above sets up both.
+
+If you already configured the MCP server manually, use `npx skills add Piyush01singh/skillpick --skill skillpick-router` to add just the instructions. Skip this if you used the assistant installer. [Inspection and directory verification](https://github.com/Piyush01singh/skillpick/blob/main/docs/DISTRIBUTION.md).
 
 ## Upgrade an existing installation
 

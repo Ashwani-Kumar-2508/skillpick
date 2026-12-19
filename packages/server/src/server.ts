@@ -65,12 +65,13 @@ const defs = [
 ] as const;
 export const tools = defs.map(([name, properties, required]) => ({
   name,
-  ...(name === "find_skills"
-    ? {
-        description:
-          "Find relevant skills for the original task. For complex requests, give context.intents in priority order, one phrase per goal with its technology. Use context.technologies for shared tools. Omit secrets.",
-      }
-    : {}),
+  description: {
+    find_skills: "Find skills for a task. For complex requests, pass context.intents in priority order with technologies per goal. Use context.technologies for shared tools. Omit secrets.",
+    load_skill: "Load a guide by result ID.",
+    read_skill_file: "Read a guide's supporting file.",
+    suggest_tools: "Suggest tools for a topic.",
+    skill_feedback: "Log a guide outcome locally.",
+  }[name],
   inputSchema: {
     type: "object" as const,
     properties,

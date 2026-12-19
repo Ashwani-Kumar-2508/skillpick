@@ -7,6 +7,7 @@ import { encode } from "gpt-tokenizer";
 import { tools } from "../packages/server/src/server";
 import fc from "fast-check";
 it("budget and guards", () => {
+  expect(tools.every((tool) => tool.description.trim())).toBe(true);
   const tokens = encode(JSON.stringify(tools)).length;
   expect(tokens).toBeLessThanOrEqual(400);
   expect(
