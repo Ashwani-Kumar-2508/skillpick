@@ -1,5 +1,7 @@
 # Contributing
 
+For a first contribution, reproduce a [search example](TUTORIALS.md) in an isolated profile. Report the command, versions, observed result and expected result without personal paths. For fixes, add a focused regression test, preserve JSON and MCP contracts, and list any unavailable catalog checks in the PR. Keep demo recaps traceable to a release and include text alternatives.
+
 Use Node 20, 22 or 24. Install with pnpm install --frozen-lockfile. Run pnpm lint, pnpm typecheck, pnpm test, pnpm coverage, pnpm exec tsx scripts/performance.ts and node scripts/measure.mjs. Keep fixtures nonfunctional. Never run the production pipeline in a test. Check git status for accidentally staged data.
 
 Benchmarks use one JSON object per line. Golden records require task, id and family. Negatives require task. The command pnpm benchmark requires catalog/build/catalog.json and both populated datasets. Hold out evaluation examples before tuning the threshold. See [M8 benchmarking](M8_BENCHMARK.md) for profile flags and the separate evaluation diagnostic. Keep raw tasks, local traces and generated indexes out of Git.

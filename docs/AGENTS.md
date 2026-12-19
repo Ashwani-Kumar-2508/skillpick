@@ -1,5 +1,7 @@
 # Local agent setup
 
+See the [guided examples](TUTORIALS.md) for CLI and MCP searches and [troubleshooting](TROUBLESHOOTING.md) for installation checks.
+
 Select one or more IDs with `skillpick install --agent codex cursor`. Omitting the option selects detected agents. Explicit selection can create a missing configuration. The user scope is supported. Paths below are relative to the operating system home, including the Linux home when running under WSL.
 
 | ID | Skills directory | MCP configuration |
