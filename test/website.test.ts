@@ -5,6 +5,13 @@ import rows from "../site/examples.json";
 
 it("ships only local assets and complete navigation for the Pages subpath", () => {
   const html = readFileSync("site/index.html", "utf8");
+  const commands = html.match(/<pre><code>([\s\S]+?)<\/code><\/pre>/)?.[1];
+  expect(commands?.split(/\r?\n/)).toEqual([
+    "npm install -g @piyush01singh/skillpick@latest",
+    "skillpick update",
+    "skillpick doctor",
+    'skillpick search "Create a GitHub Actions workflow for CI and CD"',
+  ]);
   for (const [, url] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (url.startsWith("#"))
       expect(html).toContain('id="' + url.slice(1) + '"');

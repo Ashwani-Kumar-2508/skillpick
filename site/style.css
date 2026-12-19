@@ -147,6 +147,12 @@ code {
     14px/1.65 Consolas,
     monospace;
 }
+.command pre {
+  margin: 0;
+  min-width: 0;
+  white-space: pre-wrap;
+  max-width: 100%;
+}
 .command code {
   align-self: center;
   min-width: 0;
