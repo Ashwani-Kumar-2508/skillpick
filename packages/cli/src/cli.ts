@@ -29,10 +29,13 @@ import { serve, cards } from "../../server/src/server";
 import { adapter, install, transaction } from "./adapters";
 import { activate, rollback, release, preview } from "./update";
 export async function run(argv: string[]) {
-  const json = argv.includes("--json");
+  let json = false;
   const cli = new Command("skillpick")
     .description("Find local skills for coding agents")
     .option("--json", "write machine-readable output")
+    .hook("preAction", (command) => {
+      json = !!command.opts().json;
+    })
     .version(version)
     .exitOverride();
   const print = (x: unknown) =>

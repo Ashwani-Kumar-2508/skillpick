@@ -49,6 +49,7 @@ it("leaves default output intact and gives JSON precedence", async () => {
     ).stdout;
   try {
     expect(await run("--human")).toContain("1. item-1");
+    expect(await run("--human", "--", "--json")).toContain("Local search");
     expect(JSON.parse(await run("--human", "--json"))).toEqual(
       JSON.parse(await run()),
     );
