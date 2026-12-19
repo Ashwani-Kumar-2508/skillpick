@@ -10,6 +10,14 @@
     />
     <link rel="canonical" href="https://piyush01singh.github.io/skillpick/" />
     <link rel="icon" href="mark.svg" />
+    <link
+      rel="preload"
+      href="assets/inter-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="stylesheet" href="style.css" />
     <meta
       property="og:title"
@@ -28,6 +36,10 @@
       property="og:image"
       content="https://piyush01singh.github.io/skillpick/social.png"
     />
+    <meta
+      property="og:image:alt"
+      content="Skillpick showing three ranked skills for a website with Stripe and Vercel"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
       {
@@ -44,200 +56,528 @@
     <script defer src="app.js"></script>
   </head>
   <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2.5" />
+        <path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <path d="m4 12 5 5L20 6" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M4 12h16m-7-7 7 7-7 7" />
+      </symbol>
+      <symbol id="external" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M6 5h13v13" />
+      </symbol>
+      <symbol id="chevron" viewBox="0 0 24 24">
+        <path d="m9 5 7 7-7 7" />
+      </symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14" />
+      </symbol>
+      <symbol id="terminal" viewBox="0 0 24 24">
+        <path d="m4 5 7 7-7 7m9 0h7" />
+      </symbol>
+      <symbol id="layers" viewBox="0 0 24 24">
+        <path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5" />
+      </symbol>
+      <symbol id="command" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="3" />
+        <path d="m6 9 3 3-3 3m6 0h5" />
+      </symbol>
+      <symbol id="select-skill" viewBox="0 0 24 24">
+        <path d="M3 5h18M3 12h8m-8 7h7m5-6 3 3 5-6" />
+      </symbol>
+      <symbol id="info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M12 11v5m0-9v.3" />
+      </symbol>
+      <symbol id="menu" viewBox="0 0 24 24">
+        <path d="M3 6h18M3 12h18M3 18h18" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="m5 5 14 14M19 5 5 19" />
+      </symbol>
+    </svg>
     <a class="skip" href="#main">Skip to content</a>
     <header>
-      <a class="brand" href="./"
-        ><img src="mark.svg" width="36" height="36" alt="" />Skillpick</a
-      >
-      <nav>
-        <a href="#play">Playground</a><a href="#how">How it works</a
-        ><a href="#install">Install</a><a href="#faq">FAQ</a>
-      </nav>
-      <a class="repo" href="https://github.com/Piyush01singh/skillpick"
-        >GitHub ↗</a
-      >
+      <div class="container topbar">
+        <a class="brand" href="#main"
+          ><img src="mark.svg" width="36" height="36" alt="" />Skillpick</a
+        >
+        <button
+          class="menu-toggle"
+          hidden
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Toggle navigation"
+          type="button"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#menu" /></svg>
+        </button>
+        <nav id="navigation" aria-label="Main">
+          <a href="#play">Playground</a>
+          <a href="#how">How it works</a>
+          <a href="#install">Install</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="repo" href="https://github.com/Piyush01singh/skillpick"
+          ><img src="assets/github.svg" width="19" height="19" alt="" /> GitHub
+          <svg class="icon" aria-hidden="true"><use href="#external" /></svg
+        ></a>
+      </div>
     </header>
     <main id="main">
-      <div class="hero">
-        <div>
-          <span class="tag">Open source &nbsp; / &nbsp; Public preview</span>
-          <h1>Find the right <em>skill</em> for your coding task.</h1>
-          <p>
-            Describe what you’re building. Search 1,200 agent skills on your
-            computer and review up to three matches before loading a guide.
-          </p>
-          <div class="actions">
-            <a class="button" href="#play">Try Skillpick ↓</a
-            ><a href="https://github.com/Piyush01singh/skillpick"
-              >View on GitHub ↗</a
-            >
+      <div class="intro">
+        <div class="container hero">
+          <div class="lead">
+            <a
+              class="release"
+              href="https://github.com/Piyush01singh/skillpick/releases/tag/v1.0.0-preview.3"
+              ><span>Public preview</span>v1.0.0-preview.3
+              <svg class="icon" aria-hidden="true"><use href="#chevron" /></svg
+            ></a>
+            <h1>
+              Find the right<br /><em
+                >agent skill.<svg
+                  viewBox="0 0 360 18"
+                  aria-hidden="true"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d="M3 15Q121-6 352 9"
+                    stroke="currentColor"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                    fill="none"
+                  /></svg
+              ></em>
+            </h1>
+            <p>
+              Describe a coding task. Skillpick searches 1,200 skills locally
+              and shows up to three matches for your AI assistant.
+            </p>
+            <div class="actions">
+              <a class="button primary" href="#install"
+                >Get started
+                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              <a
+                class="button"
+                href="https://github.com/Piyush01singh/skillpick/tree/main/docs"
+                ><svg class="icon" aria-hidden="true"><use href="#book" /></svg>
+                Read docs</a
+              >
+            </div>
+            <div class="command quick">
+              <code>npm install -g @piyush01singh/skillpick@latest</code
+              ><button
+                class="copy"
+                type="button"
+                aria-label="Copy npm command"
+                title="Copy npm command"
+                hidden
+              >
+                <svg class="icon" aria-hidden="true"><use href="#copy" /></svg>
+              </button>
+            </div>
           </div>
-          <div class="command">
-            <code>npm install -g @piyush01singh/skillpick@latest</code
-            ><button>Copy</button>
-          </div>
-          <a href="#install">Next, download the catalog →</a>
+          <section id="play" aria-labelledby="demo" tabindex="-1">
+            <div class="bar">
+              <span class="lights" aria-hidden="true"></span>
+              <h2 id="demo">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#terminal" />
+                </svg>
+                Search playground
+              </h2>
+            </div>
+            <div class="screen">
+              <div class="task-line">
+                <label for="task">Example task</label>
+                <div class="pager" hidden>
+                  <button
+                    type="button"
+                    id="previous"
+                    aria-label="Previous example"
+                  >
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#chevron" />
+                    </svg>
+                  </button>
+                  <span id="position"></span>
+                  <button type="button" id="next" aria-label="Next example">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#chevron" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="prompt">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#chevron" /></svg
+                ><span id="query" aria-hidden="true">Choose a task</span>
+                <select id="task" disabled aria-describedby="query"></select>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#chevron" />
+                </svg>
+              </div>
+              <div id="load-error" hidden>
+                <p id="failure"></p>
+                <button type="button" id="retry">Try again</button>
+                <a href="#install">Go to installation</a>
+              </div>
+              <noscript
+                >Enable JavaScript for recorded searches, or
+                <a href="#install">use the CLI</a>.</noscript
+              >
+              <div class="results" hidden>
+                <h3>Matching skills <span id="count"></span></h3>
+                <div id="hits"></div>
+              </div>
+            </div>
+            <div class="console-footer">
+              <span
+                ><svg class="icon" aria-hidden="true"><use href="#info" /></svg>
+                Recorded CLI results</span
+              >
+              <div class="command replay" hidden>
+                <code id="search" hidden></code
+                ><button
+                  type="button"
+                  class="copy"
+                  aria-label="Copy search command"
+                  hidden
+                >
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#copy" />
+                  </svg>
+                  Copy search
+                </button>
+              </div>
+            </div>
+            <div class="sr" role="status" id="announcement"></div>
+          </section>
         </div>
-        <section id="play" aria-labelledby="demo">
-          <div class="bar">
-            <h2 id="demo">Search playground</h2>
-            <span>Recorded CLI</span>
-          </div>
-          <label for="task">Choose a task</label
-          ><select id="task"></select>
-          <p id="query"></p>
-          <div id="hits" aria-live="polite"></div>
-          <noscript
-            >Enable JavaScript for recorded examples. The installation steps
-            below also work without JavaScript.</noscript
-          >
-          <small
-            >Real preview.3 results · Hybrid search · No live inference</small
-          >
-        </section>
       </div>
-      <section id="how">
-        <span class="tag">01 / Workflow</span>
-        <h2>From prompt to guide</h2>
-        <ol>
-          <li><b>01</b>Describe your task</li>
-          <li><b>02</b>Search locally</li>
-          <li><b>03</b>Review matches</li>
-          <li><b>04</b>Load a guide</li>
-          <li><b>05</b>Work with your assistant</li>
-        </ol>
-        <p>
-          Skills are instructions for a particular job. Skillpick finds them by
-          task, so you can inspect a shortlist without manually installing every
-          guide. It never executes their scripts. Review instructions and
-          external links before use.
-        </p>
+      <section class="compat container" aria-labelledby="works">
+        <h2 id="works">Works with</h2>
+        <div class="assistants">
+          <a
+            href="#assistant"
+            data-agent="claude-code"
+            aria-label="Show Claude Code installation"
+            ><img src="assets/claude.svg" width="24" height="24" alt="" />Claude
+            Code</a
+          >
+          <a
+            href="#assistant"
+            data-agent="codex"
+            aria-label="Show Codex installation"
+            ><img
+              src="assets/codex.svg"
+              width="24"
+              height="24"
+              alt=""
+            />Codex</a
+          >
+          <a
+            href="#assistant"
+            data-agent="cursor"
+            aria-label="Show Cursor installation"
+            ><img
+              src="assets/cursor.svg"
+              width="24"
+              height="24"
+              alt=""
+            />Cursor</a
+          >
+          <a
+            href="#assistant"
+            data-agent="copilot"
+            aria-label="Show GitHub Copilot CLI installation"
+            ><img
+              src="assets/githubcopilot.svg"
+              width="24"
+              height="24"
+              alt=""
+            />GitHub Copilot CLI</a
+          >
+          <a
+            href="#assistant"
+            data-agent="gemini-cli"
+            aria-label="Show Gemini CLI installation"
+            ><img src="assets/gemini.svg" width="24" height="24" alt="" />Gemini
+            CLI</a
+          >
+          <a
+            href="#assistant"
+            data-agent="opencode"
+            aria-label="Show OpenCode installation"
+            ><img
+              src="assets/opencode.svg"
+              width="24"
+              height="24"
+              alt=""
+            />OpenCode</a
+          >
+          <a
+            href="#assistant"
+            data-agent="antigravity"
+            aria-label="Show Antigravity installation"
+            ><img
+              src="assets/antigravity.svg"
+              width="24"
+              height="24"
+              alt=""
+            />Antigravity</a
+          >
+        </div>
       </section>
-      <section id="install">
-        <span class="tag">02 / Installation</span>
-        <h2>Start with local search</h2>
-        <p>
-          Use Node.js 20+ and npm. Run each line in your terminal. The update
-          downloads the signed catalog from GitHub and search models from
-          Hugging Face.
-        </p>
-        <div class="command">
-          <pre><code>npm install -g @piyush01singh/skillpick@latest
+      <section id="how" class="container section">
+        <h2>How it works</h2>
+        <ol class="flow">
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#command" /></svg>
+            <h3>Describe the task</h3>
+            <p>
+              Ask your assistant or use the CLI. Write what you want to build,
+              fix or test in plain language.
+            </p>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#layers" /></svg>
+            <h3>Review the matches</h3>
+            <p>
+              The local search engine ranks guides from the catalog. See why
+              each one fits and check any warnings.
+            </p>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true">
+              <use href="#select-skill" />
+            </svg>
+            <h3>Load a guide</h3>
+            <p>
+              Give your assistant the instructions you choose, or read them
+              yourself. Skillpick never executes a guide’s scripts.
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section id="install" class="setup section">
+        <div class="container">
+          <h2>Install Skillpick</h2>
+          <div class="step">
+            <div>
+              <h3>Start with local search</h3>
+              <p>
+                You’ll need Node.js 20+ and npm. Run these four commands in
+                order to install the CLI, download the catalog and models, check
+                your setup and try a search.
+              </p>
+              <p class="hint">
+                First download in preview.3 &nbsp;·&nbsp; 31 MB catalog + 59 MB
+                models
+              </p>
+            </div>
+            <div class="shell command">
+              <div>Terminal</div>
+              <pre><code>npm install -g @piyush01singh/skillpick@latest
 skillpick update
 skillpick doctor
 skillpick search "Create a GitHub Actions workflow for CI and CD"</code></pre>
-          <button>Copy</button>
+              <button
+                class="copy"
+                type="button"
+                aria-label="Copy setup commands"
+                title="Copy setup commands"
+                hidden
+              >
+                <svg class="icon" aria-hidden="true"><use href="#copy" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="step" id="assistant">
+            <div>
+              <h3>Connect an assistant <span>Optional</span></h3>
+              <p>
+                Choose an assistant to get its install command. This updates
+                your user settings. Preview the changes first, then install and
+                restart your assistant.
+              </p>
+              <a
+                href="https://github.com/Piyush01singh/skillpick/blob/main/docs/AGENTS.md"
+                >Assistant configuration
+                <svg class="icon" aria-hidden="true">
+                  <use href="#external" /></svg
+              ></a>
+            </div>
+            <div>
+              <div class="agent-controls">
+                <label class="sr" for="agent">Coding assistant</label>
+                <select id="agent" disabled>
+                  <option value="claude-code">Claude Code</option>
+                  <option value="codex">Codex</option>
+                  <option value="cursor">Cursor</option>
+                  <option value="copilot">GitHub Copilot CLI</option>
+                  <option value="gemini-cli">Gemini CLI</option>
+                  <option value="opencode">OpenCode</option>
+                  <option value="antigravity">Antigravity</option>
+                </select>
+                <label class="dry" hidden
+                  ><input type="checkbox" id="dry" /> Preview only</label
+                >
+              </div>
+              <div class="command">
+                <code id="connect" aria-live="polite"
+                  >skillpick install --agent claude-code</code
+                ><button
+                  class="copy"
+                  type="button"
+                  aria-label="Copy assistant command"
+                  title="Copy assistant command"
+                  hidden
+                >
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#copy" />
+                  </svg>
+                </button>
+              </div>
+              <p id="agent-hint" class="hint">
+                The install command adds the router and MCP server.
+              </p>
+            </div>
+          </div>
         </div>
-        <label for="agent">Optional · Connect an assistant</label
-        ><select id="agent">
-          <option value="claude-code">Claude Code</option>
-          <option value="codex">Codex</option>
-          <option value="cursor">Cursor</option>
-          <option value="copilot">GitHub Copilot CLI</option>
-          <option value="gemini-cli">Gemini CLI</option>
-          <option value="opencode">OpenCode</option>
-          <option value="antigravity">Antigravity</option>
-        </select>
-        <div class="command">
-          <code id="connect">skillpick install --agent claude-code</code
-          ><button>Copy</button>
+      </section>
+      <section id="faq" class="container section questions">
+        <div>
+          <h2>Frequently asked questions</h2>
+          <a href="https://github.com/Piyush01singh/skillpick/issues"
+            >Ask on GitHub
+            <svg class="icon" aria-hidden="true"><use href="#external" /></svg
+          ></a>
         </div>
-        <p>
-          Add <code>--dry-run</code> to preview user settings. After installing,
-          restart your assistant. For manual MCP setup, configure your client to
-          launch <code>skillpick</code> with the argument <code>serve</code>
-          over stdio.
-        </p>
-      </section>
-      <section id="privacy">
-        <span class="tag">03 / Privacy &amp; benchmarks</span>
-        <h2>What stays local?</h2>
-        <p>
-          Search runs locally. Telemetry defaults to off. Some guides only link
-          to their source or need GitHub on first access. Your assistant may
-          send tasks and loaded instructions to its provider. This page uses
-          static examples and no analytics.
-        </p>
-        <p>
-          On December 20, 2026, the preview.3 catalog with the source router
-          returned an accepted top-three result on 146 of 150 positive
-          development prompts. All 50 negatives returned no match. Windows x64,
-          Node 22.24, hybrid mode, <code>pnpm benchmark:routing</code>. These
-          examples were used during development. New tasks can be harder,
-          especially multi-step requests.
-        </p>
-        <a
-          href="https://github.com/Piyush01singh/skillpick/blob/main/benchmarks/routing.ts"
-          >Methodology ↗</a
-        >
-        ·
-        <a
-          href="https://github.com/Piyush01singh/skillpick/blob/main/docs/PRODUCTION_READINESS.md"
-          >Separate frozen evaluation ↗</a
-        >
-      </section>
-      <section id="faq">
-        <span class="tag">04 / FAQ</span>
-        <h2>Before you install</h2>
-        <details>
-          <summary>Do I need an API key?</summary>
-          <p>
-            No key is needed for Skillpick. Connected assistants have their own
-            account requirements.
-          </p>
-        </details>
-        <details>
-          <summary>Can I work offline?</summary>
-          <p>
-            Yes, after setup, for local search and downloaded guides. If the
-            models are missing, search falls back to keywords. Run skillpick
-            update to retry.
-          </p>
-        </details>
-        <details>
-          <summary>How much space do I need?</summary>
-          <p>
-            On Windows the package and expanded runtime used about 123 MiB in a
-            local test. Allow additional space for the catalog, models,
-            temporary files and backups. Preview.3 downloads about 31 MB of
-            catalog data and 59 MB of models.
-          </p>
-        </details>
-        <details>
-          <summary>How do I disconnect an assistant?</summary>
-          <p>
-            For Codex, run skillpick uninstall --agent codex --keep-data.
-            Substitute your assistant ID. After disconnecting all assistants,
-            remove the CLI with npm uninstall -g @piyush01singh/skillpick.
-          </p>
-        </details>
-        <details>
-          <summary>How can I contribute?</summary>
-          <p>
-            Read the
-            <a
-              href="https://github.com/Piyush01singh/skillpick/blob/main/docs/CONTRIBUTING.md"
-              >contribution guide</a
-            >
-            and share a reproducible example without secrets or private code.
-          </p>
-        </details>
+        <div>
+          <details>
+            <summary>What is an agent skill?</summary>
+            <p>
+              A skill is a guide for a specific job, such as testing a REST API.
+              Skillpick lets you find and load a relevant guide without
+              installing every skill in the catalog. The 1,200 entries include
+              36 research skills disabled by default.
+            </p>
+          </details>
+          <details>
+            <summary>Do I need an API key?</summary>
+            <p>
+              No key is needed for Skillpick. Connected assistants have their
+              own account requirements. For manual MCP setup, configure your
+              client to launch <code>skillpick</code> with the argument
+              <code>serve</code> over stdio.
+            </p>
+          </details>
+          <details id="privacy">
+            <summary>What stays on my computer?</summary>
+            <p>
+              Search runs locally. Telemetry is off by default. The initial
+              update downloads a signed catalog from GitHub and models from
+              Hugging Face. Some guides require GitHub on first access.
+              Link-only results point to external sources. Your assistant may
+              send tasks and instructions to its provider.
+            </p>
+            <p>
+              This page uses eight recorded hybrid searches from preview.3. It
+              runs no live inference and has no analytics.
+            </p>
+          </details>
+          <details>
+            <summary>Can I work offline?</summary>
+            <p>
+              Yes, after setup, for local search and downloaded guides. If the
+              models are missing, search falls back to keywords. Run
+              <code>skillpick update</code> to retry.
+            </p>
+          </details>
+          <details>
+            <summary>How much space do I need?</summary>
+            <p>
+              On Windows the package and expanded runtime used about 123 MiB in
+              a local test. Allow additional space for the catalog, models,
+              temporary files and backups.
+            </p>
+          </details>
+          <details>
+            <summary>How accurate is the search?</summary>
+            <p>
+              On December 20, 2026, the preview.3 catalog with the source router
+              returned an accepted top-three result on 146 of 150 positive
+              development prompts. All 50 negatives returned no match. These
+              prompts informed development. New tasks can be harder, especially
+              multi-step requests.
+            </p>
+            <p>
+              Tested with <code>pnpm benchmark:routing</code> in hybrid mode on
+              Windows x64 and Node 22.24. See the
+              <a
+                href="https://github.com/Piyush01singh/skillpick/blob/main/benchmarks/routing.ts"
+                >methodology</a
+              >
+              and
+              <a
+                href="https://github.com/Piyush01singh/skillpick/blob/main/docs/PRODUCTION_READINESS.md"
+                >separate frozen evaluation</a
+              >.
+            </p>
+          </details>
+          <details>
+            <summary>How do I disconnect an assistant?</summary>
+            <p>
+              For Codex, run
+              <code>skillpick uninstall --agent codex --keep-data</code>.
+              Substitute your assistant ID. After disconnecting all assistants,
+              remove the CLI with
+              <code>npm uninstall -g @piyush01singh/skillpick</code>.
+            </p>
+          </details>
+          <details>
+            <summary>How can I contribute?</summary>
+            <p>
+              Read the
+              <a
+                href="https://github.com/Piyush01singh/skillpick/blob/main/docs/CONTRIBUTING.md"
+                >contribution guide</a
+              >
+              and share a reproducible example without secrets or private code.
+            </p>
+          </details>
+        </div>
       </section>
     </main>
-    <footer>
-      Skillpick by Piyush01singh
-      <a href="https://github.com/Piyush01singh/skillpick">GitHub</a
-      ><a href="https://www.npmjs.com/package/@piyush01singh/skillpick">npm</a
-      ><a
-        href="https://registry.modelcontextprotocol.io/v0.1/servers?search=skillpick"
-        >MCP Registry</a
-      ><a href="https://glama.ai/mcp/servers/Piyush01singh/skillpick">Glama</a
-      ><a href="https://github.com/Piyush01singh/skillpick/tree/main/docs"
-        >Docs</a
-      ><a href="https://github.com/Piyush01singh/skillpick/issues">Issues</a
-      ><a href="https://github.com/Piyush01singh/skillpick/blob/main/LICENSE"
-        >MIT</a
-      >
+    <footer class="container">
+      <div>
+        <a class="brand" href="#main"
+          ><img src="mark.svg" width="36" height="36" alt="" />Skillpick</a
+        ><span>By Piyush01singh</span>
+      </div>
+      <nav aria-label="Project resources">
+        <a href="https://github.com/Piyush01singh/skillpick">GitHub</a>
+        <a href="https://www.npmjs.com/package/@piyush01singh/skillpick">npm</a>
+        <a
+          href="https://registry.modelcontextprotocol.io/v0.1/servers?search=skillpick"
+          >MCP Registry</a
+        >
+        <a href="https://glama.ai/mcp/servers/Piyush01singh/skillpick">Glama</a>
+        <a href="https://github.com/Piyush01singh/skillpick/tree/main/docs"
+          >Docs</a
+        >
+        <a href="https://github.com/Piyush01singh/skillpick/issues">Issues</a>
+        <a href="https://github.com/Piyush01singh/skillpick/blob/main/LICENSE"
+          >MIT License</a
+        >
+      </nav>
     </footer>
     <div id="status" role="status"></div>
   </body>
