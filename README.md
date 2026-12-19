@@ -8,12 +8,12 @@
 
 **Describe a coding task and find up to three relevant guides from a catalog of 1,200 agent skills.** Search locally from the command line or connect the MCP server to Claude Code, Codex, Cursor, GitHub Copilot CLI, Gemini CLI, OpenCode or Antigravity.
 
-![Skillpick ranks frontend-design, stripe-integration and vercel-deploy for a website with Stripe payments deployed to Vercel](https://raw.githubusercontent.com/Piyush01singh/skillpick/main/docs/assets/skillpick.png)
+![Skillpick ranks frontend-design, stripe-integration and vercel-deploy for a website with Stripe payments deployed to Vercel](https://raw.githubusercontent.com/Piyush01singh/skillpick/7ccb29c44fb8527c34b1c65172c2b9fb859a2929/docs/assets/skillpick.png)
 
 <details>
 <summary>Show animated recap · collapse to hide</summary>
 
-![Skillpick ranks frontend-design, stripe-integration and vercel-deploy for a website with Stripe payments deployed to Vercel](https://raw.githubusercontent.com/Piyush01singh/skillpick/main/docs/assets/skillpick.gif)
+![Skillpick ranks frontend-design, stripe-integration and vercel-deploy for a website with Stripe payments deployed to Vercel](https://raw.githubusercontent.com/Piyush01singh/skillpick/7ccb29c44fb8527c34b1c65172c2b9fb859a2929/docs/assets/skillpick.gif)
 
 </details>
 
