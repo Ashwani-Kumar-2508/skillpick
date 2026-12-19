@@ -8,7 +8,14 @@
 
 **Describe a coding task and find up to three relevant guides from a catalog of 1,200 agent skills.** Search locally from the command line or connect the MCP server to Claude Code, Codex, Cursor, GitHub Copilot CLI, Gemini CLI, OpenCode or Antigravity.
 
+![Skillpick ranks frontend-design, stripe-integration and vercel-deploy for a website with Stripe payments deployed to Vercel](https://raw.githubusercontent.com/Piyush01singh/skillpick/main/docs/assets/skillpick.png)
+
+<details>
+<summary>Show animated recap · collapse to hide</summary>
+
 ![Skillpick ranks frontend-design, stripe-integration and vercel-deploy for a website with Stripe payments deployed to Vercel](https://raw.githubusercontent.com/Piyush01singh/skillpick/main/docs/assets/skillpick.gif)
+
+</details>
 
 A skill is a set of instructions for a specific job. The animation summarizes a real search. After [installing Skillpick](#1-install-skillpick), try it yourself to see the full JSON results.
 
