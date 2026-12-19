@@ -1,6 +1,20 @@
 # Publish the static site
 
-Serve the repository root locally with a static file server and open /site/. The playground fetches examples.json over HTTP. It contains recorded results from preview.3. To refresh, run each query with `skillpick --json search` and compare ranking, reasons, warnings and link flags. Keep guide bodies out of the site.
+## Preview locally
+
+From the repository root on a branch containing the site, run this with Python 3.7 or newer:
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory site
+```
+
+Open [the local preview](http://127.0.0.1:8000/). Keep the terminal open and press Ctrl+C to stop. On systems where Python is named `python3`, use that command instead. If port 8000 is busy, change it in both places.
+
+Serve only the public site directory. Opening index.html directly can block the playground's request for examples.json. No build, npm install, catalog or API keys are required.
+
+## Refresh examples
+
+The playground runs in the browser. It contains recorded results from preview.3. To refresh, run each query with `skillpick --json search` and compare ranking, reasons, warnings and link flags. Keep guide bodies out of the site.
 
 For the repository owner, after review:
 
