@@ -42,7 +42,11 @@ it("asks before writing, supports cancellation and rejects temporary server path
     );
     const fetch = vi
       .spyOn(globalThis, "fetch")
-      .mockResolvedValue(new Response(new Uint8Array(5000000)));
+      .mockResolvedValue(
+        new Response(new Uint8Array(5000000), {
+          headers: { "content-length": "5000000" },
+        }),
+      );
     await run(["setup"]);
     await run(["setup"]);
     expect(fetch).not.toHaveBeenCalled();
@@ -54,9 +58,15 @@ it("asks before writing, supports cancellation and rejects temporary server path
     await expect(run(["setup", "--agent", "cursor"])).rejects.toThrow(
       "Install with npm",
     );
+    await expect(run(["install", "--agent", "cursor"])).rejects.toThrow(
+      "Temporary npx",
+    );
+    await expect(run(["doctor", "--fix"])).rejects.toThrow("Temporary npx");
     rmSync(join(f.home, "current"));
     await expect(run(["setup", "--light"])).rejects.toThrow();
-    expect(info).toHaveBeenCalledWith(expect.stringContaining("5 MB received"));
+    expect(info).toHaveBeenCalledWith(
+      expect.stringContaining("5000000 / 5000000 bytes (100%) received"),
+    );
     expect(existsSync(join(f.home, "current"))).toBe(false);
   } finally {
     streams.forEach((s, i) => {

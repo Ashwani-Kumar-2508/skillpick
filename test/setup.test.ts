@@ -19,8 +19,28 @@ it("retries a timeout and rate limit with bounded waits", async () => {
     .mockResolvedValueOnce(new Response("abc"));
   vi.stubGlobal("fetch", get);
   const pause = vi.fn(async (_ms: number) => {});
-  expect((await downloadFile("url", "test", 3, pause)).toString()).toBe("abc");
+  expect(
+    (await downloadFile("url", "test", 3, pause, () => 0)).toString(),
+  ).toBe("abc");
   expect(pause.mock.calls).toEqual([[500], [2000]]);
+});
+it("retries a truncated identity transfer with jitter, ignoring compressed wire lengths", async () => {
+  const get = vi
+    .fn()
+    .mockResolvedValueOnce(
+      new Response("a", { headers: { "content-length": "3" } }),
+    )
+    .mockResolvedValueOnce(
+      new Response("abc", {
+        headers: { "content-length": "23", "content-encoding": "gzip" },
+      }),
+    );
+  vi.stubGlobal("fetch", get);
+  const pause = vi.fn(async (_ms: number) => {});
+  expect(
+    (await downloadFile("url", "test", 3, pause, () => 0.5)).toString(),
+  ).toBe("abc");
+  expect(pause.mock.calls).toEqual([[625]]);
 });
 it("stops after three network failures", async () => {
   const get = vi.fn().mockRejectedValue(Error("offline"));

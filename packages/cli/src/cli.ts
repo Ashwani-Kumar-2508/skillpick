@@ -60,6 +60,13 @@ export async function run(argv: string[]) {
     return id;
   }
   const pointer = join(home, "current");
+  const temporary = /(?:^|[\\/])_npx[\\/]/i.test(dist);
+  function requireStablePath() {
+    if (temporary)
+      throw Error(
+        "Install with npm install -g @piyush01singh/skillpick@latest before connecting assistants. Temporary npx paths can expire.",
+      );
+  }
   cli
     .command("setup")
     .description("Prepare local search and optionally connect assistants")
@@ -72,7 +79,7 @@ export async function run(argv: string[]) {
         !json && !o.yes && process.stdin.isTTY && process.stdout.isTTY;
       const existing = existsSync(pointer);
       const detected = agents.filter((id) => adapter(id).detect());
-      const temporary = /(?:^|[\\/])_npx[\\/]/i.test(dist);
+      if (ids.length) requireStablePath();
       if (interactive) {
         console.error(
           existing
@@ -111,13 +118,10 @@ export async function run(argv: string[]) {
         )
           return;
       }
-      if (temporary && ids.length)
-        throw Error(
-          "Install with npm install -g @piyush01singh/skillpick@latest before connecting assistants.",
-        );
       if (!existing) await onlineCatalog(o.light);
       const db = new Store();
       if (existing && preview && !o.light) await fetchPreviewModels(db.root);
+      progress("Initializing local search…");
       const { router, model } = await db.router();
       const query = "Create a GitHub Actions workflow for CI and CD";
       try {
@@ -133,6 +137,9 @@ export async function run(argv: string[]) {
           example,
         });
         if (!json) {
+          console.error("Example search complete (" + example.engine + ").");
+          if (example.engine === "keyword-only")
+            console.error("Run skillpick update to add verified models.");
           if (ids.length)
             console.error(
               "Restart connected assistants. Disconnect with skillpick uninstall --agent " +
@@ -155,6 +162,7 @@ export async function run(argv: string[]) {
     .option("--yes")
     .action(async (o) => {
       const ids = selected(o.agent);
+      if (!o.dryRun) requireStablePath();
       if (o.dryRun && !existsSync(pointer)) {
         print({
           agents: ids.length
@@ -214,6 +222,7 @@ export async function run(argv: string[]) {
       const ids = selected(
         Object.keys(existsSync(ledger) ? JSON.parse(read(ledger)) : {}),
       );
+      if (o.fix && ids.length) requireStablePath();
       const repair = o.fix && ids.length ? install(ids, db) : undefined;
       const { model } = await db.router();
       const ready = !!model;

@@ -13,9 +13,10 @@ export async function downloadFile(
   label: string,
   limit: number,
   pause: (ms: number) => Promise<void> = wait,
+  random = Math.random,
 ) {
   for (let attempt = 1; ; attempt++) {
-    let delay = 500 * 2 ** (attempt - 1);
+    let delay = 500 * 2 ** (attempt - 1) + Math.floor(random() * 250);
     try {
       progress(`Downloading ${label} (attempt ${attempt}/3)`);
       const response = await fetch(url, {
@@ -39,10 +40,22 @@ export async function downloadFile(
         throw Error(message);
       }
       if (!response.body) throw Error("Empty response");
+      // Fetch transparently decodes compressed responses. Only compare wire
+      // length with delivered bytes when they represent the same data.
+      const total = response.headers.has("content-encoding")
+        ? 0
+        : Number(response.headers.get("content-length"));
+      function report(size: number) {
+        const fraction =
+          Number.isSafeInteger(total) && total >= size && total > 0
+            ? ` / ${total} bytes (${Math.floor((100 * size) / total)}%)`
+            : " bytes";
+        progress(`${label}: ${size}${fraction} received`);
+      }
       const reader = response.body.getReader();
       const chunks: Uint8Array[] = [];
       let size = 0,
-        next = 5_000_000;
+        lastReported = 0;
       try {
         while (true) {
           const part = await reader.read();
@@ -50,11 +63,13 @@ export async function downloadFile(
           size += part.value.byteLength;
           if (size > limit) throw new PermanentError("Oversized " + label);
           chunks.push(part.value);
-          if (size >= next) {
-            progress(`${label}: ${Math.floor(size / 1e6)} MB received`);
-            next = size + 5_000_000;
+          if (size - lastReported >= 5_000_000) {
+            report(size);
+            lastReported = size;
           }
         }
+        if (total > 0 && size < total) throw Error("Incomplete transfer");
+        if (lastReported !== size || !size) report(size);
         return Buffer.concat(chunks, size);
       } finally {
         await reader.cancel().catch(() => {});
