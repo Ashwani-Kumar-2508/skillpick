@@ -5,5 +5,6 @@ RUN npm install --global --ignore-scripts --no-audit --no-fund @piyush01singh/sk
 ENV HOME=/home/node
 USER node
 WORKDIR /home/node
+RUN mkdir -p /home/node/.skillpick
 # Keep independently licensed assets out of image layers. Reserve stdout for MCP.
 CMD ["sh", "-ec", "if [ ! -s \"$HOME/.skillpick/current\" ]; then skillpick update >&2; fi; exec skillpick serve"]
