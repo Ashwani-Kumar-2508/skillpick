@@ -1,0 +1,214 @@
+[
+  {
+    "results": [
+      {
+        "tier": "link-only",
+        "link_only": true,
+        "name": "frontend-design",
+        "why": "Design a new or refreshed web interface",
+        "order": 1,
+        "has_scripts": false
+      },
+      {
+        "tier": "standard",
+        "name": "stripe-integration",
+        "why": "Matches stripe, payments",
+        "order": 2,
+        "has_scripts": false
+      },
+      {
+        "tier": "link-only",
+        "link_only": true,
+        "warning": "review before running scripts",
+        "name": "vercel-deploy",
+        "why": "Matches deploy, vercel",
+        "order": 3,
+        "has_scripts": true
+      }
+    ],
+    "query": "Make a website with Stripe payments and deploy it to Vercel",
+    "engine": "hybrid",
+    "title": "Website + Stripe + Vercel"
+  },
+  {
+    "results": [
+      {
+        "tier": "standard",
+        "name": "github-actions-templates",
+        "why": "Matches create, github, actions, workflow",
+        "order": 1,
+        "has_scripts": false
+      },
+      {
+        "tier": "standard",
+        "name": "ci-cd-pipeline-builder",
+        "why": "Matches workflow, ci, cd",
+        "order": 2,
+        "has_scripts": true
+      }
+    ],
+    "query": "Create a GitHub Actions workflow for CI and CD",
+    "engine": "hybrid",
+    "title": "GitHub Actions"
+  },
+  {
+    "results": [
+      {
+        "tier": "standard",
+        "name": "debugging-and-error-recovery",
+        "why": "Matches debug, failing",
+        "order": 1,
+        "has_scripts": false
+      },
+      {
+        "tier": "caution",
+        "warning": "review before running scripts",
+        "name": "react-modernization",
+        "why": "Matches react",
+        "order": 2,
+        "has_scripts": false
+      },
+      {
+        "tier": "standard",
+        "name": "react-state-management",
+        "why": "Matches react",
+        "order": 3,
+        "has_scripts": false
+      }
+    ],
+    "query": "Debug a failing React application",
+    "engine": "hybrid",
+    "title": "React debugging"
+  },
+  {
+    "results": [
+      {
+        "tier": "standard",
+        "name": "api-test-suite-builder",
+        "why": "Matches write, tests, rest, api",
+        "order": 1,
+        "has_scripts": false
+      },
+      {
+        "tier": "standard",
+        "name": "api-and-interface-design",
+        "why": "Matches rest, api",
+        "order": 2,
+        "has_scripts": false
+      },
+      {
+        "tier": "caution",
+        "warning": "review before running scripts",
+        "name": "senior-qa",
+        "why": "Matches write, tests, api",
+        "order": 3,
+        "has_scripts": true
+      }
+    ],
+    "query": "Write tests for a REST API",
+    "engine": "hybrid",
+    "title": "REST API tests"
+  },
+  {
+    "results": [
+      {
+        "tier": "standard",
+        "name": "sql-optimization-patterns",
+        "why": "Matches query",
+        "order": 1,
+        "has_scripts": false
+      },
+      {
+        "tier": "standard",
+        "name": "postgres-patterns",
+        "why": "Matches postgresql, query",
+        "order": 2,
+        "has_scripts": false
+      },
+      {
+        "tier": "standard",
+        "name": "postgresql-table-design",
+        "why": "Matches postgresql",
+        "order": 3,
+        "has_scripts": false
+      }
+    ],
+    "query": "Optimize a PostgreSQL query",
+    "engine": "hybrid",
+    "title": "PostgreSQL tuning"
+  },
+  {
+    "results": [
+      {
+        "tier": "caution",
+        "warning": "review before running scripts",
+        "name": "deploying-to-cloud",
+        "why": "Matches deploy, node, js",
+        "order": 1,
+        "has_scripts": false
+      },
+      {
+        "tier": "caution",
+        "warning": "review before running scripts",
+        "name": "nodejs-backend-patterns",
+        "why": "Matches node, js",
+        "order": 2,
+        "has_scripts": false
+      },
+      {
+        "tier": "caution",
+        "warning": "review before running scripts",
+        "name": "gke-app-onboarding",
+        "why": "Matches application",
+        "order": 3,
+        "has_scripts": true
+      }
+    ],
+    "query": "Deploy a Node.js application",
+    "engine": "hybrid",
+    "title": "Node.js deployment"
+  },
+  {
+    "results": [
+      {
+        "tier": "standard",
+        "name": "accessibility-compliance",
+        "why": "Matches accessibility",
+        "order": 1,
+        "has_scripts": false
+      },
+      {
+        "tier": "caution",
+        "warning": "review before running scripts",
+        "name": "accessibility-engineering",
+        "why": "Matches accessibility",
+        "order": 2,
+        "has_scripts": true
+      },
+      {
+        "tier": "standard",
+        "name": "accessibility",
+        "why": "Matches accessibility",
+        "order": 3,
+        "has_scripts": false
+      }
+    ],
+    "query": "Improve website accessibility",
+    "engine": "hybrid",
+    "title": "Website accessibility"
+  },
+  {
+    "results": [
+      {
+        "tier": "standard",
+        "name": "responsive-design",
+        "why": "Adapt a web layout to different screen sizes",
+        "order": 1,
+        "has_scripts": false
+      }
+    ],
+    "query": "Create a responsive dashboard",
+    "engine": "hybrid",
+    "title": "Responsive dashboard"
+  }
+]

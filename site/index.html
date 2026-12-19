@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skillpick — Local skill search for coding agents</title>
+    <meta
+      name="description"
+      content="Discover coding agent skills locally. Explore eight real search examples and install Skillpick for Claude Code, Codex, Cursor and four other MCP clients."
+    />
+    <link rel="canonical" href="https://piyush01singh.github.io/skillpick/" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <meta
+      property="og:title"
+      content="Skillpick · Local skill search for coding agents"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Explore eight real searches from a catalog of 1,200 agent skills."
+    />
+    <meta
+      property="og:url"
+      content="https://piyush01singh.github.io/skillpick/"
+    />
+    <meta
+      property="og:image"
+      content="https://piyush01singh.github.io/skillpick/social.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Skillpick",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, Linux, macOS",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://piyush01singh.github.io/skillpick/",
+        "license": "https://github.com/Piyush01singh/skillpick/blob/main/LICENSE"
+      }
+    </script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="./"
+        ><img src="mark.svg" width="36" height="36" alt="" />Skillpick</a
+      >
+      <nav>
+        <a href="#play">Playground</a><a href="#how">How it works</a
+        ><a href="#install">Install</a><a href="#faq">FAQ</a>
+      </nav>
+      <a class="repo" href="https://github.com/Piyush01singh/skillpick"
+        >GitHub ↗</a
+      >
+    </header>
+    <main id="main">
+      <div class="hero">
+        <div>
+          <span class="tag">Open source &nbsp; / &nbsp; Public preview</span>
+          <h1>Find the right <em>skill</em> for your coding task.</h1>
+          <p>
+            Describe what you’re building. Search 1,200 agent skills on your
+            computer and review up to three matches before loading a guide.
+          </p>
+          <div class="actions">
+            <a class="button" href="#play">Try Skillpick ↓</a
+            ><a href="https://github.com/Piyush01singh/skillpick"
+              >View on GitHub ↗</a
+            >
+          </div>
+          <div class="command">
+            <code>npm install -g @piyush01singh/skillpick@latest</code
+            ><button>Copy</button>
+          </div>
+          <a href="#install">Next, download the catalog →</a>
+        </div>
+        <section id="play" aria-labelledby="demo">
+          <div class="bar">
+            <h2 id="demo">Search playground</h2>
+            <span>Recorded CLI</span>
+          </div>
+          <label for="task">Choose a task</label
+          ><select id="task"></select>
+          <p id="query"></p>
+          <div id="hits" aria-live="polite"></div>
+          <noscript
+            >Enable JavaScript for recorded examples. The installation steps
+            below also work without JavaScript.</noscript
+          >
+          <small
+            >Real preview.3 results · Hybrid search · No live inference</small
+          >
+        </section>
+      </div>
+      <section id="how">
+        <span class="tag">01 / Workflow</span>
+        <h2>From prompt to guide</h2>
+        <ol>
+          <li><b>01</b>Describe your task</li>
+          <li><b>02</b>Search locally</li>
+          <li><b>03</b>Review matches</li>
+          <li><b>04</b>Load a guide</li>
+          <li><b>05</b>Work with your assistant</li>
+        </ol>
+        <p>
+          Skills are instructions for a particular job. Skillpick finds them by
+          task, so you can inspect a shortlist without manually installing every
+          guide. It never executes their scripts. Review instructions and
+          external links before use.
+        </p>
+      </section>
+      <section id="install">
+        <span class="tag">02 / Installation</span>
+        <h2>Start with local search</h2>
+        <p>
+          Use Node.js 20+ and npm. Run each line in your terminal. The update
+          downloads the signed catalog from GitHub and search models from
+          Hugging Face.
+        </p>
+        <div class="command">
+          <code
+            >npm install -g @piyush01singh/skillpick@latest skillpick update
+            skillpick doctor skillpick search "Create a GitHub Actions workflow
+            for CI and CD"</code
+          ><button>Copy</button>
+        </div>
+        <label for="agent">Optional · Connect an assistant</label
+        ><select id="agent">
+          <option value="claude-code">Claude Code</option>
+          <option value="codex">Codex</option>
+          <option value="cursor">Cursor</option>
+          <option value="copilot">GitHub Copilot CLI</option>
+          <option value="gemini-cli">Gemini CLI</option>
+          <option value="opencode">OpenCode</option>
+          <option value="antigravity">Antigravity</option>
+        </select>
+        <div class="command">
+          <code id="connect">skillpick install --agent claude-code</code
+          ><button>Copy</button>
+        </div>
+        <p>
+          Add <code>--dry-run</code> to preview user settings. After installing,
+          restart your assistant. For a manual MCP connection, use
+          <code>skillpick serve</code> over stdio.
+        </p>
+      </section>
+      <section id="privacy">
+        <span class="tag">03 / Privacy &amp; benchmarks</span>
+        <h2>What stays local?</h2>
+        <p>
+          Search runs locally. Telemetry defaults to off. Some guides only link
+          to their source or need GitHub on first access. Your assistant may
+          send tasks and loaded instructions to its provider. This page uses
+          static examples and no analytics.
+        </p>
+        <p>
+          On December 20, 2026, the preview.3 catalog with the source router
+          returned an accepted top-three result on 146 of 150 positive
+          development prompts. All 50 negatives returned no match. Windows x64,
+          Node 22.24, hybrid mode, <code>pnpm benchmark:routing</code>. These
+          examples were used during development. New tasks can be harder,
+          especially multi-step requests.
+        </p>
+        <a
+          href="https://github.com/Piyush01singh/skillpick/blob/main/benchmarks/routing.ts"
+          >Methodology ↗</a
+        >
+        ·
+        <a
+          href="https://github.com/Piyush01singh/skillpick/blob/main/docs/PRODUCTION_READINESS.md"
+          >Separate frozen evaluation ↗</a
+        >
+      </section>
+      <section id="faq">
+        <span class="tag">04 / FAQ</span>
+        <h2>Before you install</h2>
+        <details>
+          <summary>Do I need an API key?</summary>
+          <p>
+            No key is needed for Skillpick. Connected assistants have their own
+            account requirements.
+          </p>
+        </details>
+        <details>
+          <summary>Can I work offline?</summary>
+          <p>
+            Yes, after setup, for local search and downloaded guides. If the
+            models are missing, search falls back to keywords. Run skillpick
+            update to retry.
+          </p>
+        </details>
+        <details>
+          <summary>How much space do I need?</summary>
+          <p>
+            On Windows the package and expanded runtime used about 123 MiB in a
+            local test. Allow additional space for the catalog, models,
+            temporary files and backups. Preview.3 downloads about 31 MB of
+            catalog data and 59 MB of models.
+          </p>
+        </details>
+        <details>
+          <summary>How do I disconnect an assistant?</summary>
+          <p>
+            For Codex, run skillpick uninstall --agent codex --keep-data.
+            Substitute your assistant ID. After disconnecting all assistants,
+            remove the CLI with npm uninstall -g @piyush01singh/skillpick.
+          </p>
+        </details>
+        <details>
+          <summary>How can I contribute?</summary>
+          <p>
+            Read the
+            <a
+              href="https://github.com/Piyush01singh/skillpick/blob/main/docs/CONTRIBUTING.md"
+              >contribution guide</a
+            >
+            and share a reproducible example without secrets or private code.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      Skillpick by Piyush01singh
+      <a href="https://github.com/Piyush01singh/skillpick">GitHub</a
+      ><a href="https://www.npmjs.com/package/@piyush01singh/skillpick">npm</a
+      ><a
+        href="https://registry.modelcontextprotocol.io/v0.1/servers?search=skillpick"
+        >MCP Registry</a
+      ><a href="https://glama.ai/mcp/servers/Piyush01singh/skillpick">Glama</a
+      ><a href="https://github.com/Piyush01singh/skillpick/tree/main/docs"
+        >Docs</a
+      ><a href="https://github.com/Piyush01singh/skillpick/issues">Issues</a
+      ><a href="https://github.com/Piyush01singh/skillpick/blob/main/LICENSE"
+        >MIT</a
+      >
+    </footer>
+    <div id="status" role="status"></div>
+  </body>
+</html>
