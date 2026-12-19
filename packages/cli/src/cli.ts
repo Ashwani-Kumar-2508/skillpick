@@ -28,8 +28,8 @@ import { stack, sha } from "../../core/src/router";
 import { serve, cards } from "../../server/src/server";
 import { adapter, install, transaction } from "./adapters";
 import { activate, rollback, release, preview } from "./update";
-const json = process.argv.includes("--json");
 export async function run(argv: string[]) {
+  const json = argv.includes("--json");
   const cli = new Command("skillpick")
     .description("Find local skills for coding agents")
     .option("--json", "write machine-readable output")

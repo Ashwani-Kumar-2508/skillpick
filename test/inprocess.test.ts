@@ -55,6 +55,10 @@ it("runs commands and serves SDK requests in an isolated home", async () => {
       ["telemetry", "status"],
     ])
       await run(options);
+    await run(["search", "keyword1", "--human", "--json"]);
+    expect(JSON.parse(log.mock.calls.at(-1)![0]).results[0].name).toBe(
+      "item-1",
+    );
     const network = vi
       .spyOn(globalThis, "fetch")
       .mockResolvedValueOnce(new Response("{}"))
