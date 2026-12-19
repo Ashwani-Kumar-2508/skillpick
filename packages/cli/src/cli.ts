@@ -2,7 +2,8 @@ import { fetchPreviewModels } from "./preview-models-download";
 import { version } from "../../../package.json";
 import { telemetry } from "../../core/src/telemetry";
 import { Command, CommanderError } from "commander";
-import { confirm } from "@clack/prompts";
+import { downloadFile, progress } from "./download";
+import { confirm, multiselect, isCancel } from "@clack/prompts";
 
 import {
   existsSync,
@@ -45,18 +46,107 @@ export async function run(argv: string[]) {
   const agentOpt = "--agent <id...>";
   const selected = (xs: string[] = []) => xs.map((x) => agent.parse(x));
   async function download(name: string) {
-    const r = await fetch(release + name, {
-      signal: AbortSignal.timeout(120000),
-    });
-    if (!r.ok) throw Error("Catalog download failed: " + r.status);
-    return new Uint8Array(await r.arrayBuffer());
+    return downloadFile(
+      release + name,
+      name,
+      name === "manifest.json" ? 64 * 1024 ** 2 : 1024 ** 3,
+    );
   }
-  async function onlineCatalog() {
-    const id = activate(await download("offline.zip"));
-    if (preview) await fetchPreviewModels(join(home, "versions", id));
+  async function onlineCatalog(light = false) {
+    const bundle = await download("offline.zip");
+    progress("Verifying catalog before activation…");
+    const id = activate(bundle);
+    if (preview && !light) await fetchPreviewModels(join(home, "versions", id));
     return id;
   }
   const pointer = join(home, "current");
+  cli
+    .command("setup")
+    .description("Prepare local search and optionally connect assistants")
+    .option(agentOpt)
+    .option("--light", "skip optional preview model downloads")
+    .option("--yes", "use only the assistants explicitly selected")
+    .action(async (o) => {
+      let ids = selected(o.agent);
+      const interactive =
+        !json && !o.yes && process.stdin.isTTY && process.stdout.isTTY;
+      const existing = existsSync(pointer);
+      const detected = agents.filter((id) => adapter(id).detect());
+      const temporary = /(?:^|[\\/])_npx[\\/]/i.test(dist);
+      if (interactive) {
+        console.error(
+          existing
+            ? "Reusing the installed catalog."
+            : "Download the verified catalog from GitHub (~31 MB in preview.3).",
+        );
+        if (preview && !o.light)
+          console.error(
+            "Missing models from Hugging Face may add ~59 MB. Allow extra disk space for unpacking and backups.",
+          );
+        if (temporary)
+          console.error(
+            "Temporary npm run: search only. Install globally for assistant connections.",
+          );
+        if (!temporary && !ids.length) {
+          const choice = await multiselect({
+            message: "Connect assistants (leave empty for search only)",
+            required: false,
+            options: agents.map((id) => ({
+              value: id,
+              label: id,
+              hint: detected.includes(id) ? "detected" : undefined,
+            })),
+          });
+          if (isCancel(choice)) return;
+          ids = choice;
+        }
+        if (
+          (await confirm({
+            message: ids.length
+              ? "Set up search and update user settings for " +
+                ids.join(", ") +
+                "?"
+              : "Set up local search only?",
+          })) !== true
+        )
+          return;
+      }
+      if (temporary && ids.length)
+        throw Error(
+          "Install with npm install -g @piyush01singh/skillpick@latest before connecting assistants.",
+        );
+      if (!existing) await onlineCatalog(o.light);
+      const db = new Store();
+      if (existing && preview && !o.light) await fetchPreviewModels(db.root);
+      const { router, model } = await db.router();
+      const query = "Create a GitHub Actions workflow for CI and CD";
+      try {
+        const example = await router.find(query, {});
+        const connection = ids.length ? install(ids, db) : undefined;
+        print({
+          skills: db.data.skills.length,
+          models: !!model,
+          detected,
+          agents: ids,
+          connection,
+          query,
+          example,
+        });
+        if (!json) {
+          if (ids.length)
+            console.error(
+              "Restart connected assistants. Disconnect with skillpick uninstall --agent " +
+                ids.join(" ") +
+                " --keep-data.",
+            );
+          console.error(
+            "Check with skillpick doctor. Run skillpick update to refresh, or skillpick rollback if a previous catalog exists.",
+          );
+        }
+      } finally {
+        await model?.close();
+      }
+    });
   cli
     .command("install")
     .option(agentOpt)
@@ -140,6 +230,7 @@ export async function run(argv: string[]) {
     });
   cli
     .command("update")
+    .option("--light", "skip optional preview model downloads")
     .option("--check")
     .action(async (o) =>
       print(
@@ -150,7 +241,7 @@ export async function run(argv: string[]) {
                 sha(Buffer.from(await download("manifest.json"))) !==
                   read(pointer),
             }
-          : await onlineCatalog(),
+          : await onlineCatalog(o.light),
       ),
     );
   cli.command("rollback").action(() => print(rollback()));
